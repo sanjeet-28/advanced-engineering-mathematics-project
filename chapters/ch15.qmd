@@ -2,11 +2,13 @@
 title: "Power Series, Taylor Series"
 ---
 
-In <!-- TODO: replace Chapter 14 with actual chapter label -->, we evaluated complex integrals directly by using Cauchy’s integral formula, which was derived from the famous Cauchy integral theorem. We now shift from the approach of Cauchy and Goursat to another approach of evaluating complex integrals, that is, evaluating them by residue integration. This approach, discussed in <!-- TODO: replace Chapter 16 with actual chapter label -->, first requires a thorough understanding of power series and, in particular, Taylor series. (To develop the theory of residue integration, we still use Cauchy’s integral theorem!)
+# Power Series, Taylor Series {#sec-power-series-taylor-series}
+
+In @sec-complex-integration, we evaluated complex integrals directly by using Cauchy’s integral formula, which was derived from the famous Cauchy integral theorem. We now shift from the approach of Cauchy and Goursat to another approach of evaluating complex integrals, that is, evaluating them by residue integration. This approach, discussed in @sec-laurent-series-residue-integration, first requires a thorough understanding of power series and, in particular, Taylor series. (To develop the theory of residue integration, we still use Cauchy’s integral theorem!)
 
 In this chapter, we focus on complex power series and in particular Taylor series. They are analogs of real power series and Taylor series in calculus. @sec-sequences-series-tests discusses convergence tests for complex series, which are quite similar to those for real series. Thus, if you are familiar with convergence tests from calculus, you may use @sec-sequences-series-tests as a reference section. The main results of this chapter are that complex power series represent analytic functions, as shown in @sec-functions-given-by-power-series, and that, conversely, every analytic function can be represented by power series, called a Taylor series, as shown in @sec-taylor-maclaurin-series. The last section (15.5) on uniform convergence is optional.
 
-**Prerequisite:** <!-- TODO: replace Chaps. 13 with actual chapter label -->, 14.  
+**Prerequisite:** @sec-complex-numbers-and-functions and @sec-complex-integration.  
 **Sections that may be omitted in a shorter course:** 15.1, 15.5.  
 **References and Answers to Problems:** App. 1 Part D, App. 2.
 
@@ -22,17 +24,17 @@ z_1, z_2, \dots
 $$
 or
 $$
-\{z_1, z_2, \dots\} \quad 	ext{or briefly} \quad \{z_n\}.
+\{z_1, z_2, \dots\} \quad \text{or briefly} \quad \{z_n\}.
 $$
 We may also write $z_0, z_1, z_2, \dots$ or $z_3, z_4, \dots$ or start with some other integer if convenient. A **real sequence** is one whose terms are real.
 
 **Convergence.** A **convergent sequence** $z_1, z_2, \dots$ is one that has a limit $c$, written
 $$
-\lim_{n 	o \infty} z_n = c \quad 	ext{or simply} \quad z_n 	o c.
+\lim_{n \to \infty} z_n = c \quad \text{or simply} \quad z_n \to c.
 $$
 By definition of limit this means that for every $\epsilon > 0$ we can find an $N$ such that
 $$
-|z_n - c| < \epsilon \quad 	ext{for all} \quad n \ge N;
+|z_n - c| < \epsilon \quad \text{for all} \quad n \ge N;
 $$ {#eq-15-1}
 geometrically, all terms $z_n$ with $n \ge N$ lie in the open disk of radius $\epsilon$ and center $c$ (@fig-15-01) and only finitely many terms do not lie in that disk. [For a real sequence, @eq-15-1 gives an open interval of length $2\epsilon$ and real midpoint $c$ on the real line as shown in @fig-15-02.]
 
@@ -47,23 +49,23 @@ The sequence $\{i^n / n\} = \{i, -1/2, -i/3, 1/4, \dots\}$ is convergent with li
 The sequence $\{i^n\} = \{i, -1, -i, 1, \dots\}$ is divergent, and so is $\{z_n\}$ with $z_n = (1 + i)^n$. $\square$
 
 ### EXAMPLE 2 Sequences of the Real and the Imaginary Parts
-The sequence $\{z_n\}$ with $z_n = x_n + i y_n = 1 - rac{1}{n^2} + i \left(2 + rac{4}{n}
-ight)$ is
+The sequence $\{z_n\}$ with $z_n = x_n + i y_n = 1 - \frac{1}{n^2} + i \left(2 + \frac{4}{n}\right)$ is
 $$
-6i, rac{3}{4} + 4i, rac{8}{9} + rac{10}{3}i, rac{15}{16} + 3i, \dots
+6i, \frac{3}{4} + 4i, \frac{8}{9} + \frac{10}{3}i, \frac{15}{16} + 3i, \dots
 $$
-(Sketch it.) It converges with the limit $c = 1 + 2i$. Observe that $\{x_n\}$ has the limit $1 = 	ext{Re } c$ and $\{y_n\}$ has the limit $2 = 	ext{Im } c$. This is typical. It illustrates the following theorem by which the convergence of a complex sequence can be referred back to that of the two real sequences of the real parts and the imaginary parts.
+(Sketch it.) It converges with the limit $c = 1 + 2i$. Observe that $\{x_n\}$ has the limit $1 = \text{Re } c$ and $\{y_n\}$ has the limit $2 = \text{Im } c$. This is typical. It illustrates the following theorem by which the convergence of a complex sequence can be referred back to that of the two real sequences of the real parts and the imaginary parts.
 
 ### THEOREM 1 Sequences of the Real and the Imaginary Parts
 *A sequence $z_1, z_2, \dots, z_n, \dots$ of complex numbers $z_n = x_n + i y_n$ (where $n = 1, 2, \dots$) converges to $c = a + ib$ if and only if the sequence of the real parts $x_1, x_2, \dots$ converges to $a$ and the sequence of the imaginary parts $y_1, y_2, \dots$ converges to $b$.*
 
-**PROOF** Convergence $z_n 	o c = a + ib$ implies convergence $x_n 	o a$ and $y_n 	o b$ because if $|z_n - c| < \epsilon$, then $z_n$ lies within the circle of radius $\epsilon$ about $c = a + ib$, so that (@fig-15-03)
+**PROOF** Convergence $z_n \to c = a + ib$ implies convergence $x_n \to a$ and $y_n \to b$ because if $|z_n - c| < \epsilon$, then $z_n$ lies within the circle of radius $\epsilon$ about $c = a + ib$, so that (@fig-15-03)
+
 $$
 |x_n - a| < \epsilon, \quad |y_n - b| < \epsilon.
 $$
-Conversely, if $x_n 	o a$ and $y_n 	o b$ as $n 	o \infty$, then for a given $\epsilon > 0$ we can choose $N$ so large that, for every $n \ge N$,
+Conversely, if $x_n \to a$ and $y_n \to b$ as $n \to \infty$, then for a given $\epsilon > 0$ we can choose $N$ so large that, for every $n \ge N$,
 $$
-|x_n - a| < rac{\epsilon}{2}, \quad |y_n - b| < rac{\epsilon}{2}.
+|x_n - a| < \frac{\epsilon}{2}, \quad |y_n - b| < \frac{\epsilon}{2}.
 $$
 These two inequalities imply that $z_n = x_n + i y_n$ lies in a square with center $c$ and side $\epsilon$. Hence, $z_n$ must lie within a circle of radius $\epsilon$ with center $c$ (@fig-15-03). $\square$
 
@@ -88,7 +90,7 @@ The $z_1, z_2, \dots$ are called the **terms** of the series. (Our usual summati
 
 A **convergent series** is one whose sequence of partial sums converges, say,
 $$
-\lim_{n 	o \infty} s_n = s.
+\lim_{n \to \infty} s_n = s.
 $$
 Then we write
 $$
@@ -102,9 +104,9 @@ R_n = z_{n+1} + z_{n+2} + z_{n+3} + \dots.
 $$ {#eq-15-4}
 This is called the **remainder** of the series @eq-15-3 after the term $z_n$. Clearly, if @eq-15-3 converges and has the sum $s$, then
 $$
-s = s_n + R_n, \quad 	ext{thus} \quad R_n = s - s_n.
+s = s_n + R_n, \quad \text{thus} \quad R_n = s - s_n.
 $$
-Now $s_n 	o s$ by the definition of convergence; hence $R_n 	o 0$. In applications, when $s$ is unknown and we compute an approximation $s_n$ of $s$, then $|R_n|$ is the error, and $R_n 	o 0$ means that we can make $|R_n|$ as small as we please, by choosing $n$ large enough.
+Now $s_n \to s$ by the definition of convergence; hence $R_n \to 0$. In applications, when $s$ is unknown and we compute an approximation $s_n$ of $s$, then $|R_n|$ is the error, and $R_n \to 0$ means that we can make $|R_n|$ as small as we please, by choosing $n$ large enough.
 
 An application of Theorem 1 to the partial sums immediately relates the convergence of a complex series to that of the two series of its real parts and of its imaginary parts:
 
@@ -118,16 +120,16 @@ Convergence tests in complex are practically the same as in calculus. We apply t
 Divergence can often be shown very simply as follows.
 
 ### THEOREM 3 Divergence
-*If a series $z_1 + z_2 + \dots$ converges, then $\lim_{m 	o \infty} z_m = 0$. Hence if this does not hold, the series diverges.*
+*If a series $z_1 + z_2 + \dots$ converges, then $\lim_{m \to \infty} z_m = 0$. Hence if this does not hold, the series diverges.*
 
 **PROOF** If $z_1 + z_2 + \dots$ converges, with the sum $s$, then, since $z_m = s_m - s_{m-1}$,
 $$
-\lim_{m 	o \infty} z_m = \lim_{m 	o \infty} (s_m - s_{m-1}) = \lim_{m 	o \infty} s_m - \lim_{m 	o \infty} s_{m-1} = s - s = 0.
+\lim_{m \to \infty} z_m = \lim_{m \to \infty} (s_m - s_{m-1}) = \lim_{m \to \infty} s_m - \lim_{m \to \infty} s_{m-1} = s - s = 0.
 $$ $\square$
 
-**CAUTION!** $z_m 	o 0$ is *necessary* for convergence but *not sufficient*, as we see from the harmonic series
+**CAUTION!** $z_m \to 0$ is *necessary* for convergence but *not sufficient*, as we see from the harmonic series
 $$
-1 + rac{1}{2} + rac{1}{3} + rac{1}{4} + \dots,
+1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \dots,
 $$
 which satisfies this condition but diverges, as is shown in calculus (see, for example, Ref. [GenRef11] in App. 1).
 
@@ -136,7 +138,7 @@ The practical difficulty in proving convergence is that, in most cases, the sum 
 ### THEOREM 4 Cauchy’s Convergence Principle for Series
 *A series $z_1 + z_2 + \dots$ is convergent if and only if for every given $\epsilon > 0$ (no matter how small) we can find an $N$ (which depends on $\epsilon$, in general) such that*
 $$
-|z_{n+1} + z_{n+2} + \dots + z_{n+p}| < \epsilon \quad 	ext{for every} \quad n \ge N \quad 	ext{and} \quad p = 1, 2, \dots.
+|z_{n+1} + z_{n+2} + \dots + z_{n+p}| < \epsilon \quad \text{for every} \quad n \ge N \quad \text{and} \quad p = 1, 2, \dots.
 $$ {#eq-15-5}
 The somewhat involved proof is left optional (see App. 4).
 
@@ -159,7 +161,7 @@ This follows readily from Cauchy’s principle (see Prob. 29). This principle al
 
 **PROOF** By Cauchy’s principle, since $b_1 + b_2 + \dots$ converges, for any given $\epsilon > 0$ we can find an $N$ such that
 $$
-b_{n+1} + \dots + b_{n+p} < \epsilon \quad 	ext{for every} \quad n \ge N \quad 	ext{and} \quad p = 1, 2, \dots.
+b_{n+1} + \dots + b_{n+p} < \epsilon \quad \text{for every} \quad n \ge N \quad \text{and} \quad p = 1, 2, \dots.
 $$
 From this and $|z_1| \le b_1, |z_2| \le b_2, \dots$, we conclude that for those $n$ and $p$,
 $$
@@ -189,29 +191,24 @@ On subtraction, most terms on the right cancel in pairs, and we are left with
 $$
 s_n - q s_n = (1 - q) s_n = 1 - q^{n+1}.
 $$
-Now $1 - q 
-eq 0$ since $q 
-eq 1$, and we may solve for $s_n$, finding
+Now $1 - q \neq 0$ since $q \neq 1$, and we may solve for $s_n$, finding
 $$
-s_n = rac{1 - q^{n+1}}{1 - q} = rac{1}{1 - q} - rac{q^{n+1}}{1 - q}.
+s_n = \frac{1 - q^{n+1}}{1 - q} = \frac{1}{1 - q} - \frac{q^{n+1}}{1 - q}.
 $$ {#eq-15-6}
-Since $|q| < 1$, the last term approaches zero as $n 	o \infty$. Hence if $|q| < 1$, the series is convergent and has the sum $1 / (1 - q)$. This completes the proof. $\square$
+Since $|q| < 1$, the last term approaches zero as $n \to \infty$. Hence if $|q| < 1$, the series is convergent and has the sum $1 / (1 - q)$. This completes the proof. $\square$
 
 ### Ratio Test
 
 This is the most important test in our further work. We get it by taking the geometric series as comparison series $b_1 + b_2 + \dots$ in Theorem 5:
 
 ### THEOREM 7 Ratio Test
-*If a series $z_1 + z_2 + \dots$ with $z_n 
-eq 0$ ($n = 1, 2, \dots$) has the property that for every $n$ greater than some $N$,*
+*If a series $z_1 + z_2 + \dots$ with $z_n \neq 0$ ($n = 1, 2, \dots$) has the property that for every $n$ greater than some $N$,*
 $$
-\left| rac{z_{n+1}}{z_n} 
-ight| \le q < 1 \quad (n \ge N)
+\left| \frac{z_{n+1}}{z_n} \right| \le q < 1 \quad (n \ge N)
 $$ {#eq-15-7}
 *(where $q < 1$ is fixed), this series converges absolutely. If for every $n \ge N$,*
 $$
-\left| rac{z_{n+1}}{z_n} 
-ight| \ge 1 \quad (n \ge N),
+\left| \frac{z_{n+1}}{z_n} \right| \ge 1 \quad (n \ge N),
 $$ {#eq-15-8}
 *the series diverges.*
 
@@ -222,7 +219,7 @@ $$
 $$
 and in general, $|z_{N+p}| \le |z_N| q^p$. Since $q < 1$, we obtain from this and Theorem 6
 $$
-|z_{N+1}| + |z_{N+2}| + |z_{N+3}| + \dots \le |z_N| (q + q^2 + q^3 + \dots) = |z_N| rac{q}{1 - q}.
+|z_{N+1}| + |z_{N+2}| + |z_{N+3}| + \dots \le |z_N| (q + q^2 + q^3 + \dots) = |z_N| \frac{q}{1 - q}.
 $$
 Absolute convergence of $z_1 + z_2 + \dots$ now follows from Theorem 5. $\square$
 
@@ -231,9 +228,7 @@ Absolute convergence of $z_1 + z_2 + \dots$ now follows from Theorem 5. $\square
 If the sequence of the ratios in @eq-15-7 and @eq-15-8 converges, we get the more convenient:
 
 ### THEOREM 8 Ratio Test
-*If a series $z_1 + z_2 + \dots$ with $z_n 
-eq 0$ ($n = 1, 2, \dots$) is such that $\lim_{n 	o \infty} \left| rac{z_{n+1}}{z_n} 
-ight| = L$, then:*  
+*If a series $z_1 + z_2 + \dots$ with $z_n \neq 0$ ($n = 1, 2, \dots$) is such that $\lim_{n \to \infty} \left| \frac{z_{n+1}}{z_n} \right| = L$, then:*  
 *(a) If $L < 1$, the series converges absolutely.*  
 *(b) If $L > 1$, the series diverges.*  
 *(c) If $L = 1$, the series may converge or diverge, so that the test fails and permits no conclusion.*
@@ -242,11 +237,12 @@ ight| = L$, then:*
 (b) Similarly, for $L = 1 + 2\gamma > 1$ we have $k_n \ge 1 + \gamma > 1$ for all $n \ge N^*$ (sufficiently large), which implies divergence of $z_1 + z_2 + \dots$ by Theorem 7.  
 (c) The harmonic series $1 + 1/2 + 1/3 + \dots$ has $z_{n+1}/z_n = n/(n+1)$, hence $L = 1$, and diverges. The series
 $$
-1 + rac{1}{4} + rac{1}{9} + rac{1}{16} + rac{1}{25} + \dots \quad 	ext{has} \quad rac{z_{n+1}}{z_n} = rac{n^2}{(n+1)^2},
+1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \frac{1}{25} + \dots \quad \text{has} \quad \frac{z_{n+1}}{z_n} = \frac{n^2}{(n+1)^2},
 $$
 hence also $L = 1$, but it converges. Convergence follows from (@fig-15-04)
+
 $$
-s_n = 1 + rac{1}{4} + \dots + rac{1}{n^2} \le 1 + \int_1^n rac{dx}{x^2} = 2 - rac{1}{n},
+s_n = 1 + \frac{1}{4} + \dots + \frac{1}{n^2} \le 1 + \int_1^n \frac{dx}{x^2} = 2 - \frac{1}{n},
 $$
 so that $s_1, s_2, \dots$ is a bounded sequence and is monotone increasing (since the terms of the series are all positive); both properties together are sufficient for the convergence of the real sequence $s_1, s_2, \dots$. (In calculus this is proved by the so-called integral test, whose idea we have used.) $\square$
 
@@ -255,18 +251,17 @@ so that $s_1, s_2, \dots$ is a bounded sequence and is monotone increasing (sinc
 ### EXAMPLE 4 Ratio Test
 Is the following series convergent or divergent? (First guess, then calculate.)
 $$
-\sum_{n=0}^{\infty} rac{(100 + 75i)^n}{n!} = 1 + (100 + 75i) + rac{1}{2!} (100 + 75i)^2 + \dots
+\sum_{n=0}^{\infty} \frac{(100 + 75i)^n}{n!} = 1 + (100 + 75i) + \frac{1}{2!} (100 + 75i)^2 + \dots
 $$
 **Solution.** By Theorem 8, the series is convergent, since
 $$
-\left| rac{z_{n+1}}{z_n} 
-ight| = rac{|100 + 75i|^{n+1}}{(n+1)!} \cdot rac{n!}{|100 + 75i|^n} = rac{|100 + 75i|}{n+1} = rac{125}{n+1} 	o L = 0 \quad 	ext{as} \quad n 	o \infty.
+\left| \frac{z_{n+1}}{z_n} \right| = \frac{|100 + 75i|^{n+1}}{(n+1)!} \cdot \frac{n!}{|100 + 75i|^n} = \frac{|100 + 75i|}{n+1} = \frac{125}{n+1} \to L = 0 \quad \text{as} \quad n \to \infty.
 $$ $\square$
 
 ### EXAMPLE 5 Theorem 7 More General Than Theorem 8
 Let $a_n = i / 2^{3n}$ and $b_n = 1 / 2^{3n+1}$. Is the following series convergent or divergent?
 $$
-a_0 + b_0 + a_1 + b_1 + \dots = i + rac{1}{2} + rac{i}{8} + rac{1}{16} + rac{i}{64} + rac{1}{128} + \dots
+a_0 + b_0 + a_1 + b_1 + \dots = i + \frac{1}{2} + \frac{i}{8} + \frac{1}{16} + \frac{i}{64} + \frac{1}{128} + \dots
 $$
 **Solution.** The ratios of the absolute values of successive terms are $1/2, 1/4, 1/2, 1/4, \dots$. Hence convergence follows from Theorem 7 (with $q = 1/2$). Since the sequence of these ratios has no limit, Theorem 8 is not applicable. $\square$
 
@@ -292,7 +287,7 @@ $$ {#eq-15-10}
 If the sequence of the roots in @eq-15-9 and @eq-15-10 converges, we more conveniently have:
 
 ### THEOREM 10 Root Test
-*If a series $z_1 + z_2 + \dots$ is such that $\lim_{n 	o \infty} \sqrt[n]{|z_n|} = L$, then:*  
+*If a series $z_1 + z_2 + \dots$ is such that $\lim_{n \to \infty} \sqrt[n]{|z_n|} = L$, then:*  
 *(a) The series converges absolutely if $L < 1$.*  
 *(b) The series diverges if $L > 1$.*  
 *(c) If $L = 1$, the test fails; that is, no conclusion is possible.*
@@ -307,18 +302,16 @@ If the sequence of the roots in @eq-15-9 and @eq-15-10 converges, we more conven
 ### 1–10 SEQUENCES
 Is the given sequence $z_n$ bounded? Convergent? Find its limit points. Show your work in detail.
 
-1. $z_n = rac{(1+i)^{2n}}{2^n}$
-2. $z_n = rac{(3+4i)^n}{n!}$
-3. $z_n = rac{n \pi}{4 + 2 n i}$
-4. $z_n = rac{(1+2i)^n}{5^n}$
-5. $z_n = rac{(-1)^n}{n} + 10i$
-6. $z_n = rac{\cos(n\pi/2)}{n}$
-7. $z_n = rac{n^2 + i^n}{n^2}$
-8. $z_n = \left(rac{1+3i}{\sqrt{10}}
-ight)^n$
+1. $z_n = \frac{(1+i)^{2n}}{2^n}$
+2. $z_n = \frac{(3+4i)^n}{n!}$
+3. $z_n = \frac{n \pi}{4 + 2 n i}$
+4. $z_n = \frac{(1+2i)^n}{5^n}$
+5. $z_n = \frac{(-1)^n}{n} + 10i$
+6. $z_n = \frac{\cos(n\pi/2)}{n}$
+7. $z_n = \frac{n^2 + i^n}{n^2}$
+8. $z_n = \left(\frac{1+3i}{\sqrt{10}}\right)^n$
 9. $z_n = (3+3i)^{-n}$
-10. $z_n = \sin\left(rac{n\pi}{4}
-ight) + rac{i^n}{n}$
+10. $z_n = \sin\left(\frac{n\pi}{4}\right) + \frac{i^n}{n}$
 
 11. **CAS EXPERIMENT. Sequences.** Write a program for graphing complex sequences. Use the program to discover sequences that have interesting “geometric” properties, e.g., lying on an ellipse, spiraling to its limit, having infinitely many limit points, etc.
 
@@ -333,16 +326,16 @@ ight) + rac{i^n}{n}$
 ### 16–25 SERIES
 Is the given series convergent or divergent? Give a reason. Show details.
 
-16. $\sum_{n=0}^{\infty} rac{(20 + 30i)^n}{n!}$
-17. $\sum_{n=2}^{\infty} rac{(-i)^n}{\ln n}$
-18. $\sum_{n=1}^{\infty} rac{i^n}{n^2}$
-19. $\sum_{n=0}^{\infty} rac{i^n}{n^2 - i}$
-20. $\sum_{n=0}^{\infty} rac{n + i}{3n^2 + 2i}$
-21. $\sum_{n=0}^{\infty} rac{(\pi + \pi i)^{2n+1}}{(2n+1)!}$
-22. $\sum_{n=1}^{\infty} rac{1}{n^n}$
-23. $\sum_{n=0}^{\infty} rac{(-1)^n (1+i)^{2n}}{(2n)!}$
-24. $\sum_{n=1}^{\infty} rac{(3i)^n n!}{n^n}$
-25. $\sum_{n=1}^{\infty} rac{i^n}{n}$
+16. $\sum_{n=0}^{\infty} \frac{(20 + 30i)^n}{n!}$
+17. $\sum_{n=2}^{\infty} \frac{(-i)^n}{\ln n}$
+18. $\sum_{n=1}^{\infty} \frac{i^n}{n^2}$
+19. $\sum_{n=0}^{\infty} \frac{i^n}{n^2 - i}$
+20. $\sum_{n=0}^{\infty} \frac{n + i}{3n^2 + 2i}$
+21. $\sum_{n=0}^{\infty} \frac{(\pi + \pi i)^{2n+1}}{(2n+1)!}$
+22. $\sum_{n=1}^{\infty} \frac{1}{n^n}$
+23. $\sum_{n=0}^{\infty} \frac{(-1)^n (1+i)^{2n}}{(2n)!}$
+24. $\sum_{n=1}^{\infty} \frac{(3i)^n n!}{n^n}$
+25. $\sum_{n=1}^{\infty} \frac{i^n}{n}$
 
 26. **Significance of (7).** What is the difference between @eq-15-7 and just stating $|z_{n+1}/z_n| < 1$?
 
@@ -354,7 +347,7 @@ Is the given series convergent or divergent? Give a reason. Show details.
 
 30. **Remainder.** Let the series $z_1 + z_2 + \dots$ converge by the ratio test @eq-15-7. Show that the remainder $R_n = z_{n+1} + z_{n+2} + \dots$ satisfies the inequality $|R_n| \le |z_{n+1}| / (1 - q)$. Using this, find how many terms suffice for computing the sum $s$ of the series
 $$
-\sum_{n=1}^{\infty} rac{n + i}{2^n n}
+\sum_{n=1}^{\infty} \frac{n + i}{2^n n}
 $$
 with an error not exceeding 0.05 and compute $s$ to this accuracy.
 
@@ -387,61 +380,50 @@ converges absolutely if $|z| < 1$ and diverges if $|z| \ge 1$ (see Theorem 6 in 
 ### EXAMPLE 2 Convergence for Every $z$
 The power series (which will be the Maclaurin series of $e^z$ in @sec-taylor-maclaurin-series)
 $$
-\sum_{n=0}^{\infty} rac{z^n}{n!} = 1 + z + rac{z^2}{2!} + rac{z^3}{3!} + \dots
+\sum_{n=0}^{\infty} \frac{z^n}{n!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots
 $$
 is absolutely convergent for every $z$. In fact, by the ratio test, for any fixed $z$,
 $$
-\left| rac{z^{n+1}/(n+1)!}{z^n/n!} 
-ight| = rac{|z|}{n+1} 	o 0 \quad 	ext{as} \quad n 	o \infty.
+\left| \frac{z^{n+1}/(n+1)!}{z^n/n!} \right| = \frac{|z|}{n+1} \to 0 \quad \text{as} \quad n \to \infty.
 $$ $\square$
 
 ### EXAMPLE 3 Convergence Only at the Center. (Useless Series)
-The following power series converges only at $z = 0$, but diverges for every $z 
-eq 0$, as we shall show.
+The following power series converges only at $z = 0$, but diverges for every $z \neq 0$, as we shall show.
 $$
 \sum_{n=0}^{\infty} n! z^n = 1 + z + 2z^2 + 6z^3 + \dots
 $$
 In fact, from the ratio test we have
 $$
-\left| rac{(n+1)! z^{n+1}}{n! z^n} 
-ight| = (n+1)|z| 	o \infty \quad 	ext{as} \quad n 	o \infty \quad (z 	ext{ fixed and } 
-eq 0).
+\left| \frac{(n+1)! z^{n+1}}{n! z^n} \right| = (n+1)|z| \to \infty \quad \text{as} \quad n \to \infty \quad (z \text{ fixed and } \neq 0).
 $$ $\square$
 
 ### THEOREM 1 Convergence of a Power Series
 *(a) Every power series @eq-15-2-1 converges at the center $z_0$.*  
-*(b) If @eq-15-2-1 converges at a point $z_1 
-eq z_0$, it converges absolutely for every $z$ closer to $z_0$ than $z_1$, that is, $|z - z_0| < |z_1 - z_0|$. See @fig-15-05.*  
+*(b) If @eq-15-2-1 converges at a point $z_1 \neq z_0$, it converges absolutely for every $z$ closer to $z_0$ than $z_1$, that is, $|z - z_0| < |z_1 - z_0|$. See @fig-15-05.*  
 *(c) If @eq-15-2-1 diverges at $z_2$, it diverges for every $z$ farther away from $z_0$ than $z_2$. See @fig-15-05.*
 
 ![Fig. 365. Theorem 1 convergence and divergence regions](../images/chapter15/fig-15-05.png){#fig-15-05}
 
 **PROOF** (a) For $z = z_0$ the series reduces to the single term $a_0$.  
-(b) Convergence at $z = z_1$ gives by Theorem 3 in @sec-sequences-series-tests $a_n (z_1 - z_0)^n 	o 0$ as $n 	o \infty$. This implies boundedness in absolute value,
+(b) Convergence at $z = z_1$ gives by Theorem 3 in @sec-sequences-series-tests $a_n (z_1 - z_0)^n \to 0$ as $n \to \infty$. This implies boundedness in absolute value,
 $$
-|a_n (z_1 - z_0)^n| \le M \quad 	ext{for every} \quad n = 0, 1, \dots.
+|a_n (z_1 - z_0)^n| \le M \quad \text{for every} \quad n = 0, 1, \dots.
 $$
 Multiplying and dividing $a_n (z - z_0)^n$ by $(z_1 - z_0)^n$ we obtain from this
 $$
-|a_n (z - z_0)^n| = \left| a_n (z_1 - z_0)^n \left( rac{z - z_0}{z_1 - z_0} 
-ight)^n 
-ight| \le M \left| rac{z - z_0}{z_1 - z_0} 
-ight|^n.
+|a_n (z - z_0)^n| = \left| a_n (z_1 - z_0)^n \left( \frac{z - z_0}{z_1 - z_0} \right)^n \right| \le M \left| \frac{z - z_0}{z_1 - z_0} \right|^n.
 $$
 Summation over $n$ gives
 $$
-\sum_{n=0}^{\infty} |a_n (z - z_0)^n| \le M \sum_{n=0}^{\infty} \left| rac{z - z_0}{z_1 - z_0} 
-ight|^n.
+\sum_{n=0}^{\infty} |a_n (z - z_0)^n| \le M \sum_{n=0}^{\infty} \left| \frac{z - z_0}{z_1 - z_0} \right|^n.
 $$ {#eq-15-2-3}
-Now our assumption $|z - z_0| < |z_1 - z_0|$ implies that $\left| rac{z - z_0}{z_1 - z_0} 
-ight| < 1$. Hence the series on the right side of @eq-15-2-3 is a converging geometric series (see Theorem 6 in @sec-sequences-series-tests). Absolute convergence of @eq-15-2-1 as stated in (b) now follows by the comparison test in @sec-sequences-series-tests.  
+Now our assumption $|z - z_0| < |z_1 - z_0|$ implies that $\left| \frac{z - z_0}{z_1 - z_0} \right| < 1$. Hence the series on the right side of @eq-15-2-3 is a converging geometric series (see Theorem 6 in @sec-sequences-series-tests). Absolute convergence of @eq-15-2-1 as stated in (b) now follows by the comparison test in @sec-sequences-series-tests.  
 (c) If this were false, we would have convergence at a $z_3$ farther away from $z_0$ than $z_2$. This would imply convergence at $z_2$, by (b), a contradiction to our assumption of divergence at $z_2$. $\square$
 
 
 ### Radius of Convergence of a Power Series
 
-Convergence for every $z$ (the nicest case, Example 2) or for no $z 
-eq z_0$ (the useless case, Example 3) needs no further discussion, and we put these cases aside for a moment. We consider the smallest circle with center $z_0$ that includes all the points at which a given power series @eq-15-2-1 converges. Let $R$ denote its radius. The circle
+Convergence for every $z$ (the nicest case, Example 2) or for no $z \neq z_0$ (the useless case, Example 3) needs no further discussion, and we put these cases aside for a moment. We consider the smallest circle with center $z_0$ that includes all the points at which a given power series @eq-15-2-1 converges. Let $R$ denote its radius. The circle
 $$
 |z - z_0| = R
 $$ {#eq-15-2-4star}
@@ -460,8 +442,8 @@ No general statements can be made about the convergence of a power series @eq-15
 
 ### EXAMPLE 4 Behavior on the Circle of Convergence
 On the circle of convergence (radius $R = 1$ in all three series),
-*   $\sum_{n=1}^{\infty} rac{z^n}{n^2}$ converges everywhere on the circle since $\sum_{n=1}^{\infty} rac{1}{n^2}$ converges,
-*   $\sum_{n=1}^{\infty} rac{z^n}{n}$ converges at $-1$ (by Leibniz’s test) but diverges at $1$,
+*   $\sum_{n=1}^{\infty} \frac{z^n}{n^2}$ converges everywhere on the circle since $\sum_{n=1}^{\infty} \frac{1}{n^2}$ converges,
+*   $\sum_{n=1}^{\infty} \frac{z^n}{n}$ converges at $-1$ (by Leibniz’s test) but diverges at $1$,
 *   $\sum_{n=0}^{\infty} z^n$ diverges everywhere on the circle. $\square$
 
 **Notations $R = \infty$ and $R = 0$.** To incorporate these two excluded cases in the present notation, we write:
@@ -474,19 +456,15 @@ These are convenient notations, but nothing else.
 **Determination of the Radius of Convergence from the Coefficients.** For this important practical task we can use:
 
 ### THEOREM 2 Radius of Convergence $R$
-*Suppose that the sequence $|a_{n+1}/a_n|$, $n = 1, 2, \dots$, converges with limit $L^*$. If $L^* = 0$, then $R = \infty$; that is, the power series @eq-15-2-1 converges for all $z$. If $L^* 
-eq 0$ (hence $L^* > 0$), then*
+*Suppose that the sequence $|a_{n+1}/a_n|$, $n = 1, 2, \dots$, converges with limit $L^*$. If $L^* = 0$, then $R = \infty$; that is, the power series @eq-15-2-1 converges for all $z$. If $L^* \neq 0$ (hence $L^* > 0$), then*
 $$
-R = rac{1}{L^*} = \lim_{n 	o \infty} \left| rac{a_n}{a_{n+1}} 
-ight| \quad 	ext{(Cauchy–Hadamard formula).}
+R = \frac{1}{L^*} = \lim_{n \to \infty} \left| \frac{a_n}{a_{n+1}} \right| \quad \text{(Cauchy–Hadamard formula).}
 $$ {#eq-15-2-6}
-*If $|a_{n+1}/a_n| 	o \infty$, then $R = 0$ (convergence only at the center $z_0$).*
+*If $|a_{n+1}/a_n| \to \infty$, then $R = 0$ (convergence only at the center $z_0$).*
 
 **PROOF** For @eq-15-2-1 the ratio of the terms in the ratio test (@sec-sequences-series-tests) is
 $$
-\left| rac{a_{n+1}(z - z_0)^{n+1}}{a_n(z - z_0)^n} 
-ight| = \left| rac{a_{n+1}}{a_n} 
-ight| |z - z_0|.
+\left| \frac{a_{n+1}(z - z_0)^{n+1}}{a_n(z - z_0)^n} \right| = \left| \frac{a_{n+1}}{a_n} \right| |z - z_0|.
 $$
 The limit is $L = L^*|z - z_0|$.
 
@@ -494,43 +472,39 @@ Let $L^* > 0$. We have convergence if $L = L^*|z - z_0| < 1$, thus $|z - z_0| < 
 
 If $L^* = 0$, then $L = 0$ for every $z$, which gives convergence for all $z$ by the ratio test.
 
-If $|a_{n+1}/a_n| 	o \infty$, then $\left| rac{a_{n+1}}{a_n} 
-ight||z - z_0| > 1$ for any $z 
-eq z_0$ and all sufficiently large $n$. This implies divergence for all $z 
-eq z_0$ by the ratio test (Theorem 7, @sec-sequences-series-tests). $\square$
+If $|a_{n+1}/a_n| \to \infty$, then $\left| \frac{a_{n+1}}{a_n} \right||z - z_0| > 1$ for any $z \neq z_0$ and all sufficiently large $n$. This implies divergence for all $z \neq z_0$ by the ratio test (Theorem 7, @sec-sequences-series-tests). $\square$
 
 Formula @eq-15-2-6 will not help if $L^*$ does not exist, but extensions of Theorem 2 are still possible, as we discuss in Example 6 below.
 
 ### EXAMPLE 5 Radius of Convergence
-By @eq-15-2-6 the radius of convergence of the power series $\sum_{n=0}^{\infty} rac{(2n)!}{(n!)^2} (z - 3i)^n$ is
+By @eq-15-2-6 the radius of convergence of the power series $\sum_{n=0}^{\infty} \frac{(2n)!}{(n!)^2} (z - 3i)^n$ is
 $$
-R = \lim_{n 	o \infty} rac{(2n)!}{(n!)^2} rac{((n+1)!)^2}{(2n+2)!} = \lim_{n 	o \infty} rac{(n+1)^2}{(2n+2)(2n+1)} = \lim_{n 	o \infty} rac{n+1}{2(2n+1)} = rac{1}{4}.
+R = \lim_{n \to \infty} \frac{(2n)!}{(n!)^2} \frac{((n+1)!)^2}{(2n+2)!} = \lim_{n \to \infty} \frac{(n+1)^2}{(2n+2)(2n+1)} = \lim_{n \to \infty} \frac{n+1}{2(2n+1)} = \frac{1}{4}.
 $$
 The series converges in the open disk $|z - 3i| < 1/4$ of radius $1/4$ and center $3i$. $\square$
 
 ### EXAMPLE 6 Extension of Theorem 2
 Find the radius of convergence $R$ of the power series
 $$
-\sum_{n=0}^{\infty} \left( 1 + (-1)^n + rac{1}{2^n} 
-ight) z^n.
+\sum_{n=0}^{\infty} \left( 1 + (-1)^n + \frac{1}{2^n} \right) z^n.
 $$
-**Solution.** The sequence of the coefficients is $a_n = 1 + (-1)^n + rac{1}{2^n}$.
+**Solution.** The sequence of the coefficients is $a_n = 1 + (-1)^n + \frac{1}{2^n}$.
 If $n$ is even, $a_n = 2 + 2^{-n}$. If $n$ is odd, $a_n = 2^{-n}$.
 The sequence of the ratios $|a_n / a_{n+1}|$ does not converge because for even $n$,
 $$
-rac{a_n}{a_{n+1}} = rac{2 + 2^{-n}}{2^{-n-1}} = 2^{n+2} + 2 	o \infty,
+\frac{a_n}{a_{n+1}} = \frac{2 + 2^{-n}}{2^{-n-1}} = 2^{n+2} + 2 \to \infty,
 $$
 whereas for odd $n$,
 $$
-rac{a_n}{a_{n+1}} = rac{2^{-n}}{2 + 2^{-n-1}} 	o 0.
+\frac{a_n}{a_{n+1}} = \frac{2^{-n}}{2 + 2^{-n-1}} \to 0.
 $$
 Hence Theorem 2 is of no help. However, we can use the root test:
 $$
-\sqrt[n]{|a_n|} = \sqrt[n]{2 + 2^{-n}} 	o 1 \quad 	ext{for even } n,
+\sqrt[n]{|a_n|} = \sqrt[n]{2 + 2^{-n}} \to 1 \quad \text{for even } n,
 $$
 and
 $$
-\sqrt[n]{|a_n|} = \sqrt[n]{2^{-n}} = rac{1}{2} \quad 	ext{for odd } n.
+\sqrt[n]{|a_n|} = \sqrt[n]{2^{-n}} = \frac{1}{2} \quad \text{for odd } n.
 $$
 The greatest limit point of the sequence $\{\sqrt[n]{|a_n|}\}$ is $L = 1$. The radius of convergence is $R = 1/L = 1$, and the series converges for $|z| < 1$. $\square$
 
@@ -547,27 +521,24 @@ The greatest limit point of the sequence $\{\sqrt[n]{|a_n|}\}$ is $L = 1$. The r
 ### 6–18 RADIUS OF CONVERGENCE
 Find the center and the radius of convergence.
 6. $\sum_{n=0}^{\infty} 4^n (z + 1)^n$
-7. $\sum_{n=0}^{\infty} rac{(-1)^n}{(2n)!} \left( z - rac{\pi}{2} 
-ight)^{2n}$
-8. $\sum_{n=0}^{\infty} rac{(z - \pi i)^n}{n!}$
-9. $\sum_{n=0}^{\infty} rac{n(n - 1)}{3^n} (z - i)^{2n}$
+7. $\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n)!} \left( z - \frac{\pi}{2} \right)^{2n}$
+8. $\sum_{n=0}^{\infty} \frac{(z - \pi i)^n}{n!}$
+9. $\sum_{n=0}^{\infty} \frac{n(n - 1)}{3^n} (z - i)^{2n}$
 10. $\sum_{n=0}^{\infty} (z - 2i)^n$
-11. $\sum_{n=0}^{\infty} rac{2 - i}{1 + 5i} z^n$
-12. $\sum_{n=0}^{\infty} rac{(-1)^n n}{8^n} z^n$
+11. $\sum_{n=0}^{\infty} \frac{2 - i}{1 + 5i} z^n$
+12. $\sum_{n=0}^{\infty} \frac{(-1)^n n}{8^n} z^n$
 13. $\sum_{n=0}^{\infty} 16^n (z + i)^{4n}$
-14. $\sum_{n=0}^{\infty} rac{(-1)^n}{2^{2n} (n!)^2} z^{2n}$
-15. $\sum_{n=0}^{\infty} rac{(2n)!}{4^n (n!)^2} (z - 2i)^n$
-16. $\sum_{n=0}^{\infty} rac{(3n)!}{2^n (n!)^3} z^n$
-17. $\sum_{n=1}^{\infty} rac{2^n}{n(n+1)} z^{2n-1}$
-18. $\sum_{n=0}^{\infty} rac{2(-1)^n}{\pi(2n+1)} z^{2n+1}$
+14. $\sum_{n=0}^{\infty} \frac{(-1)^n}{2^{2n} (n!)^2} z^{2n}$
+15. $\sum_{n=0}^{\infty} \frac{(2n)!}{4^n (n!)^2} (z - 2i)^n$
+16. $\sum_{n=0}^{\infty} \frac{(3n)!}{2^n (n!)^3} z^n$
+17. $\sum_{n=1}^{\infty} \frac{2^n}{n(n+1)} z^{2n-1}$
+18. $\sum_{n=0}^{\infty} \frac{2(-1)^n}{\pi(2n+1)} z^{2n+1}$
 
 19. **CAS PROJECT. Radius of Convergence.** Write a program for computing $R$ from @eq-15-2-6 or other methods, depending on the existence of the limits. Test the program on some series of your choice.
 
 20. **TEAM PROJECT. Radius of Convergence.**  
     (a) **Understanding @eq-15-2-6.** Formula @eq-15-2-6 for $R$ contains $|a_n / a_{n+1}|$, not $|a_{n+1} / a_n|$. How could you memorize this by using a qualitative argument?  
-    (b) **Change of coefficients.** What happens to $R$ ($0 < R < \infty$) if you (i) multiply all $a_n$ by $k 
-eq 0$, (ii) multiply all $a_n$ by $k^n 
-eq 0$, (iii) replace $a_n$ by $1/a_n$?  
+    (b) **Change of coefficients.** What happens to $R$ ($0 < R < \infty$) if you (i) multiply all $a_n$ by $k \neq 0$, (ii) multiply all $a_n$ by $k^n \neq 0$, (iii) replace $a_n$ by $1/a_n$?  
     (c) **Understanding Example 6.** Make up further examples of the principle of "mixing" by which Example 6 was obtained.  
     (d) **Understanding (b) and (c) in Theorem 1.** Does there exist a power series in powers of $z$ that converges at $z = 30 + 10i$ and diverges at $z = 31 - 6i$? Give a reason.
 
@@ -593,14 +564,13 @@ We say that $f(z)$ is **represented** by the power series or that it is **develo
 ### THEOREM 1 Continuity of the Sum of a Power Series
 *If a function $f(z)$ can be represented by a power series @eq-15-3-2 with radius of convergence $R > 0$, then $f(z)$ is continuous at $z = 0$.*
 
-**PROOF** From @eq-15-3-2 with $z = 0$ we have $f(0) = a_0$. Hence by the definition of continuity we must show that $\lim_{z 	o 0} f(z) = f(0) = a_0$. That is, we must show that for a given $\epsilon > 0$ there is a $\delta > 0$ such that $|z| < \delta$ implies $|f(z) - a_0| < \epsilon$. Now @eq-15-3-2 converges absolutely for $|z| \le r$ with any $r$ such that $0 < r < R$, by Theorem 1 in @sec-power-series. Hence the series
+**PROOF** From @eq-15-3-2 with $z = 0$ we have $f(0) = a_0$. Hence by the definition of continuity we must show that $\lim_{z \to 0} f(z) = f(0) = a_0$. That is, we must show that for a given $\epsilon > 0$ there is a $\delta > 0$ such that $|z| < \delta$ implies $|f(z) - a_0| < \epsilon$. Now @eq-15-3-2 converges absolutely for $|z| \le r$ with any $r$ such that $0 < r < R$, by Theorem 1 in @sec-power-series. Hence the series
 $$
-\sum_{n=1}^{\infty} |a_n| r^{n-1} = rac{1}{r} \sum_{n=1}^{\infty} |a_n| r^n
+\sum_{n=1}^{\infty} |a_n| r^{n-1} = \frac{1}{r} \sum_{n=1}^{\infty} |a_n| r^n
 $$
 converges. Let $S \ge 0$ be its sum. (If $S = 0$, the proof is trivial.) Then for $0 < |z| \le r$,
 $$
-|f(z) - a_0| = \left| \sum_{n=1}^{\infty} a_n z^n 
-ight| \le |z| \sum_{n=1}^{\infty} |a_n| |z|^{n-1} \le |z| \sum_{n=1}^{\infty} |a_n| r^{n-1} = |z| S
+|f(z) - a_0| = \left| \sum_{n=1}^{\infty} a_n z^n \right| \le |z| \sum_{n=1}^{\infty} |a_n| |z|^{n-1} \le |z| \sum_{n=1}^{\infty} |a_n| r^{n-1} = |z| S
 $$
 and $|z| S < \epsilon$ when $|z| < \delta$, where $\delta$ is chosen smaller than $r$ and smaller than $\epsilon / S$. Hence $|f(z) - a_0| < \delta S < (\epsilon / S) S = \epsilon$. This proves the theorem. $\square$
 
@@ -613,12 +583,11 @@ From this theorem we can now readily obtain the desired uniqueness theorem:
 $$
 a_0 + a_1 z + a_2 z^2 + \dots = b_0 + b_1 z + b_2 z^2 + \dots \quad (|z| < R).
 $$
-The sums of these two power series are continuous at $z = 0$, by Theorem 1. Hence if we consider $z 	o 0$ on both sides, we see that $a_0 = b_0$: the assertion is true for $n = 0$. Now assume that $a_n = b_n$ for $n = 0, 1, \dots, m$. Then on both sides we may omit the terms that are equal and divide the result by $z^{m+1}$ ($z 
-eq 0$); this gives
+The sums of these two power series are continuous at $z = 0$, by Theorem 1. Hence if we consider $z \to 0$ on both sides, we see that $a_0 = b_0$: the assertion is true for $n = 0$. Now assume that $a_n = b_n$ for $n = 0, 1, \dots, m$. Then on both sides we may omit the terms that are equal and divide the result by $z^{m+1}$ ($z \neq 0$); this gives
 $$
 a_{m+1} + a_{m+2} z + a_{m+3} z^2 + \dots = b_{m+1} + b_{m+2} z + b_{m+3} z^2 + \dots.
 $$
-Similarly as before, by letting $z 	o 0$ we conclude from this that $a_{m+1} = b_{m+1}$. This completes the proof. $\square$
+Similarly as before, by letting $z \to 0$ we conclude from this that $a_{m+1} = b_{m+1}$. This completes the proof. $\square$
 
 ### Operations on Power Series
 
@@ -648,32 +617,29 @@ $$ {#eq-15-3-3}
 
 **PROOF** This follows from @eq-15-2-6 in @sec-power-series because
 $$
-\lim_{n 	o \infty} rac{n|a_n|}{(n+1)|a_{n+1}|} = \lim_{n 	o \infty} rac{n}{n+1} \lim_{n 	o \infty} \left| rac{a_n}{a_{n+1}} 
-ight| = \lim_{n 	o \infty} \left| rac{a_n}{a_{n+1}} 
-ight|
+\lim_{n \to \infty} \frac{n|a_n|}{(n+1)|a_{n+1}|} = \lim_{n \to \infty} \frac{n}{n+1} \lim_{n \to \infty} \left| \frac{a_n}{a_{n+1}} \right| = \lim_{n \to \infty} \left| \frac{a_n}{a_{n+1}} \right|
 $$
-or, if the limit does not exist, from the root test by noting that $\sqrt[n]{n} 	o 1$ as $n 	o \infty$. $\square$
+or, if the limit does not exist, from the root test by noting that $\sqrt[n]{n} \to 1$ as $n \to \infty$. $\square$
 
 ### EXAMPLE 1 Application of Theorem 3
 Find the radius of convergence $R$ of the following series by applying Theorem 3:
 $$
-\sum_{n=2}^{\infty} rac{n(n-1)}{2} z^n = z^2 + 3z^3 + 6z^4 + 10z^5 + \dots.
+\sum_{n=2}^{\infty} \frac{n(n-1)}{2} z^n = z^2 + 3z^3 + 6z^4 + 10z^5 + \dots.
 $$
-**Solution.** Differentiate the geometric series $\sum_{n=0}^{\infty} z^n = rac{1}{1-z}$ twice term by term:
+**Solution.** Differentiate the geometric series $\sum_{n=0}^{\infty} z^n = \frac{1}{1-z}$ twice term by term:
 $$
-rac{d^2}{dz^2}\left( rac{1}{1-z} 
-ight) = rac{2}{(1-z)^3} = \sum_{n=2}^{\infty} n(n-1)z^{n-2}.
+\frac{d^2}{dz^2}\left( \frac{1}{1-z} \right) = \frac{2}{(1-z)^3} = \sum_{n=2}^{\infty} n(n-1)z^{n-2}.
 $$
 Multiply the result by $z^2 / 2$:
 $$
-\sum_{n=2}^{\infty} rac{n(n-1)}{2} z^n = rac{z^2}{(1-z)^3}.
+\sum_{n=2}^{\infty} \frac{n(n-1)}{2} z^n = \frac{z^2}{(1-z)^3}.
 $$
 Hence $R = 1$ by Theorem 3, since the geometric series has radius of convergence 1. $\square$
 
 ### THEOREM 4 Termwise Integration of Power Series
 *The power series*
 $$
-\sum_{n=0}^{\infty} rac{a_n}{n+1} z^{n+1} = a_0 z + rac{a_1}{2} z^2 + rac{a_2}{3} z^3 + \dots
+\sum_{n=0}^{\infty} \frac{a_n}{n+1} z^{n+1} = a_0 z + \frac{a_1}{2} z^2 + \frac{a_2}{3} z^3 + \dots
 $$
 *obtained by integrating the series $a_0 + a_1 z + a_2 z^2 + \dots$ term by term has the same radius of convergence as the original series.*
 
@@ -688,19 +654,17 @@ With the help of Theorem 3, we establish the main result in this section:
 
 **PROOF** (a) We consider any power series @eq-15-3-1 with positive radius of convergence $R$. Let $f(z)$ be its sum and $f_1(z)$ the sum of its derived series:
 $$
-f(z) = \sum_{n=0}^{\infty} a_n z^n \quad 	ext{and} \quad f_1(z) = \sum_{n=1}^{\infty} n a_n z^{n-1}.
+f(z) = \sum_{n=0}^{\infty} a_n z^n \quad \text{and} \quad f_1(z) = \sum_{n=1}^{\infty} n a_n z^{n-1}.
 $$ {#eq-15-3-4}
-We show that $f(z)$ is analytic and has the derivative $f_1(z)$ in the interior of the circle of convergence. We do this by proving that for any fixed $z$ with $|z| < R$ and $\Delta z 	o 0$ the difference quotient $[f(z + \Delta z) - f(z)] / \Delta z$ approaches $f_1(z)$. By termwise addition we first have from @eq-15-3-4
+We show that $f(z)$ is analytic and has the derivative $f_1(z)$ in the interior of the circle of convergence. We do this by proving that for any fixed $z$ with $|z| < R$ and $\Delta z \to 0$ the difference quotient $[f(z + \Delta z) - f(z)] / \Delta z$ approaches $f_1(z)$. By termwise addition we first have from @eq-15-3-4
 $$
-rac{f(z + \Delta z) - f(z)}{\Delta z} - f_1(z) = \sum_{n=2}^{\infty} a_n \left[ rac{(z + \Delta z)^n - z^n}{\Delta z} - n z^{n-1} 
-ight].
+\frac{f(z + \Delta z) - f(z)}{\Delta z} - f_1(z) = \sum_{n=2}^{\infty} a_n \left[ \frac{(z + \Delta z)^n - z^n}{\Delta z} - n z^{n-1} \right].
 $$ {#eq-15-3-5}
 Note that the summation starts with 2, since the constant term drops out in taking the difference $f(z + \Delta z) - f(z)$, and so does the linear term when we subtract $f_1(z)$ from the difference quotient.
 
 (b) We claim that the series on the right side of @eq-15-3-5 can be written as:
 $$
-\sum_{n=2}^{\infty} a_n \Delta z \left[ (z + \Delta z)^{n-2} + 2 z (z + \Delta z)^{n-3} + \dots + (n-1) z^{n-2} 
-ight].
+\sum_{n=2}^{\infty} a_n \Delta z \left[ (z + \Delta z)^{n-2} + 2 z (z + \Delta z)^{n-3} + \dots + (n-1) z^{n-2} \right].
 $$ {#eq-15-3-6}
 The somewhat technical proof of this algebraic identity is given in App. 4.
 
@@ -710,10 +674,9 @@ $$
 $$ {#eq-15-3-7}
 This series is the second derived series of $\sum a_n z^n$ at $z = R_0$ and converges absolutely by Theorem 3 of this section and Theorem 1 of @sec-power-series. Hence our present series @eq-15-3-7 converges. Let the sum of @eq-15-3-7 (without the factor $|\Delta z|$) be $K(R_0)$. Since $K(R_0)$ is a constant, our present result is:
 $$
-\left| rac{f(z + \Delta z) - f(z)}{\Delta z} - f_1(z) 
-ight| \le |\Delta z| K(R_0).
+\left| \frac{f(z + \Delta z) - f(z)}{\Delta z} - f_1(z) \right| \le |\Delta z| K(R_0).
 $$
-Letting $\Delta z 	o 0$ and noting that $R_0$ ($|z| < R_0 < R$) is arbitrary, we conclude that $f(z)$ is analytic at any point interior to the circle of convergence and its derivative is represented by the derived series. From this the statements about the higher derivatives follow by induction. $\square$
+Letting $\Delta z \to 0$ and noting that $R_0$ ($|z| < R_0 < R$) is arbitrary, we conclude that $f(z)$ is analytic at any point interior to the circle of convergence and its derivative is represented by the derived series. From this the statements about the higher derivatives follow by induction. $\square$
 
 **Summary.** The results in this section show that power series are about as nice as we could hope for: we can differentiate and integrate them term by term (Theorems 3 and 4). Theorem 5 accounts for the great importance of power series in complex analysis: the sum of such a series (with a nonzero radius of convergence) is an analytic function and has derivatives of all orders, which thus in turn are analytic functions. But this is only part of the story. In the next section we show that, conversely, every given analytic function $f(z)$ can be represented by power series, called Taylor series, which are the complex analogs of real Taylor series.
 
@@ -722,24 +685,23 @@ Letting $\Delta z 	o 0$ and noting that $R_0$ ($|z| < R_0 < R$) is arbitrary, we
 
 1. **Relation to Calculus.** Material in this section generalizes calculus. Give details.
 2. **Termwise addition.** Write out the details of the proof on termwise addition and subtraction of power series.
-3. **On Theorem 3.** Prove that $\lim_{n 	o \infty} \sqrt[n]{n} = 1$, as claimed.
+3. **On Theorem 3.** Prove that $\lim_{n \to \infty} \sqrt[n]{n} = 1$, as claimed.
 4. **Cauchy product.** Show that $(1 - z)^{-2} = \sum_{n=0}^{\infty} (n + 1) z^n$ (a) by using the Cauchy product, (b) by differentiating a suitable series.
 
 ### 5–15 RADIUS OF CONVERGENCE BY DIFFERENTIATION OR INTEGRATION
 Find the radius of convergence in two ways: (a) directly by the Cauchy–Hadamard formula in @sec-power-series, and (b) from a series of simpler terms by using Theorem 3 or Theorem 4.
 
 5. $\sum_{n=2}^{\infty} n(n-1) 2^n (z - 2i)^n$
-6. $\sum_{n=1}^{\infty} rac{(-1)^n}{(2n-1)!} \left( z - rac{\pi}{2} 
-ight)^{2n-1}$
-7. $\sum_{n=1}^{\infty} rac{n}{3^n} (z - 2i)^{2n}$
-8. $\sum_{n=1}^{\infty} rac{5^n}{n(n+1)} z^n$
-9. $\sum_{n=1}^{\infty} rac{(-1)^n}{n(n+1)(n+2)} z^{2n}$
+6. $\sum_{n=1}^{\infty} \frac{(-1)^n}{(2n-1)!} \left( z - \frac{\pi}{2} \right)^{2n-1}$
+7. $\sum_{n=1}^{\infty} \frac{n}{3^n} (z - 2i)^{2n}$
+8. $\sum_{n=1}^{\infty} \frac{5^n}{n(n+1)} z^n$
+9. $\sum_{n=1}^{\infty} \frac{(-1)^n}{n(n+1)(n+2)} z^{2n}$
 10. $\sum_{n=k}^{\infty} inom{n}{k} z^n$
-11. $\sum_{n=1}^{\infty} rac{3^n n(n+1)}{7^n} (z + 2)^{2n}$
-12. $\sum_{n=1}^{\infty} rac{2n(2n-1)}{n^n} z^{2n-2}$
+11. $\sum_{n=1}^{\infty} \frac{3^n n(n+1)}{7^n} (z + 2)^{2n}$
+12. $\sum_{n=1}^{\infty} \frac{2n(2n-1)}{n^n} z^{2n-2}$
 13. $\sum_{n=0}^{\infty} inom{n+k}{k}^{-1} z^{n+k}$
 14. $\sum_{n=0}^{\infty} inom{n+m}{m} z^n$
-15. $\sum_{n=2}^{\infty} rac{4^n n(3n-1)}{2} (z - i)^n$
+15. $\sum_{n=2}^{\infty} \frac{4^n n(3n-1)}{2} (z - i)^n$
 
 ### 16–20 APPLICATIONS OF THE IDENTITY THEOREM
 State clearly and explicitly where and how you are using Theorem 2.
@@ -754,17 +716,17 @@ $$
 20. **Fibonacci numbers.**  
     (a) Fibonacci's sequence is defined by $a_0 = 0, a_1 = 1$, and $a_{n+1} = a_n + a_{n-1}$ for $n = 1, 2, \dots$. Find the limit of the sequence $a_{n+1}/a_n$.  
     (b) **Fibonacci's rabbit problem.** Compute a list of the number of pairs of rabbits in the first 12 months, if initially there is 1 pair and each pair generates 1 pair per month, beginning in the second month of existence (no deaths occurring).  
-    (c) **Generating function.** Show that the generating function of the Fibonacci numbers is $f(z) = rac{z}{1 - z - z^2}$; that is, if a power series @eq-15-3-1 represents $f(z)$, its coefficients must be the Fibonacci numbers, and conversely. *Hint.* Start from $f(z)(1 - z - z^2) = z$ and use Theorem 2.
+    (c) **Generating function.** Show that the generating function of the Fibonacci numbers is $f(z) = \frac{z}{1 - z - z^2}$; that is, if a power series @eq-15-3-1 represents $f(z)$, its coefficients must be the Fibonacci numbers, and conversely. *Hint.* Start from $f(z)(1 - z - z^2) = z$ and use Theorem 2.
 
 ## Taylor and Maclaurin Series {#sec-taylor-maclaurin-series}
 
 The Taylor series of a function $f(z)$, the complex analog of the real Taylor series, is
 $$
-f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n \quad 	ext{where} \quad a_n = rac{1}{n!} f^{(n)}(z_0)
+f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n \quad \text{where} \quad a_n = \frac{1}{n!} f^{(n)}(z_0)
 $$ {#eq-15-4-1}
-or, by Cauchy's integral formula for derivatives (<!-- TODO: replace Sec. 14.4 with actual cross-reference label -->),
+or, by Cauchy's integral formula for derivatives (@sec-derivatives-analytic-functions),
 $$
-a_n = rac{1}{2\pi i} \oint_C rac{f(z^*)}{(z^* - z_0)^{n+1}} \, dz^*.
+a_n = \frac{1}{2\pi i} \oint_C \frac{f(z^*)}{(z^* - z_0)^{n+1}} \, dz^*.
 $$ {#eq-15-4-2}
 In @eq-15-4-2 we integrate counterclockwise around a simple closed path $C$ that contains $z_0$ in its interior and is such that $f(z)$ is analytic in a domain containing $C$ and every point inside $C$.
 
@@ -772,11 +734,11 @@ A **Maclaurin series** is a Taylor series with center $z_0 = 0$.
 
 The remainder of the Taylor series @eq-15-4-1 after the term $a_n (z - z_0)^n$ is
 $$
-R_n(z) = rac{(z - z_0)^{n+1}}{2\pi i} \oint_C rac{f(z^*)}{(z^* - z_0)^{n+1}(z^* - z)} \, dz^*
+R_n(z) = \frac{(z - z_0)^{n+1}}{2\pi i} \oint_C \frac{f(z^*)}{(z^* - z_0)^{n+1}(z^* - z)} \, dz^*
 $$ {#eq-15-4-3}
 (proof below). Writing out the corresponding partial sum of @eq-15-4-1, we thus have:
 $$
-f(z) = f(z_0) + rac{z - z_0}{1!} f'(z_0) + rac{(z - z_0)^2}{2!} f''(z_0) + \dots + rac{(z - z_0)^n}{n!} f^{(n)}(z_0) + R_n(z).
+f(z) = f(z_0) + \frac{z - z_0}{1!} f'(z_0) + \frac{(z - z_0)^2}{2!} f''(z_0) + \dots + \frac{(z - z_0)^n}{n!} f^{(n)}(z_0) + R_n(z).
 $$ {#eq-15-4-4}
 This is called **Taylor’s formula with remainder**.
 
@@ -785,66 +747,57 @@ We see that Taylor series are power series. From the last section we know that p
 ### THEOREM 1 Taylor’s Theorem
 *Let $f(z)$ be analytic in a domain $D$, and let $z_0$ be any point in $D$. Then there exists precisely one Taylor series @eq-15-4-1 with center $z_0$ that represents $f(z)$. This representation is valid in the largest open disk with center $z_0$ in which $f(z)$ is analytic. The remainders $R_n(z)$ of @eq-15-4-1 can be represented in the form @eq-15-4-3. The coefficients satisfy the inequality*
 $$
-|a_n| \le rac{M}{r^n}
+|a_n| \le \frac{M}{r^n}
 $$ {#eq-15-4-5}
 *where $M$ is the maximum of $|f(z)|$ on a circle $|z - z_0| = r$ in $D$ whose interior is also in $D$.*
 
-**PROOF** The key tool is Cauchy’s integral formula in <!-- TODO: replace Sec. 14.3 with actual cross-reference label -->; writing $z$ and $z^*$ instead of $z_0$ and $z$ (so that $z^*$ is the variable of integration), we have
+**PROOF** The key tool is Cauchy’s integral formula in @sec-cauchy-integral-formula; writing $z$ and $z^*$ instead of $z_0$ and $z$ (so that $z^*$ is the variable of integration), we have
 $$
-f(z) = rac{1}{2\pi i} \oint_C rac{f(z^*)}{z^* - z} \, dz^*.
+f(z) = \frac{1}{2\pi i} \oint_C \frac{f(z^*)}{z^* - z} \, dz^*.
 $$ {#eq-15-4-6}
 $z$ lies inside $C$, for which we take a circle of radius $r$ with center $z_0$ and interior in $D$ (@fig-15-07). We develop $1 / (z^* - z)$ in @eq-15-4-6 in powers of $z - z_0$. By a standard algebraic manipulation we first have
 $$
-rac{1}{z^* - z} = rac{1}{z^* - z_0 - (z - z_0)} = rac{1}{(z^* - z_0) \left( 1 - rac{z - z_0}{z^* - z_0} 
-ight)}.
+\frac{1}{z^* - z} = \frac{1}{z^* - z_0 - (z - z_0)} = \frac{1}{(z^* - z_0) \left( 1 - \frac{z - z_0}{z^* - z_0} \right)}.
 $$ {#eq-15-4-7}
 
 ![Fig. 367. Contours for Cauchy formula in Taylor's theorem](../images/chapter15/fig-15-07.png){#fig-15-07}
 
 For later use we note that since $z^*$ is on $C$ while $z$ is inside $C$, we have
 $$
-\left| rac{z - z_0}{z^* - z_0} 
-ight| < 1 \quad 	ext{(@fig-15-07).}
-$$ {#eq-15-4-7star}
+\left| \frac{z - z_0}{z^* - z_0} \right| < 1 $$ {#eq-15-4-7star}
+
+(@fig-15-07).
 To @eq-15-4-7 we now apply the sum formula for a finite geometric sum
 $$
-1 + q + \dots + q^n = rac{1 - q^{n+1}}{1 - q} = rac{1}{1 - q} - rac{q^{n+1}}{1 - q} \quad (q 
-eq 1),
+1 + q + \dots + q^n = \frac{1 - q^{n+1}}{1 - q} = \frac{1}{1 - q} - \frac{q^{n+1}}{1 - q} \quad (q \neq 1),
 $$
 which we use in the form
 $$
-rac{1}{1 - q} = 1 + q + \dots + q^n + rac{q^{n+1}}{1 - q}.
+\frac{1}{1 - q} = 1 + q + \dots + q^n + \frac{q^{n+1}}{1 - q}.
 $$ {#eq-15-4-8}
 Applying this with $q = (z - z_0) / (z^* - z_0)$ to the right side of @eq-15-4-7, we get
 $$
-rac{1}{z^* - z} = rac{1}{z^* - z_0} \left[ 1 + rac{z - z_0}{z^* - z_0} + \left( rac{z - z_0}{z^* - z_0} 
-ight)^2 + \dots + \left( rac{z - z_0}{z^* - z_0} 
-ight)^n 
-ight] + rac{1}{z^* - z} \left( rac{z - z_0}{z^* - z_0} 
-ight)^{n+1}.
+\frac{1}{z^* - z} = \frac{1}{z^* - z_0} \left[ 1 + \frac{z - z_0}{z^* - z_0} + \left( \frac{z - z_0}{z^* - z_0} \right)^2 + \dots + \left( \frac{z - z_0}{z^* - z_0} \right)^n \right] + \frac{1}{z^* - z} \left( \frac{z - z_0}{z^* - z_0} \right)^{n+1}.
 $$
 We insert this into @eq-15-4-6. Powers of $z - z_0$ do not depend on the variable of integration $z^*$, so that we may take them out from under the integral sign. This yields
 $$
-f(z) = rac{1}{2\pi i} \oint_C rac{f(z^*)}{z^* - z_0} \, dz^* + rac{z - z_0}{2\pi i} \oint_C rac{f(z^*)}{(z^* - z_0)^2} \, dz^* + \dots + rac{(z - z_0)^n}{2\pi i} \oint_C rac{f(z^*)}{(z^* - z_0)^{n+1}} \, dz^* + R_n(z)
+f(z) = \frac{1}{2\pi i} \oint_C \frac{f(z^*)}{z^* - z_0} \, dz^* + \frac{z - z_0}{2\pi i} \oint_C \frac{f(z^*)}{(z^* - z_0)^2} \, dz^* + \dots + \frac{(z - z_0)^n}{2\pi i} \oint_C \frac{f(z^*)}{(z^* - z_0)^{n+1}} \, dz^* + R_n(z)
 $$
 with $R_n(z)$ given by @eq-15-4-3. The integrals are those in @eq-15-4-2 related to the derivatives, so that we have proved the Taylor formula @eq-15-4-4.
 
 Since analytic functions have derivatives of all orders, we can take $n$ in @eq-15-4-4 as large as we please. If we let $n$ approach infinity, we obtain @eq-15-4-1. Clearly, @eq-15-4-1 will converge and represent $f(z)$ if and only if
 $$
-\lim_{n 	o \infty} R_n(z) = 0.
+\lim_{n \to \infty} R_n(z) = 0.
 $$ {#eq-15-4-9}
 We prove @eq-15-4-9 as follows. Since $z^*$ lies on $C$, whereas $z$ lies inside $C$ (@fig-15-07), we have $|z^* - z| > 0$. Since $f(z)$ is analytic inside and on $C$, it is bounded, and so is the function $f(z^*) / (z^* - z)$, say,
 $$
-\left| rac{f(z^*)}{z^* - z} 
-ight| \le 	ilde{M}
+\left| \frac{f(z^*)}{z^* - z} \right| \le 	ilde{M}
 $$
-for all $z^*$ on $C$. Also, $C$ has the radius $r = |z^* - z_0|$ and the length $2\pi r$. Hence by the ML-inequality (<!-- TODO: replace Sec. 14.1 with actual cross-reference label -->) we obtain from @eq-15-4-3
+for all $z^*$ on $C$. Also, $C$ has the radius $r = |z^* - z_0|$ and the length $2\pi r$. Hence by the ML-inequality (@sec-line-integral) we obtain from @eq-15-4-3
 $$
-|R_n(z)| = \left| rac{(z - z_0)^{n+1}}{2\pi i} \oint_C rac{f(z^*)}{(z^* - z_0)^{n+1}(z^* - z)} \, dz^* 
-ight| \le rac{|z - z_0|^{n+1}}{2\pi} 	ilde{M} rac{1}{r^{n+1}} 2\pi r = 	ilde{M} r \left( rac{|z - z_0|}{r} 
-ight)^{n+1}.
+|R_n(z)| = \left| \frac{(z - z_0)^{n+1}}{2\pi i} \oint_C \frac{f(z^*)}{(z^* - z_0)^{n+1}(z^* - z)} \, dz^* \right| \le \frac{|z - z_0|^{n+1}}{2\pi} 	ilde{M} \frac{1}{r^{n+1}} 2\pi r = 	ilde{M} r \left( \frac{|z - z_0|}{r} \right)^{n+1}.
 $$ {#eq-15-4-10}
-Now $|z - z_0| < r$ because $z$ lies inside $C$. Thus $|z - z_0| / r < 1$, so that the right side of @eq-15-4-10 approaches 0 as $n 	o \infty$. This proves that the Taylor series converges and has the sum $f(z)$. Uniqueness follows from Theorem 2 in the last section. Finally, @eq-15-4-5 follows from $a_n$ in @eq-15-4-1 and the Cauchy inequality in <!-- TODO: replace Sec. 14.4 with actual cross-reference label -->. This proves Taylor’s theorem. $\square$
+Now $|z - z_0| < r$ because $z$ lies inside $C$. Thus $|z - z_0| / r < 1$, so that the right side of @eq-15-4-10 approaches 0 as $n \to \infty$. This proves that the Taylor series converges and has the sum $f(z)$. Uniqueness follows from Theorem 2 in the last section. Finally, @eq-15-4-5 follows from $a_n$ in @eq-15-4-1 and the Cauchy inequality in @sec-derivatives-analytic-functions. This proves Taylor’s theorem. $\square$
 
 
 **Accuracy of Approximation.** We can achieve any preassigned accuracy in approximating $f(z)$ by a partial sum of @eq-15-4-1 by choosing $n$ large enough. This is the practical use of formula @eq-15-4-9.
@@ -866,15 +819,14 @@ f(z) = a_0 + a_1(z - z_0) + a_2(z - z_0)^2 + a_3(z - z_0)^3 + \dots.
 $$
 Then $f(z_0) = a_0$. By Theorem 5 in @sec-functions-given-by-power-series we obtain
 $$
-f'(z) = a_1 + 2 a_2(z - z_0) + 3 a_3(z - z_0)^2 + \dots, \quad 	ext{thus} \quad f'(z_0) = a_1
+f'(z) = a_1 + 2 a_2(z - z_0) + 3 a_3(z - z_0)^2 + \dots, \quad \text{thus} \quad f'(z_0) = a_1
 $$
 $$
-f''(z) = 2 a_2 + 3 \cdot 2 a_3(z - z_0) + \dots, \quad 	ext{thus} \quad f''(z_0) = 2! a_2
+f''(z) = 2 a_2 + 3 \cdot 2 a_3(z - z_0) + \dots, \quad \text{thus} \quad f''(z_0) = 2! a_2
 $$
 and in general $f^{(n)}(z_0) = n! a_n$. With these coefficients the given series becomes the Taylor series of $f(z)$ with center $z_0$. $\square$
 
-**Comparison with Real Functions.** One surprising property of complex analytic functions is that they have derivatives of all orders, and now we have discovered the other surprising property that they can always be represented by power series of the form @eq-15-4-1. This is not true in general for real functions; there are real functions that have derivatives of all orders but cannot be represented by a power series. (Example: $f(x) = \exp(-1/x^2)$ if $x 
-eq 0$ and $f(0) = 0$; this function cannot be represented by a Maclaurin series in an open disk with center 0 because all its derivatives at 0 are zero.)
+**Comparison with Real Functions.** One surprising property of complex analytic functions is that they have derivatives of all orders, and now we have discovered the other surprising property that they can always be represented by power series of the form @eq-15-4-1. This is not true in general for real functions; there are real functions that have derivatives of all orders but cannot be represented by a power series. (Example: $f(x) = \exp(-1/x^2)$ if $x \neq 0$ and $f(0) = 0$; this function cannot be represented by a Maclaurin series in an open disk with center 0 because all its derivatives at 0 are zero.)
 
 ### Important Special Taylor Series
 
@@ -883,20 +835,20 @@ These are as in calculus, with $x$ replaced by complex $z$. Can you see why? (An
 ### EXAMPLE 1 Geometric Series
 Let $f(z) = 1 / (1 - z)$. Then we have $f^{(n)}(z) = n! / (1 - z)^{n+1}$, $f^{(n)}(0) = n!$. Hence the Maclaurin expansion of $1 / (1 - z)$ is the geometric series
 $$
-rac{1}{1 - z} = \sum_{n=0}^{\infty} z^n = 1 + z + z^2 + \dots \quad (|z| < 1).
+\frac{1}{1 - z} = \sum_{n=0}^{\infty} z^n = 1 + z + z^2 + \dots \quad (|z| < 1).
 $$ {#eq-15-4-11}
 $f(z)$ is singular at $z = 1$; this point lies on the circle of convergence. $\square$
 
 ### EXAMPLE 2 Exponential Function
-We know that the exponential function $e^z$ (<!-- TODO: replace Sec. 13.5 with actual cross-reference label -->) is analytic for all $z$, and $(e^z)' = e^z$. Hence from @eq-15-4-1 with $z_0 = 0$ we obtain the Maclaurin series
+We know that the exponential function $e^z$ (@sec-exponential-function) is analytic for all $z$, and $(e^z)' = e^z$. Hence from @eq-15-4-1 with $z_0 = 0$ we obtain the Maclaurin series
 $$
-e^z = \sum_{n=0}^{\infty} rac{z^n}{n!} = 1 + z + rac{z^2}{2!} + \dots.
+e^z = \sum_{n=0}^{\infty} \frac{z^n}{n!} = 1 + z + \frac{z^2}{2!} + \dots.
 $$ {#eq-15-4-12}
 This series is also obtained if we replace $x$ in the familiar Maclaurin series of $e^x$ by $z$.
 
 Furthermore, by setting $z = iy$ in @eq-15-4-12 and separating the series into the real and imaginary parts (see Theorem 2, @sec-sequences-series-tests) we obtain
 $$
-e^{iy} = \sum_{n=0}^{\infty} rac{(iy)^n}{n!} = \sum_{k=0}^{\infty} (-1)^k rac{y^{2k}}{(2k)!} + i \sum_{k=0}^{\infty} (-1)^k rac{y^{2k+1}}{(2k+1)!}.
+e^{iy} = \sum_{n=0}^{\infty} \frac{(iy)^n}{n!} = \sum_{k=0}^{\infty} (-1)^k \frac{y^{2k}}{(2k)!} + i \sum_{k=0}^{\infty} (-1)^k \frac{y^{2k+1}}{(2k+1)!}.
 $$
 Since the series on the right are the familiar Maclaurin series of the real functions $\cos y$ and $\sin y$, this shows that we have rediscovered the Euler formula
 $$
@@ -905,36 +857,33 @@ $$ {#eq-15-4-13}
 Indeed, one may use @eq-15-4-12 for defining $e^z$ and derive from @eq-15-4-12 the basic properties of $e^z$. For instance, the differentiation formula $(e^z)' = e^z$ follows readily from @eq-15-4-12 by termwise differentiation. $\square$
 
 ### EXAMPLE 3 Trigonometric and Hyperbolic Functions
-By substituting @eq-15-4-12 into (1) of <!-- TODO: replace Sec. 13.6 with actual cross-reference label --> we obtain
+By substituting @eq-15-4-12 into (1) of @sec-trig-hyperbolic we obtain
 $$
-\cos z = \sum_{n=0}^{\infty} rac{(-1)^n}{(2n)!} z^{2n} = 1 - rac{z^2}{2!} + rac{z^4}{4!} - \dots,
+\cos z = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n)!} z^{2n} = 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \dots,
 $$ {#eq-15-4-14}
 $$
-\sin z = \sum_{n=0}^{\infty} rac{(-1)^n}{(2n+1)!} z^{2n+1} = z - rac{z^3}{3!} + rac{z^5}{5!} - \dots.
+\sin z = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!} z^{2n+1} = z - \frac{z^3}{3!} + \frac{z^5}{5!} - \dots.
 $$
-When $z = x$ these are the familiar Maclaurin series of the real functions $\cos x$ and $\sin x$. Similarly, by substituting @eq-15-4-12 into (11), <!-- TODO: replace Sec. 13.6 with actual cross-reference label -->, we obtain
+When $z = x$ these are the familiar Maclaurin series of the real functions $\cos x$ and $\sin x$. Similarly, by substituting @eq-15-4-12 into (11), @sec-trig-hyperbolic, we obtain
 $$
-\cosh z = \sum_{n=0}^{\infty} rac{z^{2n}}{(2n)!} = 1 + rac{z^2}{2!} + rac{z^4}{4!} + \dots,
+\cosh z = \sum_{n=0}^{\infty} \frac{z^{2n}}{(2n)!} = 1 + \frac{z^2}{2!} + \frac{z^4}{4!} + \dots,
 $$ {#eq-15-4-15}
 $$
-\sinh z = \sum_{n=0}^{\infty} rac{z^{2n+1}}{(2n+1)!} = z + rac{z^3}{3!} + rac{z^5}{5!} + \dots.
+\sinh z = \sum_{n=0}^{\infty} \frac{z^{2n+1}}{(2n+1)!} = z + \frac{z^3}{3!} + \frac{z^5}{5!} + \dots.
 $$ $\square$
 
 ### EXAMPLE 4 Logarithm
 From @eq-15-4-11 it follows that by integration (Theorem 4, @sec-functions-given-by-power-series) we obtain
 $$
-	ext{Ln}(1 + z) = z - rac{z^2}{2} + rac{z^3}{3} - \dots \quad (|z| < 1).
+\text{Ln}(1 + z) = z - \frac{z^2}{2} + \frac{z^3}{3} - \dots \quad (|z| < 1).
 $$ {#eq-15-4-16}
 Replacing $z$ by $-z$ and multiplying both sides by $-1$, we get
 $$
--	ext{Ln}(1 - z) = 	ext{Ln}\left(rac{1}{1-z}
-ight) = z + rac{z^2}{2} + rac{z^3}{3} + \dots \quad (|z| < 1).
+-\text{Ln}(1 - z) = \text{Ln}\left(\frac{1}{1-z}\right) = z + \frac{z^2}{2} + \frac{z^3}{3} + \dots \quad (|z| < 1).
 $$ {#eq-15-4-17}
 By adding both series we obtain
 $$
-	ext{Ln}\left(rac{1+z}{1-z}
-ight) = 2\left( z + rac{z^3}{3} + rac{z^5}{5} + \dots 
-ight) \quad (|z| < 1).
+\text{Ln}\left(\frac{1+z}{1-z}\right) = 2\left( z + \frac{z^3}{3} + \frac{z^5}{5} + \dots \right) \quad (|z| < 1).
 $$ {#eq-15-4-18}
 $\square$
 
@@ -1007,67 +956,64 @@ We see that the first series converges for $|z-1| < 3$ and the second for $|z-1|
 Find the Maclaurin series and its radius of convergence.
 
 3. $\sin 2z^2$
-4. $rac{z + 2}{1 - z^2}$
-5. $rac{1}{2 + z^4}$
-6. $rac{1}{1 + 3iz}$
-7. $\cos^2\left(rac{z}{2}
-ight)$
+4. $\frac{z + 2}{1 - z^2}$
+5. $\frac{1}{2 + z^4}$
+6. $\frac{1}{1 + 3iz}$
+7. $\cos^2\left(\frac{z}{2}\right)$
 8. $\sin^2 z$
 9. $\int_0^z \exp(-t^2) \, dt$
 10. $\exp(z^2) \int_0^z \exp(-t^2) \, dt$
 
 ### 11–14 HIGHER TRANSCENDENTAL FUNCTIONS
-Find the Maclaurin series by termwise integrating the integrand. (The integrals cannot be evaluated by the usual methods of calculus. They define the error function $	ext{erf } z$, sine integral $	ext{Si}(z)$, and Fresnel integrals $S(z)$ and $C(z)$, which occur in statistics, heat conduction, optics, and other applications. These are special so-called higher transcendental functions.)
+Find the Maclaurin series by termwise integrating the integrand. (The integrals cannot be evaluated by the usual methods of calculus. They define the error function $\text{erf } z$, sine integral $\text{Si}(z)$, and Fresnel integrals $S(z)$ and $C(z)$, which occur in statistics, heat conduction, optics, and other applications. These are special so-called higher transcendental functions.)
 
 11. $S(z) = \int_0^z \sin(t^2) \, dt$
 12. $C(z) = \int_0^z \cos(t^2) \, dt$
-13. $	ext{erf } z = rac{2}{\sqrt{\pi}} \int_0^z e^{-t^2} \, dt$
-14. $	ext{Si}(z) = \int_0^z rac{\sin t}{t} \, dt$
+13. $\text{erf } z = \frac{2}{\sqrt{\pi}} \int_0^z e^{-t^2} \, dt$
+14. $\text{Si}(z) = \int_0^z \frac{\sin t}{t} \, dt$
 
 15. **CAS Project. sec, tan.**  
     (a) **Euler numbers.** The Maclaurin series
     $$
-    \sec z = E_0 - rac{E_2}{2!} z^2 + rac{E_4}{4!} z^4 - \dots = \sum_{n=0}^{\infty} (-1)^n rac{E_{2n}}{(2n)!} z^{2n}
+    \sec z = E_0 - \frac{E_2}{2!} z^2 + \frac{E_4}{4!} z^4 - \dots = \sum_{n=0}^{\infty} (-1)^n \frac{E_{2n}}{(2n)!} z^{2n}
     $$ {#eq-15-4-21}
     defines the Euler numbers $E_{2n}$. Show that $E_0 = 1, E_2 = -1, E_4 = 5, E_6 = -61$. Write a program that computes the $E_{2n}$ from the coefficient formula in (1) or extracts them as a list from the series.  
     (b) **Bernoulli numbers.** The Maclaurin series
     $$
-    rac{z}{e^z - 1} = 1 + B_1 z + rac{B_2}{2!} z^2 + rac{B_3}{3!} z^3 + \dots = \sum_{n=0}^{\infty} rac{B_n}{n!} z^n
+    \frac{z}{e^z - 1} = 1 + B_1 z + \frac{B_2}{2!} z^2 + \frac{B_3}{3!} z^3 + \dots = \sum_{n=0}^{\infty} \frac{B_n}{n!} z^n
     $$ {#eq-15-4-22}
     defines the Bernoulli numbers $B_n$. Using undetermined coefficients, show that
     $$
-    B_1 = -rac{1}{2}, \quad B_2 = rac{1}{6}, \quad B_3 = 0, \quad B_4 = -rac{1}{30}, \quad B_5 = 0, \quad B_6 = rac{1}{42}, \quad \dots.
+    B_1 = -\frac{1}{2}, \quad B_2 = \frac{1}{6}, \quad B_3 = 0, \quad B_4 = -\frac{1}{30}, \quad B_5 = 0, \quad B_6 = \frac{1}{42}, \quad \dots.
     $$ {#eq-15-4-23}
     Write a program for computing $B_n$.  
     (c) **Tangent.** Show that $	an z$ has the following Maclaurin series and calculate from it a table of $B_0, \dots, B_{20}$:
     $$
-    	an z = \sum_{n=1}^{\infty} (-1)^{n-1} rac{2^{2n}(2^{2n} - 1)}{(2n)!} B_{2n} z^{2n-1}.
+    	an z = \sum_{n=1}^{\infty} (-1)^{n-1} \frac{2^{2n}(2^{2n} - 1)}{(2n)!} B_{2n} z^{2n-1}.
     $$ {#eq-15-4-24}
 
 16. **Inverse sine.** Developing $1 / \sqrt{1 - z^2}$ and integrating, show that
     $$
-    rcsin z = z + rac{1}{2}rac{z^3}{3} + rac{1 \cdot 3}{2 \cdot 4}rac{z^5}{5} + rac{1 \cdot 3 \cdot 5}{2 \cdot 4 \cdot 6}rac{z^7}{7} + \dots \quad (|z| < 1).
+    rcsin z = z + \frac{1}{2}\frac{z^3}{3} + \frac{1 \cdot 3}{2 \cdot 4}\frac{z^5}{5} + \frac{1 \cdot 3 \cdot 5}{2 \cdot 4 \cdot 6}\frac{z^7}{7} + \dots \quad (|z| < 1).
     $$
     Show that this series represents the principal value of $rcsin z$.
 
 17. **TEAM PROJECT. Properties from Maclaurin Series.** Clearly, from series we can compute function values. In this project we show that properties of functions can often be discovered from their Taylor or Maclaurin series. Using suitable series, prove the following:  
-    (a) The formulas for the derivatives of $e^z, \cos z, \sin z, \cosh z, \sinh z$, and $	ext{Ln}(1 + z)$.  
-    (b) $rac{1}{2}(e^{iz} + e^{-iz}) = \cos z$.  
-    (c) $\sin z 
-eq 0$ for all pure imaginary $z = iy 
-eq 0$.
+    (a) The formulas for the derivatives of $e^z, \cos z, \sin z, \cosh z, \sinh z$, and $\text{Ln}(1 + z)$.  
+    (b) $\frac{1}{2}(e^{iz} + e^{-iz}) = \cos z$.  
+    (c) $\sin z \neq 0$ for all pure imaginary $z = iy \neq 0$.
 
 ### 18–25 TAYLOR SERIES
 Find the Taylor series with center $z_0$ and its radius of convergence.
 
-18. $rac{1}{z}, \quad z_0 = i$
-19. $rac{1}{1 - z}, \quad z_0 = i$
-20. $\cos^2 z, \quad z_0 = rac{\pi}{2}$
-21. $\sin z, \quad z_0 = rac{\pi}{2}$
+18. $\frac{1}{z}, \quad z_0 = i$
+19. $\frac{1}{1 - z}, \quad z_0 = i$
+20. $\cos^2 z, \quad z_0 = \frac{\pi}{2}$
+21. $\sin z, \quad z_0 = \frac{\pi}{2}$
 22. $\cosh(z - \pi i), \quad z_0 = \pi i$
-23. $rac{1}{(z + i)^2}, \quad z_0 = i$
+23. $\frac{1}{(z + i)^2}, \quad z_0 = i$
 24. $e^z (z - 2), \quad z_0 = 1$
-25. $\sinh(2z - i), \quad z_0 = rac{i}{2}$
+25. $\sinh(2z - i), \quad z_0 = \frac{i}{2}$
 
 
 ## Uniform Convergence. Optional {#sec-uniform-convergence}
@@ -1182,7 +1128,7 @@ Since $s_N(z)$ is a sum of finitely many functions that are continuous at $z_1$,
 $$
 |s_N(z) - s_N(z_1)| < \frac{\epsilon}{3} \quad \text{for all} \quad z \quad \text{in} \quad G \quad \text{for which} \quad |z - z_1| < \delta.
 $$
-Using $F = s_N + R_N$ and the triangle inequality (<!-- TODO: replace Sec. 13.2 with actual cross-reference label -->), for these $z$ we thus obtain
+Using $F = s_N + R_N$ and the triangle inequality (@sec-polar-form), for these $z$ we thus obtain
 $$
 |F(z) - F(z_1)| = |s_N(z) + R_N(z) - [s_N(z_1) + R_N(z_1)]| \le |s_N(z) - s_N(z_1)| + |R_N(z)| + |R_N(z_1)| < \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon.
 $$
@@ -1259,7 +1205,7 @@ $$ {#eq-15-5-4}
 $$
 \int_C F(z) \, dz = \int_C s_n(z) \, dz + \int_C R_n(z) \, dz.
 $$
-Let $L$ be the length of $C$. Since the given series converges uniformly, for every given $\epsilon > 0$ we can find a number $N$ such that $|R_n(z)| < \epsilon / L$ for all $n \ge N$ and all $z$ in $G$. By applying the ML-inequality (<!-- TODO: replace Sec. 14.1 with actual cross-reference label -->) we thus obtain
+Let $L$ be the length of $C$. Since the given series converges uniformly, for every given $\epsilon > 0$ we can find a number $N$ such that $|R_n(z)| < \epsilon / L$ for all $n \ge N$ and all $z$ in $G$. By applying the ML-inequality (@sec-line-integral) we thus obtain
 $$
 \left| \int_C R_n(z) \, dz \right| \le \frac{\epsilon}{L} \cdot L = \epsilon \quad \text{for all} \quad n \ge N.
 $$
@@ -1362,7 +1308,7 @@ Prove that the series converges uniformly in the indicated region.
 ![Fig. 369. Sum $s$ and partial sums in Team Project 18(e)](../images/chapter15/fig-15-09.png){#fig-15-09}
 
 ### 19–20 HEAT EQUATION
-Show that (9) in <!-- TODO: replace Sec. 12.6 with actual cross-reference label --> with coefficients (10) is a solution of the heat equation for $t > 0$, assuming that $f(x)$ is continuous on the interval $0 \le x \le L$ and has one-sided derivatives at all interior points of that interval. Proceed as follows.
+Show that (9) in @sec-heat-equation-solution-fourier-series with coefficients (10) is a solution of the heat equation for $t > 0$, assuming that $f(x)$ is continuous on the interval $0 \le x \le L$ and has one-sided derivatives at all interior points of that interval. Proceed as follows.
 
 19. Show that $|B_n|$ is bounded, say $|B_n| < K$ for all $n$. Conclude that
     $$
@@ -1440,5 +1386,5 @@ $$
 f(z) = \sum_{n=0}^{\infty} \frac{1}{n!} f^{(n)}(z_0)(z - z_0)^n \qquad (|z - z_0| < R),
 $$ {#eq-summary-15-2}
 
-as in calculus. They converge for all $z$ in the open disk with center $z_0$ and radius generally equal to the distance from $z_0$ to the nearest **singularity** of $f(z)$ (point at which $f(z)$ ceases to be analytic as defined in @sec-taylor-maclaurin-series). If $f(z)$ is **entire** (analytic for all $z$; see <!-- TODO: replace Sec. 13.5 with actual cross-reference label -->), then (@eq-summary-15-2) converges for all $z$. The functions $e^z, \cos z, \sin z$, etc. have **Maclaurin series**, that is, Taylor series with center 0, similar to those in calculus (@sec-taylor-maclaurin-series).
+as in calculus. They converge for all $z$ in the open disk with center $z_0$ and radius generally equal to the distance from $z_0$ to the nearest **singularity** of $f(z)$ (point at which $f(z)$ ceases to be analytic as defined in @sec-taylor-maclaurin-series). If $f(z)$ is **entire** (analytic for all $z$; see @sec-exponential-function), then (@eq-summary-15-2) converges for all $z$. The functions $e^z, \cos z, \sin z$, etc. have **Maclaurin series**, that is, Taylor series with center 0, similar to those in calculus (@sec-taylor-maclaurin-series).
 

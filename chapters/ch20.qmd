@@ -2,21 +2,21 @@
 title: "Numeric Linear Algebra"
 ---
 
-# Numeric Linear Algebra {#ch-numeric-linear-algebra}
+# Numeric Linear Algebra {#sec-numeric-linear-algebra}
 
 This chapter deals with two main topics. The first topic is how to solve linear systems of equations numerically. We start with Gauss elimination, which may be familiar to some readers, but this time in an algorithmic setting with partial pivoting. Variants of this method (Doolittle, Crout, Cholesky, Gauss–Jordan) are discussed in @sec-lu-factorization. All these methods are direct methods, that is, methods of numerics where we know in advance how many steps they will take until they arrive at a solution. However, small pivots and roundoff error magnification may produce nonsensical results, such as in the Gauss method. A shift occurs in @sec-iterative-methods, where we discuss numeric iteration methods or indirect methods to address our first topic. Here we cannot be totally sure how many steps will be needed to arrive at a good answer. Several factors—such as how far is the starting value from our initial solution, how is the problem structure influencing speed of convergence, how accurate would we like our result to be—determine the outcome of these methods. Moreover, our computation cycle may not converge. Gauss–Seidel iteration and Jacobi iteration are discussed in @sec-iterative-methods. @sec-ill-conditioning is at the heart of addressing the pitfalls of numeric linear algebra. It is concerned with problems that are ill-conditioned. We learn to estimate how "bad" such a problem is by calculating the condition number of its matrix.
 
 The second topic (@sec-eigenvalue-problems to @sec-qr-factorization) is how to solve eigenvalue problems numerically. Eigenvalue problems appear throughout engineering, physics, mathematics, economics, and many areas. For large or very large matrices, determining the eigenvalues is difficult as it involves finding the roots of the characteristic equations, which are high-degree polynomials. As such, there are different approaches to tackling this problem. Some methods, such as Gerschgorin's method and Collatz's method only provide a range in which eigenvalues lie and thus are known as inclusion methods. Others such as tridiagonalization and QR-factorization actually find all the eigenvalues. The area is quite ingenious and should be fascinating to the reader.
 
-**COMMENT.** This chapter is independent of <!-- TODO: replace Chap. 19 with actual chapter label -->Chap. 19 and can be studied immediately after <!-- TODO: replace Chap. 7 or 8 with actual chapter label -->Chap. 7 or 8.
+**COMMENT.** This chapter is independent of @sec-numerics-general and can be studied immediately after @sec-linear-algebra-matrices-vectors-determinants-linear-systems or @sec-matrix-eigenvalue-problems.
 
-**Prerequisite:** <!-- TODO: replace Secs. 7.1, 7.2, 8.1 with actual cross-reference label -->Secs. 7.1, 7.2, 8.1.  
+**Prerequisite:** @sec-matrices-vectors-addition-scalar-multiplication, @sec-matrix-multiplication, and @sec-matrix-eigenvalue-problem-determining-eigenvalues-eigenvectors.  
 **Sections that may be omitted in a shorter course:** @sec-ill-conditioning, @sec-least-squares, and @sec-qr-factorization.  
 **References and Answers to Problems:** App. 1 Part E, App. 2.
 
 ## Linear Systems: Gauss Elimination {#sec-gauss-elimination}
 
-The basic method for solving systems of linear equations by Gauss elimination and back substitution was explained in <!-- TODO: replace Sec. 7.3 with actual cross-reference label -->Sec. 7.3. If you covered <!-- TODO: replace Sec. 7.3 with actual cross-reference label -->Sec. 7.3, you may wonder why we cover Gauss elimination again. The reason is that here we cover Gauss elimination in the setting of numerics and introduce new material such as pivoting, row scaling, and operation count. Furthermore, we give an algorithmic representation of Gauss elimination in @tbl-gauss-algorithm that can be readily converted into software. We also show when Gauss elimination runs into difficulties with small pivots and what to do about it. The reader should pay close attention to the material as variants of Gauss elimination are covered in @sec-lu-factorization and, furthermore, the general problem of solving linear systems is the focus of the first half of this chapter.
+The basic method for solving systems of linear equations by Gauss elimination and back substitution was explained in @sec-linear-systems-equations-gauss-elimination. If you covered @sec-linear-systems-equations-gauss-elimination, you may wonder why we cover Gauss elimination again. The reason is that here we cover Gauss elimination in the setting of numerics and introduce new material such as pivoting, row scaling, and operation count. Furthermore, we give an algorithmic representation of Gauss elimination in @tbl-gauss-algorithm that can be readily converted into software. We also show when Gauss elimination runs into difficulties with small pivots and what to do about it. The reader should pay close attention to the material as variants of Gauss elimination are covered in @sec-lu-factorization and, furthermore, the general problem of solving linear systems is the focus of the first half of this chapter.
 
 A linear system of $n$ equations in $n$ unknowns $x_1, \ldots, x_n$ is a set of equations of the form
 $$
@@ -27,7 +27,7 @@ E_2: \quad & a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\
 E_n: \quad & a_{n1}x_1 + a_{n2}x_2 + \cdots + a_{nn}x_n = b_n
 \end{aligned}
 $$ {#eq-linear-system-20-1}
-where the coefficients $a_{jk}$ and the $b_j$ are given numbers. The system is called homogeneous if all the $b_j$ are zero; otherwise it is called nonhomogeneous. Using matrix multiplication (<!-- TODO: replace Sec. 7.2 with actual cross-reference label -->Sec. 7.2), we can write (@eq-linear-system-20-1) as a single vector equation
+where the coefficients $a_{jk}$ and the $b_j$ are given numbers. The system is called homogeneous if all the $b_j$ are zero; otherwise it is called nonhomogeneous. Using matrix multiplication (@sec-matrix-multiplication), we can write (@eq-linear-system-20-1) as a single vector equation
 $$Ax = b$$ {#eq-matrix-system-20-2}
 where the coefficient matrix $A = [a_{jk}]$ is the $n \times n$ matrix
 $$
@@ -54,9 +54,9 @@ a_{n1} & a_{n2} & \cdots & a_{nn} & \mid & b_n
 $$
 A solution of (@eq-linear-system-20-1) is a set of numbers $x_1, \ldots, x_n$ that satisfy all the $n$ equations, and a solution vector of (@eq-linear-system-20-1) is a vector $x$ whose components constitute a solution of (@eq-linear-system-20-1).
 
-The method of solving such a system by determinants (Cramer's rule in <!-- TODO: replace Sec. 7.7 with actual cross-reference label -->Sec. 7.7) is not practical, even with efficient methods for evaluating the determinants.
+The method of solving such a system by determinants (Cramer's rule in @sec-determinants-cramer-rule) is not practical, even with efficient methods for evaluating the determinants.
 
-A practical method for the solution of a linear system is the so-called Gauss elimination, which we shall now discuss (proceeding independently of <!-- TODO: replace Sec. 7.3 with actual cross-reference label -->Sec. 7.3).
+A practical method for the solution of a linear system is the so-called Gauss elimination, which we shall now discuss (proceeding independently of @sec-linear-systems-equations-gauss-elimination).
 
 ### Gauss Elimination
 
@@ -70,7 +70,7 @@ $$
 $$
 and back substitution gives $x_3 = 0.5$ from the third equation, then $x_2 = (-7 - 2 \cdot 0.5)/8 = -1$ from the second equation, and finally $x_1 = (26 - 2(-1) - 8(0.5))/6 = 4$ from the first equation.
 
-How do we reduce a given system (@eq-linear-system-20-1) to triangular form? In the first step we eliminate $x_1$ from equations $E_2$ to $E_n$ in (@eq-linear-system-20-1). We do this by adding (or subtracting) suitable multiples of $E_1$ to (from) equations $E_2$ to $E_n$ and taking the resulting equations, call them $E_2^*, \ldots, E_n^*$, as the new equations. The first equation, $E_1$, is called the pivot equation in this step, and $a_{11}$ is called the pivot. This equation is left unaltered. In the second step we take the new second equation $E_2^*$ (which no longer contains $x_1$) as the pivot equation and use it to eliminate $x_2$ from $E_3^*$ to $E_n^*$. And so on. After $n-1$ steps this gives a triangular system that can be solved by back substitution as just shown. In this way we obtain precisely all solutions of the given system (as proved in <!-- TODO: replace Sec. 7.3 with actual cross-reference label -->Sec. 7.3).
+How do we reduce a given system (@eq-linear-system-20-1) to triangular form? In the first step we eliminate $x_1$ from equations $E_2$ to $E_n$ in (@eq-linear-system-20-1). We do this by adding (or subtracting) suitable multiples of $E_1$ to (from) equations $E_2$ to $E_n$ and taking the resulting equations, call them $E_2^*, \ldots, E_n^*$, as the new equations. The first equation, $E_1$, is called the pivot equation in this step, and $a_{11}$ is called the pivot. This equation is left unaltered. In the second step we take the new second equation $E_2^*$ (which no longer contains $x_1$) as the pivot equation and use it to eliminate $x_2$ from $E_3^*$ to $E_n^*$. And so on. After $n-1$ steps this gives a triangular system that can be solved by back substitution as just shown. In this way we obtain precisely all solutions of the given system (as proved in @sec-linear-systems-equations-gauss-elimination).
 
 The pivot (in step $k$) must be different from zero and should be large in absolute value to avoid roundoff magnification by the multiplication in the elimination. For this we choose as our pivot equation one that has the absolutely largest $a_{jk}$ in column $k$ on or below the main diagonal (actually, the uppermost if there are several such equations). This popular method is called **partial pivoting**. It is used in CASs (e.g., in Maple).
 
@@ -483,7 +483,7 @@ $$
 0 & -7
 \end{bmatrix}
 $$
-It can be proved that for any nonsingular matrix (see <!-- TODO: replace Sec. 7.8 with actual cross-reference label -->Sec. 7.8) the rows can be reordered so that the resulting matrix $A$ has an LU-factorization (@eq-lu-decomp-2) in which $L$ turns out to be the matrix of the multipliers of the Gauss elimination, with main diagonal $1, \dots, 1$, and $U$ is the matrix of the triangular system at the end of the Gauss elimination (see Ref. [E5] listed in App. 1).
+It can be proved that for any nonsingular matrix (see @sec-inverse-matrix-gauss-jordan-elimination) the rows can be reordered so that the resulting matrix $A$ has an LU-factorization (@eq-lu-decomp-2) in which $L$ turns out to be the matrix of the multipliers of the Gauss elimination, with main diagonal $1, \dots, 1$, and $U$ is the matrix of the triangular system at the end of the Gauss elimination (see Ref. [E5] listed in App. 1).
 
 The crucial idea now is that $L$ and $U$ in (@eq-lu-decomp-2) can be computed directly, without solving simultaneous equations (thus, without using the Gauss elimination). As an operation count shows, this needs about $n^3/3$ operations, about half as many as the Gauss elimination, which needs about $2n^3/3$ (see @sec-gauss-elimination). And once we have (@eq-lu-decomp-2), we can use it for solving $Ax = b$ in two steps, involving only about $n^2$ operations, simply by noting that $Ax = b$ may be written $LUx = b$, which is:
 $$
@@ -756,7 +756,7 @@ The inverse of a nonsingular square matrix $A$ may be determined in principle by
 $$Ax = b_j \qquad (j = 1, \ldots, n)$$ {#eq-inversion-7}
 where $b_j$ is the $j$-th column of the unit matrix $I$.
 
-However, it is preferable to produce $A^{-1}$ by operating on the unit matrix $I$ in the same way as the Gauss–Jordan algorithm, reducing $A$ to $I$. A typical illustrative example of this method is given in <!-- TODO: replace Sec. 7.8 with actual cross-reference label -->Sec. 7.8.
+However, it is preferable to produce $A^{-1}$ by operating on the unit matrix $I$ in the same way as the Gauss–Jordan algorithm, reducing $A$ to $I$. A typical illustrative example of this method is given in @sec-inverse-matrix-gauss-jordan-elimination.
 
 ---
 
@@ -874,7 +874,7 @@ $$
 
 14. **CAS PROJECT. Cholesky's Method.**  
     (a) Write a program for solving linear systems by Cholesky's method and apply it to Example 2 in the text, to Probs. 7–9, and to systems of your choice.  
-    (b) **Splines.** Apply the factorization part of the program to the following matrices (as they occur in connection with splines, see (9), <!-- TODO: replace Sec. 19.4 with actual cross-reference label -->Sec. 19.4 with $c_j = 1$).
+    (b) **Splines.** Apply the factorization part of the program to the following matrices (as they occur in connection with splines, see (9), @sec-spline-interpolation with $c_j = 1$).
     $$
     \begin{bmatrix}
     2 & 1 & 0 \\
@@ -911,13 +911,13 @@ Find the inverse by the Gauss–Jordan method, showing the details.
 
 The Gauss elimination and its variants in the last two sections belong to the direct methods for solving linear systems of equations; these are methods that give solutions after an amount of computation that can be specified in advance. In contrast, in an indirect or iterative method we start from an approximation to the true solution and, if successful, obtain better and better approximations from a computational cycle repeated as often as may be necessary for achieving a required accuracy, so that the amount of arithmetic depends upon the accuracy required and varies from case to case.
 
-We apply iterative methods if the convergence is rapid (if matrices have large main diagonal entries, as we shall see), so that we save operations compared to a direct method. We also use iterative methods if a large system is sparse, that is, has very many zero coefficients, so that one would waste space in storing zeros, for instance, 9995 zeros per equation in a potential problem of $10000$ equations in $10000$ unknowns with typically only 5 nonzero terms per equation (more on this in <!-- TODO: replace Sec. 21.4 with actual cross-reference label -->Sec. 21.4).
+We apply iterative methods if the convergence is rapid (if matrices have large main diagonal entries, as we shall see), so that we save operations compared to a direct method. We also use iterative methods if a large system is sparse, that is, has very many zero coefficients, so that one would waste space in storing zeros, for instance, 9995 zeros per equation in a potential problem of $10000$ equations in $10000$ unknowns with typically only 5 nonzero terms per equation (more on this in @sec-methods-elliptic-pdes).
 
 ### Gauss–Seidel Iteration Method^4^
 
 This is an iterative method of great practical importance, which we can simply explain in terms of an example.
 
-> ^4^ PHILIPP LUDWIG VON SEIDEL (1821–1896), German mathematician. For Gauss see footnote 5 in <!-- TODO: replace Sec. 5.4 with actual cross-reference label -->Sec. 5.4.
+> ^4^ PHILIPP LUDWIG VON SEIDEL (1821–1896), German mathematician. For Gauss see footnote 5 in @sec-bessels-equation.
 
 ### Gauss–Seidel Iteration {#exm-gauss-seidel}
 
@@ -1023,7 +1023,7 @@ and by multiplying by $(I + L)^{-1}$ from the left,
 $$x^{(m+1)} = Cx^{(m)} + (I + L)^{-1}b$$ {#eq-iteration-conv-7}
 where
 $$C = -(I + L)^{-1}U$$
-The Gauss–Seidel iteration converges for every $x^{(0)}$ if and only if all the eigenvalues (<!-- TODO: replace Sec. 8.1 with actual cross-reference label -->Sec. 8.1) of the "iteration matrix" $C$ have absolute value less than 1 (Proof in Ref. [E5], p. 191, listed in App. 1).
+The Gauss–Seidel iteration converges for every $x^{(0)}$ if and only if all the eigenvalues (@sec-matrix-eigenvalue-problem-determining-eigenvalues-eigenvectors) of the "iteration matrix" $C$ have absolute value less than 1 (Proof in Ref. [E5], p. 191, listed in App. 1).
 
 **CAUTION!** If you want to get $C$, first divide the rows of $A$ by $a_{jj}$ to have main diagonal $1, \dots, 1$.
 
@@ -1341,7 +1341,9 @@ Note carefully that $\|A\|$ depends on the vector norm that we selected. In part
 - For the $l_\infty$-norm (@eq-standard-norms-5) one gets the row "sum" norm (@eq-row-norm-11), @sec-iterative-methods.
 
 By taking our best possible (our smallest) $c = \|A\|$, we have from (@eq-matrix-norm-ineq-8)
-$$\|Ax\| \le \|A\|\|x\|$$ {#eq-matrix-norm-ineq-11}
+
+$$
+\|Ax\| \le \|A\|\|x\|$$ {#eq-matrix-norm-ineq-11}
 This is the formula we shall need. Formula (@eq-matrix-norm-def-9) also implies for two matrices
 $$\|AB\| \le \|A\|\|B\|$$ {#eq-matrix-norm-ineq-12}
 thus $\|A^n\| \le \|A\|^n$.
@@ -1427,7 +1429,7 @@ Example 4 gives by (@eq-col-norm-10) or (@eq-row-norm-11), @sec-iterative-method
 $$\kappa(A) = 2.0001 \times 10,000 = 20,001$$
 This confirms that the system is very ill-conditioned.
 
-Similarly in Example 2, where by <!-- TODO: replace Sec. 7.8 with actual cross-reference label -->Sec. 7.8 and 6D-computation:
+Similarly in Example 2, where by @sec-inverse-matrix-gauss-jordan-elimination and 6D-computation:
 $$A^{-1} = \frac{1}{0.0002}
 \begin{bmatrix}
 1.0000 & -1.0001 \\
@@ -1613,7 +1615,7 @@ In curve fitting we are given $n$ points (pairs of numbers) $(x_1, y_1), \ldots,
 $$f(x_j) \approx y_j \qquad (j = 1, \ldots, n)$$
 approximately. The type of function (for example, polynomials, exponential functions, sine and cosine functions) may be suggested by the nature of the problem (the underlying physical law, for instance), and in many cases a polynomial of a certain degree will be appropriate.
 
-Let us begin with a motivation. If we require strict equality $f(x_j) = y_j$ and use polynomials of sufficiently high degree, we may apply one of the methods discussed in <!-- TODO: replace Sec. 19.3 with actual cross-reference label -->Sec. 19.3 in connection with interpolation. However, in certain situations this would not be the appropriate solution of the actual problem. For instance, to the four points
+Let us begin with a motivation. If we require strict equality $f(x_j) = y_j$ and use polynomials of sufficiently high degree, we may apply one of the methods discussed in @sec-interpolation in connection with interpolation. However, in certain situations this would not be the appropriate solution of the actual problem. For instance, to the four points
 $$( -1.3, \ 0.103 ), \quad ( -0.1, \ 1.099 ), \quad ( 0.2, \ 0.808 ), \quad ( 1.3, \ 1.897 )$$ {#eq-four-points-1}
 there corresponds the interpolation polynomial (@fig-20-02), but if we graph the points, we see that they lie nearly on a straight line. Hence if these values are obtained in an experiment and thus involve an experimental error, and if the nature of the experiment suggests a linear relation, we better fit a straight line through the points (@fig-20-02). Such a line may be useful for predicting values to be expected for other values of $x$. A widely used principle for fitting straight lines is the **method of least squares** by Gauss and Legendre. In the present situation it may be formulated as follows.
 
@@ -1657,7 +1659,9 @@ $$
 \end{aligned}
 $$
 The solution (rounded to 4D) is $a = 0.9601, \ b = 0.6670$, and we obtain the straight line (@fig-20-02)
-$$y = 0.9601 + 0.6670x$$
+
+$$
+y = 0.9601 + 0.6670x$$
 $\blacksquare$
 
 ### Curve Fitting by Polynomials of Degree $m$
@@ -1701,7 +1705,9 @@ $$
 \end{aligned}
 $$
 Solving them we obtain the quadratic least squares parabola (@fig-20-04)
-$$y = 5.11429 - 1.41429x + 0.21429x^2$$
+
+$$
+y = 5.11429 - 1.41429x + 0.21429x^2$$
 $\blacksquare$
 
 ![Fig. 448: Least squares parabola in Example 2](../images/chapter20/fig-20-04.png){#fig-20-04}
@@ -1743,7 +1749,7 @@ Fit a parabola (@eq-quadratic-poly-7) to the points. Check by sketching.
     where
     $$h_{jk} = \int_a^b y_j(x)y_k(x) \, dx, \qquad b_j = \int_a^b f(x)y_j(x) \, dx$$ {#eq-proj-normal-10}
     (b) **Polynomial.** What form does (@eq-proj-normal-10) take if $F_m(x) = a_0 + a_1 x + \cdots + a_m x^m$? What is the coefficient matrix of (@eq-proj-normal-10) in this case when the interval is $0 \le x \le 1$?  
-    (c) **Orthogonal functions.** What are the solutions of (@eq-proj-normal-10) if $y_0, \ldots, y_m$ are orthogonal on the interval $a \le x \le b$? (For the definition, see <!-- TODO: replace Sec. 11.5 with actual cross-reference label -->Sec. 11.5.)
+    (c) **Orthogonal functions.** What are the solutions of (@eq-proj-normal-10) if $y_0, \ldots, y_m$ are orthogonal on the interval $a \le x \le b$? (For the definition, see @sec-sturm-liouville-problems.)
 
 > ^5^ HENRI LEBESGUE (1875–1941), great French mathematician, creator of a modern theory of measure and integration in his famous doctoral thesis of 1902.
 
@@ -1756,7 +1762,7 @@ Fit a parabola (@eq-quadratic-poly-7) to the points. Check by sketching.
 
 We now come to the second part of our chapter on numeric linear algebra. In the first part of this chapter we discussed methods of solving systems of linear equations, which included Gauss elimination with backward substitution. This method is known as a direct method since it gives solutions after a prescribed amount of computation. The Gauss method was modified by Doolittle's method, Crout's method, and Cholesky's method, each requiring fewer arithmetic operations than Gauss. Finally we presented indirect methods of solving systems of linear equations, that is, the Gauss–Seidel method and the Jacobi iteration. The indirect methods require an undetermined number of iterations. That number depends on how far we start from the true solution and what degree of accuracy we require. Moreover, depending on the problem, convergence may be fast or slow or our computation cycle might not even converge. This led to the concepts of ill-conditioned problems and condition numbers that help us gain some control over difficulties inherent in @sec-ill-conditioning.
 
-The second part of this chapter deals with some of the most important ideas and numeric methods for matrix eigenvalue problems. This very extensive part of numeric linear algebra is of great practical importance, with much research going on, and hundreds, if not thousands, of papers published in various mathematical journals (see the references in [E8], [E9], [E11], [E29]). We begin with the concepts and general results we shall need in explaining and applying numeric methods for eigenvalue problems. (For typical models of eigenvalue problems see <!-- TODO: replace Chap. 8 with actual chapter label -->Chap. 8.)
+The second part of this chapter deals with some of the most important ideas and numeric methods for matrix eigenvalue problems. This very extensive part of numeric linear algebra is of great practical importance, with much research going on, and hundreds, if not thousands, of papers published in various mathematical journals (see the references in [E8], [E9], [E11], [E29]). We begin with the concepts and general results we shall need in explaining and applying numeric methods for eigenvalue problems. (For typical models of eigenvalue problems see @sec-matrix-eigenvalue-problems.)
 
 An eigenvalue or characteristic value (or latent root) of a given $n \times n$ matrix $A = [a_{jk}]$ is a real or complex number $\lambda$ such that the vector equation
 $$Ax = \lambda x$$ {#eq-eigen-system-1}
@@ -1764,7 +1770,7 @@ has a nontrivial solution, that is, a solution $x \neq 0$, which is then called 
 
 Equation (@eq-eigen-system-1) can be written
 $$(A - \lambda I)x = 0$$ {#eq-eigen-eq-2}
-where $I$ is the unit matrix. This homogeneous system has a nontrivial solution if and only if the characteristic determinant is 0 (see Theorem 2 in <!-- TODO: replace Sec. 7.5 with actual cross-reference label -->Sec. 7.5). This gives (see <!-- TODO: replace Sec. 8.1 with actual cross-reference label -->Sec. 8.1):
+where $I$ is the unit matrix. This homogeneous system has a nontrivial solution if and only if the characteristic determinant is 0 (see Theorem 2 in @sec-solutions-linear-systems-existence-uniqueness). This gives (see @sec-matrix-eigenvalue-problem-determining-eigenvalues-eigenvectors):
 
 ::: {#thm-eigenvalues}
 ## Eigenvalues
@@ -1790,7 +1796,7 @@ If we take equal factors together and denote the numerically distinct eigenvalue
 $$f(\lambda) = (-1)^n(\lambda - \lambda_1)^{m_1}(\lambda - \lambda_2)^{m_2}\cdots(\lambda - \lambda_r)^{m_r}$$ {#eq-eigen-mult-6}
 The exponent $m_j$ is called the **algebraic multiplicity** of $\lambda_j$. The maximum number of linearly independent eigenvectors corresponding to $\lambda_j$ is called the **geometric multiplicity** of $\lambda_j$. It is equal to or smaller than $m_j$.
 
-A subspace $S$ of $R^n$ or $C^n$ (if $A$ is complex) is called an **invariant subspace** of $A$ if for every $v$ in $S$ the vector $Av$ is also in $S$. Eigenspaces of $A$ (spaces of eigenvectors; Sec. 8.1) are important invariant subspaces of $A$.
+A subspace $S$ of $R^n$ or $C^n$ (if $A$ is complex) is called an **invariant subspace** of $A$ if for every $v$ in $S$ the vector $Av$ is also in $S$. Eigenspaces of $A$ (spaces of eigenvectors; @sec-matrix-eigenvalue-problem-determining-eigenvalues-eigenvectors) are important invariant subspaces of $A$.
 
 An $n \times n$ matrix $B$ is called **similar** to $A$ if there is a nonsingular matrix $T$ such that
 $$B = T^{-1}AT$$ {#eq-similarity-7}
@@ -1799,7 +1805,7 @@ Similarity is important for the following reason.
 ::: {#thm-similar-matrices}
 ## Similar Matrices
 
-Similar matrices have the same eigenvalues. If $x$ is an eigenvector of $A$, then $y = T^{-1}x$ is an eigenvector of $B$ in (@eq-similarity-7) corresponding to the same eigenvalue. (Proof in <!-- TODO: replace Sec. 8.4 with actual cross-reference label -->Sec. 8.4.)
+Similar matrices have the same eigenvalues. If $x$ is an eigenvector of $A$, then $y = T^{-1}x$ is an eigenvector of $B$ in (@eq-similarity-7) corresponding to the same eigenvalue. (Proof in @sec-eigenbases-diagonalization-quadratic-forms.)
 :::
 
 Another theorem that has various applications in numerics is as follows.
@@ -1830,7 +1836,7 @@ The eigenvalues of important special matrices can be characterized as follows.
 
 - The eigenvalues of Hermitian matrices (i.e., $A^T = A$), hence of real symmetric matrices (i.e., $A^T = A$), are real.
 - The eigenvalues of skew-Hermitian matrices (i.e., $A^T = -A$), hence of real skew-symmetric matrices (i.e., $A^T = -A$), are pure imaginary or 0.
-- The eigenvalues of unitary matrices (i.e., $A^T = A^{-1}$), hence of orthogonal matrices (i.e., $A^T = A^{-1}$), have absolute value 1. (Proofs in <!-- TODO: replace Secs. 8.3 and 8.5 with actual cross-reference label -->Secs. 8.3 and 8.5.)
+- The eigenvalues of unitary matrices (i.e., $A^T = A^{-1}$), hence of orthogonal matrices (i.e., $A^T = A^{-1}$), have absolute value 1. (Proofs in @sec-symmetric-skew-symmetric-orthogonal-matrices and @sec-complex-matrices-forms.)
 :::
 
 The choice of a numeric method for matrix eigenvalue problems depends essentially on two circumstances, on the kind of matrix (real symmetric, real general, complex, sparse, or full) and on the kind of information to be obtained, that is, whether one wants to know all eigenvalues or merely specific ones, for instance, the largest eigenvalue, whether eigenvalues and eigenvectors are wanted, and so on. It is clear that we cannot enter into a systematic discussion of all these and further possibilities that arise in practice, but we shall concentrate on some basic aspects and methods that will give us a general understanding of this fascinating field.

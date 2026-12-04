@@ -2,15 +2,17 @@
 title: "Partial Differential Equations (PDEs)"
 ---
 
+# Partial Differential Equations (PDEs) {#sec-partial-differential-equations}
+
 A PDE is an equation that contains one or more partial derivatives of an unknown function that depends on at least two variables. Usually one of these deals with time $t$ and the remaining with space (spatial variable(s)). The most important PDEs are the wave equations that can model the vibrating string (@sec-modeling-vibrating-string-wave-equation, @sec-solution-by-separating-variables, @sec-dalemberts-solution-wave-equation, @sec-laplaces-equation-cylindrical-spherical-coordinates) and the vibrating membrane (@sec-modeling-membrane-two-dimensional-wave-equation, @sec-rectangular-membrane-double-fourier-series, @sec-laplacian-polar-coordinates-circular-membrane), the heat equation for temperature in a bar or wire (@sec-modeling-heat-flow-heat-equation, @sec-heat-equation-solution-fourier-series), and the Laplace equation for electrostatic potentials (@sec-heat-equation-solution-fourier-series, @sec-laplacian-polar-coordinates-circular-membrane, @sec-laplaces-equation-cylindrical-spherical-coordinates). PDEs are very important in dynamics, elasticity, heat transfer, electromagnetic theory, and quantum mechanics. They have a much wider range of applications than ODEs, which can model only the simplest physical systems. Thus PDEs are subjects of many ongoing research and development projects.
 
 Realizing that modeling with PDEs is more involved than modeling with ODEs, we take a gradual, well-planned approach to modeling with PDEs. To do this we carefully derive the PDE that models the phenomena, such as the one-dimensional wave equation for a vibrating elastic string (say a violin string) in @sec-modeling-vibrating-string-wave-equation, and then solve the PDE in a separate section, that is, @sec-solution-by-separating-variables. In a similar vein, we derive the heat equation in @sec-modeling-heat-flow-heat-equation and then solve and generalize it in @sec-heat-equation-solution-fourier-series.
 
 We derive these PDEs from physics and consider methods for solving initial and boundary value problems, that is, methods of obtaining solutions which satisfy the conditions required by the physical situations. In @sec-heat-equation-modeling-very-long-bars and @sec-laplaces-equation-cylindrical-spherical-coordinates we show how PDEs can also be solved by Fourier and Laplace transform methods.
 
-**COMMENT.** Numerics for PDEs is explained in <!-- TODO: replace Secs. 21.4–21.7 with actual cross-reference labels -->, which, for greater teaching flexibility, is designed to be independent of the other sections on numerics in Part E.
+**COMMENT.** Numerics for PDEs is explained in @sec-methods-elliptic-pdes–@sec-methods-hyperbolic-pdes, which, for greater teaching flexibility, is designed to be independent of the other sections on numerics in Part E.
 
-**Prerequisites:** Linear ODEs (<!-- TODO: replace Chap. 2 with actual chapter label -->), Fourier series (<!-- TODO: replace Chap. 11 with actual chapter label -->).
+**Prerequisites:** Linear ODEs (@sec-second-order-linear-odes), Fourier series (@sec-fourier-analysis).
 
 **Sections that may be omitted in a shorter course:** 12.7, 12.10–12.12.
 
@@ -51,7 +53,7 @@ $$ {#eq-12-1-6}
 
 Here $c$ is a positive constant, $t$ is time, $x, y, z$ are Cartesian coordinates, and dimension is the number of these coordinates in the equation.
 
-A solution of a PDE in some region $R$ of the space of the independent variables is a function that has all the partial derivatives appearing in the PDE in some domain $D$ (definition in <!-- TODO: replace Sec. 9.6 with actual cross-reference label -->) containing $R$, and satisfies the PDE everywhere in $R$.
+A solution of a PDE in some region $R$ of the space of the independent variables is a function that has all the partial derivatives appearing in the PDE in some domain $D$ (definition in @sec-calculus-review-functions-several-variables) containing $R$, and satisfies the PDE everywhere in $R$.
 
 Often one merely requires that the function is continuous on the boundary of $R$, has those derivatives in the interior of $R$, and satisfies the PDE in the interior of $R$. Letting $R$ lie in $D$ simplifies the situation regarding derivatives on the boundary of $R$, which is then the same on the boundary as it is in the interior of $R$.
 
@@ -71,7 +73,7 @@ u = c_1 u_1 + c_2 u_2
 $$
 with any constants $c_1$ and $c_2$ is also a solution of that PDE in the region $R$.
 
-The simple proof of this important theorem is quite similar to that of Theorem 1 in <!-- TODO: replace Sec. 2.1 with actual cross-reference label --> and is left to the student.
+The simple proof of this important theorem is quite similar to that of Theorem 1 in @sec-homogeneous-linear-odes and is left to the student.
 
 Verification of solutions in Probs. 2–13 proceeds as for ODEs. Problems 16–23 concern PDEs solvable like ODEs. To help the student with them, we consider two typical examples.
 
@@ -79,7 +81,7 @@ Verification of solutions in Probs. 2–13 proceeds as for ODEs. Problems 16–2
 
 Find solutions $u$ of the PDE $u_{xx} = 0$ depending on $x$ and $y$.
 
-**Solution.** Since no $y$-derivatives occur, we can solve this PDE like $u'' = 0$. In <!-- TODO: replace Sec. 2.2 with actual cross-reference label --> we would have obtained $u = ax + b$ with constants $a$ and $b$. Here $a$ and $b$ may be functions of $y$, so that the answer is
+**Solution.** Since no $y$-derivatives occur, we can solve this PDE like $u'' = 0$. In @sec-constant-coefficient-odes we would have obtained $u = ax + b$ with constants $a$ and $b$. Here $a$ and $b$ may be functions of $y$, so that the answer is
 $$
 u(x, y) = a(y)x + b(y)
 $$
@@ -185,7 +187,7 @@ In this section we model a vibrating string, which will lead to our first import
 
 We want to derive the PDE modeling small transverse vibrations of an elastic string, such as a violin string. We place the string along the $x$-axis, stretch it to length $L$, and fasten it at the ends $x = 0$ and $x = L$. We then distort the string, and at some instant, call it $t = 0$, we release it and allow it to vibrate. The problem is to determine the vibrations of the string, that is, to find its deflection $u(x, t)$ at any point $x$ and at any time $t \ge 0$; see @fig-12-286.
 
-$u(x, t)$ will be the solution of a PDE that is the model of our physical system to be derived. This PDE should not be too complicated, so that we can solve it. Reasonable simplifying assumptions (just as for ODEs modeling vibrations in <!-- TODO: replace Chap. 2 with actual chapter label -->) are as follows.
+$u(x, t)$ will be the solution of a PDE that is the model of our physical system to be derived. This PDE should not be too complicated, so that we can solve it. Reasonable simplifying assumptions (just as for ODEs modeling vibrations in @sec-second-order-linear-odes) are as follows.
 
 ### Physical Assumptions
 1. The mass of the string per unit length is constant ("homogeneous string"). The string is perfectly elastic and does not offer any resistance to bending.
@@ -204,7 +206,7 @@ $$
 T_1 \cos \alpha = T_2 \cos \beta = T = \text{const}.
 $$ {#eq-12-2-1}
 
-In the vertical direction we have two forces, namely, the vertical components $-T_1 \sin \alpha$ and $T_2 \sin \beta$ of $T_1$ and $T_2$; here the minus sign appears because the component at $P$ is directed downward. By Newton's second law (<!-- TODO: replace Sec. 2.4 with actual cross-reference label -->) the resultant of these two forces is equal to the mass $\rho \Delta x$ of the portion times the acceleration $\partial^2 u / \partial t^2$, evaluated at some point between $x$ and $x + \Delta x$; here $\rho$ is the mass of the undeflected string per unit length, and $\Delta x$ is the length of the portion of the undeflected string. ($\Delta$ is generally used to denote small quantities; this has nothing to do with the Laplacian $\nabla^2$, which is sometimes also denoted by $\Delta$.) Hence
+In the vertical direction we have two forces, namely, the vertical components $-T_1 \sin \alpha$ and $T_2 \sin \beta$ of $T_1$ and $T_2$; here the minus sign appears because the component at $P$ is directed downward. By Newton's second law (@sec-free-oscillations) the resultant of these two forces is equal to the mass $\rho \Delta x$ of the portion times the acceleration $\partial^2 u / \partial t^2$, evaluated at some point between $x$ and $x + \Delta x$; here $\rho$ is the mass of the undeflected string per unit length, and $\Delta x$ is the length of the portion of the undeflected string. ($\Delta$ is generally used to denote small quantities; this has nothing to do with the Laplacian $\nabla^2$, which is sometimes also denoted by $\Delta$.) Hence
 $$
 T_2 \sin \beta - T_1 \sin \alpha = \rho \Delta x \frac{\partial^2 u}{\partial t^2}.
 $$
@@ -342,6 +344,7 @@ These functions are called the **eigenfunctions**, or characteristic functions, 
 
 ### Discussion of Eigenfunctions
 We see that each $u_n$ represents a harmonic motion having the frequency $\lambda_n / 2\pi = cn / 2L$ cycles per unit time. This motion is called the **$n$th normal mode** of the string. The first normal mode is known as the **fundamental mode** ($n=1$), and the others are known as **overtones**; musically they give the octave, octave plus fifth, etc. Since in (@eq-12-3-11)
+
 $$
 \sin \frac{n\pi x}{L} = 0 \quad \text{at} \quad x = \frac{L}{n}, \frac{2L}{n}, \dots, \frac{n-1}{n} L,
 $$
@@ -366,7 +369,7 @@ From (@eq-12-3-12) and the first condition in (@eq-12-3-3) we obtain
 $$
 u(x, 0) = \sum_{n=1}^{\infty} B_n \sin \frac{n\pi}{L} x = f(x) \quad (0 \le x \le L).
 $$ {#eq-12-3-13}
-Hence we must choose the $B_n$'s so that $u(x, 0)$ becomes the Fourier sine series of $f(x)$. Thus, by (4) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->,
+Hence we must choose the $B_n$'s so that $u(x, 0)$ becomes the Fourier sine series of $f(x)$. Thus, by (4) in @sec-ch11-forced-oscillations,
 $$
 B_n = \frac{2}{L} \int_{0}^{L} f(x) \sin \frac{n\pi}{L} x \, dx, \quad n = 1, 2, \dots
 $$ {#eq-12-3-14}
@@ -376,7 +379,7 @@ Similarly, by differentiating (@eq-12-3-12) with respect to $t$ and using the se
 $$
 \left. \frac{\partial u}{\partial t} \right|_{t=0} = \sum_{n=1}^{\infty} \left. \left( -B_n \lambda_n \sin \lambda_n t + B_n^* \lambda_n \cos \lambda_n t \right) \sin \frac{n\pi}{L} x \right|_{t=0} = \sum_{n=1}^{\infty} B_n^* \lambda_n \sin \frac{n\pi}{L} x = g(x).
 $$
-Hence we must choose the $B_n^*$'s so that for $t=0$ the derivative $\partial u / \partial t$ becomes the Fourier sine series of $g(x)$. Thus, again by (4) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->,
+Hence we must choose the $B_n^*$'s so that for $t=0$ the derivative $\partial u / \partial t$ becomes the Fourier sine series of $g(x)$. Thus, again by (4) in @sec-ch11-forced-oscillations,
 $$
 B_n^* \lambda_n = \frac{2}{L} \int_{0}^{L} g(x) \sin \frac{n\pi}{L} x \, dx.
 $$
@@ -394,7 +397,7 @@ $$
 u(x, t) = \sum_{n=1}^{\infty} B_n \cos \lambda_n t \sin \frac{n\pi}{L} x, \quad \lambda_n = \frac{cn\pi}{L}.
 $$ {#eq-12-3-16}
 
-It is possible to sum this series, that is, to write the result in a closed or finite form. For this purpose we use the formula [see (11), <!-- TODO: replace App. A3.1 with actual cross-reference label -->]
+It is possible to sum this series, that is, to write the result in a closed or finite form. For this purpose we use the formula [see (11), ]
 $$
 \cos \frac{cn\pi}{L} t \sin \frac{n\pi}{L} x = \frac{1}{2} \left[ \sin \frac{n\pi}{L} (x - ct) + \sin \frac{n\pi}{L} (x + ct) \right].
 $$
@@ -411,7 +414,7 @@ where $f^*$ is the odd periodic extension of $f$ with the period $2L$ (@fig-12-2
 ![Fig. 289. Odd periodic extension of f(x)](../images/chapter12/fig-12-289.png){#fig-12-289}
 
 ### Generalized Solution
-If $f'(x)$ and $f''(x)$ are merely piecewise continuous (see <!-- TODO: replace Sec. 6.1 with actual cross-reference label -->), or if those one-sided derivatives are not zero, then for each $t$ there will be finitely many values of $x$ at which the second derivatives of $u$ appearing in (@eq-12-3-1) do not exist. Except at these points the wave equation will still be satisfied. We may then regard $u(x, t)$ as a **"generalized solution"**, as it is called, that is, as a solution in a broader sense. For instance, a triangular initial deflection as in Example 1 (below) leads to a generalized solution.
+If $f'(x)$ and $f''(x)$ are merely piecewise continuous (see @sec-laplace-transform-linearity), or if those one-sided derivatives are not zero, then for each $t$ there will be finitely many values of $x$ at which the second derivatives of $u$ appearing in (@eq-12-3-1) do not exist. Except at these points the wave equation will still be satisfied. We may then regard $u(x, t)$ as a **"generalized solution"**, as it is called, that is, as a solution in a broader sense. For instance, a triangular initial deflection as in Example 1 (below) leads to a generalized solution.
 
 ### Physical Interpretation of the Solution (@eq-12-3-17)
 The graph of $f^*(x - ct)$ is obtained from the graph of $f^*(x)$ by shifting the latter $ct$ units to the right (@fig-12-290). This means that $f^*(x - ct)$ ($c > 0$) represents a wave that is traveling to the right as $t$ increases. Similarly, $f^*(x + ct)$ represents a wave that is traveling to the left, and $u(x, t)$ is the superposition of these two waves.
@@ -429,7 +432,7 @@ f(x) = \begin{cases}
 $$
 and initial velocity zero. (@fig-12-291 shows $f(x) = u(x, 0)$ at the top.)
 
-**Solution.** Since $g(x) = 0$, we have $B_n^* = 0$ in (@eq-12-3-12), and from Example 4 in <!-- TODO: replace Sec. 11.3 with actual cross-reference label --> we see that the $B_n$ are given by (5), <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->. Thus (@eq-12-3-12) takes the form
+**Solution.** Since $g(x) = 0$, we have $B_n^* = 0$ in (@eq-12-3-12), and from Example 4 in @sec-ch11-forced-oscillations we see that the $B_n$ are given by (5), @sec-ch11-forced-oscillations. Thus (@eq-12-3-12) takes the form
 $$
 u(x, t) = \frac{8k}{\pi^2} \left( \sin \frac{\pi}{L} x \cos \frac{\pi c}{L} t - \frac{1}{9} \sin \frac{3\pi}{L} x \cos \frac{3\pi c}{L} t + \frac{1}{25} \sin \frac{5\pi}{L} x \cos \frac{5\pi c}{L} t - \dots \right).
 $$
@@ -574,7 +577,7 @@ can be immediately obtained by transforming (@eq-12-4-1) in a suitable way, name
 $$
 v = x + ct, \quad w = x - ct.
 $$ {#eq-12-4-2}
-Then $u$ becomes a function of $v$ and $w$. The derivatives in (@eq-12-4-1) can now be expressed in terms of derivatives with respect to $v$ and $w$ by the use of the chain rule in <!-- TODO: replace Sec. 9.6 with actual cross-reference label -->. Denoting partial derivatives by subscripts, we see from (@eq-12-4-2) that $v_x = 1$ and $w_x = 1$. For simplicity let us denote $u(x, t)$, as a function of $v$ and $w$, by the same letter $u$. Then
+Then $u$ becomes a function of $v$ and $w$. The derivatives in (@eq-12-4-1) can now be expressed in terms of derivatives with respect to $v$ and $w$ by the use of the chain rule in @sec-calculus-review-functions-several-variables. Denoting partial derivatives by subscripts, we see from (@eq-12-4-2) that $v_x = 1$ and $w_x = 1$. For simplicity let us denote $u(x, t)$, as a function of $v$ and $w$, by the same letter $u$. Then
 $$
 u_x = u_v v_x + u_w w_x = u_v + u_w.
 $$
@@ -586,7 +589,7 @@ Transforming the other derivative in (@eq-12-4-1) by the same procedure, we find
 $$
 u_{tt} = c^2 (u_{vv} - 2u_{vw} + u_{ww}).
 $$
-By inserting these two results in (@eq-12-4-1) we get (see footnote 2 in <!-- TODO: replace App. A3.2 with actual cross-reference label -->)
+By inserting these two results in (@eq-12-4-1) we get (see footnote 2 in )
 $$
 \frac{\partial^2 u}{\partial v \partial w} = 0.
 $$ {#eq-12-4-3}
@@ -602,7 +605,7 @@ This is known as **d’Alembert’s solution**[^1] of the wave equation (@eq-12-
 
 Its derivation was much more elegant than the method in @sec-solution-by-separating-variables, but d’Alembert’s method is special, whereas the use of Fourier series applies to various equations, as we shall see.
 
-[^1]: JEAN LE ROND D’ALEMBERT (1717–1783), French mathematician, also known for his important work in mechanics. We mention that the general theory of PDEs provides a systematic way for finding the transformation (@eq-12-4-2) that simplifies (@eq-12-4-1). See Ref. [C8] in <!-- TODO: replace App. 1 with actual cross-reference label -->.
+[^1]: JEAN LE ROND D’ALEMBERT (1717–1783), French mathematician, also known for his important work in mechanics. We mention that the general theory of PDEs provides a systematic way for finding the transformation (@eq-12-4-2) that simplifies (@eq-12-4-1). See Ref. [C8] in .
 
 ### D’Alembert’s Solution Satisfying the Initial Conditions
 $$
@@ -679,7 +682,7 @@ where $y' = dy/dx$ (note $-2B$, not $+2B$). The solutions of (@eq-12-4-15) are c
 | **Parabolic** | $v = x$, $w = \Phi$ (or $\Psi$) | $u_{ww} = F_2$ |
 | **Elliptic** | $v = \frac{1}{2}(\Phi + \Psi)$, $w = \frac{1}{2i}(\Phi - \Psi)$ | $u_{vv} + u_{ww} = F_3$ |
 
-Here, $\Phi = \Phi(x, y)$, $\Psi = \Psi(x, y)$, $F_1 = F_1(v, w, u, u_v, u_w)$, etc., and we denote $u$ as function of $v, w$ again by $u$, for simplicity. We see that the normal form of a hyperbolic PDE is as in d’Alembert’s solution. In the parabolic case we get just one family of solutions $\Phi = \Psi$. In the elliptic case, $i = \sqrt{-1}$, and the characteristics are complex and are of minor interest. For derivation, see Ref. [GenRef3] in <!-- TODO: replace App. 1 with actual cross-reference label -->.
+Here, $\Phi = \Phi(x, y)$, $\Psi = \Psi(x, y)$, $F_1 = F_1(v, w, u, u_v, u_w)$, etc., and we denote $u$ as function of $v, w$ again by $u$, for simplicity. We see that the normal form of a hyperbolic PDE is as in d’Alembert’s solution. In the parabolic case we get just one family of solutions $\Phi = \Psi$. In the elliptic case, $i = \sqrt{-1}$, and the characteristics are complex and are of minor interest. For derivation, see Ref. [GenRef3] in .
 
 ### D’Alembert’s Solution Obtained Systematically {#sec-dalemberts-solution-obtained-systematically}
 
@@ -741,7 +744,7 @@ $$
 A_n = \frac{2}{L} \int_{0}^{L} f(x) \sin p_n x \, dx, \quad p_n = \frac{(2n+1)\pi}{2L}.
 $$
 
-**20. Tricomi and Airy equations.** Show that the Tricomi equation $y u_{xx} + u_{yy} = 0$ is of mixed type. Obtain the Airy equation $G'' - y G = 0$ from the Tricomi equation by separation. (For solutions, see p. 446 of Ref. [GenRef1] listed in <!-- TODO: replace App. 1 with actual cross-reference label -->.)
+**20. Tricomi and Airy equations.** Show that the Tricomi equation $y u_{xx} + u_{yy} = 0$ is of mixed type. Obtain the Airy equation $G'' - y G = 0$ from the Tricomi equation by separation. (For solutions, see p. 446 of Ref. [GenRef1] listed in .)
 
 
 ## Modeling: Heat Flow from a Body in Space. Heat Equation {#sec-modeling-heat-flow-heat-equation}
@@ -750,7 +753,7 @@ After the wave equation (@sec-modeling-vibrating-string-wave-equation) we now de
 
 ### Physical Assumptions
 1. The specific heat $\sigma$ and the density $\rho$ of the material of the body are constant. No heat is produced or disappears in the body.
-2. Experiments show that, in a body, heat flows in the direction of decreasing temperature, and the rate of flow is proportional to the gradient (cf. <!-- TODO: replace Sec. 9.7 with actual cross-reference label -->) of the temperature; that is, the velocity $\mathbf{v}$ of the heat flow in the body is of the form
+2. Experiments show that, in a body, heat flows in the direction of decreasing temperature, and the rate of flow is proportional to the gradient (cf. @sec-gradient-scalar-field-directional-derivative) of the temperature; that is, the velocity $\mathbf{v}$ of the heat flow in the body is of the form
 $$
 \mathbf{v} = -K \operatorname{grad} u
 $$ {#eq-12-5-1}
@@ -759,7 +762,7 @@ where $u(x, y, z, t)$ is the temperature at a point $(x, y, z)$ and time $t$.
 
 Under these assumptions we can model heat flow as follows.
 
-Let $T$ be a region in the body bounded by a surface $S$ with outer unit normal vector $\mathbf{n}$ such that the divergence theorem (<!-- TODO: replace Sec. 10.7 with actual cross-reference label -->) applies. Then
+Let $T$ be a region in the body bounded by a surface $S$ with outer unit normal vector $\mathbf{n}$ such that the divergence theorem (@sec-triple-integrals-divergence-theorem-gauss) applies. Then
 $$
 \mathbf{v} \cdot \mathbf{n}
 $$
@@ -768,7 +771,7 @@ $$
 \iint_S \mathbf{v} \cdot \mathbf{n} \, dA.
 $$
 
-Note that, so far, this parallels the derivation on fluid flow in Example 1 of <!-- TODO: replace Sec. 10.8 with actual cross-reference label -->. Using Gauss's theorem (<!-- TODO: replace Sec. 10.7 with actual cross-reference label -->), we now convert our surface integral into a volume integral over the region $T$. Because of (@eq-12-5-1) this gives [use (3) in <!-- TODO: replace Sec. 9.8 with actual cross-reference label -->]
+Note that, so far, this parallels the derivation on fluid flow in Example 1 of @sec-further-applications-divergence-theorem. Using Gauss's theorem (@sec-triple-integrals-divergence-theorem-gauss), we now convert our surface integral into a volume integral over the region $T$. Because of (@eq-12-5-1) this gives [use (3) in @sec-divergence-vector-field]
 $$
 \iint_S \mathbf{v} \cdot \mathbf{n} \, dA = -K \iint_S (\operatorname{grad} u) \cdot \mathbf{n} \, dA = -K \iiint_T \operatorname{div} (\operatorname{grad} u) \, dx \, dy \, dz
 $$
@@ -847,6 +850,7 @@ $$
 $$ {#eq-12-6-4}
 
 The left side depends only on $t$ and the right side only on $x$, so that both sides must equal a constant $k$ (as in @sec-solution-by-separating-variables). You may show that for $k = 0$ or $k > 0$ the only solution $u = FG$ satisfying (@eq-12-6-2) is $u \equiv 0$. For negative $k = -p^2$ we have from (@eq-12-6-4)
+
 $$
 \frac{\dot{G}}{c^2 G} = \frac{F''}{F} = -p^2.
 $$
@@ -881,7 +885,6 @@ Setting $B = 1$, we thus obtain the following solutions of (@eq-12-6-5) satisfyi
 $$
 F_n(x) = \sin \frac{n\pi x}{L}, \quad n = 1, 2, \dots
 $$
-
 (As in @sec-solution-by-separating-variables, we need not consider negative integer values of $n$.)
 
 All this was literally the same as in @sec-solution-by-separating-variables. From now on it differs since (@eq-12-6-6) differs from (6) in @sec-solution-by-separating-variables. We now solve (@eq-12-6-6). For $p = n\pi / L$, as just obtained, (@eq-12-6-6) becomes
@@ -910,12 +913,12 @@ $$
 u(x, 0) = \sum_{n=1}^{\infty} B_n \sin \frac{n\pi x}{L} = f(x).
 $$
 
-Ranked for (@eq-12-6-9) to satisfy (@eq-12-6-3), the $B_n$'s must be the coefficients of the Fourier sine series of $f(x)$, as given by (4) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->; thus
+Ranked for (@eq-12-6-9) to satisfy (@eq-12-6-3), the $B_n$'s must be the coefficients of the Fourier sine series of $f(x)$, as given by (4) in @sec-ch11-forced-oscillations; thus
 $$
 B_n = \frac{2}{L} \int_0^L f(x) \sin \frac{n\pi x}{L} \, dx \quad (n = 1, 2, \dots).
 $$ {#eq-12-6-10}
 
-The solution of our problem can be established, assuming that $f(x)$ is piecewise continuous on the interval $0 \le x \le L$ and has one-sided derivatives at all interior points of that interval; that is, under these assumptions the series (@eq-12-6-9) with coefficients (@eq-12-6-10) is the solution of our physical problem. A proof requires knowledge of uniform convergence and will be given at a later occasion (<!-- TODO: replace Problem Set 15.5 with actual cross-reference label -->).
+The solution of our problem can be established, assuming that $f(x)$ is piecewise continuous on the interval $0 \le x \le L$ and has one-sided derivatives at all interior points of that interval; that is, under these assumptions the series (@eq-12-6-9) with coefficients (@eq-12-6-10) is the solution of our physical problem. A proof requires knowledge of uniform convergence and will be given at a later occasion (@sec-problem-set-15-5).
 
 Because of the exponential factor, all the terms in (@eq-12-6-9) approach zero as $t$ approaches infinity. The rate of decay increases with $n$.
 
@@ -976,7 +979,7 @@ Integration gives $B_n = 0$ if $n$ is even,
 $$
 B_n = \frac{4L}{n^2\pi^2} \quad (n = 1, 5, 9, \dots) \quad \text{and} \quad B_n = -\frac{4L}{n^2\pi^2} \quad (n = 3, 7, 11, \dots)
 $$
-(see also Example 4 in <!-- TODO: replace Sec. 11.3 with actual cross-reference label --> with $k = L/2$). Hence the solution is
+(see also Example 4 in @sec-ch11-forced-oscillations with $k = L/2$). Hence the solution is
 $$
 u(x, t) = \frac{4L}{\pi^2} \left[ \sin \frac{\pi x}{L} \exp\left(-\left(\frac{c\pi}{L}\right)^2 t\right) - \frac{1}{9} \sin \frac{3\pi x}{L} \exp\left(-\left(\frac{3c\pi}{L}\right)^2 t\right) + \frac{1}{25} \sin \frac{5\pi x}{L} \exp\left(-\left(\frac{5c\pi}{L}\right)^2 t\right) - \dots \right].
 $$
@@ -1011,7 +1014,7 @@ Its coefficients result from the initial condition (@eq-12-6-3),
 $$
 u(x, 0) = \sum_{n=0}^{\infty} A_n \cos \frac{n\pi x}{L} = f(x),
 $$
-in the form of (2) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->, that is,
+in the form of (2) in @sec-ch11-forced-oscillations, that is,
 $$
 A_0 = \frac{1}{L} \int_0^L f(x) \, dx, \quad A_n = \frac{2}{L} \int_0^L f(x) \cos \frac{n\pi x}{L} \, dx \quad (n = 1, 2, \dots).
 $$ {#eq-12-6-13} <span class="math inline">\square</span>
@@ -1019,7 +1022,7 @@ $$ {#eq-12-6-13} <span class="math inline">\square</span>
 ### "Triangular" Initial Temperature in a Bar with Insulated Ends {#sec-triangular-initial-temperature-in-a-bar-with-insulated-ends}
 Find the temperature in the bar in Example 3, assuming that the ends are insulated (instead of being kept at temperature 0).
 
-**Solution.** For the triangular initial temperature, (@eq-12-6-13) gives $A_0 = L/4$ and (see also Example 4 in <!-- TODO: replace Sec. 11.3 with actual cross-reference label --> with $k = L/2$)
+**Solution.** For the triangular initial temperature, (@eq-12-6-13) gives $A_0 = L/4$ and (see also Example 4 in @sec-ch11-forced-oscillations with $k = L/2$)
 $$
 A_n = \frac{2}{L} \left[ \int_0^{L/2} x \cos \frac{n\pi x}{L} \, dx + \int_{L/2}^L (L-x) \cos \frac{n\pi x}{L} \, dx \right] = \frac{2L}{n^2\pi^2} \left( 2 \cos \frac{n\pi}{2} - \cos n\pi - 1 \right).
 $$
@@ -1040,7 +1043,7 @@ for steady (that is, time-independent) problems. Then $\partial u / \partial t =
 $$
 \nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0
 $$ {#eq-12-6-14}
-(which has already occurred in <!-- TODO: replace Sec. 10.8 with actual cross-reference label --> and will be considered further in @sec-modeling-membrane-two-dimensional-wave-equation to @sec-laplaces-equation-cylindrical-spherical-coordinates). A heat problem then consists of this PDE to be considered in some region $R$ of the $xy$-plane and a given boundary condition on the boundary curve $C$ of $R$. This is a boundary value problem (BVP). One calls it:
+(which has already occurred in @sec-further-applications-divergence-theorem and will be considered further in @sec-modeling-membrane-two-dimensional-wave-equation to @sec-laplaces-equation-cylindrical-spherical-coordinates). A heat problem then consists of this PDE to be considered in some region $R$ of the $xy$-plane and a given boundary condition on the boundary curve $C$ of $R$. This is a boundary value problem (BVP). One calls it:
 
 * **First BVP or Dirichlet Problem** if $u$ is prescribed on $C$ ("Dirichlet boundary condition")
 * **Second BVP or Neumann Problem** if the normal derivative $u_n = \partial u / \partial n$ is prescribed on $C$ ("Neumann boundary condition")
@@ -1105,7 +1108,7 @@ $$
 u(x, b) = \sum_{n=1}^{\infty} \left( A_n^* \sinh \frac{n\pi b}{a} \right) \sin \frac{n\pi x}{a}.
 $$
 
-This shows that the expressions in the parentheses must be the Fourier sine coefficients $b_n$ of $f(x)$; that is, by (4) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->,
+This shows that the expressions in the parentheses must be the Fourier sine coefficients $b_n$ of $f(x)$; that is, by (4) in @sec-ch11-forced-oscillations,
 $$
 A_n^* \sinh \frac{n\pi b}{a} = \frac{2}{a} \int_0^a f(x) \sin \frac{n\pi x}{a} \, dx.
 $$
@@ -1119,7 +1122,7 @@ $$
 A_n^* = \frac{2}{a \sinh(n\pi b / a)} \int_0^a f(x) \sin \frac{n\pi x}{a} \, dx.
 $$ {#eq-12-6-18}
 
-We have obtained this solution formally, neither considering convergence nor showing that the series for $u$, $u_{xx}$, and $u_{yy}$ have the right sums. This can be proved if one assumes that $f$ and $f'$ are continuous and $f''$ is piecewise continuous on the interval $0 \le x \le a$. The proof is somewhat involved and relies on uniform convergence. It can be found in [C4] listed in <!-- TODO: replace App. 1 with actual cross-reference label -->.
+We have obtained this solution formally, neither considering convergence nor showing that the series for $u$, $u_{xx}$, and $u_{yy}$ have the right sums. This can be proved if one assumes that $f$ and $f'$ are continuous and $f''$ is piecewise continuous on the interval $0 \le x \le a$. The proof is somewhat involved and relies on uniform convergence. It can be found in [C4] listed in .
 
 ### Unifying Power of Methods. Electrostatics, Elasticity
 The Laplace equation (@eq-12-6-14) also governs the electrostatic potential of electrical charges in any region that is free of these charges. Thus our steady-state heat problem can also be interpreted as an electrostatic potential problem. Then (@eq-12-6-17), (@eq-12-6-18) is the potential in the rectangle $R$ when the upper side of $R$ is at potential $f(x)$ and the other three sides are grounded.
@@ -1159,7 +1162,7 @@ Find the temperature $u(x, t)$ in a bar of silver of length 10 cm and constant c
 
 "Adiabatic" means no heat exchange with the neighborhood, because the bar is completely insulated, also at the ends. Physical Information: The heat flux at the ends is proportional to the value of $\partial u / \partial x$ there.
 
-**11.** Show that for the completely insulated bar, $u_x(0, t) = 0$, $u_x(L, t) = 0$, $u(x, 0) = f(x)$ and separation of variables gives the following solution, with $A_n$ given by (2) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label -->:
+**11.** Show that for the completely insulated bar, $u_x(0, t) = 0$, $u_x(L, t) = 0$, $u(x, 0) = f(x)$ and separation of variables gives the following solution, with $A_n$ given by (2) in @sec-ch11-forced-oscillations:
 $$
 u(x, t) = A_0 + \sum_{n=1}^{\infty} A_n \cos \frac{n\pi x}{L} e^{-(cn\pi/L)^2 t}.
 $$
@@ -1211,7 +1214,7 @@ Our discussion of the heat equation
 $$
 \frac{\partial u}{\partial t} = c^2 \frac{\partial^2 u}{\partial x^2}
 $$ {#eq-12-7-1}
-in the last section extends to bars of infinite length, which are good models of very long bars or wires (such as a wire of length, say, 300 ft). Then the role of Fourier series in the solution process will be taken by Fourier integrals (<!-- TODO: replace Sec. 11.7 with actual cross-reference label -->).
+in the last section extends to bars of infinite length, which are good models of very long bars or wires (such as a wire of length, say, 300 ft). Then the role of Fourier series in the solution process will be taken by Fourier integrals (@sec-fourier-integral).
 
 Let us illustrate the method by solving (@eq-12-7-1) for a bar that extends to infinity on both sides (and is laterally insulated as before). Then we do not have boundary conditions, but only the initial condition
 $$
@@ -1252,12 +1255,12 @@ $$
 u(x, 0) = \int_0^{\infty} [A(p) \cos px + B(p) \sin px] \, dp = f(x).
 $$ {#eq-12-7-7}
 
-This gives $A(p)$ and $B(p)$ in terms of $f(x)$; indeed, from (4) in <!-- TODO: replace Sec. 11.7 with actual cross-reference label --> we have
+This gives $A(p)$ and $B(p)$ in terms of $f(x)$; indeed, from (4) in @sec-fourier-integral we have
 $$
 A(p) = \frac{1}{\pi} \int_{-\infty}^{\infty} f(v) \cos pv \, dv, \quad B(p) = \frac{1}{\pi} \int_{-\infty}^{\infty} f(v) \sin pv \, dv.
 $$ {#eq-12-7-8}
 
-According to (1*), <!-- TODO: replace Sec. 11.9 with actual cross-reference label -->, our Fourier integral (@eq-12-7-7) with these $A(p)$ and $B(p)$ can be written
+According to (1*), @sec-fourier-transform, our Fourier integral (@eq-12-7-7) with these $A(p)$ and $B(p)$ can be written
 $$
 u(x, 0) = \frac{1}{\pi} \int_0^{\infty} \left[ \int_{-\infty}^{\infty} f(v) \cos (px - pv) \, dv \right] \, dp.
 $$
@@ -1277,7 +1280,7 @@ $$
 \int_0^{\infty} e^{-s^2} \cos 2bs \, ds = \frac{\sqrt{\pi}}{2} e^{-b^2}.
 $$ {#eq-12-7-10}
 
-[A derivation of (@eq-12-7-10) is given in <!-- TODO: replace Problem Set 16.4 with actual cross-reference label --> (Team Project 24).] This takes the form of our inner integral if we choose $p = s / (c\sqrt{t})$ as a new variable of integration and set
+[A derivation of (@eq-12-7-10) is given in @sec-ps-16-4 (Team Project 24).] This takes the form of our inner integral if we choose $p = s / (c\sqrt{t})$ as a new variable of integration and set
 $$
 b = \frac{x-v}{2c\sqrt{t}}.
 $$
@@ -1301,6 +1304,7 @@ If $f(x)$ is bounded for all values of $x$ and integrable in every finite interv
 
 ### Temperature in an Infinite Bar {#sec-temperature-in-an-infinite-bar}
 Find the temperature in the infinite bar if the initial temperature is (@fig-12-298)
+
 $$
 f(x) = \begin{cases}
 U_0 & \text{if } |x| < 1 \
@@ -1325,7 +1329,7 @@ We mention that this integral is not an elementary function, but can be expresse
 ![Fig. 299. Solution u(x, t) in Example 1 for U_0 = 100^\circ\text{C}, c^2 = 1\text{ cm}^2\text{/sec}, and several values of t](../images/chapter12/fig-12-299.png){#fig-12-299}
 
 ### Use of Fourier Transforms
-The Fourier transform is closely related to the Fourier integral, from which we obtained the transform in <!-- TODO: replace Sec. 11.9 with actual cross-reference label -->. And the transition to the Fourier cosine and sine transform in <!-- TODO: replace Sec. 11.8 with actual cross-reference label --> was even simpler. Hence it should not surprise you that we can use these transforms for solving our present or similar problems. The Fourier transform applies to problems concerning the entire axis, and the Fourier cosine and sine transforms to problems involving the positive half-axis. Let us explain these transform methods by typical applications that fit our present discussion.
+The Fourier transform is closely related to the Fourier integral, from which we obtained the transform in @sec-fourier-transform. And the transition to the Fourier cosine and sine transform in @sec-fourier-cosine-sine-transforms was even simpler. Hence it should not surprise you that we can use these transforms for solving our present or similar problems. The Fourier transform applies to problems concerning the entire axis, and the Fourier cosine and sine transforms to problems involving the positive half-axis. Let us explain these transform methods by typical applications that fit our present discussion.
 
 ### Temperature in the Infinite Bar in Example 1 {#sec-temperature-in-the-infinite-bar-in-example-1}
 Solve Example 1 using the Fourier transform.
@@ -1334,7 +1338,7 @@ Solve Example 1 using the Fourier transform.
 
 Our strategy is to take the Fourier transform with respect to $x$ and then to solve the resulting ordinary DE in $t$. The details are as follows.
 
-Let $\hat{u} = \mathcal{F}(u)$ denote the Fourier transform of $u$, regarded as a function of $x$. From (10) in <!-- TODO: replace Sec. 11.9 with actual cross-reference label --> we see that the heat equation (@eq-12-7-1) gives
+Let $\hat{u} = \mathcal{F}(u)$ denote the Fourier transform of $u$, regarded as a function of $x$. From (10) in @sec-fourier-transform we see that the heat equation (@eq-12-7-1) gives
 $$
 \mathcal{F}(u_t) = c^2 \mathcal{F}(u_{xx}) = c^2 (-w^2) \mathcal{F}(u) = -c^2 w^2 \hat{u}.
 $$
@@ -1348,7 +1352,7 @@ $$
 \frac{\partial \hat{u}}{\partial t} = -c^2 w^2 \hat{u}.
 $$
 
-Since this equation involves only a derivative with respect to $t$ but none with respect to $w$, this is a first-order ordinary DE, with $t$ as the independent variable and $w$ as a parameter. By separating variables (<!-- TODO: replace Sec. 1.3 with actual cross-reference label -->) we get the general solution
+Since this equation involves only a derivative with respect to $t$ but none with respect to $w$, this is a first-order ordinary DE, with $t$ as the independent variable and $w$ as a parameter. By separating variables (@sec-separable-odes) we get the general solution
 $$
 \hat{u}(w, t) = C(w) e^{-c^2 w^2 t}
 $$
@@ -1361,7 +1365,7 @@ $$
 \hat{u}(w, t) = \hat{f}(w) e^{-c^2 w^2 t}.
 $$
 
-The inversion formula (7), <!-- TODO: replace Sec. 11.9 with actual cross-reference label -->, now gives the solution
+The inversion formula (7), @sec-fourier-transform, now gives the solution
 $$
 u(x, t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \hat{f}(w) e^{-c^2 w^2 t} e^{iwx} \, dw.
 $$ {#eq-12-7-14}
@@ -1376,7 +1380,7 @@ $$
 u(x, t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} f(v) \left[ \int_{-\infty}^{\infty} e^{-c^2 w^2 t} e^{iw(x - v)} \, dw \right] \, dv.
 $$
 
-By the Euler formula (3), <!-- TODO: replace Sec. 11.9 with actual cross-reference label -->, the integrand of the inner integral equals
+By the Euler formula (3), @sec-fourier-transform, the integrand of the inner integral equals
 $$
 e^{-c^2 w^2 t} \cos (wx - wv) + i e^{-c^2 w^2 t} \sin (wx - wv).
 $$
@@ -1396,7 +1400,7 @@ $$
 u(x, t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} \hat{f}(w) e^{-c^2 w^2 t} e^{iwx} \, dw.
 $$ {#eq-12-7-15}
 
-Now comes the crucial idea. We recognize that this is of the form (13) in <!-- TODO: replace Sec. 11.9 with actual cross-reference label -->, that is,
+Now comes the crucial idea. We recognize that this is of the form (13) in @sec-fourier-transform, that is,
 $$
 u(x, t) = \mathcal{F}^{-1}\{ \sqrt{2\pi} \hat{f}(w) \hat{g}(w) \} = (f * g)(x)
 $$ {#eq-12-7-16}
@@ -1405,11 +1409,11 @@ $$
 \hat{g}(w) = \frac{1}{\sqrt{2\pi}} e^{-c^2 w^2 t}.
 $$ {#eq-12-7-17}
 
-Since, by the definition of convolution [(11), <!-- TODO: replace Sec. 11.9 with actual cross-reference label -->],
+Since, by the definition of convolution [(11), @sec-fourier-transform],
 $$
 (f * g)(x) = \int_{-\infty}^{\infty} f(p) g(x-p) \, dp,
 $$ {#eq-12-7-18}
-as our next and last step we must determine the inverse Fourier transform $g$ of $\hat{g}$. For this we can use formula 9 in Table III of <!-- TODO: replace Sec. 11.10 with actual cross-reference label -->,
+as our next and last step we must determine the inverse Fourier transform $g$ of $\hat{g}$. For this we can use formula 9 in Table III of @sec-tables-transforms,
 $$
 \mathcal{F}(e^{-ax^2}) = \frac{1}{\sqrt{2a}} e^{-w^2 / (4a)}
 $$
@@ -1431,7 +1435,7 @@ $$ {#eq-12-7-19}
 This solution formula of our problem agrees with (@eq-12-7-11). We wrote $(f * g)(x)$ without indicating the parameter $t$ with respect to which we did not integrate. <span class="math inline">\square</span>
 
 ### Fourier Sine Transform Applied to the Heat Equation {#sec-fourier-sine-transform-applied-to-the-heat-equation}
-If a laterally insulated bar extends from $x = 0$ to infinity, we can use the Fourier sine transform. We let the initial temperature be $u(x, 0) = f(x)$ and impose the boundary condition $u(0, t) = 0$. Then from the heat equation and (9b) in <!-- TODO: replace Sec. 11.8 with actual cross-reference label -->, since $f(0) = u(0, 0) = 0$, we obtain
+If a laterally insulated bar extends from $x = 0$ to infinity, we can use the Fourier sine transform. We let the initial temperature be $u(x, 0) = f(x)$ and impose the boundary condition $u(0, t) = 0$. Then from the heat equation and (9b) in @sec-fourier-cosine-sine-transforms, since $f(0) = u(0, 0) = 0$, we obtain
 $$
 \mathcal{F}_s(u_t) = \frac{\partial \hat{u}_s}{\partial t} = c^2 \mathcal{F}_s(u_{xx}) = c^2 \left( -w^2 \hat{u}_s(w, t) + \sqrt{\frac{2}{\pi}} w u(0, t) \right) = -c^2 w^2 \hat{u}_s(w, t).
 $$
@@ -1473,7 +1477,7 @@ Using (@eq-12-7-6), obtain the solution of (@eq-12-7-1) in integral form satisfy
 
 **2.** $f(x) = 1$ if $|x| < a$ and 0 otherwise.
 
-**3.** $f(x) = \frac{1}{1 + x^2}$. *Hint.* Use (15) in <!-- TODO: replace Sec. 11.7 with actual cross-reference label -->.
+**3.** $f(x) = \frac{1}{1 + x^2}$. *Hint.* Use (15) in @sec-fourier-integral.
 
 **4.** $f(x) = e^{-|x|}$
 
@@ -1481,7 +1485,7 @@ Using (@eq-12-7-6), obtain the solution of (@eq-12-7-1) in integral form satisfy
 
 **6.** $f(x) = x$ if $|x| < 1$ and 0 otherwise.
 
-**7.** $f(x) = \frac{\sin x}{x}$. *Hint.* Use Prob. 4 in <!-- TODO: replace Sec. 11.7 with actual cross-reference label -->.
+**7.** $f(x) = \frac{\sin x}{x}$. *Hint.* Use Prob. 4 in @sec-fourier-integral.
 
 **8.** Verify that $u$ in the solution of Prob. 7 satisfies the initial condition.
 
@@ -1513,7 +1517,7 @@ $$
 
 **14.** Express the temperature (@eq-12-7-13) in terms of the error function.
 
-**15.** Show that $\Phi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^x e^{-s^2/2} \, ds = \frac{1}{2} + \frac{1}{2} \text{erf}\left( \frac{x}{\sqrt{2}} \right)$. Here, the integral is the definition of the "distribution function of the normal probability distribution" to be discussed in <!-- TODO: replace Sec. 24.8 with actual cross-reference label -->.
+**15.** Show that $\Phi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^x e^{-s^2/2} \, ds = \frac{1}{2} + \frac{1}{2} \text{erf}\left( \frac{x}{\sqrt{2}} \right)$. Here, the integral is the definition of the "distribution function of the normal probability distribution" to be discussed in @sec-normal-distribution.
 
 
 ## Modeling: Membrane, Two-Dimensional Wave Equation {#sec-modeling-membrane-two-dimensional-wave-equation}
@@ -1556,7 +1560,7 @@ where $x_1$ and $x_2$ are values between $x$ and $x + \Delta x$.
 ![Fig. 301. Vibrating membrane](../images/chapter12/fig-12-301.png){#fig-12-301}
 
 ### Newton's Second Law Gives the PDE of the Model
-By Newton's second law (see <!-- TODO: replace Sec. 2.4 with actual cross-reference label -->) the sum of the forces given by (@eq-12-8-1) and (@eq-12-8-2) is equal to the mass $\rho \Delta A$ of that small portion times the acceleration $\partial^2 u / \partial t^2$; here $\rho$ is the mass of the undeflected membrane per unit area, and $\Delta A = \Delta x \Delta y$ is the area of that portion when it is undeflected. Thus
+By Newton's second law (see @sec-free-oscillations) the sum of the forces given by (@eq-12-8-1) and (@eq-12-8-2) is equal to the mass $\rho \Delta A$ of that small portion times the acceleration $\partial^2 u / \partial t^2$; here $\rho$ is the mass of the undeflected membrane per unit area, and $\Delta A = \Delta x \Delta y$ is the area of that portion when it is undeflected. Thus
 $$
 \rho \Delta x \Delta y \frac{\partial^2 u}{\partial t^2} = T\Delta y [u_x(x + \Delta x, y_1) - u_x(x, y_2)] + T\Delta x [u_y(x_1, y + \Delta y) - u_y(x_2, y)]
 $$
@@ -1570,7 +1574,7 @@ $$
 \frac{\partial^2 u}{\partial t^2} = c^2 \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right), \quad c^2 = \frac{T}{\rho}.
 $$ {#eq-12-8-3}
 
-This PDE is called the **two-dimensional wave equation**. The expression in parentheses is the Laplacian $\nabla^2 u$ of $u$ (<!-- TODO: replace Sec. 10.8 with actual cross-reference label -->). Hence (@eq-12-8-3) can be written
+This PDE is called the **two-dimensional wave equation**. The expression in parentheses is the Laplacian $\nabla^2 u$ of $u$ (@sec-further-applications-divergence-theorem). Hence (@eq-12-8-3) can be written
 $$
 \frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u.
 $$ {#eq-12-8-3prime}
@@ -1690,8 +1694,7 @@ $$ {#eq-12-9-8}
 are solutions of the Helmholtz equation (@eq-12-9-5) that are zero on the boundary of our membrane.
 
 #### Eigenfunctions and Eigenvalues
-Having taken care of (@eq-12-9-5), we turn to (@eq-12-9-4). Since $p^2 = 
-u^2 - k^2$ in (@eq-12-9-7) and $\lambda = c
+Having taken care of (@eq-12-9-5), we turn to (@eq-12-9-4). Since $p^2 = \nu^2 - k^2$ in (@eq-12-9-7) and $\lambda = c
 \nu$ in (@eq-12-9-4), we have
 $$
 \lambda = c\sqrt{k^2 + p^2}.
@@ -1785,12 +1788,12 @@ $$
 f(x, y) = \sum_{m=1}^{\infty} K_m(y) \sin \frac{m\pi x}{a}.
 $$
 
-For fixed $y$ this is the Fourier sine series of $f(x, y)$, considered as a function of $x$. From (4) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label --> we see that the coefficients of this expansion are
+For fixed $y$ this is the Fourier sine series of $f(x, y)$, considered as a function of $x$. From (4) in @sec-ch11-forced-oscillations we see that the coefficients of this expansion are
 $$
 K_m(y) = \frac{2}{a} \int_0^a f(x, y) \sin \frac{m\pi x}{a} \, dx.
 $$ {#eq-12-9-17}
 
-Furthermore, (@eq-12-9-16) is the Fourier sine series of $K_m(y)$, and from (4) in <!-- TODO: replace Sec. 11.3 with actual cross-reference label --> it follows that the coefficients are
+Furthermore, (@eq-12-9-16) is the Fourier sine series of $K_m(y)$, and from (4) in @sec-ch11-forced-oscillations it follows that the coefficients are
 $$
 B_{mn} = \frac{2}{b} \int_0^b K_m(y) \sin \frac{n\pi y}{b} \, dy.
 $$
@@ -1931,7 +1934,7 @@ $$
 r = \sqrt{x^2 + y^2}, \quad \tan \theta = \frac{y}{x}.
 $$
 
-By the chain rule (<!-- TODO: replace Sec. 9.6 with actual cross-reference label -->) we obtain
+By the chain rule (@sec-calculus-review-functions-several-variables) we obtain
 $$
 u_x = u_r r_x + u_\theta \theta_x.
 $$
@@ -2011,7 +2014,7 @@ $$
 W'' + \frac{1}{r} W' + k^2 W = 0.
 $$ {#eq-12-10-11}
 
-We can reduce (@eq-12-10-11) to Bessel's equation (<!-- TODO: replace Sec. 5.4 with actual cross-reference label -->) if we set $s = kr$. Then $1/r = k/s$ and, retaining the notation $W$ for simplicity, we obtain by the chain rule
+We can reduce (@eq-12-10-11) to Bessel's equation (@sec-bessels-equation) if we set $s = kr$. Then $1/r = k/s$ and, retaining the notation $W$ for simplicity, we obtain by the chain rule
 $$
 W' = \frac{dW}{dr} = \frac{dW}{ds} \frac{ds}{dr} = \frac{dW}{ds} k \quad \text{and} \quad W'' = \frac{d^2W}{ds^2} k^2.
 $$
@@ -2020,11 +2023,11 @@ $$
 \frac{d^2 W}{ds^2} + \frac{1}{s} \frac{dW}{ds} + W = 0.
 $$ {#eq-12-10-12}
 
-This is Bessel's equation (1), <!-- TODO: replace Sec. 5.4 with actual cross-reference label -->, with parameter $
+This is Bessel's equation (1), @sec-bessels-equation, with parameter $
 u = 0$.
 
 ### Step 2. Satisfying the Boundary Condition (@eq-12-10-8)
-Solutions of (@eq-12-10-12) are the Bessel functions $J_0$ and $Y_0$ of the first and second kind (see <!-- TODO: replace Secs. 5.4, 5.5 with actual cross-reference label -->). But $Y_0$ becomes infinite at $s \to 0$, so that we cannot use it because the deflection of the membrane must always remain finite. This leaves us with
+Solutions of (@eq-12-10-12) are the Bessel functions $J_0$ and $Y_0$ of the first and second kind (see @sec-bessels-equation, @sec-bessel-functions-y-nu). But $Y_0$ becomes infinite at $s \to 0$, so that we cannot use it because the deflection of the membrane must always remain finite. This leaves us with
 $$
 W(r) = J_0(s) = J_0(kr) \quad (s = kr).
 $$ {#eq-12-10-13}
@@ -2072,7 +2075,7 @@ $$
 u(r, 0) = \sum_{m=1}^{\infty} A_m J_0\left( \frac{\alpha_m r}{R} \right) = f(r).
 $$ {#eq-12-10-18}
 
-Thus for the series (@eq-12-10-17) to satisfy the condition (@eq-12-10-9a), the constants $A_m$ must be the coefficients of the Fourier–Bessel series (@eq-12-10-18) that represents $f(r)$ in terms of $J_0(\alpha_m r / R)$; that is [see (9) in <!-- TODO: replace Sec. 11.6 with actual cross-reference label --> with $n=0$, $a_m = \alpha_m$, and $x = r$],
+Thus for the series (@eq-12-10-17) to satisfy the condition (@eq-12-10-9a), the constants $A_m$ must be the coefficients of the Fourier–Bessel series (@eq-12-10-18) that represents $f(r)$ in terms of $J_0(\alpha_m r / R)$; that is [see (9) in @sec-orthogonal-series with $n=0$, $a_m = \alpha_m$, and $x = r$],
 $$
 A_m = \frac{2}{R^2 J_1^2(\alpha_m)} \int_0^R r f(r) J_0\left( \frac{\alpha_m r}{R} \right) \, dr \quad (m = 1, 2, \dots).
 $$ {#eq-12-10-19}
@@ -2090,7 +2093,7 @@ $$
 A_m = \frac{2}{J_1^2(\alpha_m)} \int_0^1 r(1-r^2) J_0(\alpha_m r) \, dr.
 $$
 
-We can evaluate this integral by using (21c), <!-- TODO: replace Sec. 5.4 with actual cross-reference label -->, with $
+We can evaluate this integral by using (21c), @sec-bessels-equation, with $
 \nu=1$, that is, $\frac{d}{ds} [s^
 \nu J_
 \nu(s)] = s^
@@ -2108,7 +2111,7 @@ A_m = \frac{4 J_2(\alpha_m)}{\alpha_m^2 J_1^2(\alpha_m)} = \frac{8}{\alpha_m^3 J
 $$
 where the last equality follows from the recurrence relation $J_0(s) + J_2(s) = \frac{2}{s} J_1(s)$, which for $s = \alpha_m$ (since $J_0(\alpha_m) = 0$) gives $J_2(\alpha_m) = \frac{2}{\alpha_m} J_1(\alpha_m)$.
 
-Table 9.5 on p. 409 of [GenRef1] gives $\alpha_m$ and $J_1(\alpha_m) = -J_0'(\alpha_m)$ by (21b), <!-- TODO: replace Sec. 5.4 with actual cross-reference label -->, with $
+Table 9.5 on p. 409 of [GenRef1] gives $\alpha_m$ and $J_1(\alpha_m) = -J_0'(\alpha_m)$ by (21b), @sec-bessels-equation, with $
 \nu=0$, and compute the coefficients $A_m$:
 
 | $m$ | Zeros $\alpha_m$ | $J_1(\alpha_m)$ | $J_2(\alpha_m)$ | $A_m$ |
@@ -2129,7 +2132,7 @@ $$
 f(r) = 1.108 J_0(2.4048r) - 0.140 J_0(5.5201r) + 0.045 J_0(8.6537r) - \dots
 $$
 
-We see that the coefficients decrease relatively slowly. The sum of the explicitly given coefficients in the table is 0.99915. The sum of all the coefficients should be 1. (Why?) Hence by the Leibniz test in <!-- TODO: replace App. A3.3 with actual cross-reference label --> the partial sum of those terms gives about three correct decimals of the amplitude $f(r)$.
+We see that the coefficients decrease relatively slowly. The sum of the explicitly given coefficients in the table is 0.99915. The sum of all the coefficients should be 1. (Why?) Hence by the Leibniz test in  the partial sum of those terms gives about three correct decimals of the amplitude $f(r)$.
 
 Since $\lambda_m = c k_m = c\alpha_m / R = 2\alpha_m$, from (@eq-12-10-17) we thus obtain the solution (with $r$ measured in feet and $t$ in seconds)
 $$
@@ -2157,7 +2160,7 @@ In @fig-12-309, $m=1$ gives an idea of the motion of the first term of our serie
 $$
 u(r, \theta) = a_0 + \sum_{n=1}^{\infty} \left(\frac{r}{R}\right)^n (a_n \cos n\theta + b_n \sin n\theta)
 $$ {#eq-12-10-20}
-where $a_n, b_n$ are the Fourier coefficients of $f$ (see <!-- TODO: replace Sec. 11.1 with actual cross-reference label -->).
+where $a_n, b_n$ are the Fourier coefficients of $f$ (see @sec-fourier-series).
 
 (c) **Dirichlet problem.** Solve the Dirichlet problem using (@eq-12-10-20) if $R=1$ and the boundary values are $u(\theta) = -100\text{ volts}$ if $-\pi < \theta < 0$, and $100\text{ volts}$ if $0 < \theta < \pi$. (Sketch this disk, indicate the boundary values.)
 
@@ -2278,7 +2281,7 @@ Here, $x, y, z$ are Cartesian coordinates in space, $u_{xx} = \partial^2 u / \pa
 
 Laplace’s equation occurs mainly in gravitation, electrostatics, steady-state heat flow (@sec-modeling-heat-flow-heat-equation), and fluid flow.
 
-Recall from <!-- TODO: replace Sec. 9.7 with actual cross-reference label --> that the gravitational potential $u(x, y, z)$ at a point $(x, y, z)$ resulting from a single mass located at a point $(X, Y, Z)$ is
+Recall from @sec-gradient-scalar-field-directional-derivative that the gravitational potential $u(x, y, z)$ at a point $(x, y, z)$ resulting from a single mass located at a point $(X, Y, Z)$ is
 $$
 u(x, y, z) = \frac{c}{r} = \frac{c}{\sqrt{(x-X)^2 + (y-Y)^2 + (z-Z)^2}} \quad (r 
 eq 0)
@@ -2288,7 +2291,7 @@ $$
 u(x, y, z) = k \iiint_T \frac{\rho(X, Y, Z)}{r} \, dX \, dY \, dZ.
 $$ {#eq-12-11-3}
 
-It satisfies (@eq-12-11-1) because $\nabla^2(1/r) = 0$ (<!-- TODO: replace Sec. 9.7 with actual cross-reference label -->) and $\rho$ is not a function of $x, y, z$.
+It satisfies (@eq-12-11-1) because $\nabla^2(1/r) = 0$ (@sec-gradient-scalar-field-directional-derivative) and $\rho$ is not a function of $x, y, z$.
 
 Practical problems involving Laplace’s equation are boundary value problems in a region $T$ in space with boundary surface $S$. Such problems can be grouped into three types (see also @sec-heat-equation-solution-fourier-series for the two-dimensional case):
 
@@ -2385,7 +2388,7 @@ $$
 (1-w^2) \frac{d^2 H}{dw^2} - 2w \frac{dH}{dw} + n(n+1)H = 0.
 $$ {#eq-12-11-15prime}
 
-This is Legendre's equation (see <!-- TODO: replace Sec. 5.3 with actual cross-reference label -->). For integer $n = 0, 1, 2, \dots$ the Legendre polynomials
+This is Legendre's equation (see @sec-frobenius-method). For integer $n = 0, 1, 2, \dots$ the Legendre polynomials
 $$
 H_n(\phi) = P_n(w) = P_n(\cos \phi) \quad (n = 0, 1, \dots)
 $$
@@ -2406,7 +2409,7 @@ Since $S$ is given by $r = R$, for (@eq-12-11-17) to satisfy the Dirichlet condi
 $$
 u(R, \phi) = \sum_{n=0}^{\infty} A_n R^n P_n(\cos \phi) = f(\phi);
 $$ {#eq-12-11-18}
-that is, (@eq-12-11-18) must be the Fourier–Legendre series of $f(\phi)$. From (7) in <!-- TODO: replace Sec. 5.8 with actual cross-reference label --> we get the coefficients:
+that is, (@eq-12-11-18) must be the Fourier–Legendre series of $f(\phi)$. From (7) in we get the coefficients:
 $$
 A_n R^n = \frac{2n+1}{2} \int_{-1}^1 f(w) P_n(w) \, dw.
 $$
@@ -2442,10 +2445,11 @@ f(\phi) = \begin{cases}
 $$
 
 Since $R = 1$, we thus obtain from (@eq-12-11-19)
+
 $$
 A_n = \frac{2n+1}{2} \int_0^{\pi/2} 110 P_n(\cos \phi) \sin \phi \, d\phi = 55 (2n+1) \int_0^1 P_n(w) \, dw
 $$
-where $w = \cos \phi$. We can evaluate this integral by using (11) in <!-- TODO: replace Sec. 5.2 with actual cross-reference label -->, obtaining
+where $w = \cos \phi$. We can evaluate this integral by using (11) in @sec-legendres-equation, obtaining
 $$
 A_n = 55 (2n+1) \sum_{m=0}^M (-1)^m \frac{(2n-2m)!}{2^n m! (n-m)! (n-2m)!} \int_0^1 w^{n-2m} \, dw
 $$
@@ -2474,7 +2478,7 @@ $$
 u(r, \phi) = \frac{55}{r} + \frac{165}{2r^2} P_1(\cos \phi) - \frac{385}{8r^4} P_3(\cos \phi) + \dots
 $$ {#eq-12-11-24}
 
-Partial sums of these series can now be used for computing approximate values of the inner and outer potential. Also, it is interesting to see that far away from the sphere the potential is approximately that of a point charge, namely, $55/r$. (Compare with Theorem 3 in <!-- TODO: replace Sec. 9.7 with actual cross-reference label -->.) See @fig-12-314. <span class="math inline">\square</span>
+Partial sums of these series can now be used for computing approximate values of the inner and outer potential. Also, it is interesting to see that far away from the sphere the potential is approximately that of a point charge, namely, $55/r$. (Compare with Theorem 3 in @sec-gradient-scalar-field-directional-derivative.) See @fig-12-314. <span class="math inline">\square</span>
 
 ![Fig. 313. Spherical capacitor in Example 1](../images/chapter12/fig-12-313.png){#fig-12-313}
 
@@ -2592,7 +2596,7 @@ $$
 
 ## Solution of PDEs by Laplace Transforms {#sec-solution-of-pdes-by-laplace-transforms}
 
-Readers familiar with <!-- TODO: replace Chap. 6 with actual cross-reference label --> may wonder whether Laplace transforms can also be used for solving partial differential equations. The answer is yes, particularly if one of the independent variables ranges over the positive axis. The steps to obtain a solution are similar to those in <!-- TODO: replace Chap. 6 with actual cross-reference label -->. For a PDE in two variables they are as follows.
+Readers familiar with @sec-laplace-transforms may wonder whether Laplace transforms can also be used for solving partial differential equations. The answer is yes, particularly if one of the independent variables ranges over the positive axis. The steps to obtain a solution are similar to those in @sec-laplace-transforms. For a PDE in two variables they are as follows.
 
 1. Take the Laplace transform with respect to one of the two variables, usually $t$. This gives an ODE for the transform of the unknown function. This is so since the derivatives of this function with respect to the other variable slip into the transformed equation. The latter also incorporates the given boundary and initial conditions.
 2. Solving that ODE, obtain the transform of the unknown function.
@@ -2621,6 +2625,7 @@ $$
 Of course there is no infinite string, but our model describes a long string or rope (of negligible weight) with its right end fixed far out on the $x$-axis.
 
 **Solution.** We have to solve the wave equation (@sec-modeling-vibrating-string-wave-equation)
+
 $$
 \frac{\partial^2 w}{\partial t^2} = c^2 \frac{\partial^2 w}{\partial x^2}, \quad c^2 = \frac{T}{\rho}
 $$ {#eq-12-12-1}
@@ -2633,7 +2638,7 @@ $$
 w(x, 0) = 0, \quad \left. \frac{\partial w}{\partial t} \right|_{t=0} = 0.
 $$ {#eq-12-12-3}
 
-We take the Laplace transform with respect to $t$. By (2) in <!-- TODO: replace Sec. 6.2 with actual cross-reference label -->,
+We take the Laplace transform with respect to $t$. By (2) in @sec-transforms-derivatives-integrals,
 $$
 \mathcal{L}\left\{ \frac{\partial^2 w}{\partial t^2} \right\} = s^2 \mathcal{L}\{w\} - s w(x, 0) - w_t(x, 0) = c^2 \mathcal{L}\left\{ \frac{\partial^2 w}{\partial x^2} \right\}.
 $$
@@ -2672,7 +2677,7 @@ $$
 W(x, s) = F(s) e^{-sx/c}.
 $$
 
-From the second shifting theorem (<!-- TODO: replace Sec. 6.3 with actual cross-reference label -->) with $a = x/c$ we obtain the inverse transform
+From the second shifting theorem (@sec-unit-step-function) with $a = x/c$ we obtain the inverse transform
 $$
 w(x, t) = f\left(t - \frac{x}{c}\right) u\left(t - \frac{x}{c}\right)
 $$ {#eq-12-12-5}
@@ -2688,10 +2693,10 @@ This is a single sine wave traveling to the right with speed $c$. Note that a po
 
 ![Fig. 317. Traveling wave in Example 1](../images/chapter12/fig-12-317.png){#fig-12-317}
 
-We have reached the end of <!-- TODO: replace Chapter 12 with actual cross-reference label -->, in which we concentrated on the most important partial differential equations (PDEs) in physics and engineering. We have also reached the end of <!-- TODO: replace Part C with actual cross-reference label --> on Fourier Analysis and PDEs.
+We have reached the end of @sec-partial-differential-equations, in which we concentrated on the most important partial differential equations (PDEs) in physics and engineering. We have also reached the end of on Fourier Analysis and PDEs.
 
 ### Outlook
-We have seen that PDEs underlie the modeling process of various important engineering applications. Indeed, PDEs are the subject of many ongoing research projects. Numerics for PDEs follows in <!-- TODO: replace Secs. 21.4–21.7 with actual cross-reference label -->, which are designed to be independent of the other sections on numerics. In the next part, that is, <!-- TODO: replace Part D with actual cross-reference label --> on complex analysis, we turn to an area of a different nature that is also highly important to the engineer. It is of note that <!-- TODO: replace Part D with actual cross-reference label --> includes another approach to the two-dimensional Laplace equation with applications, as shown in <!-- TODO: replace Chap. 18 with actual cross-reference label -->.
+We have seen that PDEs underlie the modeling process of various important engineering applications. Indeed, PDEs are the subject of many ongoing research projects. Numerics for PDEs follows in @sec-methods-elliptic-pdes–@sec-methods-hyperbolic-pdes, which are designed to be independent of the other sections on numerics. In the next part, that is, on complex analysis, we turn to an area of a different nature that is also highly important to the engineer. It is of note that includes another approach to the two-dimensional Laplace equation with applications, as shown in @sec-complex-analysis-potential-theory.
 
 
 ## PROBLEM SET 12.12 {#sec-problem-set-12-12}
@@ -2866,23 +2871,35 @@ Find the potential in the following charge-free regions:
 
 ## SUMMARY OF CHAPTER {#sec-summary-of-chapter}
 
-Whereas ODEs (<!-- TODO: replace Chaps. 1–6 with actual cross-reference label -->) serve as models of problems involving only one independent variable, problems involving two or more independent variables (space variables or time $t$ and one or several space variables) lead to PDEs. This accounts for the enormous importance of PDEs to the engineer and physicist. Most important are:
+Whereas ODEs (@sec-first-order-odes–@sec-laplace-transforms) serve as models of problems involving only one independent variable, problems involving two or more independent variables (space variables or time $t$ and one or several space variables) lead to PDEs. This accounts for the enormous importance of PDEs to the engineer and physicist. Most important are:
 
 $$
-\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2} \quad \text{One-dimensional wave equation (<!-- TODO: replace Secs. 12.2–12.4 with actual cross-reference label -->)}
+\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}
 $$ {#eq-ch12-sum-1}
+
+(One-dimensional wave equation, @sec-modeling-vibrating-string-wave-equation–@sec-dalemberts-solution-wave-equation)
+
 $$
-\frac{\partial^2 u}{\partial t^2} = c^2 \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) \quad \text{Two-dimensional wave equation (<!-- TODO: replace Secs. 12.8–12.10 with actual cross-reference label -->)}
+\frac{\partial^2 u}{\partial t^2} = c^2 \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right)
 $$ {#eq-ch12-sum-2}
+
+(Two-dimensional wave equation, @sec-modeling-membrane-two-dimensional-wave-equation–@sec-laplacian-polar-coordinates-circular-membrane)
+
 $$
-\frac{\partial u}{\partial t} = c^2 \frac{\partial^2 u}{\partial x^2} \quad \text{One-dimensional heat equation (<!-- TODO: replace Secs. 12.5, 12.6, 12.7 with actual cross-reference label -->)}
+\frac{\partial u}{\partial t} = c^2 \frac{\partial^2 u}{\partial x^2}
 $$ {#eq-ch12-sum-3}
+
+(One-dimensional heat equation, @sec-modeling-heat-flow-heat-equation, @sec-heat-equation-solution-fourier-series, @sec-heat-equation-modeling-very-long-bars)
+
 $$
-\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0 \quad \text{Two-dimensional Laplace equation (<!-- TODO: replace Secs. 12.6, 12.10 with actual cross-reference label -->)}
+\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0
 $$ {#eq-ch12-sum-4}
+
+(Two-dimensional Laplace equation, @sec-heat-equation-solution-fourier-series, @sec-laplacian-polar-coordinates-circular-membrane)
 $$
-\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2} = 0 \quad \text{Three-dimensional Laplace equation (@sec-laplaces-equation-cylindrical-spherical-coordinates).}
-$$ {#eq-ch12-sum-5}
+\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2} = 0 $$ {#eq-ch12-sum-5}
+
+(Three-dimensional Laplace equation (@sec-laplaces-equation-cylindrical-spherical-coordinates).)
 
 Equations (@eq-ch12-sum-1) and (@eq-ch12-sum-2) are hyperbolic, (@eq-ch12-sum-3) is parabolic, (@eq-ch12-sum-4) and (@eq-ch12-sum-5) are elliptic.
 
@@ -2901,6 +2918,7 @@ are solutions of the PDE satisfying the given boundary conditions. These are the
 Steady-state problems are problems in which the solution does not depend on time $t$. For these, the heat equation $u_t = c^2 \nabla^2 u$ becomes the Laplace equation.
 
 Before solving an initial or boundary value problem, one often transforms the PDE into coordinates in which the boundary of the region considered is given by simple formulas. Thus in polar coordinates given by $x = r \cos \theta, y = r \sin \theta$, the Laplacian becomes (@sec-laplacian-polar-coordinates-circular-membrane)
+
 $$
 \nabla^2 u = \frac{\partial^2 u}{\partial r^2} + \frac{1}{r} \frac{\partial u}{\partial r} + \frac{1}{r^2} \frac{\partial^2 u}{\partial \theta^2};
 $$

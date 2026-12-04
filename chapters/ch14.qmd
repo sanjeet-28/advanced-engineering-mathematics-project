@@ -2,7 +2,9 @@
 title: "Complex Integration"
 ---
 
-<!-- TODO: replace Chapter 13 with actual chapter label --> laid the groundwork for the study of complex analysis, covered complex numbers in the complex plane, limits, and differentiation, and introduced the most important concept of analyticity. A complex function is analytic in some domain if it is differentiable in that domain. Complex analysis deals with such functions and their applications. The Cauchy–Riemann equations, in <!-- TODO: replace Sec. 13.4 with actual cross-reference label -->, were the heart of <!-- TODO: replace Chapter 13 with actual chapter label --> and allowed a means of checking whether a function is indeed analytic. In that section, we also saw that analytic functions satisfy Laplace’s equation, the most important PDE in physics.
+# Complex Integration {#sec-complex-integration}
+
+@sec-complex-numbers-and-functions laid the groundwork for the study of complex analysis, covered complex numbers in the complex plane, limits, and differentiation, and introduced the most important concept of analyticity. A complex function is analytic in some domain if it is differentiable in that domain. Complex analysis deals with such functions and their applications. The Cauchy–Riemann equations, in @sec-cauchy-riemann, were the heart of @sec-complex-numbers-and-functions and allowed a means of checking whether a function is indeed analytic. In that section, we also saw that analytic functions satisfy Laplace’s equation, the most important PDE in physics.
 
 We now consider the next part of complex calculus, that is, we shall discuss the first approach to complex integration. It centers around the very important Cauchy integral theorem (also called the Cauchy–Goursat theorem) in @sec-cauchy-integral-theorem. This theorem is important because it allows, through its implied Cauchy integral formula of @sec-cauchy-integral-formula, the evaluation of integrals having an analytic integrand. Furthermore, the Cauchy integral formula shows the surprising result that analytic functions have derivatives of all orders. Hence, in this respect, complex analytic functions behave much more simply than real-valued functions of real variables, which may have derivatives only up to a certain order.
 
@@ -10,9 +12,9 @@ Complex integration is attractive for several reasons. Some basic properties of 
 
 Finally, complex integration is used in connection with special functions, such as gamma functions (consult [GenRef1]), the error function, and various polynomials (see [GenRef10]). These functions are applied to problems in physics.
 
-The second approach to complex integration is integration by residues, which we shall cover in <!-- TODO: replace Chapter 16 with actual chapter label -->.
+The second approach to complex integration is integration by residues, which we shall cover in @sec-laurent-series-residue-integration.
 
-**Prerequisite:** <!-- TODO: replace Chap. 13 with actual chapter label -->.
+**Prerequisite:** @sec-complex-numbers-and-functions.
 
 **Section that may be omitted in a shorter course:** 14.1, 14.5.
 
@@ -125,7 +127,7 @@ It is simpler than the next method, but it is suitable for analytic functions on
 
 A domain $D$ is called **simply connected** if every simple closed curve (closed curve without self-intersections) encloses only points of $D$.
 
-For instance, a circular disk is simply connected, whereas an annulus (<!-- TODO: replace Sec. 13.3 with actual cross-reference label -->) is not simply connected. (Explain!)
+For instance, a circular disk is simply connected, whereas an annulus (@sec-derivative-analytic-function) is not simply connected. (Explain!)
 
 ### THEOREM 1 Indefinite Integration of Analytic Functions
 Let $f(z)$ be analytic in a simply connected domain $D$. Then there exists an indefinite integral of $f(z)$ in the domain $D$, that is, an analytic function $F(z)$ such that $F'(z) = f(z)$ in $D$, and for all paths in $D$ joining two points $z_0$ and $z_1$ in $D$ we have
@@ -136,7 +138,7 @@ $$ {#eq-14-1-9}
 
 This theorem will be proved in the next section.
 
-Simple connectedness is quite essential in Theorem 1, as we shall see in Example 5. Since analytic functions are our main concern, and since differentiation formulas will often help in finding $F(z)$ for a given $f(z) = F'(z)$, the present method is of great practical interest. If $f(z)$ is entire (<!-- TODO: replace Sec. 13.5 with actual cross-reference label -->), we can take for $D$ the complex plane (which is certainly simply connected).
+Simple connectedness is quite essential in Theorem 1, as we shall see in Example 5. Since analytic functions are our main concern, and since differentiation formulas will often help in finding $F(z)$ for a given $f(z) = F'(z)$, the present method is of great practical interest. If $f(z)$ is entire (@sec-exponential-function), we can take for $D$ the complex plane (which is certainly simply connected).
 
 ### EXAMPLE 1
 $$
@@ -184,14 +186,14 @@ $$
 (D) Integrate $f[z(t)]\dot{z}(t)$ over $t$ from $a$ to $b$.
 
 ### EXAMPLE 5 A Basic Result: Integral of $1/z$ Around the Unit Circle
-We show that by integrating $1/z$ counterclockwise around the unit circle (the circle of radius 1 and center 0; see <!-- TODO: replace Sec. 13.3 with actual cross-reference label -->) we obtain
+We show that by integrating $1/z$ counterclockwise around the unit circle (the circle of radius 1 and center 0; see @sec-derivative-analytic-function) we obtain
 $$
 \oint_C \frac{dz}{z} = 2\pi i \quad (C \text{ the unit circle, counterclockwise}).
 $$ {#eq-14-1-11}
 This is a very important result that we shall need quite often.
 
 **Solution.**  
-(A) We may represent the unit circle $C$ in @fig-13-330 of <!-- TODO: replace Sec. 13.3 with actual cross-reference label --> by
+(A) We may represent the unit circle $C$ in @fig-13-330 of @sec-derivative-analytic-function by
 $$
 z(t) = \cos t + i \sin t = e^{it} \quad (0 \le t \le 2\pi),
 $$
@@ -223,7 +225,7 @@ and obtain
 $$
 \oint_C (z - z_0)^m \, dz = \int_0^{2\pi} \rho^m e^{imt} i \rho e^{it} \, dt = i \rho^{m+1} \int_0^{2\pi} e^{i(m+1)t} \, dt.
 $$
-By the Euler formula (5) in <!-- TODO: replace Sec. 13.6 with actual cross-reference label --> the right side equals
+By the Euler formula (5) in @sec-trig-hyperbolic the right side equals
 $$
 i \rho^{m+1} \left[ \int_0^{2\pi} \cos(m+1)t \, dt + i \int_0^{2\pi} \sin(m+1)t \, dt \right].
 $$
@@ -265,7 +267,7 @@ $$
 $$ {#eq-14-1-13}
 $L$ is the length of $C$ and $M$ a constant such that $|f(z)| \le M$ everywhere on $C$.
 
-**PROOF** Taking the absolute value in @eq-14-1-2 and applying the generalized inequality (6*) in <!-- TODO: replace Sec. 13.2 with actual cross-reference label -->, we obtain
+**PROOF** Taking the absolute value in @eq-14-1-2 and applying the generalized inequality (6*) in @sec-polar-form, we obtain
 $$
 |S_n| = \left| \sum_{m=1}^n f(\zeta_m) \Delta z_m \right| \le \sum_{m=1}^n |f(\zeta_m)| |\Delta z_m| \le M \sum_{m=1}^n |\Delta z_m|.
 $$
@@ -276,8 +278,9 @@ We cannot see from @eq-14-1-13 how close to the bound $ML$ the actual absolute v
 ### EXAMPLE 8 Estimation of an Integral
 Find an upper bound for the absolute value of the integral
 $$
-\int_C z^2 \, dz, \quad C \text{ the straight-line segment from 0 to } 1+i \text{ (see @fig-14-06).}
-$$
+\int_C z^2 \, dz, \quad C \text{ the straight-line segment from 0 to } 1+i $$
+
+(see @fig-14-06).
 
 ![Fig. 344. Path in Example 8](../images/chapter14/fig-14-06.png){#fig-14-06}
 
@@ -351,7 +354,7 @@ Let us continue our discussion of simple connectedness which we started in @sec-
 
 ![Fig. 345. Closed paths](../images/chapter14/fig-14-07.png){#fig-14-07}
 
-2. **A simply connected domain** $D$ in the complex plane is a domain (<!-- TODO: replace Sec. 13.3 with actual cross-reference label -->) such that every simple closed path in $D$ encloses only points of $D$. Examples: The interior of a circle ("open disk"), ellipse, or any simple closed curve. A domain that is not simply connected is called **multiply connected**. Examples: An annulus (<!-- TODO: replace Sec. 13.3 with actual cross-reference label -->), a disk without the center, for example, $0 < |z| < 1$. See also @fig-14-08.
+2. **A simply connected domain** $D$ in the complex plane is a domain (@sec-derivative-analytic-function) such that every simple closed path in $D$ encloses only points of $D$. Examples: The interior of a circle ("open disk"), ellipse, or any simple closed curve. A domain that is not simply connected is called **multiply connected**. Examples: An annulus (@sec-derivative-analytic-function), a disk without the center, for example, $0 < |z| < 1$. See also @fig-14-08.
 
 More precisely, a bounded domain $D$ (that is, a domain that lies entirely in some circle about the origin) is called **$p$-fold connected** if its boundary consists of $p$ closed connected sets without common points. These sets can be curves, segments, or single points (such as $z = 0$ for $0 < |z| < 1$, for which $p = 2$). Thus, $D$ has $p - 1$ "holes," where "hole" may also mean a segment or even a single point. Hence an annulus is doubly connected ($p = 2$).
 
@@ -404,11 +407,11 @@ In other words, by Cauchy’s theorem, if $f(z)$ is analytic on a simple closed 
 $$
 \oint_C f(z) \, dz = \oint_C (u \, dx - v \, dy) + i \oint_C (u \, dy + v \, dx).
 $$
-Since $f(z)$ is analytic in $D$, its derivative $f'(z)$ exists in $D$. Since $f'(z)$ is assumed to be continuous, (4) and (5) in <!-- TODO: replace Sec. 13.4 with actual cross-reference label --> imply that $u$ and $v$ have continuous partial derivatives in $D$. Hence Green’s theorem (<!-- TODO: replace Sec. 10.4 with actual cross-reference label -->) (with $u$ and $-v$ instead of $F_1$ and $F_2$) is applicable and gives
+Since $f(z)$ is analytic in $D$, its derivative $f'(z)$ exists in $D$. Since $f'(z)$ is assumed to be continuous, (4) and (5) in @sec-cauchy-riemann imply that $u$ and $v$ have continuous partial derivatives in $D$. Hence Green’s theorem (@sec-greens-theorem-plane) (with $u$ and $-v$ instead of $F_1$ and $F_2$) is applicable and gives
 $$
 \oint_C (u \, dx - v \, dy) = \iint_R \left( -\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} \right) \, dx \, dy
 $$
-where $R$ is the region bounded by $C$. The second Cauchy–Riemann equation (<!-- TODO: replace Sec. 13.4 with actual cross-reference label -->) shows that the integrand on the right is identically zero. Hence the integral on the left is zero. In the same fashion it follows by the use of the first Cauchy–Riemann equation that the last integral in the above formula is zero. This completes Cauchy’s proof. $\square$
+where $R$ is the region bounded by $C$. The second Cauchy–Riemann equation (@sec-cauchy-riemann) shows that the integrand on the right is identically zero. Hence the integral on the left is zero. In the same fashion it follows by the use of the first Cauchy–Riemann equation that the last integral in the above formula is zero. This completes Cauchy’s proof. $\square$
 
 Goursat’s proof without the condition that $f'(z)$ is continuous[^1] is much more complicated. We leave it optional and include it in App. 4.
 
@@ -481,7 +484,7 @@ By this trick and from @eq-14-2-5 we get a single integral:
 $$
 \frac{F(z + \Delta z) - F(z)}{\Delta z} - f(z) = \frac{1}{\Delta z} \int_z^{z + \Delta z} [f(z^*) - f(z)] \, dz^*.
 $$
-Since $f(z)$ is analytic, it is continuous (see Team Project (24d) in <!-- TODO: replace Sec. 13.3 with actual cross-reference label -->). An $\epsilon > 0$ being given, we can thus find a $\delta > 0$ such that $|f(z^*) - f(z)| < \epsilon$ when $|z^* - z| < \delta$. Hence, letting $|\Delta z| < \delta$, we see that the ML-inequality (@sec-line-integral) yields
+Since $f(z)$ is analytic, it is continuous (see Team Project (24d) in @sec-derivative-analytic-function). An $\epsilon > 0$ being given, we can thus find a $\delta > 0$ such that $|f(z^*) - f(z)| < \epsilon$ when $|z^* - z| < \delta$. Hence, letting $|\Delta z| < \delta$, we see that the ML-inequality (@sec-line-integral) yields
 $$
 \left| \frac{F(z + \Delta z) - F(z)}{\Delta z} - f(z) \right| = \left| \frac{1}{\Delta z} \int_z^{z + \Delta z} [f(z^*) - f(z)] \, dz^* \right| \le \frac{1}{|\Delta z|} \epsilon |\Delta z| = \epsilon.
 $$
@@ -494,7 +497,7 @@ $$
 F(z) = \int f(z) \, dz.
 $$
 
-The relationship between $F(z)$ and any other indefinite integral $G(z)$ of $f(z)$ is as in real calculus: $G(z) = F(z) + C$, where $C$ is a constant. (Prove it). This follows because their difference has a derivative that is identically zero, which implies that it must be a constant. (See Example 3 in <!-- TODO: replace Sec. 13.4 with actual cross-reference label -->).
+The relationship between $F(z)$ and any other indefinite integral $G(z)$ of $f(z)$ is as in real calculus: $G(z) = F(z) + C$, where $C$ is a constant. (Prove it). This follows because their difference has a derivative that is identically zero, which implies that it must be a constant. (See Example 3 in @sec-cauchy-riemann).
 
 ![Fig. 352. Path of integration](../images/chapter14/fig-14-14.png){#fig-14-14}
 
@@ -631,6 +634,7 @@ $$
 \oint_{C_2} g(z) \, dz = 2\pi i f(-1) = 2\pi i \left. \frac{z^2 + 1}{z - 1} \right|_{z=-1} = 2\pi i \cdot \frac{2}{-2} = -2\pi i.
 $$
 (c) The circle $|z| = 1/2$ encloses neither $z_0 = 1$ nor $z_0 = -1$. Hence the integrand is analytic inside and on the contour. By Cauchy’s integral theorem (@sec-cauchy-integral-theorem)
+
 $$
 \oint_{C_3} g(z) \, dz = 0.
 $$
@@ -783,12 +787,12 @@ $$
 |f^{(n)}(z_0)| \le \frac{n! M}{r^n}.
 $$ {#eq-14-4-4}
 
-To gain a first impression of the importance of this inequality, let us prove a famous theorem on entire functions (definition in <!-- TODO: replace Sec. 13.5 with actual cross-reference label -->).
+To gain a first impression of the importance of this inequality, let us prove a famous theorem on entire functions (definition in @sec-exponential-function).
 
 ### THEOREM 2 Liouville’s Theorem
 If an entire function is bounded in absolute value in the whole complex plane, then this function must be a constant.
 
-**PROOF** By assumption, $|f(z)| \le K$ for all $z$. Using @eq-14-4-4 with $n = 1$, we see that $|f'(z_0)| \le K/r$. Since $f(z)$ is entire, this holds for every $r$, so that we can take $r$ as large as we please and conclude that $f'(z_0) = 0$. Since $z_0$ is arbitrary, $f'(z) = u_x + i v_x = 0$ for all $z$ (see (4) in <!-- TODO: replace Sec. 13.4 with actual cross-reference label -->), hence $u_x = v_x = 0$, and $u_y = v_y = 0$ by the Cauchy–Riemann equations. Thus $u = \text{const}$, $v = \text{const}$, and $f = u + iv = \text{const}$ for all $z$. This completes the proof. $\square$
+**PROOF** By assumption, $|f(z)| \le K$ for all $z$. Using @eq-14-4-4 with $n = 1$, we see that $|f'(z_0)| \le K/r$. Since $f(z)$ is entire, this holds for every $r$, so that we can take $r$ as large as we please and conclude that $f'(z_0) = 0$. Since $z_0$ is arbitrary, $f'(z) = u_x + i v_x = 0$ for all $z$ (see (4) in @sec-cauchy-riemann), hence $u_x = v_x = 0$, and $u_y = v_y = 0$ by the Cauchy–Riemann equations. Thus $u = \text{const}$, $v = \text{const}$, and $f = u + iv = \text{const}$ for all $z$. This completes the proof. $\square$
 
 Another very interesting consequence of Theorem 1 is the converse of Cauchy’s integral theorem:
 
@@ -907,6 +911,7 @@ f(z_0) = \frac{1}{2\pi i} \oint_C \frac{f(z)}{z - z_0} \, dz.
 $$ {#eq-sum-5}
 
 Furthermore, under these assumptions $f(z)$ has derivatives of all orders in $D$ that are themselves analytic functions in $D$ and (@sec-derivatives-analytic-functions)
+
 $$
 f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \, dz \quad (n = 1, 2, \dots).
 $$ {#eq-sum-6}

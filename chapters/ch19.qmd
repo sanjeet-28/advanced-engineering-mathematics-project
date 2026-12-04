@@ -2,11 +2,11 @@
 title: "Numerics in General"
 ---
 
-# Numerics in General {#ch-numerics-general}
+# Numerics in General {#sec-numerics-general}
 
 Numeric analysis or briefly **numerics** has a distinct flavor that is different from basic calculus, from solving ODEs algebraically, or from other (nonnumeric) areas. Whereas in calculus and in ODEs there were very few choices on how to solve the problem and your answer was an algebraic answer, in numerics you have many more choices and your answers are given as tables of values (numbers) or graphs. You have to make judicious choices as to what numeric method or algorithm you want to use, how accurate you need your result to be, with what value (starting value) do you want to begin your computation, and others. This chapter is designed to provide a good transition from the algebraic type of mathematics to the numeric type of mathematics.
 
-We begin with the general concepts such as floating point, roundoff errors, and general numeric errors and their propagation. This is followed in Sec. 19.2 by the important topic of solving equations of the type $f(x) = 0$ by various numeric methods, including the famous Newton method. Section 19.3 introduces interpolation methods. These are methods that construct new (unknown) function values from known function values. The knowledge gained in Sec. 19.3 is applied to spline interpolation (Sec. 19.4) and is useful for understanding numeric integration and differentiation covered in the last section.
+We begin with the general concepts such as floating point, roundoff errors, and general numeric errors and their propagation. This is followed in @sec-solution-equations by the important topic of solving equations of the type $f(x) = 0$ by various numeric methods, including the famous Newton method. @sec-interpolation introduces interpolation methods. These are methods that construct new (unknown) function values from known function values. The knowledge gained in @sec-interpolation is applied to spline interpolation (@sec-spline-interpolation) and is useful for understanding numeric integration and differentiation covered in the last section.
 
 Numerics provides an invaluable extension to the knowledge base of the problem-solving engineer. Many problems have no solution formula (think of a complicated integral or a polynomial of high degree or the interpolation of values obtained by measurements). In other cases a complicated solution formula may exist but may be practically useless. It is for these kinds of problems that a numerical method may generate a good answer. Thus, it is very important that the applied mathematician, engineer, physicist, or scientist becomes familiar with the essentials of numerics and its ideas, such as estimation of errors, order of convergence, numerical methods expressed in algorithms, and is also informed about the important numeric methods.
 
@@ -31,7 +31,7 @@ $$\int_0^1 e^{-x^2} \, dx$$
 
 5. **Interpreting the results** in physical or other terms, also deciding to rerun if further results are needed.
 
-Steps 1 and 2 are related. A slight change of the model may often admit of a more efficient method. To choose methods, we must first get to know them. Chapters 19–21 contain efficient algorithms for the most important classes of problems occurring frequently in practice.
+Steps 1 and 2 are related. A slight change of the model may often admit of a more efficient method. To choose methods, we must first get to know them. @sec-numerics-general–@sec-numerics-odes-pdes contain efficient algorithms for the most important classes of problems occurring frequently in practice.
 
 In Step 3 the program consists of the given data and a sequence of instructions to be executed by the computer in a certain order for producing the answer in numeric or graphic form.
 
@@ -117,7 +117,9 @@ $$x_1 = \frac{1}{2a}(-b + \sqrt{b^2 - 4ac}), \quad x_2 = \frac{1}{2a}(-b - \sqrt
 
 Furthermore, since $x_1 x_2 = c/a$, another formula for those roots is
 
-$$x_1 = \frac{c}{ax_2}, \quad x_2 = \frac{c}{ax_1} \quad \text{(as in (@eq-sec191-4)).}$$ {#eq-sec191-5}
+$$x_1 = \frac{c}{ax_2}, \quad x_2 = \frac{c}{ax_1} $$ {#eq-sec191-5}
+
+(as in (@eq-sec191-4)).
 
 We see that this avoids cancellation in $x_1$ for positive $b$.
 
@@ -575,7 +577,7 @@ Formula (@eq-sec193-5) gives the error for any polynomial interpolation method i
 
 ### EXAMPLE 3 Error Estimate (5) of Linear Interpolation {#exm-error-linear}
 
-Estimate the error in Example 1 first by (@eq-sec193-5) directly and then by the Error Principle (Sec. 19.1).
+Estimate the error in Example 1 first by (@eq-sec193-5) directly and then by the Error Principle (@sec-introduction).
 
 **Solution.** (A) **Estimation by (@eq-sec193-5).** We have $n = 1$, $f(t) = \ln t$, $f''(t) = -1/t^2$. Hence
 
@@ -1153,7 +1155,7 @@ $$\int_{-1}^{1} f(t) \, dt \approx \sum_{j=1}^{n} A_j f(t_j)$$ {#eq-sec195-11}
 
 with fixed $n$, and $f_j = f(t_j)$ obtained by setting $x = \frac{1}{2}[a(t-1) + b(t+1)]$. Then we determine the $n$ coefficients $A_j$ and $n$ nodes $t_j$ so that (@eq-sec195-11) gives exact results for polynomials of degree $k$ as high as possible.
 
-**Gauss** has shown that exactness for polynomials of degree not exceeding $2n - 1$ (instead of $n - 1$ for predetermined nodes) can be attained. The nodes $t_j$ are the $j$th zero of the Legendre polynomial $P_n$ (<!-- TODO: replace Sec. 5.3 with actual cross-reference label -->) and the coefficients $A_j$ which depend on $n$ but not on $f$, are obtained by using Lagrange's interpolation polynomial. Formula (@eq-sec195-11) is called a **Gauss integration formula** or **Gauss quadrature formula**. Its degree of precision is $2n - 1$.
+**Gauss** has shown that exactness for polynomials of degree not exceeding $2n - 1$ (instead of $n - 1$ for predetermined nodes) can be attained. The nodes $t_j$ are the $j$th zero of the Legendre polynomial $P_n$ (@sec-frobenius-method) and the coefficients $A_j$ which depend on $n$ but not on $f$, are obtained by using Lagrange's interpolation polynomial. Formula (@eq-sec195-11) is called a **Gauss integration formula** or **Gauss quadrature formula**. Its degree of precision is $2n - 1$.
 
 | $n$ | Nodes $t_j$ | Coefficients $A_j$ | Degree of Precision |
 |-----|-------------|-------------------|---------------------|
@@ -1204,7 +1206,7 @@ Similarly, for the second derivative we obtain
 
 $$f_1'' \approx \frac{\delta^2 f_1}{h^2} = \frac{f_2 - 2f_1 + f_0}{h^2}, \quad \text{etc.}$$ {#eq-sec195-13}
 
-More accurate approximations are obtained by differentiating suitable Lagrange polynomials. Differentiating <!-- TODO: replace (6) in Sec. 19.3 with actual equation label --> in @sec-interpolation and evaluating at $x_0, x_1, x_2$, we obtain the **"three-point formulas"**:
+More accurate approximations are obtained by differentiating suitable Lagrange polynomials. Differentiating in @sec-interpolation and evaluating at $x_0, x_1, x_2$, we obtain the **"three-point formulas"**:
 
 $$f_0' \approx \frac{1}{2h}(-3f_0 + 4f_1 - f_2)$$ {#eq-sec195-14a}
 
@@ -1250,7 +1252,7 @@ Evaluate the integrals $\int$ by Simpson's rule with $2m$ as indicated, and comp
 
 **16–21 NONELEMENTARY INTEGRALS**
 
-The following integrals cannot be evaluated by the usual methods of calculus. Evaluate them as indicated. $\text{Si}(x) = \int_0^x (\sin x^*)/x^* \, dx^*$ is the sine integral. $S(x) = \int_0^x \sin(x^{*2}) \, dx^*$ and $C(x) = \int_0^x \cos(x^{*2}) \, dx^*$ are the Fresnel integrals. See <!-- TODO: replace App. A3.1 with actual cross-reference label -->.
+The following integrals cannot be evaluated by the usual methods of calculus. Evaluate them as indicated. $\text{Si}(x) = \int_0^x (\sin x^*)/x^* \, dx^*$ is the sine integral. $S(x) = \int_0^x \sin(x^{*2}) \, dx^*$ and $C(x) = \int_0^x \cos(x^{*2}) \, dx^*$ are the Fresnel integrals. See .
 
 16. $\text{Si}(1)$ by (@eq-sec195-2), $h = 0.5$, and apply (@eq-sec195-5).
 
@@ -1368,14 +1370,15 @@ Integrate by (@eq-sec195-11) with $n = 5$:
 
 ## Summary of Numerics in General {#sec-ch19-summary}
 
-In this chapter we discussed concepts that are relevant throughout numeric work as a whole and methods of a general nature, as opposed to methods for linear algebra (<!-- TODO: replace Chap. 20 with actual chapter label -->) or differential equations (<!-- TODO: replace Chap. 21 with actual chapter label -->).
+In this chapter we discussed concepts that are relevant throughout numeric work as a whole and methods of a general nature, as opposed to methods for linear algebra (@sec-numeric-linear-algebra) or differential equations (@sec-numerics-odes-pdes).
 
 In scientific computations we use the **floating-point representation** of numbers (@sec-introduction); fixed-point representation is less suitable in most cases.
 
 Numeric methods give approximate values of quantities. The **error** of $\tilde{a}$ is
 
-$$\varepsilon = a - \tilde{a} \quad (@sec-introduction)$$
+$$\varepsilon = a - \tilde{a} $$
 
+(@sec-introduction)
 where $a$ is the exact value. The **relative error** of $\tilde{a}$ is $\varepsilon/a$. Errors arise from rounding, inaccuracy of measured values, truncation (that is, replacement of integrals by sums, series by partial sums), and so on.
 
 An algorithm is called **numerically stable** if small changes in the initial data give only correspondingly small changes in the final results. Unstable algorithms are generally useless because errors may become so large that results will be very inaccurate. The numeric instability of algorithms must not be confused with the mathematical instability of problems ("ill-conditioned problems," @sec-solution-equations).
@@ -1386,7 +1389,9 @@ $$x_{n+1} = g(x_n) \quad (n = 0, 1, \ldots).$$ {#eq-sum-19-2}
 
 **Newton's method** for solving equations is an iteration
 
-$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \quad (@sec-solution-equations).$$ {#eq-sum-19-3}
+$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.$$ {#eq-sum-19-3}
+
+(@sec-solution-equations)
 
 Here $x_{n+1}$ is the $x$-intercept of the tangent of the curve $y = f(x)$ at the point $(x_n, f(x_n))$. This method is of second order (Theorem 2, @sec-solution-equations). If we replace $f'(x_n)$ in (3) by a difference quotient (geometrically: we replace the tangent by a secant), we obtain the **secant method**; see (@eq-sec192-10) in @sec-solution-equations.
 
@@ -1416,4 +1421,4 @@ Simpson's rule is the most important of the **Newton–Cotes formulas**, which a
 
 **Gauss integration** (@eq-sec195-11), @sec-numeric-integration, is important because of its great accuracy compared to Newton–Cotes ($\text{DP} = 2n - 1$ compared to $\text{DP} = n - 1$ or $n$). This is achieved by an optimal choice of the nodes, which are not equally spaced; see @tbl-gauss-integration, @sec-numeric-integration.
 
-**Numeric differentiation** is discussed at the end of @sec-numeric-integration. (Its main application—to differential equations—follows in <!-- TODO: replace Chap. 21 with actual chapter label -->.)
+**Numeric differentiation** is discussed at the end of @sec-numeric-integration. (Its main application—to differential equations—follows in @sec-numerics-odes-pdes.)

@@ -2,6 +2,8 @@
 title: "Linear Algebra: Matrix Eigenvalue Problems"
 ---
 
+# Linear Algebra: Matrix Eigenvalue Problems {#sec-matrix-eigenvalue-problems}
+
 A matrix eigenvalue problem considers the vector equation
 
 $$
@@ -18,7 +20,7 @@ We start with a basic and thorough introduction to eigenvalue problems in @sec-m
 
 **COMMENT.** Numerics for eigenvalues (@sec-eigenvalue-problems to @sec-qr-factorization) can be studied immediately after this chapter.
 
-**Prerequisite:** @ch-linear-algebra-matrices-vectors-determinants-linear-systems.
+**Prerequisite:** @sec-linear-algebra-matrices-vectors-determinants-linear-systems.
 
 **Sections that may be omitted in a shorter course:** @sec-eigenbases-diagonalization-quadratic-forms, @sec-complex-matrices-forms.
 
@@ -28,11 +30,11 @@ We start with a basic and thorough introduction to eigenvalue problems in @sec-m
 
 | Topic | Where to find it |
 | :--- | :--- |
-| Matrix Eigenvalue Problem (algebraic eigenvalue problem) | @ch-matrix-eigenvalue-problems |
+| Matrix Eigenvalue Problem (algebraic eigenvalue problem) | @sec-matrix-eigenvalue-problems |
 | Eigenvalue Problems in Numerics | @sec-eigenvalue-problems to @sec-qr-factorization |
-| Eigenvalue Problem for ODEs (Sturm–Liouville problems) | <!-- TODO: replace Secs. 11.5, 11.6 with actual cross-reference label -->Secs. 11.5, 11.6 |
-| Eigenvalue Problems for Systems of ODEs | <!-- TODO: replace Chap. 4 with actual chapter label -->Chap. 4 |
-| Eigenvalue Problems for PDEs | <!-- TODO: replace Secs. 12.3-12.11 with actual cross-reference label -->Secs. 12.3–12.11 |
+| Eigenvalue Problem for ODEs (Sturm–Liouville problems) | @sec-sturm-liouville-problems, @sec-orthogonal-series |
+| Eigenvalue Problems for Systems of ODEs | @sec-systems-of-odes-phase-plane-qualitative-methods |
+| Eigenvalue Problems for PDEs | @sec-solution-by-separating-variables–@sec-laplaces-equation-cylindrical-spherical-coordinates |
 
 ---
 
@@ -62,7 +64,7 @@ We introduce more terminology. A value of $\lambda$, for which (@eq-8-1-eq) has 
 
 ### How to Find Eigenvalues and Eigenvectors
 
-Now, with the new terminology for (@eq-8-1-eq), we can just say that the problem of determining the eigenvalues and eigenvectors of a matrix is called an eigenvalue problem. (However, more precisely, we are considering an algebraic eigenvalue problem, as opposed to an eigenvalue problem involving an ODE or PDE, as considered in <!-- TODO: replace Sec. 11.5 with actual cross-reference label -->Sec. 11.5 and <!-- TODO: replace Sec. 12.3 with actual cross-reference label -->Sec. 12.3, or an integral equation.)
+Now, with the new terminology for (@eq-8-1-eq), we can just say that the problem of determining the eigenvalues and eigenvectors of a matrix is called an eigenvalue problem. (However, more precisely, we are considering an algebraic eigenvalue problem, as opposed to an eigenvalue problem involving an ODE or PDE, as considered in @sec-sturm-liouville-problems and @sec-solution-by-separating-variables, or an integral equation.)
 
 Eigenvalues have a very large number of applications in diverse fields such as in engineering, geometry, physics, mathematics, biology, environmental science, economics, psychology, and other areas. You will encounter applications for elastic membranes, Markov processes, population models, and others in this chapter.
 
@@ -363,7 +365,7 @@ Find the matrix $\mathbf{A}$ in the linear transformation $\mathbf{y} = \mathbf{
 
 ## Some Applications of Eigenvalue Problems {#sec-some-applications-eigenvalue-problems}
 
-We have selected some typical examples from the wide range of applications of matrix eigenvalue problems. The last example, that is, Example 4, shows an application involving vibrating springs and ODEs. It falls into the domain of Chapter 4, which covers matrix eigenvalue problems related to ODE’s modeling mechanical systems and electrical networks. Example 4 is included to keep our discussion independent of Chapter 4. (However, the reader not interested in ODEs may want to skip Example 4 without loss of continuity.)
+We have selected some typical examples from the wide range of applications of matrix eigenvalue problems. The last example, that is, Example 4, shows an application involving vibrating springs and ODEs. It falls into the domain of @sec-systems-of-odes-phase-plane-qualitative-methods, which covers matrix eigenvalue problems related to ODE’s modeling mechanical systems and electrical networks. Example 4 is included to keep our discussion independent of @sec-systems-of-odes-phase-plane-qualitative-methods. (However, the reader not interested in ODEs may want to skip Example 4 without loss of continuity.)
 
 ### EXAMPLE 1 Stretching of an Elastic Membrane
 
@@ -559,7 +561,7 @@ $$
 \mathbf{x}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \quad \text{and} \quad \mathbf{x}_2 = \begin{bmatrix} -2 \\ 1 \end{bmatrix}.
 $$ {#eq-8-2-10}
 
-From (@eq-8-2-8) we thus obtain the four complex solutions [see (10), Sec. 2.2]
+From (@eq-8-2-8) we thus obtain the four complex solutions [see (10), @sec-constant-coefficient-odes]
 
 $$
 \begin{aligned}
@@ -568,7 +570,7 @@ $$
 \end{aligned}
 $$
 
-By addition and subtraction (see Sec. 2.2) we get the four real solutions
+By addition and subtraction (see @sec-constant-coefficient-odes) we get the four real solutions
 
 $$
 \mathbf{x}_1 \cos t, \quad \mathbf{x}_1 \sin t, \quad \mathbf{x}_2 \cos \sqrt{6}t, \quad \mathbf{x}_2 \sin \sqrt{6}t.
@@ -937,7 +939,7 @@ The first matrix in Example 1 is symmetric, and an orthonormal basis of eigenvec
 
 ### Similarity of Matrices. Diagonalization
 
-Eigenbases also play a role in reducing a matrix $\mathbf{A}$ to a diagonal matrix whose entries are the eigenvalues of $\mathbf{A}$. This is done by a “similarity transformation,” which is defined as follows (and will have various applications in numerics in <!-- TODO: replace Chap. 20 with actual chapter label -->Chap. 20).
+Eigenbases also play a role in reducing a matrix $\mathbf{A}$ to a diagonal matrix whose entries are the eigenvalues of $\mathbf{A}$. This is done by a “similarity transformation,” which is defined as follows (and will have various applications in numerics in @sec-numeric-linear-algebra).
 
 **DEFINITION: Similar Matrices. Similarity Transformation**
 

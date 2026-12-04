@@ -2,34 +2,34 @@
 title: "Complex Analysis and Potential Theory"
 ---
 
-# Complex Analysis and Potential Theory {#ch-complex-analysis-potential-theory}
+# Complex Analysis and Potential Theory {#sec-complex-analysis-potential-theory}
 
-In @ch-conformal-mapping we developed the geometric approach of conformal mapping. This meant that, for a complex analytic function $w = f(z)$ defined in a domain $D$ of the $z$-plane, we associated with each point in $D$ a corresponding point in the $w$-plane. This gave us a conformal mapping (angle-preserving), except at critical points where $f'(z) = 0$.
+In @sec-conformal-mapping we developed the geometric approach of conformal mapping. This meant that, for a complex analytic function $w = f(z)$ defined in a domain $D$ of the $z$-plane, we associated with each point in $D$ a corresponding point in the $w$-plane. This gave us a conformal mapping (angle-preserving), except at critical points where $f'(z) = 0$.
 
 Now, in this chapter, we shall apply conformal mappings to potential problems. This will lead to boundary value problems and many engineering applications in electrostatics, heat flow, and fluid flow. More details are as follows.
 
-Recall that Laplace's equation is one of the most important PDEs in engineering mathematics because it occurs in gravitation (<!-- TODO: replace Secs. 9.7, 12.11 with actual cross-reference labels -->), electrostatics (<!-- TODO: replace Sec. 9.7 with actual cross-reference label -->), steady-state heat conduction (<!-- TODO: replace Sec. 12.5 with actual cross-reference label -->), incompressible fluid flow, and other areas. The theory of this equation is called potential theory (although "potential" is also used in a more general sense in connection with gradients (see <!-- TODO: replace Sec. 9.7 with actual cross-reference label -->)). Because we want to treat this equation with complex analytic methods, we restrict our discussion to the "two-dimensional case." Then the potential $\Phi$ depends only on two Cartesian coordinates $x$ and $y$, and Laplace's equation becomes
+Recall that Laplace's equation is one of the most important PDEs in engineering mathematics because it occurs in gravitation (@sec-gradient-scalar-field-directional-derivative, @sec-laplaces-equation-cylindrical-spherical-coordinates), electrostatics (@sec-gradient-scalar-field-directional-derivative), steady-state heat conduction (@sec-modeling-heat-flow-heat-equation), incompressible fluid flow, and other areas. The theory of this equation is called potential theory (although "potential" is also used in a more general sense in connection with gradients (see @sec-gradient-scalar-field-directional-derivative)). Because we want to treat this equation with complex analytic methods, we restrict our discussion to the "two-dimensional case." Then the potential $\Phi$ depends only on two Cartesian coordinates $x$ and $y$, and Laplace's equation becomes
 
 $$\nabla^2 \Phi = \frac{\partial^2 \Phi}{\partial x^2} + \frac{\partial^2 \Phi}{\partial y^2} = 0$$
 
-An important idea then is that its solutions are closely related to complex analytic functions as shown in <!-- TODO: replace Sec. 13.4 with actual cross-reference label -->. (Remark: We use the notation $\Phi$ and $\Psi$ to free $u$ and $v$, which will be needed in conformal mapping: $w = u + iv$.) This important relation is the main reason for using complex analysis in problems of physics and engineering.
+An important idea then is that its solutions are closely related to complex analytic functions as shown in @sec-cauchy-riemann. (Remark: We use the notation $\Phi$ and $\Psi$ to free $u$ and $v$, which will be needed in conformal mapping: $w = u + iv$.) This important relation is the main reason for using complex analysis in problems of physics and engineering.
 
-We shall examine this connection between Laplace's equation and complex analytic functions and illustrate it by modeling applications from electrostatics (@sec-electrostatic-fields, @sec-conformal-modeling), heat conduction (@sec-heat-problems), and hydrodynamics (@sec-fluid-flow). This in turn will lead to boundary value problems in two-dimensional potential theory. As a result, some of the functions of @ch-conformal-mapping will be used to transform complicated regions into simpler ones.
+We shall examine this connection between Laplace's equation and complex analytic functions and illustrate it by modeling applications from electrostatics (@sec-electrostatic-fields, @sec-conformal-modeling), heat conduction (@sec-heat-problems), and hydrodynamics (@sec-fluid-flow). This in turn will lead to boundary value problems in two-dimensional potential theory. As a result, some of the functions of @sec-conformal-mapping will be used to transform complicated regions into simpler ones.
 
 @sec-poisson-formula will derive the important Poisson formula for potentials in a circular disk.
 
 @sec-harmonic-properties will deal with harmonic functions, which, as you recall, are solutions of Laplace's equation and have continuous second partial derivatives. In that section we will show how results on analytic functions can be used to characterize properties of harmonic functions.
 
-**Prerequisite:** <!-- TODO: replace Chaps. 13, 14 with actual chapter labels -->, @ch-conformal-mapping.  
+**Prerequisite:** @sec-complex-numbers-and-functions and @sec-complex-integration, @sec-conformal-mapping.  
 **References and Answers to Problems:** App. 1 Part D, App. 2.
 
 ## Electrostatic Fields {#sec-electrostatic-fields}
 
-The electrical force of attraction or repulsion between charged particles is governed by Coulomb's law (see <!-- TODO: replace Sec. 9.7 with actual cross-reference label -->). This force is the gradient of a function $\Phi$ called the **electrostatic potential**. At any points free of charges, $\Phi$ is a solution of Laplace's equation
+The electrical force of attraction or repulsion between charged particles is governed by Coulomb's law (see @sec-gradient-scalar-field-directional-derivative). This force is the gradient of a function $\Phi$ called the **electrostatic potential**. At any points free of charges, $\Phi$ is a solution of Laplace's equation
 
 $$\nabla^2 \Phi = \frac{\partial^2 \Phi}{\partial x^2} + \frac{\partial^2 \Phi}{\partial y^2} = 0$$
 
-The surfaces $\Phi = \text{const}$ are called **equipotential surfaces**. At each point $P$ at which the gradient of $\Phi$ is not the zero vector, it is perpendicular to the surface through $P$; that is, the electrical force has the direction perpendicular to the equipotential surface. (See also <!-- TODO: replace Secs. 9.7 and 12.11 with actual cross-reference labels -->.)
+The surfaces $\Phi = \text{const}$ are called **equipotential surfaces**. At each point $P$ at which the gradient of $\Phi$ is not the zero vector, it is perpendicular to the surface through $P$; that is, the electrical force has the direction perpendicular to the equipotential surface. (See also @sec-gradient-scalar-field-directional-derivative and @sec-laplaces-equation-cylindrical-spherical-coordinates.)
 
 The problems we shall discuss in this entire chapter are two-dimensional (for the reason just given in the chapter opening), that is, they model physical systems that lie in three-dimensional space (of course!), but are such that the potential is independent of one of the space coordinates, so that $\Phi$ depends only on two coordinates, which we call $x$ and $y$. Then Laplace's equation becomes
 
@@ -39,7 +39,7 @@ Equipotential surfaces now appear as equipotential lines (curves) in the $xy$-pl
 
 ### EXAMPLE 1 Potential Between Parallel Plates
 
-Find the potential $\Phi$ of the field between two parallel conducting plates extending to infinity (Fig. 396), which are kept at potentials $U_1$ and $U_2$ respectively.
+Find the potential $\Phi$ of the field between two parallel conducting plates extending to infinity (@fig-18-01), which are kept at potentials $U_1$ and $U_2$ respectively.
 
 ![Fig. 396. Potential in Example 1](../images/chapter18/fig-18-01.png){#fig-18-01}
 
@@ -51,11 +51,11 @@ The equipotential surfaces are parallel planes.
 
 ### EXAMPLE 2 Potential Between Coaxial Cylinders
 
-Find the potential $\Phi$ between two coaxial conducting cylinders extending to infinity on both ends (Fig. 397) and kept at potentials $U_1$ and $U_2$ respectively.
+Find the potential $\Phi$ between two coaxial conducting cylinders extending to infinity on both ends (@fig-18-02) and kept at potentials $U_1$ and $U_2$ respectively.
 
 ![Fig. 397. Potential in Example 2](../images/chapter18/fig-18-02.png){#fig-18-02}
 
-**Solution.** Here $\Phi$ depends only on $r = \sqrt{x^2 + y^2}$ for reasons of symmetry, and Laplace's equation [(5), Sec. 12.10] with $\Phi_\theta = 0$ and $\Phi_{zz} = 0$ becomes $r\Phi_{rr} + \Phi_r = 0$. By separating variables and integrating we obtain
+**Solution.** Here $\Phi$ depends only on $r = \sqrt{x^2 + y^2}$ for reasons of symmetry, and Laplace's equation [(5), @sec-laplacian-polar-coordinates-circular-membrane] with $\Phi_\theta = 0$ and $\Phi_{zz} = 0$ becomes $r\Phi_{rr} + \Phi_r = 0$. By separating variables and integrating we obtain
 
 $$\Phi_r = \frac{a}{r}, \quad \text{so} \quad \Phi = a \ln r + b$$
 
@@ -63,11 +63,11 @@ and $a$ and $b$ are determined by the given values of $\Phi$ on the cylinders. A
 
 ### EXAMPLE 3 Potential in an Angular Region
 
-Find the potential $\Phi$ between the conducting plates in Fig. 398, which are kept at potentials $U_1$ (the lower plate) and $U_2$ (the upper plate) and make an angle $\alpha$ where $0 < \alpha \le \pi$. (In the figure we have $\alpha = 120^\circ = 2\pi/3$.)
+Find the potential $\Phi$ between the conducting plates in @fig-18-03, which are kept at potentials $U_1$ (the lower plate) and $U_2$ (the upper plate) and make an angle $\alpha$ where $0 < \alpha \le \pi$. (In the figure we have $\alpha = 120^\circ = 2\pi/3$.)
 
 ![Fig. 398. Potential in Example 3](../images/chapter18/fig-18-03.png){#fig-18-03}
 
-**Solution.** $\Phi$ is constant on rays $\theta = \text{const}$. It is harmonic since it is the imaginary part of an analytic function, $\text{Ln } z = \ln r + i\theta$ (<!-- TODO: replace Sec. 13.7 with actual cross-reference label -->). Hence the solution is
+**Solution.** $\Phi$ is constant on rays $\theta = \text{const}$. It is harmonic since it is the imaginary part of an analytic function, $\text{Ln } z = \ln r + i\theta$ (@sec-logarithm). Hence the solution is
 
 $$\Phi(x, y) = a + b \text{Arg } z$$
 
@@ -81,7 +81,7 @@ $$\Phi(x, y) = \frac{1}{2}(U_2 + U_1) + \frac{1}{\alpha}(U_2 - U_1)\theta$$
 
 ### Complex Potential
 
-Let $\Phi(x, y)$ be harmonic in some domain $D$ and $\Psi(x, y)$ a harmonic conjugate of $\Phi$ in $D$. (Note the change of notation from $u$ and $v$ of <!-- TODO: replace Sec. 13.4 with actual cross-reference label --> to $\Phi$ and $\Psi$. From the next section on, we had to free $u$ and $v$ for use in conformal mapping.) Then
+Let $\Phi(x, y)$ be harmonic in some domain $D$ and $\Psi(x, y)$ a harmonic conjugate of $\Phi$ in $D$. (Note the change of notation from $u$ and $v$ of @sec-cauchy-riemann to $\Phi$ and $\Psi$. From the next section on, we had to free $u$ and $v$ for use in conformal mapping.) Then
 
 $$F(z) = \Phi(x, y) + i\Psi(x, y)$$ {#eq-sec181-2}
 
@@ -137,9 +137,9 @@ $$\Psi = K(\theta_1 - \theta_2) = \text{const}$$
 
 ![Fig. 400. Equipotential lines and lines of force (dashed) in Example 7](../images/chapter18/fig-18-05.png){#fig-18-05}
 
-Now $\theta_1 - \theta_2$ is the angle between the line segments from $z$ to $c$ and $-c$. Hence the lines of force are the curves along each of which the line segment $S: -c \le x \le c$ appears under a constant angle. These curves are the totality of circular arcs over $S$, as is known from elementary geometry. Hence the lines of force are circles. Figure 400 shows some of them together with some equipotential lines.
+Now $\theta_1 - \theta_2$ is the angle between the line segments from $z$ to $c$ and $-c$. Hence the lines of force are the curves along each of which the line segment $S: -c \le x \le c$ appears under a constant angle. These curves are the totality of circular arcs over $S$, as is known from elementary geometry. Hence the lines of force are circles. @fig-18-05 shows some of them together with some equipotential lines.
 
-In addition to the interpretation as the potential of two source lines, this potential could also be thought of as the potential between two circular cylinders whose axes are parallel but do not coincide, or as the potential between two equal cylinders that lie outside each other, or as the potential between a cylinder and a plane wall. Explain this using Figure 400.
+In addition to the interpretation as the potential of two source lines, this potential could also be thought of as the potential between two circular cylinders whose axes are parallel but do not coincide, or as the potential between two equal cylinders that lie outside each other, or as the potential between a cylinder and a plane wall. Explain this using @fig-18-05.
 
 The idea of the complex potential as just explained is the key to a close relation of potential theory to complex analysis and will recur in heat flow and fluid flow.
 
@@ -170,11 +170,11 @@ Find and sketch the potential between the parallel plates having potentials $U_1
 10. **Conformal mapping.** Map the upper $z$-half-plane onto the unit disk $|w| \le 1$ so that $-1, 0, 1$ are mapped onto $-i, 1, i$, respectively. What are the boundary conditions on the disk resulting from the potential in Prob. 9? What is the potential at $w = 0$?
 11. **Text Example 7.** Verify, by calculation, that the equipotential lines in Example 7 are circles.
 12. Find and sketch the potential between the axes (potential 500 V) and the hyperbola $xy = 4$ (potential 100 V).
-13. **Arccos.** Show that $F(z) = \text{arccos } z$ gives the potential of a slit in Fig. 401.
+13. **Arccos.** Show that $F(z) = \text{arccos } z$ gives the potential of a slit in @fig-18-06.
 
     ![Fig. 401. Slit](../images/chapter18/fig-18-06.png){#fig-18-06}
 
-14. **Arccos.** Show that $F(z)$ in Prob. 13 gives the potentials in Fig. 402.
+14. **Arccos.** Show that $F(z)$ in Prob. 13 gives the potentials in @fig-18-07.
 
     ![Fig. 402. Other apertures](../images/chapter18/fig-18-07.png){#fig-18-07}
 
@@ -182,7 +182,7 @@ Find and sketch the potential between the parallel plates having potentials $U_1
 
 ## Use of Conformal Mapping. Modeling {#sec-conformal-modeling}
 
-We have just explored the close relation between potential theory and complex analysis. This relationship is so close because complex potentials can be modeled in complex analysis. In this section we shall explore the close relation that results from the use of conformal mapping in modeling and solving boundary value problems for the Laplace equation. The process consists of finding a solution of the equation in some domain, assuming given values on the boundary (Dirichlet problem, see also <!-- TODO: replace Sec. 12.6 with actual cross-reference label -->). The key idea is then to use conformal mapping to map a given domain onto one for which the solution is known or can be found more easily. This solution thus obtained is then mapped back to the given domain. The reason this approach works is due to Theorem 1, which asserts that harmonic functions remain harmonic under conformal mapping:
+We have just explored the close relation between potential theory and complex analysis. This relationship is so close because complex potentials can be modeled in complex analysis. In this section we shall explore the close relation that results from the use of conformal mapping in modeling and solving boundary value problems for the Laplace equation. The process consists of finding a solution of the equation in some domain, assuming given values on the boundary (Dirichlet problem, see also @sec-heat-equation-solution-fourier-series). The key idea is then to use conformal mapping to map a given domain onto one for which the solution is known or can be found more easily. This solution thus obtained is then mapped back to the given domain. The reason this approach works is due to Theorem 1, which asserts that harmonic functions remain harmonic under conformal mapping:
 
 ### THEOREM 1 Harmonic Functions Under Conformal Mapping
 
@@ -194,11 +194,11 @@ is harmonic in $D$.
 
 **PROOF** The composite of analytic functions is analytic, as follows from the chain rule. Hence, taking a harmonic conjugate $\Psi^*(u, v)$ of $\Phi^*$, and forming the analytic function $F^*(w) = \Phi^*(u, v) + i\Psi^*(u, v)$, we conclude that $F(z) = F^*(f(z))$ is analytic in $D$. Hence its real part $\Phi(x, y) = \text{Re } F(z) = \text{Re } F^*(f(z))$ is harmonic in $D$. This completes the proof. $\blacksquare$
 
-We mention without proof that if $D^*$ is simply connected (<!-- TODO: replace Sec. 14.2 with actual cross-reference label -->), then a harmonic conjugate of $\Phi^*$ exists. Another proof of Theorem 1 without the use of a harmonic conjugate is given in App. 4.
+We mention without proof that if $D^*$ is simply connected (@sec-cauchy-integral-theorem), then a harmonic conjugate of $\Phi^*$ exists. Another proof of Theorem 1 without the use of a harmonic conjugate is given in App. 4.
 
 ### EXAMPLE 1 Potential Between Noncoaxial Cylinders
 
-Model the electrostatic potential between the cylinders $C_1: |z| = 1$ and $C_2: |z - 2/5| = 2/5$ in Fig. 403. Then give the solution for the case that $C_1$ is grounded, and $C_2$ has the potential 110 V.
+Model the electrostatic potential between the cylinders $C_1: |z| = 1$ and $C_2: |z - 2/5| = 2/5$ in @fig-18-08. Then give the solution for the case that $C_1$ is grounded, and $C_2$ has the potential 110 V.
 
 ![Fig. 403. Example 1: z-plane](../images/chapter18/fig-18-08.png){#fig-18-08}
 
@@ -210,7 +210,8 @@ $$w = \frac{z - b}{bz - 1}$$ {#eq-sec182-2}
 
 where we have chosen $b$ real without restriction. (@eq-sec182-2) is of no immediate help here because centers of circles do not map onto centers of the images, in general. However, we now have two free constants $b$ and $r_0$ and shall succeed by imposing two reasonable conditions, namely, that $z_1 = 0$ and $z_2 = 4/5$ (@fig-18-08) should be mapped onto $w_1 = r_0$ and $w_2 = -r_0$ (@fig-18-09), respectively. This gives by (@eq-sec182-2)
 
-$$r_0 = b, \quad -r_0 = \frac{4/5 - b}{4b/5 - 1}$$
+$$
+r_0 = b, \quad -r_0 = \frac{4/5 - b}{4b/5 - 1}$$
 
 and with this, $b^2 - 5b/2 + 1 = 0$, a quadratic equation in $b$ with solutions $b = 2$ (no good because $|b| < 1$) and $b = 1/2$. Hence our mapping function (@eq-sec182-2) with $b = 1/2$ becomes
 
@@ -261,7 +262,7 @@ $$\Phi(x, y) = \frac{6000}{\pi}\text{Arg}\left(\frac{1 + z}{1 - z}\right)$$
 
 As in Example 1 we conclude that the equipotential lines are circular arcs because they correspond to $\text{Arg } w = \text{const}$. Also, they are rays from $0$ to the images of $z = -1$ and $z = 1$, respectively. Hence the equipotential lines all have $-1$ and $1$ (the points where the boundary potential jumps) as their endpoints (Fig. 405). The lines of force are circular arcs, too, and since they must be orthogonal to the equipotential lines, their centers can be obtained as intersections of tangents to the unit circle with the $x$-axis.
 
-Further examples can easily be constructed. Just take any mapping $w = f(z)$ in @ch-conformal-mapping, a domain $D$ in the $z$-plane, its image $D^*$ in the $w$-plane, and a potential $\Phi^*$ in $D^*$. Then $\Phi(x, y) = \Phi^*(u(x, y), v(x, y))$ gives a potential in $D$.
+Further examples can easily be constructed. Just take any mapping $w = f(z)$ in @sec-conformal-mapping, a domain $D$ in the $z$-plane, its image $D^*$ in the $w$-plane, and a potential $\Phi^*$ in $D^*$. Then $\Phi(x, y) = \Phi^*(u(x, y), v(x, y))$ gives a potential in $D$.
 
 ### PROBLEM SET {#sec-ps18-2}
 
@@ -295,7 +296,7 @@ Heat conduction in a body of homogeneous material is modeled by the heat equatio
 
 $$\frac{\partial T}{\partial t} = c^2 \nabla^2 T$$
 
-where the function $T$ is temperature, $t$ is time, and $c^2$ is a positive constant (specific to the material of the body; see <!-- TODO: replace Sec. 12.6 with actual cross-reference label -->).
+where the function $T$ is temperature, $t$ is time, and $c^2$ is a positive constant (specific to the material of the body; see @sec-heat-equation-solution-fourier-series).
 
 Now if a heat flow problem is steady, that is, independent of time, we have $\partial T/\partial t = 0$. If it is also two-dimensional, then the heat equation reduces to Laplace's equation
 
@@ -351,7 +352,7 @@ Find the temperature distribution in the region in Fig. 410 (cross section of a 
 
 $$\frac{\partial T}{\partial n} = 0$$ {#eq-sec183-2}
 
-along an insulated portion of the boundary. Here $\partial T/\partial n$ is the normal derivative of $T$, that is, the directional derivative (<!-- TODO: replace Sec. 9.7 with actual cross-reference label -->) in the direction normal (perpendicular) to the insulated boundary. Such a problem in which $T$ is prescribed on one portion of the boundary and $\partial T/\partial n = 0$ on the other portion is called a **mixed boundary value problem**.
+along an insulated portion of the boundary. Here $\partial T/\partial n$ is the normal derivative of $T$, that is, the directional derivative (@sec-gradient-scalar-field-directional-derivative) in the direction normal (perpendicular) to the insulated boundary. Such a problem in which $T$ is prescribed on one portion of the boundary and $\partial T/\partial n = 0$ on the other portion is called a **mixed boundary value problem**.
 
 In our case, the normal direction to the insulated circular boundary curve is the radial direction toward the origin. Hence (@eq-sec183-2) becomes $\partial T/\partial r = 0$, meaning that along this curve the solution must not depend on $r$. Now $T(x, y) = a + b \text{Arg } z = a + b\theta$ satisfies (@eq-sec183-1), as well as this condition, and is constant ($50^\circ\text{C}$ and $20^\circ\text{C}$) on the straight portions of the boundary. Hence the solution is of the form $T(x, y) = a + b\theta$. The boundary conditions yield $T(0) = a = 50$ and $T(\pi/2) = a + b\pi/2 = 20$. This gives $b = -60/\pi$. The temperature distribution is
 
@@ -443,7 +444,7 @@ where the bar denotes the complex conjugate. $\Psi$ is called the **stream funct
 
 $$V_1 = \frac{\partial \Phi}{\partial x}, \quad V_2 = \frac{\partial \Phi}{\partial y}$$ {#eq-sec184-4}
 
-Indeed, for $F = \Phi + i\Psi$ <!-- TODO: replace Eq. (4) in Sec. 13.4 with actual cross-reference label --> is $F'(z) = \Phi_x + i\Psi_x = \Phi_x - i\Phi_y$ by the second Cauchy–Riemann equation. Together we obtain (@eq-sec184-3):
+Indeed, for $F = \Phi + i\Psi$ is $F'(z) = \Phi_x + i\Psi_x = \Phi_x - i\Phi_y$ by the second Cauchy–Riemann equation. Together we obtain (@eq-sec184-3):
 
 $$\overline{F'(z)} = \Phi_x + i\Phi_y = V_1 + iV_2 = V$$
 
@@ -522,7 +523,7 @@ The circulation (@eq-sec184-6) along $C$ now becomes
 
 $$\int_C V_t \, ds = \int_C (V_1 \, dx + V_2 \, dy)$$ {#eq-sec184-7}
 
-As the next idea, let $C$ be a closed curve and let $C$ be the boundary of a simply connected domain $D$. Suppose further that $V$ has continuous partial derivatives in a domain containing $D$ and $C$. Then we can use Green's theorem (<!-- TODO: replace Sec. 10.4 with actual cross-reference label -->) to represent the circulation around $C$ by a double integral:
+As the next idea, let $C$ be a closed curve and let $C$ be the boundary of a simply connected domain $D$. Suppose further that $V$ has continuous partial derivatives in a domain containing $D$ and $C$. Then we can use Green's theorem (@sec-greens-theorem-plane) to represent the circulation around $C$ by a double integral:
 
 $$\oint_C (V_1 \, dx + V_2 \, dy) = \iint_D \left(\frac{\partial V_2}{\partial x} - \frac{\partial V_1}{\partial y}\right) dx \, dy$$ {#eq-sec184-8}
 
@@ -549,9 +550,9 @@ If we now let $r \to 0$, the limit of $\omega_0$ is the value of $\omega$ at the
 
 $$\frac{\partial V_1}{\partial x} + \frac{\partial V_2}{\partial y} = 0$$ {#eq-sec184-11}
 
-in every region that is free of sources or sinks, that is, points at which fluid is produced or disappears, respectively. The expression in (@eq-sec184-11) is called the **divergence** of $V$ and is denoted by $\text{div } V$. (See also <!-- TODO: replace (7) in Sec. 9.8 with actual cross-reference label -->.)
+in every region that is free of sources or sinks, that is, points at which fluid is produced or disappears, respectively. The expression in (@eq-sec184-11) is called the **divergence** of $V$ and is denoted by $\text{div } V$. (See also .)
 
-**(c) Complex Velocity Potential.** If the domain $D$ of the flow is simply connected (<!-- TODO: replace Sec. 14.2 with actual cross-reference label -->) and the flow is irrotational, then (@eq-sec184-10) implies that the line integral (@eq-sec184-7) is independent of path in $D$ (by <!-- TODO: replace Theorem 3 in Sec. 10.2 with actual cross-reference label -->). Hence if we integrate from a fixed point $(a, b)$ in $D$ to a variable point $(x, y)$ in $D$, the integral becomes a function of the point $(x, y)$, say, $\Phi(x, y)$:
+**(c) Complex Velocity Potential.** If the domain $D$ of the flow is simply connected (@sec-cauchy-integral-theorem) and the flow is irrotational, then (@eq-sec184-10) implies that the line integral (@eq-sec184-7) is independent of path in $D$ (by ). Hence if we integrate from a fixed point $(a, b)$ in $D$ to a variable point $(x, y)$ in $D$, the integral becomes a function of the point $(x, y)$, say, $\Phi(x, y)$:
 
 $$\Phi(x, y) = \int_{(a, b)}^{(x, y)} (V_1 \, dx + V_2 \, dy)$$ {#eq-sec184-12}
 
@@ -613,15 +614,16 @@ Now we introduce a further method that results from complex integration. It will
 
 ### Derivation of Poisson's Integral Formula
 
-Poisson's formula will follow from Cauchy's integral formula (<!-- TODO: replace Sec. 14.3 with actual cross-reference label -->)
+Poisson's formula will follow from Cauchy's integral formula (@sec-cauchy-integral-formula)
 
 $$F(z) = \frac{1}{2\pi i} \oint_C \frac{F(z^*)}{z^* - z} dz^*$$ {#eq-sec185-1}
 
 Here $C$ is the circle $z^* = Re^{i\alpha}$ (counterclockwise), and we assume that $F(z)$ is analytic in a domain containing $C$ and its full interior. Since $dz^* = iRe^{i\alpha} d\alpha = iz^* d\alpha$, we obtain from (@eq-sec185-1)
 
-$$F(z) = \frac{1}{2\pi} \int_0^{2\pi} F(z^*) \frac{z^*}{z^* - z} d\alpha$$ {#eq-sec185-2}
+$$
+F(z) = \frac{1}{2\pi} \int_0^{2\pi} F(z^*) \frac{z^*}{z^* - z} d\alpha$$ {#eq-sec185-2}
 
-Now comes a little trick. If instead of $z$ inside $C$ we take a point $Z$ outside $C$, the integrals (1) and (2) are zero by Cauchy's integral theorem (Sec. 14.2). We choose $Z = z^* \overline{z^*} / \overline{z} = R^2 / \overline{z}$, which is outside $C$ because $|Z| = R^2 / |z| > R$ (since $|z| = r < R$). From (2) we thus have
+Now comes a little trick. If instead of $z$ inside $C$ we take a point $Z$ outside $C$, the integrals (1) and (2) are zero by Cauchy's integral theorem (@sec-cauchy-integral-theorem). We choose $Z = z^* \overline{z^*} / \overline{z} = R^2 / \overline{z}$, which is outside $C$ because $|Z| = R^2 / |z| > R$ (since $|z| = r < R$). From (2) we thus have
 
 $$0 = \frac{1}{2\pi} \int_0^{2\pi} F(z^*) \frac{z^*}{z^* - Z} d\alpha = \frac{1}{2\pi} \int_0^{2\pi} F(z^*) \frac{z^*}{z^* - R^2/\overline{z}} d\alpha$$
 
@@ -681,7 +683,7 @@ the Fourier coefficients of $\Phi(R, \alpha)$. Now, for $r = R$, the series (@eq
 
 ### EXAMPLE 1 Dirichlet Problem for the Unit Disk
 
-Find the electrostatic potential $\Phi(r, \theta)$ in the unit disk $r < 1$ having the boundary values (Fig. 423)
+Find the electrostatic potential $\Phi(r, \theta)$ in the unit disk $r < 1$ having the boundary values (@fig-18-28)
 
 $$\Phi(1, \alpha) = \begin{cases} -\alpha/\pi & \text{if } -\pi < \alpha < 0 \\ \alpha/\pi & \text{if } 0 < \alpha < \pi \end{cases}$$
 
@@ -697,7 +699,7 @@ Hence, $a_n = 0$ if $n$ is even, $a_n = -4/(n^2\pi^2)$ if $n$ is odd, and the po
 
 $$\Phi(r, \theta) = \frac{1}{2} - \frac{4}{\pi^2}\left( r\cos\theta + \frac{r^3}{3^2}\cos 3\theta + \frac{r^5}{5^2}\cos 5\theta + \dots \right)$$
 
-Figure 424 shows the unit disk and some of the equipotential lines ($\Phi = \text{const}$).
+@fig-18-29 shows the unit disk and some of the equipotential lines ($\Phi = \text{const}$).
 
 ### PROBLEM SET {#sec-ps18-5}
 
@@ -727,7 +729,7 @@ Using (7), find the potential in the unit disk $r < 1$ having the given boundary
 
 #### 19–20 TEAM PROJECTS
 
-19. **CAS EXPERIMENT. Series (7).** Write a program for series developments (7). Experiment on accuracy by computing values from partial sums and comparing them with values that you obtain from your CAS graph. Do this (a) for Example 1 and Fig. 424, (b) for $\Phi(1, \theta)$ in Prob. 12 (which is discontinuous on the boundary!), (c) for a $\Phi(1, \theta)$ of your choice with continuous boundary values, and (d) for a $\Phi(1, \theta)$ with discontinuous boundary values.
+19. **CAS EXPERIMENT. Series (7).** Write a program for series developments (7). Experiment on accuracy by computing values from partial sums and comparing them with values that you obtain from your CAS graph. Do this (a) for Example 1 and @fig-18-29, (b) for $\Phi(1, \theta)$ in Prob. 12 (which is discontinuous on the boundary!), (c) for a $\Phi(1, \theta)$ of your choice with continuous boundary values, and (d) for a $\Phi(1, \theta)$ with discontinuous boundary values.
 20. **TEAM PROJECT. Potential in a Disk.**
     (a) **Mean value property.** Show that the value of a harmonic function at the center of a circle $C$ equals the mean of the values of $\Phi$ on $C$.
     (b) **Separation of variables.** Show that the terms of (7) appear as solutions in separating the Laplace equation in polar coordinates.
@@ -736,13 +738,13 @@ Using (7), find the potential in the unit disk $r < 1$ having the given boundary
 
 ## General Properties of Harmonic Functions. Uniqueness Theorem for the Dirichlet Problem {#sec-harmonic-properties}
 
-Recall from <!-- TODO: replace Sec. 10.8 with actual cross-reference label --> that harmonic functions are solutions to Laplace's equation and their second-order partial derivatives are continuous. In this section we explore how general properties of harmonic functions often can be obtained from properties of analytic functions. This can frequently be done in a simple fashion. Specifically, important mean value properties of harmonic functions follow readily from those of analytic functions. The details are as follows.
+Recall from @sec-further-applications-divergence-theorem that harmonic functions are solutions to Laplace's equation and their second-order partial derivatives are continuous. In this section we explore how general properties of harmonic functions often can be obtained from properties of analytic functions. This can frequently be done in a simple fashion. Specifically, important mean value properties of harmonic functions follow readily from those of analytic functions. The details are as follows.
 
 ### THEOREM 1 Mean Value Property of Analytic Functions
 
 Let $F(z)$ be analytic in a simply connected domain $D$. Then the value of $F(z)$ at a point $z_0$ in $D$ is equal to the mean value of $F(z)$ on any circle in $D$ with center at $z_0$.
 
-**PROOF** In Cauchy's integral formula (<!-- TODO: replace Sec. 14.3 with actual cross-reference label -->)
+**PROOF** In Cauchy's integral formula (@sec-cauchy-integral-formula)
 
 $$F(z_0) = \frac{1}{2\pi i} \oint_C \frac{F(z)}{z - z_0} dz$$ {#eq-sec186-1}
 
@@ -776,11 +778,11 @@ Let $F(z)$ be analytic and nonconstant in a domain containing a bounded region $
 
 ![Fig. 425. Proof of Theorem 3](../images/chapter18/fig-18-30.png){#fig-18-30}
 
-**PROOF** We assume that $|F(z)|$ has a maximum at an interior point $z_0$ of $R$ and show that this leads to a contradiction. Let $|F(z_0)| = M$ be this maximum. Since $F(z)$ is not constant, $|F(z)|$ is not constant, as follows from <!-- TODO: replace Example 3 in Sec. 13.4 with actual cross-reference label -->. Consequently, we can find a circle $C$ of radius $r$ with center at $z_0$ such that the interior of $C$ is in $R$ and $|F(z)|$ is smaller than $M$ at some point $P$ of $C$. Since $|F(z)|$ is continuous, it will be smaller than $M$ on an arc $C_1$ of $C$ that contains $P$ (see @fig-18-30), say,
+**PROOF** We assume that $|F(z)|$ has a maximum at an interior point $z_0$ of $R$ and show that this leads to a contradiction. Let $|F(z_0)| = M$ be this maximum. Since $F(z)$ is not constant, $|F(z)|$ is not constant, as follows from . Consequently, we can find a circle $C$ of radius $r$ with center at $z_0$ such that the interior of $C$ is in $R$ and $|F(z)|$ is smaller than $M$ at some point $P$ of $C$. Since $|F(z)|$ is continuous, it will be smaller than $M$ on an arc $C_1$ of $C$ that contains $P$ (see @fig-18-30), say,
 
 $$|F(z)| \le M - k \quad (k > 0)$$
 
-for all $z$ on $C_1$. Let $C_1$ have the length $L_1$. Then the complementary arc $C_2$ of $C$ has the length $2\pi r - L_1$. We now apply the $ML$-inequality (<!-- TODO: replace Sec. 14.1 with actual cross-reference label -->) to (@eq-sec186-1) and note that $|z - z_0| = r$. We then obtain (using straightforward calculation in the second line of the formula)
+for all $z$ on $C_1$. Let $C_1$ have the length $L_1$. Then the complementary arc $C_2$ of $C$ has the length $2\pi r - L_1$. We now apply the $ML$-inequality (@sec-line-integral) to (@eq-sec186-1) and note that $|z - z_0| = r$. We then obtain (using straightforward calculation in the second line of the formula)
 
 $$\begin{aligned}
 M = |F(z_0)| &\le \frac{1}{2\pi} \left| \int_{C_1} \frac{F(z)}{z - z_0} dz \right| + \frac{1}{2\pi} \left| \int_{C_2} \frac{F(z)}{z - z_0} dz \right| \\
@@ -895,15 +897,15 @@ Find the location and size of the maximum of $|F(z)|$ in the unit disk $|z| \le 
 
 Potential theory is the theory of solutions of Laplace's equation
 
-$$\nabla^2 \Phi = \frac{\partial^2 \Phi}{\partial x^2} + \frac{\partial^2 \Phi}{\partial y^2} = 0$$ {#eq-sum-1}
+$$\nabla^2 \Phi = \frac{\partial^2 \Phi}{\partial x^2} + \frac{\partial^2 \Phi}{\partial y^2} = 0$$ {#eq-ch18-sum-1}
 
-Solutions whose second partial derivatives are continuous are called harmonic functions. (@eq-sum-1) is the most important PDE in physics, where it is of interest in two and three dimensions. It appears in electrostatics (@sec-electrostatic-fields), steady-state heat problems (@sec-heat-problems), fluid flow (@sec-fluid-flow), gravity, etc.
+Solutions whose second partial derivatives are continuous are called harmonic functions. (@eq-ch18-sum-1) is the most important PDE in physics, where it is of interest in two and three dimensions. It appears in electrostatics (@sec-electrostatic-fields), steady-state heat problems (@sec-heat-problems), fluid flow (@sec-fluid-flow), gravity, etc.
 
-Whereas the three-dimensional case requires other methods (see <!-- TODO: replace Chap. 12 with actual chapter label -->), two-dimensional potential theory can be handled by complex analysis, since the real and imaginary parts of an analytic function are harmonic (<!-- TODO: replace Sec. 13.4 with actual cross-reference label -->). They remain harmonic under conformal mapping (@sec-conformal-modeling), so that conformal mapping becomes a powerful tool in solving boundary value problems for (@eq-sum-1), as is illustrated in @ch-complex-analysis-potential-theory.
+Whereas the three-dimensional case requires other methods (see @sec-partial-differential-equations), two-dimensional potential theory can be handled by complex analysis, since the real and imaginary parts of an analytic function are harmonic (@sec-cauchy-riemann). They remain harmonic under conformal mapping (@sec-conformal-modeling), so that conformal mapping becomes a powerful tool in solving boundary value problems for (@eq-ch18-sum-1), as is illustrated in @sec-complex-analysis-potential-theory.
 
 With a real potential $\Phi$ in (1) we can associate a complex potential
 
-$$F(z) = \Phi + i\Psi$$ {#eq-sum-2}
+$$F(z) = \Phi + i\Psi$$ {#eq-ch18-sum-2}
 
 (@sec-electrostatic-fields). Then both families of curves $\Phi = \text{const}$ and $\Psi = \text{const}$ have a physical meaning. In electrostatics, they are equipotential lines and lines of electrical force (@sec-electrostatic-fields). In heat problems, they are isotherms (curves of constant temperature) and lines of heat flow (@sec-heat-problems). In fluid flow, they are equipotential lines of the velocity potential and streamlines (@sec-fluid-flow).
 

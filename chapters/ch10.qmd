@@ -2,11 +2,13 @@
 title: "Vector Integral Calculus. Integral Theorems"
 ---
 
+# Vector Integral Calculus. Integral Theorems {#sec-vector-integral-calculus}
+
 Vector integral calculus can be seen as a generalization of regular integral calculus. You may wish to review integration. (To refresh your memory, there is an optional review section on double integrals; see @sec-calculus-review-double-integrals.)
 
 Indeed, vector integral calculus extends integrals as known from regular calculus to integrals over curves, called line integrals (@sec-line-integrals, @sec-path-independence-line-integrals), surfaces, called surface integrals (@sec-surface-integrals), and solids, called triple integrals (@sec-triple-integrals-divergence-theorem-gauss). The beauty of vector integral calculus is that we can transform these different integrals into one another. You do this to simplify evaluations, that is, one type of integral might be easier to solve than another, such as in potential theory (@sec-further-applications-divergence-theorem). More specifically, Green's theorem in the plane allows you to transform line integrals into double integrals, or conversely, double integrals into line integrals, as shown in @sec-greens-theorem-plane. Gauss's divergence theorem (@sec-triple-integrals-divergence-theorem-gauss) converts surface integrals into triple integrals, and vice-versa, and Stokes's theorem deals with converting line integrals into surface integrals, and vice-versa.
 
-This chapter is a companion to <!-- TODO: replace Chapter 9 with actual chapter label -->Chapter 9 on vector differential calculus. From <!-- TODO: replace Chapter 9 with actual chapter label -->Chapter 9, you will need to know inner product, curl, and divergence and how to parameterize curves.
+This chapter is a companion to @sec-vector-differential-calculus on vector differential calculus. From @sec-vector-differential-calculus, you will need to know inner product, curl, and divergence and how to parameterize curves.
 
 The root of the transformation of the integrals was largely physical intuition. Since the corresponding formulas involve the divergence and the curl, the study of this material will lead to a deeper physical understanding of these two operations.
 
@@ -14,7 +16,7 @@ Vector integral calculus is very important to the engineer and physicist and has
 
 **Prerequisite:** Elementary integral calculus, @sec-gradient-scalar-field-directional-derivative to @sec-curl-vector-field.  
 **Sections that may be omitted in a shorter course:** @sec-calculus-review-double-integrals, @sec-surfaces-surface-integrals, @sec-further-applications-divergence-theorem.  
-**References and Answers to Problems:** <!-- TODO: replace App. 1 with actual link -->App. 1 Part B, <!-- TODO: replace App. 2 with actual link -->App. 2.
+**References and Answers to Problems:** App. 1 Part B, App. 2.
 
 ***
 
@@ -71,7 +73,7 @@ Find the value of the line integral (@eq-10-1-3) when $\mathbf{F}(\mathbf{r}) = 
 $$
 \mathbf{F}(\mathbf{r}(t)) = [-y(t), -x(t)y(t)] = [-\sin t, -\cos t \sin t] = -\sin t \mathbf{i} - \cos t \sin t \mathbf{j}.
 $$
-By differentiation, $\mathbf{r}'(t) = [-\sin t, \cos t] = -\sin t \mathbf{i} + \cos t \mathbf{j}$, so that by (@eq-10-1-3) [use (10) in <!-- TODO: replace App. 3.1 with actual link -->App. 3.1; set $\cos t = u$ in the second term]
+By differentiation, $\mathbf{r}'(t) = [-\sin t, \cos t] = -\sin t \mathbf{i} + \cos t \mathbf{j}$, so that by (@eq-10-1-3) [use (10) in App. 3.1; set $\cos t = u$ in the second term]
 $$
 \int_C \mathbf{F}(\mathbf{r}) \cdot d\mathbf{r} = \int_{0}^{\pi/2} [-\sin t, -\cos t \sin t] \cdot [-\sin t, \cos t] \, dt = \int_{0}^{\pi/2} (\sin^2 t - \cos^2 t \sin t) \, dt
 $$
@@ -83,6 +85,7 @@ $$
 
 ### EXAMPLE 2 Line Integral in Space
 The evaluation of line integrals in space is practically the same as it is in the plane. To see this, find the value of (@eq-10-1-3) when $\mathbf{F}(\mathbf{r}) = [z, x, y] = z\mathbf{i} + x\mathbf{j} + y\mathbf{k}$ and $C$ is the helix (@fig-10-221)
+
 $$
 \mathbf{r}(t) = [\cos t, \, \sin t, \, 3t] = \cos t \mathbf{i} + \sin t \mathbf{j} + 3t\mathbf{k} \quad (0 \le t \le 2\pi).
 $$ {#eq-10-1-4}
@@ -289,7 +292,7 @@ $$
 $$
 = \int_{a}^{b} \frac{df}{dt} \, dt = \left. f(x(t), y(t), z(t)) \right|_{t=a}^{t=b} = f(B) - f(A). \quad \square
 $$
-**(b)** The more complicated proof of the converse, that path independence implies (@eq-10-2-2) for some $f$, is given in <!-- TODO: replace App. 4 with actual link -->App. 4. $\blacksquare$
+**(b)** The more complicated proof of the converse, that path independence implies (@eq-10-2-2) for some $f$, is given in App. 4. $\blacksquare$
 
 The last formula in part (a) of the proof,
 $$
@@ -332,7 +335,7 @@ $$
 This gives $f(x, y, z) = x^3 + y^2 z$ and by (@eq-10-2-3),
 $$
 I = f(1, -1, 7) - f(0, 1, 2) = (1 + 7) - (0 + 2) = 6. \quad \square
-```
+$$
 
 ### Path Independence and Integration Around Closed Curves
 The simple idea is that two paths with common endpoints (@fig-10-225) make up a single closed curve. This gives almost immediately:
@@ -381,7 +384,7 @@ This theorem is of practical importance because it leads to a useful exactness c
 
 A domain $D$ is called **simply connected** if every closed curve in $D$ can be continuously shrunk to any point in $D$ without leaving $D$.
 
-For example, the interior of a sphere or a cube, the interior of a sphere with finitely many points removed, and the domain between two concentric spheres are simply connected. On the other hand, the interior of a torus, which is a doughnut as shown in Fig. 249 in @sec-surface-integrals, is not simply connected. Neither is the interior of a cube with one space diagonal removed.
+For example, the interior of a sphere or a cube, the interior of a sphere with finitely many points removed, and the domain between two concentric spheres are simply connected. On the other hand, the interior of a torus, which is a doughnut as shown in @fig-10-249 in @sec-surface-integrals, is not simply connected. Neither is the interior of a cube with one space diagonal removed.
 
 The criterion for exactness (and path independence by Theorem 3*) is now as follows.
 
@@ -554,7 +557,7 @@ $$
 
 This we do for larger and larger positive integers $n$ in a completely independent manner, but so that the length of the maximum diagonal of the rectangles approaches zero as $n$ approaches infinity. In this fashion we obtain a sequence of real numbers $J_{n_1}, J_{n_2}, \dots$.
 
-Assuming that $f(x, y)$ is continuous in $R$ and $R$ is bounded by finitely many smooth curves (see @sec-line-integrals), one can show (see Ref. [GenRef4] in <!-- TODO: replace App. 1 with actual link -->App. 1) that this sequence converges and its limit is independent of the choice of subdivisions and corresponding points $(x_k, y_k)$. This limit is called the **double integral** of $f(x, y)$ over the region $R$, and is denoted by
+Assuming that $f(x, y)$ is continuous in $R$ and $R$ is bounded by finitely many smooth curves (see @sec-line-integrals), one can show (see Ref. [GenRef4] in App. 1) that this sequence converges and its limit is independent of the choice of subdivisions and corresponding points $(x_k, y_k)$. This limit is called the **double integral** of $f(x, y)$ over the region $R$, and is denoted by
 $$
 \iint_R f(x, y) \, dx \, dy \quad \text{or} \quad \iint_R f(x, y) \, dA.
 $$
@@ -567,8 +570,9 @@ $$
 \iint_R (f + g) \, dx \, dy = \iint_R f \, dx \, dy + \iint_R g \, dx \, dy
 $$ {#eq-10-3-1a}
 $$
-\iint_R f \, dx \, dy = \iint_{R_1} f \, dx \, dy + \iint_{R_2} f \, dx \, dy \quad (\text{see } @fig-10-228).
-$$ {#eq-10-3-1b}
+\iint_R f \, dx \, dy = \iint_{R_1} f \, dx \, dy + \iint_{R_2} f \, dx \, dy $$ {#eq-10-3-1b}
+
+(see @fig-10-228).
 
 Furthermore, if $R$ is simply connected (see @sec-path-independence-line-integrals), then there exists at least one point $(x_0, y_0)$ in $R$ such that we have
 $$
@@ -581,15 +585,17 @@ where $A$ is the area of $R$. This is called the **mean value theorem for double
 ### Evaluation of Double Integrals by Two Successive Integrations
 Double integrals over a region $R$ may be evaluated by two successive integrations. We may integrate first over $y$ and then over $x$. Then the formula is
 $$
-\iint_R f(x, y) \, dx \, dy = \int_a^b \left[ \int_{g(x)}^{h(x)} f(x, y) \, dy \right] dx \quad (\text{see } @fig-10-229).
-$$ {#eq-10-3-3}
+\iint_R f(x, y) \, dx \, dy = \int_a^b \left[ \int_{g(x)}^{h(x)} f(x, y) \, dy \right] dx $$ {#eq-10-3-3}
+
+(see @fig-10-229).
 
 Here $y = g(x)$ and $y = h(x)$ represent the boundary curve of $R$ (see @fig-10-229) and, keeping $x$ constant, we integrate $f(x, y)$ over $y$ from $g(x)$ to $h(x)$. The result is a function of $x$, and we integrate it from $x = a$ to $x = b$ (@fig-10-229).
 
 Similarly, for integrating first over $x$ and then over $y$ the formula is
 $$
-\iint_R f(x, y) \, dx \, dy = \int_c^d \left[ \int_{p(y)}^{q(y)} f(x, y) \, dx \right] dy \quad (\text{see } @fig-10-230).
-$$ {#eq-10-3-4}
+\iint_R f(x, y) \, dx \, dy = \int_c^d \left[ \int_{p(y)}^{q(y)} f(x, y) \, dx \right] dy $$ {#eq-10-3-4}
+
+(see @fig-10-230).
 
 ![Fig. 229. Evaluation of a double integral](../images/chapter10/fig-10-229.png){#fig-10-229 width=30%}
 
@@ -606,6 +612,7 @@ A = \iint_R dx \, dy.
 $$
 
 The volume $V$ beneath the surface $z = f(x, y)$ ($\ge 0$) and above a region $R$ in the $xy$-plane is (@fig-10-231)
+
 $$
 V = \iint_R f(x, y) \, dx \, dy
 $$
@@ -833,12 +840,14 @@ $$
 
 **Proof.** We prove Green's theorem in the plane, first for a special region $R$ that can be represented in both forms
 $$
-a \le x \le b, \quad u(x) \le y \le v(x) \quad (\text{see } @fig-10-235)
-$$
+a \le x \le b, \quad u(x) \le y \le v(x) $$
+
+(see @fig-10-235).
 and
 $$
-c \le y \le d, \quad p(y) \le x \le q(y) \quad (\text{see } @fig-10-236).
-$$
+c \le y \le d, \quad p(y) \le x \le q(y) $$
+
+(see @fig-10-236).
 
 ![Fig. 235. Example of a special region](../images/chapter10/fig-10-235.png){#fig-10-235 width=30%}
 
@@ -846,8 +855,9 @@ $$
 
 Using (@eq-10-3-3) in the last section, we obtain for the second term on the left side of (@eq-10-4-1) taken without the minus sign:
 $$
-\iint_R \frac{\partial F_1}{\partial y} \, dx \, dy = \int_{a}^{b} \left[ \int_{u(x)}^{v(x)} \frac{\partial F_1}{\partial y} \, dy \right] dx \quad (\text{see } @fig-10-235).
-$$ {#eq-10-4-2}
+\iint_R \frac{\partial F_1}{\partial y} \, dx \, dy = \int_{a}^{b} \left[ \int_{u(x)}^{v(x)} \frac{\partial F_1}{\partial y} \, dy \right] dx $$ {#eq-10-4-2}
+
+(see @fig-10-235).
 
 (The first term will be considered later.) We integrate the inner integral:
 $$
@@ -884,7 +894,7 @@ Together with (@eq-10-4-3) this gives (@eq-10-4-1) and proves Green's theorem fo
 
 We now prove the theorem for a region $R$ that itself is not a special region but can be subdivided into finitely many special regions as shown in @fig-10-238. In this case we apply the theorem to each subregion and then add the results; the left-hand members add up to the integral over $R$ while the right-hand members add up to the line integral over $C$ plus integrals over the curves introduced for subdividing $R$. The simple key observation now is that each of the latter integrals occurs twice, taken once in each direction. Hence they cancel each other, leaving us with the line integral over $C$.
 
-The proof thus far covers all regions that are of interest in practical problems. To prove the theorem for a most general region $R$ satisfying the conditions in the theorem, we must approximate $R$ by a region of the type just considered and then use a limiting process. For details of this see Ref. [GenRef4] in <!-- TODO: replace App. 1 with actual link -->App. 1. $\blacksquare$
+The proof thus far covers all regions that are of interest in practical problems. To prove the theorem for a most general region $R$ satisfying the conditions in the theorem, we must approximate $R$ by a region of the type just considered and then use a limiting process. For details of this see Ref. [GenRef4] in App. 1. $\blacksquare$
 
 ### Some Applications of Green's Theorem
 
@@ -922,7 +932,7 @@ $$
 ![Fig. 239. Cardioid](../images/chapter10/fig-10-239.png){#fig-10-239 width=30%}
 
 ### EXAMPLE 4 Transformation of a Double Integral of the Laplacian of a Function into a Line Integral of Its Normal Derivative
-The Laplacian plays an important role in physics and engineering. A first impression of this was obtained in @sec-gradient-scalar-field-directional-derivative, and we shall discuss this further in <!-- TODO: replace Chap. 12 with actual chapter label -->Chap. 12. At present, let us use Green's theorem for deriving a basic integral formula involving the Laplacian.
+The Laplacian plays an important role in physics and engineering. A first impression of this was obtained in @sec-gradient-scalar-field-directional-derivative, and we shall discuss this further in @sec-partial-differential-equations. At present, let us use Green's theorem for deriving a basic integral formula involving the Laplacian.
 
 We take a function $w(x, y)$ that is continuous and has continuous first and second partial derivatives in a domain of the $xy$-plane containing a region $R$ of the type indicated in Green's theorem. We set $F_1 = -\partial w / \partial y$ and $F_2 = \partial w / \partial x$. Then $\partial F_1 / \partial y$ and $\partial F_2 / \partial x$ are continuous in $R$, and in (@eq-10-4-1) on the left we obtain
 $$
@@ -1039,8 +1049,9 @@ where $(u, v)$ varies in some region $R$ of the $uv$-plane. This mapping (@eq-10
 ### EXAMPLE 1 Parametric Representation of a Cylinder
 The circular cylinder $x^2 + y^2 = a^2$, $-1 \le z \le 1$, has radius $a$, height 2, and the $z$-axis as axis. A parametric representation is
 $$
-\mathbf{r}(u, v) = [a \cos u, \, a \sin u, \, v] = a \cos u \mathbf{i} + a \sin u \mathbf{j} + v\mathbf{k} \quad (\text{see } @fig-10-242).
-$$
+\mathbf{r}(u, v) = [a \cos u, \, a \sin u, \, v] = a \cos u \mathbf{i} + a \sin u \mathbf{j} + v\mathbf{k} $$
+
+(see @fig-10-242).
 The components of $\mathbf{r}$ are $x = a \cos u$, $y = a \sin u$, $z = v$. The parameters $u, v$ vary in the rectangle $R: 0 \le u \le 2\pi$, $-1 \le v \le 1$ in the $uv$-plane. The curves $u = \text{const}$ are vertical straight lines. The curves $v = \text{const}$ are parallel circles. The point $P$ in @fig-10-242 corresponds to $u = \pi/3 = 60^\circ$, $v = 0.7$. $\square$
 
 ![Fig. 242. Parametric representation of a cylinder](../images/chapter10/fig-10-242.png){#fig-10-242 width=25%}
@@ -1089,6 +1100,7 @@ $$
 $$ {#eq-10-5-4}
 
 The corresponding unit normal vector $\mathbf{n}$ of $S$ at $P$ is (@fig-10-244)
+
 $$
 \mathbf{n} = \frac{1}{|\mathbf{N}|} \mathbf{N} = \frac{1}{|\mathbf{r}_u \times \mathbf{r}_v|} (\mathbf{r}_u \times \mathbf{r}_v).
 $$ {#eq-10-5-5}
@@ -1519,7 +1531,7 @@ $$
 J_n = \sum_{k=1}^n f(x_k, y_k, z_k) \Delta V_k.
 $$
 
-This we do for larger and larger positive integers $n$ arbitrarily but so that the maximum length of all the edges of those $n$ boxes approaches zero as $n$ approaches infinity. This gives a sequence of real numbers $J_{n_1}, J_{n_2}, \dots$. We assume that $f(x, y, z)$ is continuous in a domain containing $T$, and $T$ is bounded by finitely many smooth surfaces (see @sec-surfaces-surface-integrals). Then it can be shown (see Ref. [GenRef4] in <!-- TODO: replace App. 1 with actual link -->App. 1) that the sequence converges to a limit that is independent of the choice of subdivisions and corresponding points $(x_k, y_k, z_k)$. This limit is called the **triple integral** of $f(x, y, z)$ over the region $T$ and is denoted by
+This we do for larger and larger positive integers $n$ arbitrarily but so that the maximum length of all the edges of those $n$ boxes approaches zero as $n$ approaches infinity. This gives a sequence of real numbers $J_{n_1}, J_{n_2}, \dots$. We assume that $f(x, y, z)$ is continuous in a domain containing $T$, and $T$ is bounded by finitely many smooth surfaces (see @sec-surfaces-surface-integrals). Then it can be shown (see Ref. [GenRef4] in App. 1) that the sequence converges to a limit that is independent of the choice of subdivisions and corresponding points $(x_k, y_k, z_k)$. This limit is called the **triple integral** of $f(x, y, z)$ over the region $T$ and is denoted by
 $$
 \iiint_T f(x, y, z) \, dx \, dy \, dz \quad \text{or by} \quad \iiint_T f(x, y, z) \, dV.
 $$
@@ -1529,8 +1541,9 @@ Triple integrals can be evaluated by three successive integrations. This is simi
 ### Divergence Theorem of Gauss[^7]
 Triple integrals can be transformed into surface integrals over the boundary surface of a region in space and conversely. Such a transformation is of practical interest because one of the two kinds of integral is often simpler than the other. It also helps in establishing fundamental equations in fluid flow, heat conduction, etc., as we shall see. The transformation is done by the divergence theorem, which involves the divergence of a vector function $\mathbf{F} = [F_1, F_2, F_3] = F_1\mathbf{i} + F_2\mathbf{j} + F_3\mathbf{k}$, namely,
 $$
-\operatorname{div} \mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} \quad (\text{@sec-divergence-vector-field}).
-$$ {#eq-10-7-1}
+\operatorname{div} \mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} $$ {#eq-10-7-1}
+
+(@sec-divergence-vector-field).
 
 [^7]: PAPPUS OF ALEXANDRIA (about A.D. 300), Greek mathematician. The theorem is also called Guldin’s theorem. HABAKUK GULDIN (1577–1643) was born in St. Gallen, Switzerland, and later became professor in Graz and Vienna.
 
@@ -1824,7 +1837,7 @@ Since this holds for any region $T$ in the body, the integrand (if continuous) m
 $$
 \frac{\partial U}{\partial t} = c^2 \nabla^2 U, \quad c^2 = \frac{K}{s \rho}
 $$ {#eq-10-8-5}
-where $c^2$ is called the thermal diffusivity of the material. This partial differential equation is called the **heat equation**. It is the fundamental equation for heat conduction. And our derivation is another impressive demonstration of the great importance of the divergence theorem. Methods for solving heat problems will be shown in <!-- TODO: replace Chap. 12 with actual chapter label -->Chap. 12.
+where $c^2$ is called the thermal diffusivity of the material. This partial differential equation is called the **heat equation**. It is the fundamental equation for heat conduction. And our derivation is another impressive demonstration of the great importance of the divergence theorem. Methods for solving heat problems will be shown in @sec-partial-differential-equations.
 
 The heat equation is also called the **diffusion equation** because it also models diffusion processes of motions of molecules tending to level off differences in density or pressure in gases or liquids.
 
@@ -1835,7 +1848,7 @@ The theory of solutions of Laplace's equation
 $$
 \nabla^2 f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} = 0
 $$ {#eq-10-8-6}
-is called **potential theory**. A solution of (@eq-10-8-6) with continuous second-order partial derivatives is called a **harmonic function**. That continuity is needed for application of the divergence theorem in potential theory, where the theorem plays a key role that we want to explore. Further details of potential theory follow in <!-- TODO: replace Chaps. 12 and 18 with actual chapter labels -->Chaps. 12 and 18.
+is called **potential theory**. A solution of (@eq-10-8-6) with continuous second-order partial derivatives is called a **harmonic function**. That continuity is needed for application of the divergence theorem in potential theory, where the theorem plays a key role that we want to explore. Further details of potential theory follow in @sec-partial-differential-equations and @sec-complex-analysis-potential-theory.
 
 ### EXAMPLE 2 A Basic Property of Solutions of Laplace's Equation
 The integrands in the divergence theorem are $\operatorname{div} \mathbf{F}$ and $\mathbf{F} \cdot \mathbf{n}$ (@sec-triple-integrals-divergence-theorem-gauss). If $\mathbf{F}$ is the gradient of a scalar function, say, $\mathbf{F} = \operatorname{grad} f$, then $\operatorname{div} \mathbf{F} = \operatorname{div}(\operatorname{grad} f) = \nabla^2 f$; see (3), @sec-divergence-vector-field. Also, $\mathbf{F} \cdot \mathbf{n} = \mathbf{n} \cdot \mathbf{F} = \mathbf{n} \cdot \operatorname{grad} f$. This is the directional derivative of $f$ in the outer normal direction of $S$, the boundary surface of the region $T$ in the theorem. This derivative is called the (outer) **normal derivative** of $f$ and is denoted by $\partial f / \partial n$. Thus the formula in the divergence theorem becomes:
@@ -2265,7 +2278,7 @@ Evaluate the integral directly or, if possible, by the divergence theorem. Show 
 
 ### Vector Integral Calculus. Integral Theorems
 
-<!-- TODO: replace Chapter 9 with actual chapter label -->Chapter 9 extended differential calculus to vectors, that is, to vector functions $\mathbf{v}(x, y, z)$ or $\mathbf{v}(t)$. Similarly, Chapter 10 extends integral calculus to vector functions. This involves line integrals (@sec-line-integrals), double integrals (@sec-calculus-review-double-integrals), surface integrals (@sec-surface-integrals), and triple integrals (@sec-triple-integrals-divergence-theorem-gauss) and the three "big" theorems for transforming these integrals into one another, the theorems of Green (@sec-greens-theorem-plane), Gauss (@sec-triple-integrals-divergence-theorem-gauss), and Stokes (@sec-stokes-theorem).
+@sec-vector-differential-calculus extended differential calculus to vectors, that is, to vector functions $\mathbf{v}(x, y, z)$ or $\mathbf{v}(t)$. Similarly, Chapter 10 extends integral calculus to vector functions. This involves line integrals (@sec-line-integrals), double integrals (@sec-calculus-review-double-integrals), surface integrals (@sec-surface-integrals), and triple integrals (@sec-triple-integrals-divergence-theorem-gauss) and the three "big" theorems for transforming these integrals into one another, the theorems of Green (@sec-greens-theorem-plane), Gauss (@sec-triple-integrals-divergence-theorem-gauss), and Stokes (@sec-stokes-theorem).
 
 The analog of the definite integral of calculus is the line integral (@sec-line-integrals):
 $$

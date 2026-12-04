@@ -2,6 +2,8 @@
 title: "Laplace Transforms"
 ---
 
+# Laplace Transforms {#sec-laplace-transforms}
+
 
 Laplace transforms are invaluable for any engineer's mathematical toolbox as they make solving linear ODEs and related initial value problems, as well as systems of linear ODEs, much easier. Applications abound: electrical networks, springs, mixing problems, signal processing, and other areas of engineering and physics.
 
@@ -16,7 +18,7 @@ The process of solving an ODE using the Laplace transform method consists of thr
 
 ![Fig. 113. Solving an IVP by Laplace transforms](../images/chapter6/fig-6-113.png){#fig-6-113}
 
-The key motivation for learning about Laplace transforms is that the process of solving an ODE is simplified to an algebraic problem (and transformations). This type of mathematics that converts problems of calculus to algebraic problems is known as **operational calculus**. The Laplace transform method has two main advantages over the methods discussed in @ch-first-order-odes and <!-- TODO: replace Chaps. 2-4 with actual chapter labels -->Chaps. 2–4:
+The key motivation for learning about Laplace transforms is that the process of solving an ODE is simplified to an algebraic problem (and transformations). This type of mathematics that converts problems of calculus to algebraic problems is known as **operational calculus**. The Laplace transform method has two main advantages over the methods discussed in @sec-first-order-odes, @sec-second-order-linear-odes, @sec-higher-order-linear-odes, and @sec-systems-of-odes-phase-plane-qualitative-methods:
 
 **I.** Problems are solved more directly: Initial value problems are solved without first determining a general solution. Nonhomogeneous ODEs are solved without first solving the corresponding homogeneous ODE.
 
@@ -26,14 +28,14 @@ The following chart shows where to find information on the Laplace transform in 
 
 | Topic | Where to find it |
 |---|---|
-| ODEs, engineering applications and Laplace transforms | @ch-laplace-transforms |
-| PDEs, engineering applications and Laplace transforms | <!-- TODO: replace Section 12.11 with actual cross-reference label -->Section 12.11 |
+| ODEs, engineering applications and Laplace transforms | @sec-laplace-transforms |
+| PDEs, engineering applications and Laplace transforms | @sec-laplaces-equation-cylindrical-spherical-coordinates |
 | List of general formulas of Laplace transforms | @sec-general-formulas |
 | List of Laplace transforms and inverses | @sec-table-transforms |
 
 Note: Your CAS can handle most Laplace transforms.
 
-**Prerequisite:** <!-- TODO: replace Chap. 2 with actual chapter label -->Chap. 2
+**Prerequisite:** @sec-second-order-linear-odes
 
 **Sections that may be omitted in a shorter course:** 6.5, 6.7
 
@@ -162,7 +164,7 @@ This proves formula 4.
 
 : Some Functions $f(t)$ and Their Laplace Transforms $\mathcal{L}(f)$ {#tbl-laplace-transforms}
 
-$\Gamma(a+1)$ in formula 5 is the so-called gamma function [(15) in <!-- TODO: replace Sec. 5.5 with actual cross-reference label -->Sec. 5.5 or (24) in App. A3.1]. We get formula 5 from (@eq-6-1), setting $st = x$:
+$\Gamma(a+1)$ in formula 5 is the so-called gamma function [(15) in @sec-bessel-functions-y-nu or (24) in App. A3.1]. We get formula 5 from (@eq-6-1), setting $st = x$:
 
 $$\mathcal{L}(t^a) = \int_0^{\infty} e^{-st} t^a\, dt = \int_0^{\infty} e^{-x} \left(\frac{x}{s}\right)^a \frac{dx}{s} = \frac{1}{s^{a+1}} \int_0^{\infty} e^{-x} x^a\, dx$$
 
@@ -208,7 +210,8 @@ $$f = \mathcal{L}^{-1}\left\{\frac{3(s+1) - 140}{(s+1)^2 + 400}\right\} = 3\math
 
 We now see that the inverse of the right side is the damped vibration (@fig-6-114)
 
-$$f(t) = e^{-t}(3\cos 20t - 7\sin 20t). \quad \square$$
+$$
+f(t) = e^{-t}(3\cos 20t - 7\sin 20t). \quad \square$$
 
 ![Fig. 114. Vibrations in Example 5](../images/chapter6/fig-6-114.png){#fig-6-114}
 
@@ -252,14 +255,14 @@ Find the transform. Show the details of your work. Assume that $a, b, \omega, \t
 6. $e^{-t} \sinh 4t$
 7. $\sin(\omega t + \theta)$
 8. $1.5\sin(3t - \pi/2)$
-9. (Graph shown in <!-- TODO: replace Fig. 116a with actual cross-reference label -->Fig. 116a)
-10. (Graph shown in <!-- TODO: replace Fig. 116b with actual cross-reference label -->Fig. 116b)
-11. (Graph shown in <!-- TODO: replace Fig. 116c with actual cross-reference label -->Fig. 116c)
-12. (Graph shown in <!-- TODO: replace Fig. 116d with actual cross-reference label -->Fig. 116d)
-13. (Graph shown in <!-- TODO: replace Fig. 116e with actual cross-reference label -->Fig. 116e)
-14. (Graph shown in <!-- TODO: replace Fig. 116f with actual cross-reference label -->Fig. 116f)
-15. (Graph shown in <!-- TODO: replace Fig. 116g with actual cross-reference label -->Fig. 116g)
-16. (Graph shown in <!-- TODO: replace Fig. 116h with actual cross-reference label -->Fig. 116h)
+9. (Graph shown in @fig-6-116 (a))
+10. (Graph shown in @fig-6-116 (b))
+11. (Graph shown in @fig-6-116 (c))
+12. (Graph shown in @fig-6-116 (d))
+13. (Graph shown in @fig-6-116 (e))
+14. (Graph shown in @fig-6-116 (f))
+15. (Graph shown in @fig-6-116 (g))
+16. (Graph shown in @fig-6-116 (h))
 
 **17–24 SOME THEORY**
 
@@ -328,7 +331,7 @@ In Probs. 33–36 find the transform. In Probs. 37–45 find the inverse transfo
 
 ## Transforms of Derivatives and Integrals. ODEs {#sec-transforms-derivatives-integrals}
 
-The Laplace transform is a method of solving ODEs and initial value problems. The crucial idea is that operations of calculus on functions are replaced by operations of algebra on transforms. Roughly, **differentiation** of $f(t)$ will correspond to **multiplication** of $\mathcal{L}(f)$ by $s$ (see Theorems 1 and 2) and **integration** of $f(t)$ to **division** of $\mathcal{L}(f)$ by $s$. To solve ODEs, we must first consider the Laplace transform of derivatives. You have encountered such an idea in your study of logarithms. Under the application of the natural logarithm, a product of numbers becomes a sum of their logarithms, a division of numbers becomes their difference of logarithms (see Appendix 3, formulas <!-- TODO: verify equation reference -->(2), <!-- TODO: verify equation reference -->(3)). To simplify calculations was one of the main reasons that logarithms were invented in pre-computer times.
+The Laplace transform is a method of solving ODEs and initial value problems. The crucial idea is that operations of calculus on functions are replaced by operations of algebra on transforms. Roughly, **differentiation** of $f(t)$ will correspond to **multiplication** of $\mathcal{L}(f)$ by $s$ (see Theorems 1 and 2) and **integration** of $f(t)$ to **division** of $\mathcal{L}(f)$ by $s$. To solve ODEs, we must first consider the Laplace transform of derivatives. You have encountered such an idea in your study of logarithms. Under the application of the natural logarithm, a product of numbers becomes a sum of their logarithms, a division of numbers becomes their difference of logarithms (see Appendix 3, formulas (2), (3)). To simplify calculations was one of the main reasons that logarithms were invented in pre-computer times.
 
 ### THEOREM 1 Laplace Transform of Derivatives
 
@@ -360,7 +363,7 @@ Let $f, f', \ldots, f^{(n-1)}$ be continuous for all $t \geq 0$ and satisfy the 
 
 $$ \mathcal{L}(f^{(n)}) = s^n \mathcal{L}(f) - s^{n-1}f(0) - s^{n-2}f'(0) - \cdots - f^{(n-1)}(0). $$ {#eq-6-deriv-n}
 
-### EXAMPLE 1 Transform of a Resonance Term (<!-- TODO: replace Sec. 2.8 with actual cross-reference label -->Sec. 2.8)
+### EXAMPLE 1 Transform of a Resonance Term (@sec-forced-oscillations)
 
 Let $f(t) = t\sin \omega t$. Then $f(0) = 0$, $f'(t) = \sin \omega t + \omega t \cos \omega t$, $f'(0) = 0$, $f'' = 2\omega \cos \omega t - \omega^2 t\sin \omega t$. Hence by (@eq-6-deriv2),
 
@@ -490,7 +493,7 @@ Hence by the first shifting theorem and the formulas for cos and sin in @tbl-lap
 
 $$y(t) = \mathcal{L}^{-1}(Y) = e^{-t/2}\left(0.16\cos\sqrt{\tfrac{35}{4}}\,t + \frac{0.08}{\sqrt{35/4}}\sin\sqrt{\tfrac{35}{4}}\,t\right) = e^{-0.5t}(0.16\cos 2.96t + 0.027\sin 2.96t). \quad \square$$
 
-This agrees with Example 2, Case (III) in <!-- TODO: replace Sec. 2.4 with actual cross-reference label -->Sec. 2.4. The work was less.
+This agrees with Example 2, Case (III) in @sec-free-oscillations. The work was less.
 
 ### Advantages of the Laplace Method
 
@@ -574,7 +577,7 @@ and from this and Example 1: (b) formula 21, (c) 22, (d) 23 in @sec-table-transf
 
 (g) Verify (@eq-6-1star-ext) for $f(t) = e^{-t}$ if $0 < t < 1$ and $0$ if $t > 1$.
 
-(d) Compare the Laplace transform of solving ODEs with the method in <!-- TODO: replace Chap. 2 with actual chapter label -->Chap. 2. Give examples of your own to illustrate the advantages of the present method (to the extent we have seen them so far).
+(d) Compare the Laplace transform of solving ODEs with the method in @sec-second-order-linear-odes. Give examples of your own to illustrate the advantages of the present method (to the extent we have seen them so far).
 
 **23–29 INVERSE TRANSFORMS BY INTEGRATION**
 
@@ -606,7 +609,7 @@ $$ \mathcal{L}(f') = s\mathcal{L}(f) - f(0) - [f(a+0) - f(a-0)]e^{-as}. $$ {#eq-
 
 ## Unit Step Function (Heaviside Function). Second Shifting Theorem (t-Shifting) {#sec-unit-step-function}
 
-This section and the next one are extremely important because we shall now reach the point where the Laplace transform method shows its real power in applications and its superiority over the classical approach of <!-- TODO: replace Chap. 2 with actual chapter label -->Chap. 2. The reason is that we shall introduce two auxiliary functions, the **unit step function** or **Heaviside function** $u(t-a)$ (below) and **Dirac's delta** $\delta(t-a)$ (in @sec-dirac-delta). These functions are suitable for solving ODEs with complicated right sides of considerable engineering interest, such as single waves, inputs (driving forces) that are discontinuous or act for some time only, periodic inputs more general than just cosine and sine, or impulsive forces acting for an instant (hammerblows, for example).
+This section and the next one are extremely important because we shall now reach the point where the Laplace transform method shows its real power in applications and its superiority over the classical approach of @sec-second-order-linear-odes. The reason is that we shall introduce two auxiliary functions, the **unit step function** or **Heaviside function** $u(t-a)$ (below) and **Dirac's delta** $\delta(t-a)$ (in @sec-dirac-delta). These functions are suitable for solving ODEs with complicated right sides of considerable engineering interest, such as single waves, inputs (driving forces) that are discontinuous or act for some time only, periodic inputs more general than just cosine and sine, or impulsive forces acting for an instant (hammerblows, for example).
 
 ### Unit Step Function (Heaviside Function) $u(t - a)$
 
@@ -678,8 +681,9 @@ $$e^{-as}F(s) = \int_0^{\infty} e^{-st}f(t-a)u(t-a)\, dt = \int_0^{\infty} e^{-s
 
 Write the following function using unit step functions and find its transform.
 
-$$f(t) = \begin{cases} 2 & \text{if } 0 < t < 1 \\ \frac{1}{2}t^2 & \text{if } 1 < t < \frac{\pi}{2} \\ \cos t & \text{if } t > \frac{\pi}{2} \end{cases} \quad \text{(@fig-6-122)}$$
+$$f(t) = \begin{cases} 2 & \text{if } 0 < t < 1 \\ \frac{1}{2}t^2 & \text{if } 1 < t < \frac{\pi}{2} \\ \cos t & \text{if } t > \frac{\pi}{2} \end{cases} $$
 
+(@fig-6-122)
 **Solution. Step 1.** In terms of unit step functions,
 
 $$f(t) = 2(1 - u(t-1)) + \tfrac{1}{2}t^2(u(t-1) - u(t-\tfrac{\pi}{2})) + (\cos t)u(t-\tfrac{\pi}{2}).$$
@@ -730,7 +734,7 @@ Now $\sin(\pi t - \pi) = -\sin \pi t$ and $\sin(\pi t - 2\pi) = \sin \pi t$, so 
 
 Find the current $i(t)$ in the RC-circuit in @fig-6-124 if a single rectangular wave with voltage $V_0$ is applied. The circuit is assumed to be quiescent before the wave is applied.
 
-**Solution.** The input is $V_0[u(t-a) - u(t-b)]$. Hence the circuit is modeled by the integro-differential equation (see <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9 and @fig-6-124)
+**Solution.** The input is $V_0[u(t-a) - u(t-b)]$. Hence the circuit is modeled by the integro-differential equation (see @sec-electric-circuits and @fig-6-124)
 
 $$Ri(t) + \frac{q(t)}{C} = Ri(t) + \frac{1}{C}\int_0^t i(t)\, dt = v(t) = V_0[u(t-a) - u(t-b)].$$
 
@@ -744,7 +748,8 @@ $$I(s) = F(s)(e^{-as} - e^{-bs}) \quad \text{where} \quad F(s) = \frac{V_0/R}{s 
 
 the last expression being obtained from @tbl-laplace-transforms in @sec-laplace-transform-linearity. Hence Theorem 1 yields the solution (@fig-6-124)
 
-$$i(t) = \mathcal{L}^{-1}(I) = \mathcal{L}^{-1}\{e^{-as}F(s)\} - \mathcal{L}^{-1}\{e^{-bs}F(s)\} = \frac{V_0}{R}\left[e^{-(t-a)/(RC)}u(t-a) - e^{-(t-b)/(RC)}u(t-b)\right];$$
+$$
+i(t) = \mathcal{L}^{-1}(I) = \mathcal{L}^{-1}\{e^{-as}F(s)\} - \mathcal{L}^{-1}\{e^{-bs}F(s)\} = \frac{V_0}{R}\left[e^{-(t-a)/(RC)}u(t-a) - e^{-(t-b)/(RC)}u(t-b)\right];$$
 
 that is, $i(t) = 0$ if $t < a$, and
 
@@ -762,7 +767,7 @@ $$E(t) = 100\sin 400t \quad \text{if } 0 < t < 2\pi \quad \text{and} \quad E(t) 
 
 and current and charge are initially zero.
 
-**Solution.** The electromotive force $E(t)$ can be represented by $(100\sin 400t)(1 - u(t-2\pi))$. Hence the model for the current $i(t)$ in the circuit is the integro-differential equation (see <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9)
+**Solution.** The electromotive force $E(t)$ can be represented by $(100\sin 400t)(1 - u(t-2\pi))$. Hence the model for the current $i(t)$ in the circuit is the integro-differential equation (see @sec-electric-circuits)
 
 $$0.1i' + 11i + 100\int_0^t i(t)\, dt = (100\sin 400t)(1 - u(t-2\pi)), \quad i(0) = 0, \quad i'(0) = 0.$$
 
@@ -797,7 +802,7 @@ From @tbl-laplace-transforms in @sec-laplace-transform-linearity we see that its
 
 $$i_1(t) = -0.2776e^{-10t} + 2.6144e^{-100t} - 2.3368\cos 400t + 0.6467\sin 400t.$$
 
-This is the current $i(t)$ when $0 < t < 2\pi$. It agrees for $0 < t < 2\pi$ with that in Example 1 of <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9 (except for notation), which concerned the same RLC-circuit. Its graph in <!-- TODO: replace Fig. 63 with actual cross-reference label -->Fig. 63 in <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9 shows that the exponential terms decrease very rapidly. Note that the present amount of work was substantially less.
+This is the current $i(t)$ when $0 < t < 2\pi$. It agrees for $0 < t < 2\pi$ with that in Example 1 of @sec-electric-circuits (except for notation), which concerned the same RLC-circuit. Its graph in @fig-2-63 in @sec-electric-circuits shows that the exponential terms decrease very rapidly. Note that the present amount of work was substantially less.
 
 The second term $I_2$ of $I$ differs from the first term by the factor $e^{-2\pi s}$. Since $\cos 400(t-2\pi) = \cos 400t$ and $\sin 400(t-2\pi) = \sin 400t$, the second shifting theorem (Theorem 1) gives the inverse $i_2(t) = 0$ if $0 < t < 2\pi$, and for $t > 2\pi$ it gives
 
@@ -912,7 +917,9 @@ We can model such phenomena and problems by "Dirac's delta function," and solve 
 
 To model situations of that type, we consider the function
 
-$$ f_k(t-a) = \begin{cases} 1/k & \text{if } a \leq t \leq a+k \\ 0 & \text{otherwise} \end{cases} \quad \text{(@fig-6-132)} $$ {#eq-6-impulse-fn}
+$$ f_k(t-a) = \begin{cases} 1/k & \text{if } a \leq t \leq a+k \\ 0 & \text{otherwise} \end{cases} $$ {#eq-6-impulse-fn}
+
+(@fig-6-132)
 
 (and later its limit as $k \to 0$). This function represents, for instance, a force of magnitude $1/k$ acting from $t = a$ to $t = a + k$, where $k$ is positive and small. In mechanics, the integral of a force acting over a time interval $a \leq t \leq a + k$ is called the **impulse** of the force; similarly for electromotive forces $E(t)$ acting on circuits. Since the blue rectangle in @fig-6-132 has area 1, the impulse of $f_k$ in (@eq-6-impulse-fn) is
 
@@ -952,7 +959,7 @@ The unit step and unit impulse functions can now be used on the right side of OD
 
 ### EXAMPLE 1 Mass–Spring System Under a Square Wave
 
-Determine the response of the damped mass–spring system (see <!-- TODO: replace Sec. 2.8 with actual cross-reference label -->Sec. 2.8) under a square wave, modeled by (see @fig-6-133)
+Determine the response of the damped mass–spring system (see @sec-forced-oscillations) under a square wave, modeled by (see @fig-6-133)
 
 $$y'' + 3y' + 2y = r(t) = u(t-1) - u(t-2), \quad y(0) = 0, \quad y'(0) = 0.$$
 
@@ -1000,7 +1007,7 @@ $y(t)$ is shown in @fig-6-134. Can you imagine how @fig-6-133 approaches @fig-6-
 
 Find the output voltage response in @fig-6-135 if $R = 20\,\Omega$, $L = 1$ H, $C = 10^{-4}$ F, the input is $\delta(t)$ (a unit impulse at time $t = 0$), and current and charge are zero at time $t = 0$.
 
-**Solution.** To understand what is going on, note that the network is an RLC-circuit to which two wires at $A$ and $B$ are attached for recording the voltage $v(t)$ on the capacitor. Recalling from <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9 that current $i(t)$ and charge $q(t)$ are related by $i = q' = dq/dt$, we obtain the model
+**Solution.** To understand what is going on, note that the network is an RLC-circuit to which two wires at $A$ and $B$ are attached for recording the voltage $v(t)$ on the capacitor. Recalling from @sec-electric-circuits that current $i(t)$ and charge $q(t)$ are related by $i = q' = dq/dt$, we obtain the model
 
 $$Li' + Ri + \frac{q}{C} = Lq'' + Rq' + \frac{q}{C} = q'' + 20q' + 10\,000q = \delta(t).$$
 
@@ -1010,7 +1017,8 @@ $$(s^2 + 20s + 10\,000)Q = 1. \quad \text{Solution} \quad Q = \frac{1}{(s+10)^2 
 
 By the first shifting theorem in @sec-laplace-transform-linearity we obtain from $Q$ damped oscillations for $q$ and $v$; rounding $\sqrt{9900} \approx 99.502$, we get (@fig-6-135)
 
-$$q = \mathcal{L}^{-1}(Q) = \frac{1}{99.50}e^{-10t}\sin 99.50t \quad \text{and} \quad v = \frac{q}{C} = 100.5\,e^{-10t}\sin 99.50t. \quad \square$$
+$$
+q = \mathcal{L}^{-1}(Q) = \frac{1}{99.50}e^{-10t}\sin 99.50t \quad \text{and} \quad v = \frac{q}{C} = 100.5\,e^{-10t}\sin 99.50t. \quad \square$$
 
 ![Fig. 135. Network and output voltage in Example 3](../images/chapter6/fig-6-135.png){#fig-6-135}
 
@@ -1195,7 +1203,7 @@ $$H(s) = \mathcal{L}(h)(s) = \frac{1}{a}\left(\frac{1}{s-a} - \frac{1}{s}\right)
 
 Let $H(s) = 1/(s^2+\omega^2)^2$. Find $h(t)$.
 
-**Solution.** The inverse of $1/(s^2+\omega^2)$ is $(\sin \omega t)/\omega$. Hence from (@eq-6-convolution) and the first formula in <!-- TODO: verify equation reference -->(11) in App. 3.1 we obtain
+**Solution.** The inverse of $1/(s^2+\omega^2)$ is $(\sin \omega t)/\omega$. Hence from (@eq-6-convolution) and the first formula in (11) in App. 3.1 we obtain
 
 $$h(t) = \frac{\sin \omega t}{\omega} * \frac{\sin \omega t}{\omega} = \frac{1}{\omega^2}\int_0^t \sin \omega\tau \sin\omega(t-\tau)\, d\tau$$
 
@@ -1242,7 +1250,7 @@ $$t * 1 = \int_0^t \tau \cdot 1\, d\tau = \frac{1}{2}t^2 \neq t.$$
 
 $(f * f)(t) \geq 0$ may not hold. For instance, Example 2 with $\omega = 1$ gives
 
-$$\sin t * \sin t = -\tfrac{1}{2}t\cos t + \tfrac{1}{2}\sin t \quad \text{(@fig-6-142)}. \quad \square$$
+$$\sin t * \sin t = -\tfrac{1}{2}t\cos t + \tfrac{1}{2}\sin t$$
 
 ![Fig. 142. Example 3](../images/chapter6/fig-6-142.png){#fig-6-142}
 
@@ -1250,7 +1258,7 @@ We shall now take up the case of a complex double root (left aside in the last s
 
 ### EXAMPLE 4 Repeated Complex Factors. Resonance
 
-In an undamped mass–spring system, resonance occurs if the frequency of the driving force equals the natural frequency of the system. Then the model is (see <!-- TODO: replace Sec. 2.8 with actual cross-reference label -->Sec. 2.8)
+In an undamped mass–spring system, resonance occurs if the frequency of the driving force equals the natural frequency of the system. Then the model is (see @sec-forced-oscillations)
 
 $$y'' + \omega_0^2 y = K\sin\omega_0 t$$
 
@@ -1262,7 +1270,7 @@ This is a transform as in Example 2 with $\omega = \omega_0$ and multiplied by $
 
 $$y(t) = K\omega_0 \cdot \frac{1}{2\omega_0^2}\left(-t\cos\omega_0 t + \frac{\sin\omega_0 t}{\omega_0}\right) = \frac{K}{2\omega_0^2}(-\omega_0 t\cos\omega_0 t + \sin\omega_0 t).$$
 
-We see that the first term grows without bound. Clearly, in the case of resonance such a term must occur. (See also a similar kind of solution in <!-- TODO: replace Fig. 55 with actual cross-reference label -->Fig. 55 in <!-- TODO: replace Sec. 2.8 with actual cross-reference label -->Sec. 2.8.) $\square$
+We see that the first term grows without bound. Clearly, in the case of resonance such a term must occur. (See also a similar kind of solution in @fig-2-55 in @sec-forced-oscillations.) $\square$
 
 ### Application to Nonhomogeneous Linear ODEs
 
@@ -1452,9 +1460,9 @@ We shall derive the following three formulas.
 
 $$\mathcal{L}(t\sin bt) = \frac{2bs}{(s^2+b^2)^2}.$$
 
-Dividing by $2b$ and using the linearity of $\mathcal{L}$, we obtain <!-- TODO: verify equation reference -->(3).
+Dividing by $2b$ and using the linearity of $\mathcal{L}$, we obtain (3).
 
-Formulas <!-- TODO: verify equation reference -->(2) and <!-- TODO: verify equation reference -->(4) are obtained as follows. From (@eq-6-diff-transform) and formula 7 (with $\omega = b$) in @tbl-laplace-transforms we find
+Formulas (2) and (4) are obtained as follows. From (@eq-6-diff-transform) and formula 7 (with $\omega = b$) in @tbl-laplace-transforms we find
 
 $$ \mathcal{L}(t\cos bt) = -\frac{d}{ds}\left(\frac{s}{s^2+b^2}\right) = \frac{(s^2+b^2) - 2s^2}{(s^2+b^2)^2} = \frac{s^2-b^2}{(s^2+b^2)^2}. $$ {#eq-6-tcosbt}
 
@@ -1462,7 +1470,7 @@ From this and formula 8 (with $\omega = b$) in @tbl-laplace-transforms we have
 
 $$\mathcal{L}\left(t\cos bt \pm \frac{\sin bt}{b}\right) = \frac{s^2-b^2}{(s^2+b^2)^2} \pm \frac{1}{s^2+b^2}.$$
 
-On the right we now take the common denominator. Then we see that for the plus sign the numerator becomes $s^2 - b^2 + s^2 + b^2 = 2s^2$, so that <!-- TODO: verify equation reference -->(4) follows by division by 2. Similarly, for the minus sign the numerator takes the form $s^2 - b^2 - s^2 - b^2 = -2b^2$, and we obtain <!-- TODO: verify equation reference -->(2). This agrees with Example 2 in @sec-convolution. $\square$
+On the right we now take the common denominator. Then we see that for the plus sign the numerator becomes $s^2 - b^2 + s^2 + b^2 = 2s^2$, so that (4) follows by division by 2. Similarly, for the minus sign the numerator takes the form $s^2 - b^2 - s^2 - b^2 = -2b^2$, and we obtain (2). This agrees with Example 2 in @sec-convolution. $\square$
 
 ### Integration of Transforms
 
@@ -1520,7 +1528,8 @@ $$ \mathcal{L}(ty') = -\frac{d}{ds}[sY - y(0)] = -Y - s\frac{dY}{ds}. $$ {#eq-6-
 
 Similarly, $\mathcal{L}(y'') = s^2 Y - sy(0) - y'(0)$ and by (@eq-6-diff-transform)
 
-$$ \mathcal{L}(ty'') = -\frac{d}{ds}[s^2 Y - sy(0) - y'(0)] = -2sY - s^2\frac{dY}{ds} + y(0). $$ {#eq-6-ty-double-prime}
+$$
+\mathcal{L}(ty'') = -\frac{d}{ds}[s^2 Y - sy(0) - y'(0)] = -2sY - s^2\frac{dY}{ds} + y(0). $$ {#eq-6-ty-double-prime}
 
 Hence if an ODE has coefficients such as $at + b$, the subsidiary equation is a first-order ODE for $Y$, which is sometimes simpler than the given second-order ODE. But if the latter has coefficients $at^2 + bt + c$, then two applications of (@eq-6-diff-transform) would give a second-order ODE for $Y$, and this shows that the present method works well only for rather special ODEs with variable coefficients. An important ODE for which the method is advantageous is the following.
 
@@ -1546,9 +1555,13 @@ We write $\ell_n = \mathcal{L}^{-1}(Y)$ and prove **Rodrigues's formula**
 
 $$ \ell_0 = 1, \qquad \ell_n(t) = \frac{e^t}{n!}\frac{d^n}{dt^n}(t^n e^{-t}), \qquad n = 1, 2, \ldots $$ {#eq-6-rodrigues}
 
-These are polynomials because the exponential terms cancel if we perform the indicated differentiations. They are called **Laguerre polynomials** and are usually denoted by $L_n$ (see <!-- TODO: replace Problem Set 5.7 with actual cross-reference label -->Problem Set 5.7, but we continue to reserve capital letters for transforms). We prove (@eq-6-rodrigues). By @tbl-laplace-transforms and the first shifting theorem (s-shifting),
+These are polynomials because the exponential terms cancel if we perform the indicated differentiations. They are called **Laguerre polynomials** and are usually denoted by $L_n$ (see Problem Set 5.7, but we continue to reserve capital letters for transforms). We prove (@eq-6-rodrigues). By @tbl-laplace-transforms and the first shifting theorem (s-shifting),
 
-$$\mathcal{L}(t^n e^{-t}) = \frac{n!}{(s+1)^{n+1}}, \qquad \text{hence by (@eq-6-deriv-n)} \qquad \mathcal{L}\left(\frac{d^n}{dt^n}(t^n e^{-t})\right) = \frac{n!\, s^n}{(s+1)^{n+1}}$$
+$$\mathcal{L}(t^n e^{-t}) = \frac{n!}{(s+1)^{n+1}},$$
+
+hence by (@eq-6-deriv-n),
+
+$$\mathcal{L}\left(\frac{d^n}{dt^n}(t^n e^{-t})\right) = \frac{n!\, s^n}{(s+1)^{n+1}}$$
 
 because the derivatives up to the order $n-1$ are zero at 0. Now make another shift and divide by $n!$ to get [see (@eq-6-rodrigues) and then (@eq-6-laguerre-Y)]
 
@@ -1615,7 +1628,7 @@ Using differentiation, integration, s-shifting, or convolution, and showing the 
 
 ## Systems of ODEs {#sec-systems-odes}
 
-The Laplace transform method may also be used for solving systems of ODEs, as we shall explain in terms of typical applications. We consider a first-order linear system with constant coefficients (as discussed in <!-- TODO: replace Sec. 4.1 with actual cross-reference label -->Sec. 4.1)
+The Laplace transform method may also be used for solving systems of ODEs, as we shall explain in terms of typical applications. We consider a first-order linear system with constant coefficients (as discussed in @sec-4-1)
 
 $$ y_1' = a_{11}y_1 + a_{12}y_2 + g_1(t) $$ {#eq-6-sys1}
 
@@ -1646,7 +1659,7 @@ Tank $T_1$ in @fig-6-144 initially contains 100 gal of pure water. Tank $T_2$ in
 
 $$\text{Time rate of change} = \text{Inflow/min} - \text{Outflow/min}$$
 
-for the two tanks (see <!-- TODO: replace Sec. 4.1 with actual cross-reference label -->Sec. 4.1). Thus,
+for the two tanks (see @sec-4-1). Thus,
 
 $$y_1' = -\frac{8}{100}y_1 + \frac{2}{100}y_2 + 6, \qquad y_2' = \frac{8}{100}y_1 - \frac{8}{100}y_2.$$
 
@@ -1655,7 +1668,7 @@ The initial conditions are $y_1(0) = 0$, $y_2(0) = 150$. From this we see that t
 $$(-0.08 - s)Y_1 + 0.02Y_2 = -\frac{6}{s}$$
 $$0.08Y_1 + (-0.08 - s)Y_2 = -150.$$
 
-We solve this algebraically for $Y_1$ and $Y_2$ by elimination (or by Cramer's rule in <!-- TODO: replace Sec. 7.7 with actual cross-reference label -->Sec. 7.7), and we write the solutions in terms of partial fractions,
+We solve this algebraically for $Y_1$ and $Y_2$ by elimination (or by Cramer's rule in @sec-determinants-cramer-rule), and we write the solutions in terms of partial fractions,
 
 $$Y_1 = \frac{9s + 0.48}{s(s+0.12)(s+0.04)} = \frac{100}{s} - \frac{62.5}{s+0.12} - \frac{37.5}{s+0.04}$$
 
@@ -1670,13 +1683,13 @@ $$y_2 = 100 + 125e^{-0.12t} - 75e^{-0.04t}.$$
 
 ![Fig. 144. Mixing problem in Example 1](../images/chapter6/fig-6-144.png){#fig-6-144}
 
-Other systems of ODEs of practical importance can be solved by the Laplace transform method in a similar way, and eigenvalues and eigenvectors, as we had to determine them in <!-- TODO: replace Chap. 4 with actual chapter label -->Chap. 4, will come out automatically, as we have seen in Example 1.
+Other systems of ODEs of practical importance can be solved by the Laplace transform method in a similar way, and eigenvalues and eigenvectors, as we had to determine them in @sec-systems-of-odes-phase-plane-qualitative-methods, will come out automatically, as we have seen in Example 1.
 
 ### EXAMPLE 2 Electrical Network
 
-Find the currents $i_1(t)$ and $i_2(t)$ in the network in @fig-6-145 with $L$ and $R$ measured in terms of the usual units (see <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9), $v(t) = 100$ volts if $0 < t < 0.5$ sec and $0$ thereafter, and $i_1(0) = 0$, $i_2(0) = 0$.
+Find the currents $i_1(t)$ and $i_2(t)$ in the network in @fig-6-145 with $L$ and $R$ measured in terms of the usual units (see @sec-electric-circuits), $v(t) = 100$ volts if $0 < t < 0.5$ sec and $0$ thereafter, and $i_1(0) = 0$, $i_2(0) = 0$.
 
-**Solution.** The model of the network is obtained from Kirchhoff's Voltage Law as in <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9. For the lower circuit we obtain
+**Solution.** The model of the network is obtained from Kirchhoff's Voltage Law as in @sec-electric-circuits. For the lower circuit we obtain
 
 $$0.8i_1' + 1(i_1 - i_2) = 1.4i_1 = 100[1 - u(t - \tfrac{1}{2})]$$
 
@@ -1737,7 +1750,7 @@ $$ y_1'' = -ky_1 + k(y_2 - y_1) $$ {#eq-6-spring1}
 
 $$ y_2'' = -k(y_2 - y_1) - ky_2. $$ {#eq-6-spring2}
 
-Here $y_1$ and $y_2$ are the displacements of the bodies from their positions of static equilibrium. These ODEs follow from Newton's second law, Mass $\times$ Acceleration $=$ Force, as in <!-- TODO: replace Sec. 2.4 with actual cross-reference label -->Sec. 2.4 for a single body. We again regard downward forces as positive and upward as negative. On the upper body, $-ky_1$ is the force of the upper spring and $k(y_2-y_1)$ that of the middle spring, $y_2 - y_1$ being the net change in spring length—think this over before going on. On the lower body, $-k(y_2 - y_1)$ is the force of the middle spring and $-ky_2$ that of the lower spring.
+Here $y_1$ and $y_2$ are the displacements of the bodies from their positions of static equilibrium. These ODEs follow from Newton's second law, Mass $\times$ Acceleration $=$ Force, as in @sec-free-oscillations for a single body. We again regard downward forces as positive and upward as negative. On the upper body, $-ky_1$ is the force of the upper spring and $k(y_2-y_1)$ that of the middle spring, $y_2 - y_1$ being the net change in spring length—think this over before going on. On the lower body, $-k(y_2 - y_1)$ is the force of the middle spring and $-ky_2$ that of the lower spring.
 
 We shall determine the solution corresponding to the initial conditions $y_1(0) = 1$, $y_2(0) = 1$, $y_1'(0) = \sqrt{3k}$, $y_2'(0) = -\sqrt{3k}$. Let $Y_1 = \mathcal{L}(y_1)$ and $Y_2 = \mathcal{L}(y_2)$. Then from (@eq-6-deriv2) in @sec-transforms-derivatives-integrals and the initial conditions we obtain the subsidiary system
 
@@ -1751,7 +1764,7 @@ $$-kY_1 + (s^2 + 2k)Y_2 = s - \sqrt{3k}.$$
 
 ![Fig. 146. Example 3](../images/chapter6/fig-6-146.png){#fig-6-146}
 
-Elimination (or Cramer's rule in <!-- TODO: replace Sec. 7.7 with actual cross-reference label -->Sec. 7.7) yields the solution, which we can expand in terms of partial fractions,
+Elimination (or Cramer's rule in @sec-determinants-cramer-rule) yields the solution, which we can expand in terms of partial fractions,
 
 $$Y_1 = \frac{(s + \sqrt{3k})(s^2+2k) + k(s - \sqrt{3k})}{(s^2+2k)^2 - k^2} = \frac{s}{s^2+k} + \frac{\sqrt{3k}}{s^2+3k}$$
 
@@ -1759,7 +1772,8 @@ $$Y_2 = \frac{(s^2+2k)(s - \sqrt{3k}) + k(s + \sqrt{3k})}{(s^2+2k)^2 - k^2} = \f
 
 Hence the solution of our initial value problem is (@fig-6-147)
 
-$$y_1(t) = \mathcal{L}^{-1}(Y_1) = \cos\sqrt{k}\,t + \sin\sqrt{3k}\,t$$
+$$
+y_1(t) = \mathcal{L}^{-1}(Y_1) = \cos\sqrt{k}\,t + \sin\sqrt{3k}\,t$$
 $$y_2(t) = \mathcal{L}^{-1}(Y_2) = \cos\sqrt{k}\,t - \sin\sqrt{3k}\,t.$$
 
 We see that the motion of each mass is harmonic (the system is undamped!), being the superposition of a "slow" oscillation and a "rapid" oscillation. $\square$
@@ -1770,11 +1784,11 @@ We see that the motion of each mass is harmonic (the system is undamped!), being
 
 1. **TEAM PROJECT. Comparison of Methods for Linear Systems of ODEs.**
 
-(a) **Models.** Solve the models in Examples 1 and 2 of <!-- TODO: replace Sec. 4.1 with actual cross-reference label -->Sec. 4.1 by Laplace transforms and compare the amount of work with that in <!-- TODO: replace Sec. 4.1 with actual cross-reference label -->Sec. 4.1. Show the details of your work.
+(a) **Models.** Solve the models in Examples 1 and 2 of @sec-4-1 by Laplace transforms and compare the amount of work with that in @sec-4-1. Show the details of your work.
 
-(b) **Homogeneous Systems.** Solve the systems (8), (11)–(13) in <!-- TODO: replace Sec. 4.3 with actual cross-reference label -->Sec. 4.3 by Laplace transforms. Show the details.
+(b) **Homogeneous Systems.** Solve the systems (8), (11)–(13) in @sec-4-3 by Laplace transforms. Show the details.
 
-(c) **Nonhomogeneous System.** Solve the system (3) in <!-- TODO: replace Sec. 4.6 with actual cross-reference label -->Sec. 4.6 by Laplace transforms. Show the details.
+(c) **Nonhomogeneous System.** Solve the system (3) in @sec-4-6 by Laplace transforms. Show the details.
 
 **2–15 SYSTEMS OF ODEs**
 
@@ -1899,7 +1913,7 @@ For more extensive tables, see Ref. [A9] in Appendix 1.
 
 1. State the Laplace transforms of a few simple functions from memory.
 2. What are the steps of solving an ODE by the Laplace transform?
-3. In what cases of solving ODEs is the present method preferable to that in <!-- TODO: replace Chap. 2 with actual chapter label -->Chap. 2?
+3. In what cases of solving ODEs is the present method preferable to that in @sec-second-order-linear-odes?
 4. What property of the Laplace transform is crucial in solving ODEs?
 5. Is $\mathcal{L}\{f(t)+g(t)\} = \mathcal{L}\{f(t)\}+\mathcal{L}\{g(t)\}$? Is $\mathcal{L}\{f(t)g(t)\} = \mathcal{L}\{f(t)\}\mathcal{L}\{g(t)\}$? Explain.
 6. When and how do you use the unit step function and Dirac's delta?
@@ -1984,7 +1998,7 @@ $$m_1 y_1'' = -k_1 y_1 + k_2(y_2-y_1), \qquad m_2 y_2'' = -k_2(y_2-y_1) - k_3 y_
 
 ![Fig. 152. RLC-circuit](../images/chapter6/fig-6-152.png){#fig-6-152}
 
-44. Show that, by Kirchhoff's Voltage Law (<!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9), the currents in the network in @fig-6-153 are obtained from the system
+44. Show that, by Kirchhoff's Voltage Law (@sec-electric-circuits), the currents in the network in @fig-6-153 are obtained from the system
 
 $$Li_1' + R(i_1 - i_2) = v(t), \qquad R(i_2' - i_1') + \frac{1}{C}i_2 = 0.$$
 
@@ -2002,11 +2016,15 @@ Solve this system, assuming that $R = 10\,\Omega$, $L = 20$ H, $C = 0.05$ F, $v 
 
 The main purpose of Laplace transforms is the solution of differential equations and systems of such equations, as well as corresponding initial value problems. The **Laplace transform** $F(s) = \mathcal{L}(f)$ of a function $f(t)$ is defined by
 
-$$ F(s) = \mathcal{L}(f) = \int_0^{\infty} e^{-st}f(t)\, dt \qquad \text{(@sec-laplace-transform-linearity)}. $$ {#eq-6-summary-def}
+$$ F(s) = \mathcal{L}(f) = \int_0^{\infty} e^{-st}f(t)\, dt $$ {#eq-6-summary-def}
+
+(@sec-laplace-transform-linearity)
 
 This definition is motivated by the property that the differentiation of $f$ with respect to $t$ corresponds to the multiplication of the transform $F$ by $s$; more precisely,
 
-$$ \mathcal{L}(f') = s\mathcal{L}(f) - f(0), \qquad \mathcal{L}(f'') = s^2\mathcal{L}(f) - sf(0) - f'(0) \qquad \text{(@sec-transforms-derivatives-integrals)} $$ {#eq-6-summary-deriv}
+$$ \mathcal{L}(f') = s\mathcal{L}(f) - f(0), \qquad \mathcal{L}(f'') = s^2\mathcal{L}(f) - sf(0) - f'(0) $$ {#eq-6-summary-deriv}
+
+(@sec-transforms-derivatives-integrals)
 
 etc. Hence by taking the transform of a given differential equation
 
@@ -2024,7 +2042,7 @@ that is, the solution of the problem. This is generally the hardest step, and in
 
 The Laplace method avoids the determination of a general solution of the homogeneous ODE, and we also need not determine values of arbitrary constants in a general solution from initial conditions; instead, we can insert the latter directly into (@eq-6-summary-sub). Two further facts account for the practical importance of the Laplace transform. First, it has some basic properties and resulting techniques that simplify the determination of transforms and inverses. The most important of these properties are listed in @sec-general-formulas, together with references to the corresponding sections. More on the use of **unit step functions** and **Dirac's delta** can be found in @sec-unit-step-function and @sec-dirac-delta, and more on **convolution** in @sec-convolution. Second, due to these properties, the present method is particularly suitable for handling right sides $r(t)$ given by different expressions over different intervals of time, for instance, when $r(t)$ is a square wave or an impulse or of a form such as $r(t) = \cos t$ if $0 \leq t \leq 4\pi$ and $0$ elsewhere.
 
-The application of the Laplace transform to systems of ODEs is shown in @sec-systems-odes. (The application to PDEs follows in <!-- TODO: replace Sec. 12.12 with actual cross-reference label -->Sec. 12.12.)
+The application of the Laplace transform to systems of ODEs is shown in @sec-systems-odes. (The application to PDEs follows in @sec-solution-of-pdes-by-laplace-transforms.)
 
 [^1]: PIERRE SIMON MARQUIS DE LAPLACE (1749–1827), great French mathematician, was a professor in Paris. He developed the foundation of potential theory and made important contributions to celestial mechanics, astronomy in general, special functions, and probability theory. Napoléon Bonaparte was his student for a year. For Laplace's interesting political involvements, see Ref. [GenRef2], listed in App. 1. The powerful practical Laplace transform techniques were developed over a century later by the English electrical engineer OLIVER HEAVISIDE (1850–1925) and were often called "Heaviside calculus." We shall drop variables when this simplifies formulas without causing confusion. For instance, in (@eq-6-1) we wrote $\mathcal{L}(f)$ instead of $\mathcal{L}(f)(s)$ and in (@eq-6-1star) $\mathcal{L}^{-1}(F)$ instead of $\mathcal{L}^{-1}(F)(t)$.
 

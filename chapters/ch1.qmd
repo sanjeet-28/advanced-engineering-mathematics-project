@@ -2,11 +2,13 @@
 title: "First-Order ODEs"
 ---
 
+# First-Order ODEs {#sec-first-order-odes}
+
 This Chapter begins the study of ordinary differential equations (ODEs) by deriving them from physical or other problems (modeling), solving them by standard mathematical methods, and interpreting solutions and their graphs in terms of a given problem. The simplest ODEs to be discussed are ODEs of the first order because they involve only the first derivative of the unknown function and no higher derivatives. These unknown functions will usually be denoted by $y(x)$ or $y(t)$ when the independent variable denotes time $t$. The chapter ends with a study of the existence and uniqueness of solutions of ODEs in @sec-existence-uniqueness.
 
 Understanding the basics of ODEs requires solving problems by hand (paper and pencil, or typing on your computer, but first without the aid of a CAS). In doing so, you will gain an important conceptual understanding and feel for the basic terms, such as ODEs, direction field, and initial value problem. If you wish, you can use your Computer Algebra System (CAS) for checking solutions.
 
-**COMMENT.** Numerics for first-order ODEs can be studied immediately after this chapter. See <!-- TODO: replace Secs. 21.1-21.2 with actual cross-reference label -->Secs. 21.1-21.2, which are independent of other sections on numerics.
+**COMMENT.** Numerics for first-order ODEs can be studied immediately after this chapter. See @sec-methods-first-order-odes–@sec-multistep-methods, which are independent of other sections on numerics.
 
 **Prerequisite:** Integral calculus.
 **Sections that may be omitted in a shorter course:** 1.6, 1.7.
@@ -36,7 +38,7 @@ are ordinary differential equations (ODEs). Here, as in calculus, $y'$ denotes $
 
 $$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$$
 
-PDEs have important engineering applications, but they are more complicated than ODEs; they will be considered in <!-- TODO: replace Chap. 12 with actual chapter label -->Chap. 12.
+PDEs have important engineering applications, but they are more complicated than ODEs; they will be considered in @sec-partial-differential-equations.
 
 An ODE is said to be of order $n$ if the $n$th derivative of the unknown function $y$ is the highest derivative of $y$ in the equation. The concept of order gives a useful classification into ODEs of first order, second order, and so on. Thus, (@eq-1) is of first order, (@eq-2) of second order, and (@eq-3) of third order.
 
@@ -76,7 +78,7 @@ From calculus we know that $y = ce^{0.2t}$ has the derivative
 
 $$y' = \frac{dy}{dt} = 0.2e^{0.2t} = 0.2y$$
 
-Hence $y$ is a solution of $y' = 0.2y$ (Fig. 4A). This ODE is of the form $y' = ky$. With positive-constant $k$ it can model exponential growth, for instance, of colonies of bacteria or populations of animals. It also applies to humans for small populations in a large country (e.g., the United States in early times) and is then known as Malthus's law.^1^ We shall say more about this topic in @sec-linear-odes.
+Hence $y$ is a solution of $y' = 0.2y$ (@fig-1-4a). This ODE is of the form $y' = ky$. With positive-constant $k$ it can model exponential growth, for instance, of colonies of bacteria or populations of animals. It also applies to humans for small populations in a large country (e.g., the United States in early times) and is then known as Malthus's law.^1^ We shall say more about this topic in @sec-linear-odes.
 
 (B) Similarly, $y' = -0.2y$ (with a minus on the right) has the solution $y = ce^{-0.2t}$ (@fig-1-4b) modeling exponential decay, as, for instance, of a radioactive substance (see Example 5).
 
@@ -252,7 +254,7 @@ where the step $h$ equals, e.g., 0.1 or 0.2 (as in @tbl-euler-method) or a small
 
 ![Fig. 8. First Euler step, showing a solution curve, its tangent at $(x_0, y_0)$, step $h$ and increment $hf(x_0, y_0)$ in the formula for $y_1$](../images/chapter1/fig-1-8.png){#fig-1-8}
 
-Table 1.1 shows the computation of $n = 5$ steps with step $h = 0.2$ for the ODE (@eq-sec12-2) and initial condition $y(0) = 0$, corresponding to the middle curve in the direction field. We shall solve the ODE exactly in @sec-linear-odes. For the time being, verify that the initial value problem has the solution $y = e^x - x - 1$. The solution curve and the values in @tbl-euler-method are shown in @fig-1-9. These values are rather inaccurate. The errors $y(x_n) - y_n$ are shown in @tbl-euler-method as well as in @fig-1-9. Decreasing $h$ would improve the values, but would soon require an impractical amount of computation. Much better methods of a similar nature will be discussed in <!-- TODO: replace Sec. 21.1 with actual cross-reference label -->Sec. 21.1.
+Table 1.1 shows the computation of $n = 5$ steps with step $h = 0.2$ for the ODE (@eq-sec12-2) and initial condition $y(0) = 0$, corresponding to the middle curve in the direction field. We shall solve the ODE exactly in @sec-linear-odes. For the time being, verify that the initial value problem has the solution $y = e^x - x - 1$. The solution curve and the values in @tbl-euler-method are shown in @fig-1-9. These values are rather inaccurate. The errors $y(x_n) - y_n$ are shown in @tbl-euler-method as well as in @fig-1-9. Decreasing $h$ would improve the values, but would soon require an impractical amount of computation. Much better methods of a similar nature will be discussed in @sec-methods-first-order-odes.
 
 
 | $n$ | $x_n$ | $y_n$ | $y(x_n)$ | Error |
@@ -304,7 +306,7 @@ Model the motion of a body $B$ on a straight line with velocity as given, $y(t)$
     (d) Graph the direction field of $y' = -\frac{1}{2}y$ and some solutions of your choice. How do they behave? Why do they decrease for $y > 0$?
 
 ### 17–20 EULER'S METHOD
-This is the simplest method to explain numerically solving an ODE, more precisely, an initial value problem (IVP). (More accurate methods based on the same principle are explained in <!-- TODO: replace Sec. 21.1 with actual cross-reference label -->Sec. 21.1.) Using the method, to get a feel for numerics as well as for the nature of IVPs, solve the IVP numerically with a PC or a calculator, 10 steps. Graph the computed values and the solution curve on the same coordinate axes.
+This is the simplest method to explain numerically solving an ODE, more precisely, an initial value problem (IVP). (More accurate methods based on the same principle are explained in @sec-methods-first-order-odes.) Using the method, to get a feel for numerics as well as for the nature of IVPs, solve the IVP numerically with a PC or a calculator, 10 steps. Graph the computed values and the solution curve on the same coordinate axes.
 
 17. $y' = y, \quad y(0) = 1, \quad h = 0.1$
 18. $y' = y, \quad y(0) = 1, \quad h = 0.01$
@@ -758,7 +760,7 @@ $$
 \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}.
 $$ {#eq-sec14-5}
 
-This condition is not only necessary but also sufficient for (@eq-sec14-1) to be an exact differential equation. (We shall prove this in <!-- TODO: replace Sec. 10.2 with actual cross-reference label -->Sec. 10.2 in another context. Some calculus books, for instance, [GenRef 12] in App. 1, also contain a proof.)
+This condition is not only necessary but also sufficient for (@eq-sec14-1) to be an exact differential equation. (We shall prove this in @sec-path-independence-line-integrals in another context. Some calculus books, for instance, [GenRef 12] in App. 1, also contain a proof.)
 
 If (@eq-sec14-1) is exact, the function $u(x, y)$ can be found by inspection or in the following systematic way. From (@eq-sec14-4)a we have by integration with respect to $x$
 
@@ -1136,7 +1138,7 @@ $$
 y(x) = e^{-h} \left[ \int e^h r \, dx + c \right], \quad h = \int p(x) \, dx.
 $$ {#eq-sec15-4}
 
-This reduces solving (@eq-sec15-1) to the generally simpler task of evaluating integrals. For ODEs for which this is still difficult, you may have to use a numeric method for integrals from <!-- TODO: replace Sec. 19.5 with actual cross-reference label -->Sec. 19.5 or for the ODE itself from <!-- TODO: replace Sec. 21.1 with actual cross-reference label -->Sec. 21.1. We mention that $h$ has nothing to do with $h$ in Euler's method and that the constant of integration in $h$ does not matter; see Prob. 2.
+This reduces solving (@eq-sec15-1) to the generally simpler task of evaluating integrals. For ODEs for which this is still difficult, you may have to use a numeric method for integrals from @sec-numeric-integration or for the ODE itself from @sec-methods-first-order-odes. We mention that $h$ has nothing to do with $h$ in Euler's method and that the constant of integration in $h$ does not matter; see Prob. 2.
 
 The structure of (@eq-sec15-4) is interesting. The only quantity depending on a given initial condition is $c$. Accordingly, writing (@eq-sec15-4) as a sum of two terms,
 
@@ -1190,7 +1192,7 @@ Model the RL-circuit in @fig-1-19 and solve the resulting ODE for the current $I
 
 **Physical Laws.** A current $I$ in the circuit causes a voltage drop $RI$ across the resistor (Ohm's law) and a voltage drop $L(dI/dt)$ across the inductor, and the sum of these two voltage drops equals the EMF (Kirchhoff's Voltage Law, KVL).
 
-> **Remark.** In general, KVL states that “The voltage (the electromotive force EMF) impressed on a closed loop is equal to the sum of the voltage drops across all the other elements of the loop.” For Kirchhoff’s Current Law (KCL) and historical information, see footnote 7 in <!-- TODO: replace Sec. 2.9 with actual cross-reference label -->Sec. 2.9.
+> **Remark.** In general, KVL states that “The voltage (the electromotive force EMF) impressed on a closed loop is equal to the sum of the voltage drops across all the other elements of the loop.” For Kirchhoff’s Current Law (KCL) and historical information, see footnote 7 in @sec-electric-circuits.
 
 **Solution.** According to these laws the model of the RL-circuit is $L I' + R I = E(t)$, in standard form
 
@@ -1267,7 +1269,7 @@ $$
 y' + p(x)y = g(x)y^a \qquad (a \text{ any real number}).
 $$ {#eq-sec15-9}
 
-> ⁷JAKOB BERNOULLI (1654–1705), Swiss mathematician, professor at Basel, also known for his contribution to elasticity theory and mathematical probability. The method for solving Bernoulli’s equation was discovered by Leibniz in 1696. Jakob Bernoulli’s students included his nephew NIKLAUS BERNOULLI (1687–1759), who contributed to probability theory and infinite series, and his youngest brother JOHANN BERNOULLI (1667–1748), who had profound influence on the development of calculus, became Jakob’s successor at Basel, and had among his students GABRIEL CRAMER (see Sec. 7.7) and LEONHARD EULER (see Sec. 2.5). His son DANIEL BERNOULLI (1700–1782) is known for his basic work in fluid flow and the kinetic theory of gases.
+> ⁷JAKOB BERNOULLI (1654–1705), Swiss mathematician, professor at Basel, also known for his contribution to elasticity theory and mathematical probability. The method for solving Bernoulli’s equation was discovered by Leibniz in 1696. Jakob Bernoulli’s students included his nephew NIKLAUS BERNOULLI (1687–1759), who contributed to probability theory and infinite series, and his youngest brother JOHANN BERNOULLI (1667–1748), who had profound influence on the development of calculus, became Jakob’s successor at Basel, and had among his students GABRIEL CRAMER (see @sec-determinants-cramer-rule) and LEONHARD EULER (see @sec-euler-cauchy). His son DANIEL BERNOULLI (1700–1782) is known for his basic work in fluid flow and the kinetic theory of gases.
 
 If $a = 0$ or $a = 1$, Equation (@eq-sec15-9) is linear. Otherwise it is nonlinear. Then we set
 
@@ -1353,7 +1355,7 @@ $$ {#eq-sec15-13}
 
 and is called an **autonomous ODE**. Thus the logistic equation (@eq-sec15-11) is autonomous.
 
-Equation (@eq-sec15-13) has constant solutions, called **equilibrium solutions** or **equilibrium points**. These are determined by the zeros of $f(y)$ because $y = \text{const}$ gives $y' = 0$ by (@eq-sec15-13); hence $f(y) = 0$. These zeros are known as **critical points** of (@eq-sec15-13). An equilibrium solution is called **stable** if solutions close to it for some $t$ remain close to it for all further $t$. It is called **unstable** if solutions initially close to it do not remain close to it as $t$ increases. For instance, in Fig. 21, $y = 0$ is an unstable equilibrium solution, and $y = A/B$ is a stable one. Note that (@eq-sec15-11) has the critical points $y = 0$ and $y = A/B$.
+Equation (@eq-sec15-13) has constant solutions, called **equilibrium solutions** or **equilibrium points**. These are determined by the zeros of $f(y)$ because $y = \text{const}$ gives $y' = 0$ by (@eq-sec15-13); hence $f(y) = 0$. These zeros are known as **critical points** of (@eq-sec15-13). An equilibrium solution is called **stable** if solutions close to it for some $t$ remain close to it for all further $t$. It is called **unstable** if solutions initially close to it do not remain close to it as $t$ increases. For instance, in @fig-1-21, $y = 0$ is an unstable equilibrium solution, and $y = A/B$ is a stable one. Note that (@eq-sec15-11) has the critical points $y = 0$ and $y = A/B$.
 
 ### EXAMPLE 5 Stable and Unstable Equilibrium Solutions. “Phase Line Plot”
 
@@ -1524,7 +1526,7 @@ Sketch or graph some of the given curves. Guess what their OTs may look like. Fi
 
 13. **Temperature field.** Let the isotherms (curves of constant temperature) in a body in the upper half-plane be given by $4x^2 + 9y^2 = c \ (y > 0)$. Find the orthogonal trajectories (the curves along which heat will flow in regions filled with heat-conducting material and free of heat sources or heat sinks).
 14. **Conic sections.** Find the conditions under which the orthogonal trajectories of families of ellipses $x^2/a^2 + y^2/b^2 = c$ are again conic sections. Illustrate your result graphically by sketches or by using your CAS. What happens if $a = 0$? If $b = 0$?
-15. **Cauchy–Riemann equations.** Show that for a family $u(x, y) = c = \text{const}$ the orthogonal trajectories $v(x, y) = c^* = \text{const}$ can be obtained from the following Cauchy–Riemann equations (which are basic in complex analysis in <!-- TODO: replace Chap. 13 with actual chapter label -->Chap. 13) and use them to find the orthogonal trajectories of $e^x \sin y = \text{const}$. (Here, subscripts denote partial derivatives.)
+15. **Cauchy–Riemann equations.** Show that for a family $u(x, y) = c = \text{const}$ the orthogonal trajectories $v(x, y) = c^* = \text{const}$ can be obtained from the following Cauchy–Riemann equations (which are basic in complex analysis in @sec-complex-numbers-and-functions) and use them to find the orthogonal trajectories of $e^x \sin y = \text{const}$. (Here, subscripts denote partial derivatives.)
     $$
     u_x = v_y, \qquad u_y = -v_x.
     $$
@@ -1567,10 +1569,9 @@ $$
 be continuous at all points $(x, y)$ in some rectangle
 
 $$
-R: \quad |x - x_0| < a, \qquad |y - y_0| < b
-$$
+R: \quad |x - x_0| < a, \qquad |y - y_0| < b $$
 
-(@fig-1-26) and bounded in $R$; that is, there is a number $K$ such that
+(@fig-1-26)and bounded in $R$; that is, there is a number $K$ such that
 
 $$
 |f(x, y)| \le K \qquad \text{for all } (x, y) \text{ in } R.
@@ -1661,7 +1662,7 @@ and this can be made as large as we please by choosing $y_2$ sufficiently small,
     y(x) = y_0 + \int_{x_0}^{x} f(t, y(t)) \, dt.
     $$ {#eq-sec17-6}
 
-    This form (@eq-sec17-6) of (@eq-sec17-1) suggests **Picard's Iteration Method**^[EMILE PICARD (1856–1941), French mathematician, also known for his important contributions to complex analysis (see <!-- TODO: replace Sec. 16.2 with actual cross-reference label -->Sec. 16.2 for his famous theorem). Picard used his method to prove Theorems 1 and 2 as well as the convergence of the sequence (@eq-sec17-7) to the solution of (@eq-sec17-1). In precomputer times, the iteration was of little practical value because of the integrations.] which is defined by
+    This form (@eq-sec17-6) of (@eq-sec17-1) suggests **Picard's Iteration Method**^[EMILE PICARD (1856–1941), French mathematician, also known for his important contributions to complex analysis (see @sec-singularities-zeros for his famous theorem). Picard used his method to prove Theorems 1 and 2 as well as the convergence of the sequence (@eq-sec17-7) to the solution of (@eq-sec17-1). In precomputer times, the iteration was of little practical value because of the integrations.] which is defined by
 
     $$
     y_n(x) = y_0 + \int_{x_0}^{x} f(t, y_{n-1}(t)) \, dt, \qquad n = 1, 2, \ldots.
@@ -1740,7 +1741,7 @@ $$ {#eq-summary-1}
 
 involving the derivative $y' = dy/dx$ of an unknown function $y$, given functions of $x$, and, perhaps, $y$ itself. If the independent variable $x$ is time, we denote it by $t$.
 
-In Sec. 1.1 we explained the basic concepts and the process of modeling, that is, of expressing a physical or other problem in some mathematical form and solving it. Then we discussed the method of direction fields (@sec-geometric-meaning), solution methods and models (@sec-separable-odes, @sec-exact-odes, @sec-linear-odes, and @sec-orthogonal-trajectories), and, finally, ideas on existence and uniqueness of solutions (@sec-existence-uniqueness).
+In @sec-basic-concepts-modeling we explained the basic concepts and the process of modeling, that is, of expressing a physical or other problem in some mathematical form and solving it. Then we discussed the method of direction fields (@sec-geometric-meaning), solution methods and models (@sec-separable-odes, @sec-exact-odes, @sec-linear-odes, and @sec-orthogonal-trajectories), and, finally, ideas on existence and uniqueness of solutions (@sec-existence-uniqueness).
 
 A first-order ODE usually has a **general solution**, that is, a solution involving an arbitrary constant, which we denote by $c$. In applications we usually have to find a unique solution by determining a value of $c$ from an **initial condition** $y(x_0) = y_0$. Together with the ODE this is called an **initial value problem**
 
@@ -1753,8 +1754,10 @@ and its solution is a **particular solution** of the ODE. Geometrically, a gener
 A **separable ODE** is one that we can put into the form
 
 $$
-g(y) \, dy = f(x) \, dx \qquad \text{(Sec. 1.3)}
-$$ {#eq-summary-3}
+g(y) \, dy = f(x) \, dx
+$$
+
+(@sec-separable-odes) {#eq-summary-3}
 
 by algebraic manipulations (possibly combined with transformations, such as $y/x = u$) and solve by integrating on both sides.
 
@@ -1772,10 +1775,10 @@ $$
 y' + p(x)y = r(x)
 $$ {#eq-summary-5}
 
-are very important. Their solutions are given by the integral formula (@eq-sec15-4), @sec-linear-odes. Certain nonlinear ODEs can be transformed to linear form in terms of new variables. This holds for the **Bernoulli equation** $y' + p(x)y = g(x)y^a$ (Sec. 1.5).
+are very important. Their solutions are given by the integral formula (@eq-sec15-4), @sec-linear-odes. Certain nonlinear ODEs can be transformed to linear form in terms of new variables. This holds for the **Bernoulli equation** $y' + p(x)y = g(x)y^a$ (@sec-linear-odes).
 
 Applications and modeling are discussed throughout the chapter, in particular in @sec-basic-concepts-modeling, @sec-separable-odes, @sec-linear-odes (population dynamics, etc.), and @sec-orthogonal-trajectories (trajectories).
 
 **Picard's existence and uniqueness theorems** are explained in @sec-existence-uniqueness (and Picard's iteration in @sec-ps-1-7).
 
-Numeric methods for first-order ODEs can be studied in <!-- TODO: replace Secs. 21.1 and 21.2 with actual cross-reference label -->Secs. 21.1 and 21.2 immediately after this chapter, as indicated in the chapter opening.
+Numeric methods for first-order ODEs can be studied in @sec-methods-first-order-odes and @sec-multistep-methods immediately after this chapter, as indicated in the chapter opening.

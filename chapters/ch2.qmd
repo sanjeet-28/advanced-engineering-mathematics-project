@@ -2,23 +2,25 @@
 title: "Second-Order Linear ODEs"
 ---
 
-Many important applications in mechanical and electrical engineering, as shown in @sec-free-oscillations, @sec-forced-oscillations, and @sec-electric-circuits, are modeled by linear ordinary differential equations (linear ODEs) of the second order. Their theory is representative of all linear ODEs as is seen when compared to linear ODEs of third and higher order, respectively. However, the solution formulas for second-order linear ODEs are simpler than those of higher order, so it is a natural progression to study ODEs of second order first in this chapter and then of higher order in <!-- TODO: replace Chap. 3 with actual chapter label -->.
+# Second-Order Linear ODEs {#sec-second-order-linear-odes}
+
+Many important applications in mechanical and electrical engineering, as shown in @sec-free-oscillations, @sec-forced-oscillations, and @sec-electric-circuits, are modeled by linear ordinary differential equations (linear ODEs) of the second order. Their theory is representative of all linear ODEs as is seen when compared to linear ODEs of third and higher order, respectively. However, the solution formulas for second-order linear ODEs are simpler than those of higher order, so it is a natural progression to study ODEs of second order first in this chapter and then of higher order in @sec-higher-order-linear-odes.
 
 Although ordinary differential equations (ODEs) can be grouped into linear and nonlinear ODEs, nonlinear ODEs are difficult to solve in contrast to linear ODEs for which many beautiful standard methods exist.
 
-Chapter 2 includes the derivation of general and particular solutions, the latter in connection with initial value problems.
+@sec-second-order-linear-odes includes the derivation of general and particular solutions, the latter in connection with initial value problems.
 
-For those interested in solution methods for Legendre's, Bessel's, and the hypergeometric equations consult <!-- TODO: replace Chap. 5 with actual chapter label --> and for Sturm–Liouville problems <!-- TODO: replace Chap. 11 with actual chapter label -->.
+For those interested in solution methods for Legendre's, Bessel's, and the hypergeometric equations consult @sec-series-solutions-of-odes-special-functions and for Sturm–Liouville problems @sec-fourier-analysis.
 
-**COMMENT.** Numerics for second-order ODEs can be studied immediately after this chapter. See <!-- TODO: replace Sec. 21.3 with actual cross-reference label -->, which is independent of other sections in <!-- TODO: replace Chaps. 19–21 with actual chapter labels -->.
+**COMMENT.** Numerics for second-order ODEs can be studied immediately after this chapter. See @sec-methods-systems-higher-order, which is independent of other sections in @sec-numerics-general and @sec-numeric-linear-algebra and @sec-numerics-odes-pdes.
 
-**Prerequisite:** <!-- TODO: replace Chap. 1 with actual chapter label -->, in particular, <!-- TODO: replace Sec. 1.5 with actual cross-reference label -->.
+**Prerequisite:** @sec-first-order-odes, in particular, @sec-linear-odes.
 **Sections that may be omitted in a shorter course:** 2.3, 2.9, 2.10.
 **References and Answers to Problems:** App. 1 Part A, and App. 2.
 
 ## Homogeneous Linear ODEs of Second Order {#sec-homogeneous-linear-odes}
 
-We have already considered first-order linear ODEs (<!-- TODO: replace Sec. 1.5 with actual cross-reference label -->) and shall now define and discuss linear ODEs of second order. These equations have important engineering applications, especially in connection with mechanical and electrical vibrations (@sec-free-oscillations, @sec-forced-oscillations, @sec-electric-circuits) as well as in wave motion, heat conduction, and other parts of physics, as we shall see in <!-- TODO: replace Chap. 12 with actual chapter label -->.
+We have already considered first-order linear ODEs (@sec-linear-odes) and shall now define and discuss linear ODEs of second order. These equations have important engineering applications, especially in connection with mechanical and electrical vibrations (@sec-free-oscillations, @sec-forced-oscillations, @sec-electric-circuits) as well as in wave motion, heat conduction, and other parts of physics, as we shall see in @sec-partial-differential-equations.
 
 A second-order ODE is called **linear** if it can be written
 
@@ -30,13 +32,13 @@ and **nonlinear** if it cannot be written in this form.
 
 The distinctive feature of (@eq-2-1) is that it is linear in $y$ and its derivatives, whereas the functions $p$, $q$, and $r$ on the right may be any given functions of $x$. If the equation begins with, say, $f(x)y''$, we can divide by $f(x)$ to obtain the standard form (@eq-2-1) with $y''$ as the first term.
 
-The definitions of homogeneous and nonhomogeneous second-order linear ODEs are very similar to those of first-order ODEs discussed in <!-- TODO: replace Sec. 1.5 with actual cross-reference label -->. Indeed, if $r(x) \equiv 0$ (that is, $r(x) = 0$ for all $x$ considered; read "$r$ is identically zero"), then (@eq-2-1) reduces to
+The definitions of homogeneous and nonhomogeneous second-order linear ODEs are very similar to those of first-order ODEs discussed in @sec-linear-odes. Indeed, if $r(x) \equiv 0$ (that is, $r(x) = 0$ for all $x$ considered; read "$r$ is identically zero"), then (@eq-2-1) reduces to
 
 $$
 y'' + p(x)y' + q(x)y = 0
 $$ {#eq-2-2}
 
-and is called **homogeneous**. If $r(x) \not\equiv 0$, then (@eq-2-1) is called **nonhomogeneous**. This is similar to <!-- TODO: replace Sec. 1.5 with actual cross-reference label -->.
+and is called **homogeneous**. If $r(x) \not\equiv 0$, then (@eq-2-1) is called **nonhomogeneous**. This is similar to @sec-linear-odes.
 
 An example of a nonhomogeneous linear ODE is
 
@@ -58,7 +60,7 @@ $$
 
 The functions $p$ and $q$ in (@eq-2-1) and (@eq-2-2) are called the **coefficients** of the ODEs.
 
-Solutions are defined similarly as for first-order ODEs in <!-- TODO: replace Chap. 1 with actual chapter label -->. A function
+Solutions are defined similarly as for first-order ODEs in @sec-first-order-odes. A function
 
 $$
 y = h(x)
@@ -68,7 +70,7 @@ is called a **solution** of a (linear or nonlinear) second-order ODE on some ope
 
 ### Homogeneous Linear ODEs: Superposition Principle
 
-@sec-homogeneous-linear-odes through @sec-existence-uniqueness will be devoted to homogeneous linear ODEs (@eq-2-2) and the remaining sections of the chapter to nonhomogeneous linear ODEs.
+@sec-homogeneous-linear-odes through @sec-ch2-existence-uniqueness will be devoted to homogeneous linear ODEs (@eq-2-2) and the remaining sections of the chapter to nonhomogeneous linear ODEs.
 
 Linear ODEs have a rich solution structure. For the homogeneous equation the backbone of this structure is the **superposition principle** or **linearity principle**, which says that we can obtain further solutions from given ones by adding them or by multiplying them with any constants. Of course, this is a great advantage of homogeneous linear ODEs. Let us first discuss an example.
 
@@ -136,7 +138,7 @@ but their sum $y = x^2 + 1$ is not a solution. Neither is $cy_1 = cx^2$ (for $c 
 
 ### Initial Value Problem. Basis. General Solution
 
-Recall from <!-- TODO: replace Chap. 1 with actual chapter label --> that for a first-order ODE, an initial value problem consists of the ODE and one initial condition $y(x_0) = y_0$. The initial condition is used to determine the arbitrary constant $c$ in the general solution of the ODE. This results in a unique solution, as we need it in most applications. That solution is called a particular solution of the ODE. These ideas extend to second-order ODEs as follows.
+Recall from @sec-first-order-odes that for a first-order ODE, an initial value problem consists of the ODE and one initial condition $y(x_0) = y_0$. The initial condition is used to determine the arbitrary constant $c$ in the general solution of the ODE. This results in a unique solution, as we need it in most applications. That solution is called a particular solution of the ODE. These ideas extend to second-order ODEs as follows.
 
 For a second-order homogeneous linear ODE (@eq-2-2) an initial value problem consists of (@eq-2-2) and two initial conditions
 
@@ -182,7 +184,7 @@ $$
 y = 3.0 \cos x - 0.5 \sin x.
 $$
 
-    @fig-2-29 shows that at $x = 0$ it has the value $3.0$ and the slope $-0.5$, so that its tangent intersects the $x$-axis at $x = 3.0 / 0.5 = 6.0$. (The scales on the axes differ!)
+@fig-2-29 shows that at $x = 0$ it has the value $3.0$ and the slope $-0.5$, so that its tangent intersects the $x$-axis at $x = 3.0 / 0.5 = 6.0$. (The scales on the axes differ!)
 
 ![Fig. 29. Particular solution and initial tangent in Example 4](../images/chapter2/fig-2-29.png){#fig-2-29}
 
@@ -226,7 +228,7 @@ In contrast, in the case of linear independence these functions are not proporti
 **DEFINITION: Basis (Reformulated)**
 A **basis** of solutions of (@eq-2-2) on an open interval $I$ is a pair of linearly independent solutions of (@eq-2-2) on $I$.
 
-If the coefficients $p$ and $q$ of (@eq-2-2) are continuous on some open interval $I$, then (@eq-2-2) has a general solution. It yields the unique solution of any initial value problem (@eq-2-2), (@eq-2-4). It includes all solutions of (@eq-2-2) on $I$; hence (@eq-2-2) has no singular solutions (solutions not obtainable from a general solution; see also Problem Set 1.1). All this will be shown in @sec-existence-uniqueness.
+If the coefficients $p$ and $q$ of (@eq-2-2) are continuous on some open interval $I$, then (@eq-2-2) has a general solution. It yields the unique solution of any initial value problem (@eq-2-2), (@eq-2-4). It includes all solutions of (@eq-2-2) on $I$; hence (@eq-2-2) has no singular solutions (solutions not obtainable from a general solution; see also Problem Set 1.1). All this will be shown in @sec-ch2-existence-uniqueness.
 
 ### EXAMPLE 5 Basis, General Solution, Particular Solution
 $\cos x$ and $\sin x$ in Example 4 form a basis of solutions of the ODE $y'' + y = 0$ for all $x$ because their quotient is $\cot x \neq \text{const}$ (or $\tan x \neq \text{const}$). Hence $y = c_1 \cos x + c_2 \sin x$ is a general solution. The solution $y = 3.0 \cos x - 0.5 \sin x$ of the initial value problem is a particular solution.
@@ -408,7 +410,7 @@ $$ {#eq-2-10}
 
 These equations have important applications in mechanical and electrical vibrations, as we shall see in @sec-free-oscillations, @sec-forced-oscillations, and @sec-electric-circuits.
 
-To solve (@eq-2-10), we recall from <!-- TODO: replace Sec. 1.5 with actual cross-reference label --> that the solution of the first-order linear ODE with a constant coefficient $k$
+To solve (@eq-2-10), we recall from @sec-linear-odes that the solution of the first-order linear ODE with a constant coefficient $k$
 
 $$
 y' + ky = 0
@@ -640,7 +642,7 @@ $$
 y = e^{-0.2x} \sin 3x.
 $$
 
-    @fig-2-32 shows $y$ and the curves of $e^{-0.2x}$ and $-e^{-0.2x}$ (dashed), between which the curve of $y$ oscillates. Such "damped vibrations" (with $x$ being time $t$) have important mechanical and electrical applications, as we shall soon see (in @sec-free-oscillations).
+@fig-2-32 shows $y$ and the curves of $e^{-0.2x}$ and $-e^{-0.2x}$ (dashed), between which the curve of $y$ oscillates. Such "damped vibrations" (with $x$ being time $t$) have important mechanical and electrical applications, as we shall soon see (in @sec-free-oscillations).
 
 ![Fig. 32. Solution in Example 5](../images/chapter2/fig-2-32.png){#fig-2-32}
 
@@ -675,7 +677,7 @@ $$
 e^z = e^{r + it} = e^r e^{it} = e^r (\cos t + i \sin t).
 $$ {#eq-2-18}
 
-This is motivated as follows. For real $z$, hence $t = 0$, $\cos 0 = 1$, $\sin 0 = 0$, we get the real exponential function $e^r$. It can be shown that $e^{z_1 + z_2} = e^{z_1} e^{z_2}$, just as in the real case (Proof in <!-- TODO: replace Sec. 13.5 with actual cross-reference label -->). Finally, if we use the Maclaurin series of $e^{it}$ with $i^2 = -1, i^3 = -i, i^4 = 1, i^5 = i$, etc., and reorder the terms as shown (this is permissible, as can be proved), we obtain the series
+This is motivated as follows. For real $z$, hence $t = 0$, $\cos 0 = 1$, $\sin 0 = 0$, we get the real exponential function $e^r$. It can be shown that $e^{z_1 + z_2} = e^{z_1} e^{z_2}$, just as in the real case (Proof in @sec-exponential-function). Finally, if we use the Maclaurin series of $e^{it}$ with $i^2 = -1, i^3 = -i, i^4 = 1, i^5 = i$, etc., and reorder the terms as shown (this is permissible, as can be proved), we obtain the series
 
 $$
 e^{it} = \sum_{n=0}^{\infty} \frac{(it)^n}{n!} = 1 + it - \frac{t^2}{2!} - i \frac{t^3}{3!} + \frac{t^4}{4!} + \cdots = \left( 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \cdots \right) + i \left( t - \frac{t^3}{3!} + \frac{t^5}{5!} - \cdots \right).
@@ -923,8 +925,7 @@ Hooke's law (@eq-2-24) with $W$ as the force and $1.09\text{ meter}$ as the stre
 From (@eq-2-27) and the initial conditions, $y(0) = A = 0.16\text{ [meter]}$ and $y'(0) = \omega_0 B = 0$. Hence the motion is
 
 $$
-y(t) = 0.16 \cos 3t\text{ [meter]} \quad (\text{or } 0.52 \cos 3t\text{ [ft]})
-$$
+y(t) = 0.16 \cos 3t\text{ [meter]} \quad (\text{or } 0.52 \cos 3t\text{ [ft]}) $$
 
 (@fig-2-35). If you have a chance of experimenting with a mass–spring system, don't miss it. You will be surprised about the good agreement between theory and experiment, usually within a fraction of one percent if you measure carefully. $\square$
 
@@ -1000,7 +1001,7 @@ $$
 \beta = i \omega^* \quad \text{where} \quad \omega^* = \frac{1}{2m}\sqrt{4mk - c^2} = \sqrt{\frac{k}{m} - \frac{c^2}{4m^2}} > 0.
 $$ {#eq-2-32}
 
-(We write $\omega^*$ to reserve $\omega$ for driving and electromotive forces in Secs. 2.8 and 2.9.)
+(We write $\omega^*$ to reserve $\omega$ for driving and electromotive forces in @sec-forced-oscillations and @sec-electric-circuits.)
 
 The roots of the characteristic equation are now complex conjugates, $\lambda_1 = -\alpha + i\omega^*$ and $\lambda_2 = -\alpha - i\omega^*$ with $\alpha = c/(2m)$. Hence the corresponding general solution is
 
@@ -1199,6 +1200,7 @@ The Euler–Cauchy equation $x^2 y'' + 1.5xy' - 0.5y = 0$ has the auxiliary equa
 
 $$
 y = c_1 \sqrt{x} + \frac{c_2}{x} \quad (x > 0).
+$$
 
 ### Case II. A Real Double Root
 A real double root of (@eq-2-35) occurs if and only if the discriminant is zero, which means $(1 - a)^2 - 4b = 0 \Rightarrow b = \frac{1}{4}(1 - a)^2$. Then the auxiliary equation has the double root $m_1 = m_2 = m = \frac{1 - a}{2}$.
@@ -1275,7 +1277,7 @@ Find the electrostatic potential $v(r)$ between two concentric spheres of radii 
 The auxiliary equation is $m^2 + m = m(m+1) = 0$ (since $a-1 = 2-1 = 1$). It has the roots $0$ and $-1$. This gives the general solution
 
 $$
-v(r) = c_1 + \frac{c_2}{r}$.
+v(r) = c_1 + \frac{c_2}{r}.
 $$
 
 From the boundary conditions (the potentials on the spheres) we obtain
@@ -1290,7 +1292,7 @@ $$
 v(r) = -110 + \frac{1100}{r}\text{ V}.
 $$
 
-Figure 49 shows that the potential is not a straight line, as it would be for a potential between two parallel plates. For example, on the sphere of radius $7.5\text{ cm}$ it is not $55\text{ V}$, but considerably less: $v(7.5) = -110 + 1100/7.5 \approx 36.7\text{ V}$. $\square$
+@fig-2-49 shows that the potential is not a straight line, as it would be for a potential between two parallel plates. For example, on the sphere of radius $7.5\text{ cm}$ it is not $55\text{ V}$, but considerably less: $v(7.5) = -110 + 1100/7.5 \approx 36.7\text{ V}$. $\square$
 
 ![Fig. 49. Potential in Example 4](../images/chapter2/fig-2-49.png){#fig-2-49}
 
@@ -1329,7 +1331,7 @@ Solve and graph the solution. Show the details of your work.
     (d) Transform the Euler-Cauchy equation (@eq-2-34) into an ODE with constant coefficients by setting $x = e^t$ (for $x > 0$).
     (e) Obtain the second solution in the critical case from that of a constant-coefficient ODE.
 
-## Existence and Uniqueness of Solutions. Wronskian {#sec-existence-uniqueness}
+## Existence and Uniqueness of Solutions. Wronskian {#sec-ch2-existence-uniqueness}
 
 In this section we shall discuss the general theory of homogeneous linear ODEs
 
@@ -1358,7 +1360,7 @@ Central to our present discussion is the following theorem.
 ### THEOREM 1 Existence and Uniqueness Theorem for Initial Value Problems
 If $p(x)$ and $q(x)$ are continuous functions on some open interval $I$ and $x_0$ is in $I$, then the initial value problem consisting of (@eq-2-41) and (@eq-2-42) has a unique solution $y(x)$ on the interval $I$.
 
-The proof of existence uses the same prerequisites as the existence proof in <!-- TODO: replace Sec. 1.7 with actual cross-reference label -->; it can be found in Ref. [A11] listed in App. 1. Uniqueness is proved in App. 4.
+The proof of existence uses the same prerequisites as the existence proof in @sec-existence-uniqueness; it can be found in Ref. [A11] listed in App. 1. Uniqueness is proved in App. 4.
 
 ### Linear Independence of Solutions
 
@@ -1585,11 +1587,11 @@ Now for homogeneous ODEs (2) we know that general solutions include all solution
 
 If the coefficients $p(x)$, $q(x)$, and the function $r(x)$ in (1) are continuous on some open interval $I$, then every solution of (1) on $I$ is obtained by assigning suitable values to the arbitrary constants $c_1$ and $c_2$ in a general solution (3) of (1) on $I$.
 
-**PROOF** Let $y^*$ be any solution of (1) on $I$ and $x_0$ any $x$ in $I$. Let (3) be any general solution of (1) on $I$. This solution exists: $y_h = c_1 y_1 + c_2 y_2$ exists by Theorem 3 in @sec-existence-uniqueness because of the continuity assumption, and $y_p$ exists according to a construction to be shown in @sec-variation-of-parameters. Now, by Theorem 1(b) just proved, the difference $Y = y^* - y_p$ is a solution of (2) on $I$. At $x_0$ we have
+**PROOF** Let $y^*$ be any solution of (1) on $I$ and $x_0$ any $x$ in $I$. Let (3) be any general solution of (1) on $I$. This solution exists: $y_h = c_1 y_1 + c_2 y_2$ exists by Theorem 3 in @sec-ch2-existence-uniqueness because of the continuity assumption, and $y_p$ exists according to a construction to be shown in @sec-variation-of-parameters. Now, by Theorem 1(b) just proved, the difference $Y = y^* - y_p$ is a solution of (2) on $I$. At $x_0$ we have
 $$
 Y(x_0) = y^*(x_0) - y_p(x_0), \qquad Y'(x_0) = y^{*'}(x_0) - y_p'(x_0).
 $$
-Theorem 1 in @sec-existence-uniqueness implies that for these conditions, as for any other initial conditions in $I$, there exists a unique particular solution of (2) obtained by assigning suitable values to $c_1, c_2$ in $y_h$. From this and $y^* = Y + y_p$ the statement follows. $\square$
+Theorem 1 in @sec-ch2-existence-uniqueness implies that for these conditions, as for any other initial conditions in $I$, there exists a unique particular solution of (2) obtained by assigning suitable values to $c_1, c_2$ in $y_h$. From this and $y^* = Y + y_p$ the statement follows. $\square$
 
 ### Method of Undetermined Coefficients
 
@@ -2102,7 +2104,7 @@ Find the motion of the mass–spring system modeled by the ODE and the initial c
 
 Designing good models is a task the computer cannot do. Hence setting up models has become an important task in modern applied mathematics. The best way to gain experience in successful modeling is to carefully examine the modeling process in various fields and applications. Accordingly, modeling electric circuits will be profitable for all students, not just for electrical engineers and computer scientists.
 
-@fig-2-61 shows an RLC-circuit, as it occurs as a basic building block of large electric networks in computers and elsewhere. An RLC-circuit is obtained from an RL-circuit by adding a capacitor. Recall Example 2 on the RL-circuit in <!-- TODO: replace Sec. 1.5 with actual cross-reference label -->: The model of the RL-circuit is
+@fig-2-61 shows an RLC-circuit, as it occurs as a basic building block of large electric networks in computers and elsewhere. An RLC-circuit is obtained from an RL-circuit by adding a capacitor. Recall Example 2 on the RL-circuit in @sec-linear-odes: The model of the RL-circuit is
 
 $$
 L I' + R I = E(t).
@@ -2425,7 +2427,7 @@ $$
 y'' + p(x) y' + q(x) y = r(x) \tag{1}
 $$
 
-In @sec-existence-uniqueness we have seen that a general solution of (1) is the sum of a general solution $y_h$ of the corresponding homogeneous ODE and any particular solution $y_p$ of (1). To obtain $y_p$ when $r(x)$ is not too complicated, we can often use the method of undetermined coefficients, as we have shown in @sec-nonhomogeneous-odes and applied to basic engineering models in @sec-forced-oscillations and @sec-electric-circuits.
+In @sec-ch2-existence-uniqueness we have seen that a general solution of (1) is the sum of a general solution $y_h$ of the corresponding homogeneous ODE and any particular solution $y_p$ of (1). To obtain $y_p$ when $r(x)$ is not too complicated, we can often use the method of undetermined coefficients, as we have shown in @sec-nonhomogeneous-odes and applied to basic engineering models in @sec-forced-oscillations and @sec-electric-circuits.
 
 However, since this method is restricted to functions whose derivatives are of a form similar to itself (powers, exponential functions, etc.), it is desirable to have a method valid for more general ODEs (1), which we shall now develop. It is called the **method of variation of parameters** and is credited to Lagrange (@sec-homogeneous-linear-odes). Here $p, q, r$ in (1) may be variable (given functions of $x$), but we assume that they are continuous on some open interval $I$.
 
@@ -2447,7 +2449,7 @@ $$
 W = y_1 y_2' - y_2 y_1' \tag{4}
 $$
 
-(see @sec-existence-uniqueness).
+(see @sec-ch2-existence-uniqueness).
 
 ::: {.callout-caution}
 The solution formula (2) is obtained under the assumption that the ODE is written in standard form, with $y''$ as the first term as shown in (1). If it starts with $f(x) y''$, divide first by $f(x)$.
@@ -2509,7 +2511,7 @@ $$
 y_p(x) = u(x) y_1(x) + v(x) y_2(x) \tag{7}
 $$
 
-is a particular solution of the nonhomogeneous ODE (1). Note that $y_p$ exists by Theorem 3 in @sec-existence-uniqueness because of the continuity of $p$ and $q$ on $I$. (The continuity of $r$ will be used later.)
+is a particular solution of the nonhomogeneous ODE (1). Note that $y_p$ exists by Theorem 3 in @sec-ch2-existence-uniqueness because of the continuity of $p$ and $q$ on $I$. (The continuity of $r$ will be used later.)
 
 We determine $u$ and $v$ by substituting (7) and its derivatives into (1). Differentiating (7), we obtain:
 
@@ -2571,7 +2573,7 @@ $$
 v'(y_1 y_2' - y_2 y_1') = y_1 r \implies v' W = y_1 r \implies v' = \frac{y_1 r}{W}.
 $$
 
-Since $y_1, y_2$ form a basis, we have $W \neq 0$ (by Theorem 2 in @sec-existence-uniqueness) and can divide by $W$:
+Since $y_1, y_2$ form a basis, we have $W \neq 0$ (by Theorem 2 in @sec-ch2-existence-uniqueness) and can divide by $W$:
 
 $$
 u' = -\frac{y_2 r}{W}, \qquad v' = \frac{y_1 r}{W} \tag{12}

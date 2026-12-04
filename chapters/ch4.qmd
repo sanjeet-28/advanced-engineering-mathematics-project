@@ -2,21 +2,23 @@
 title: "Systems of ODEs. Phase Plane. Qualitative Methods"
 ---
 
-Tying in with Chap. 3, we present another method of solving higher order ODEs in Sec. 4.1. This converts any $n$th-order ODE into a system of $n$ first-order ODEs. We also show some applications. Moreover, in the same section we solve systems of first-order ODEs that occur directly in applications, that is, not derived from an $n$th-order ODE but dictated by the application such as two tanks in mixing problems and two circuits in electrical networks. (The elementary aspects of vectors and matrices needed in this chapter are reviewed in Sec. 4.0 and are probably familiar to most students.)
+# Systems of ODEs. Phase Plane. Qualitative Methods {#sec-systems-of-odes-phase-plane-qualitative-methods}
 
-In Sec. 4.3 we introduce a totally different way of looking at systems of ODEs. The method consists of examining the general behavior of whole families of solutions of ODEs in the phase plane, and aptly is called the phase plane method. It gives information on the stability of solutions. (Stability of a physical system is desirable and means roughly that a small change at some instant causes only a small change in the behavior of the system at later times.) This approach to systems of ODEs is a qualitative method because it depends only on the nature of the ODEs and does not require the actual solutions. This can be very useful because it is often difficult or even impossible to solve systems of ODEs. In contrast, the approach of actually solving a system is known as a quantitative method.
+Tying in with @sec-higher-order-linear-odes, we present another method of solving higher order ODEs in @sec-4-1. This converts any $n$th-order ODE into a system of $n$ first-order ODEs. We also show some applications. Moreover, in the same section we solve systems of first-order ODEs that occur directly in applications, that is, not derived from an $n$th-order ODE but dictated by the application such as two tanks in mixing problems and two circuits in electrical networks. (The elementary aspects of vectors and matrices needed in this chapter are reviewed in @sec-4-0 and are probably familiar to most students.)
 
-The phase plane method has many applications in control theory, circuit theory, population dynamics and so on. Its use in linear systems is discussed in Secs. 4.3, 4.4, and 4.6 and its even more important use in nonlinear systems is discussed in Sec. 4.5 with applications to the pendulum equation and the Lotka–Volterra population model. The chapter closes with a discussion of nonhomogeneous linear systems of ODEs.
+In @sec-4-3 we introduce a totally different way of looking at systems of ODEs. The method consists of examining the general behavior of whole families of solutions of ODEs in the phase plane, and aptly is called the phase plane method. It gives information on the stability of solutions. (Stability of a physical system is desirable and means roughly that a small change at some instant causes only a small change in the behavior of the system at later times.) This approach to systems of ODEs is a qualitative method because it depends only on the nature of the ODEs and does not require the actual solutions. This can be very useful because it is often difficult or even impossible to solve systems of ODEs. In contrast, the approach of actually solving a system is known as a quantitative method.
 
-**NOTATION.** We continue to denote unknown functions by $y$; thus, $y_1(t), y_2(t)$, analogous to Chaps. 1–3. (Note that some authors use $x$ for functions, when dealing with systems of ODEs, e.g., $x_1(t), x_2(t)$.)
+The phase plane method has many applications in control theory, circuit theory, population dynamics and so on. Its use in linear systems is discussed in @sec-4-3, @sec-4-4, and 4.6 and its even more important use in nonlinear systems is discussed in @sec-4-5 with applications to the pendulum equation and the Lotka–Volterra population model. The chapter closes with a discussion of nonhomogeneous linear systems of ODEs.
 
-**Prerequisite:** Chap. 2.
+**NOTATION.** We continue to denote unknown functions by $y$; thus, $y_1(t), y_2(t)$, analogous to @sec-first-order-odes–@sec-higher-order-linear-odes. (Note that some authors use $x$ for functions, when dealing with systems of ODEs, e.g., $x_1(t), x_2(t)$.)
+
+**Prerequisite:** @sec-second-order-linear-odes.
 
 **References and Answers to Problems:** App. 1 Part A, and App. 2.
 
 ## 4.0 For Reference: Basics of Matrices and Vectors {#sec-4-0}
 
-For clarity and simplicity of notation, we use matrices and vectors in our discussion of linear systems of ODEs. We need only a few elementary facts (and not the bulk of the material of Chaps. 7 and 8). Most students will very likely be already familiar with these facts. Thus this section is for reference only. Begin with Sec. 4.1 and consult Sec. 4.0 as needed.
+For clarity and simplicity of notation, we use matrices and vectors in our discussion of linear systems of ODEs. We need only a few elementary facts (and not the bulk of the material of @sec-linear-algebra-matrices-vectors-determinants-linear-systems and @sec-matrix-eigenvalue-problems). Most students will very likely be already familiar with these facts. Thus this section is for reference only. Begin with @sec-4-1 and consult @sec-4-0 as needed.
 
 Most of our linear systems will consist of two linear ODEs in two unknown functions $y_1(t), y_2(t)$,
 $$
@@ -161,7 +163,7 @@ where the determinant of $\mathbf{A}$ is
 $$
 \det \mathbf{A} = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}
 $$ {#eq-4-10}
-(For general $n$, see Sec. 7.7, but this will not be needed in this chapter.)
+(For general $n$, see @sec-determinants-cramer-rule, but this will not be needed in this chapter.)
 
 **Linear Independence.** $r$ given vectors $\mathbf{v}^{(1)}, \dots, \mathbf{v}^{(r)}$ with $n$ components are called a **linearly independent set** or, more briefly, **linearly independent**, if
 $$
@@ -217,6 +219,7 @@ $$
 It has the solutions $\lambda_1 = -2$ and $\lambda_2 = -0.8$. These are the eigenvalues of $\mathbf{A}$.
 
 Eigenvectors are obtained from (@eq-4-14star). For $\lambda = \lambda_1 = -2$ we have from (@eq-4-14star)
+
 $$
 \begin{aligned}
 (-4.0 + 2.0)x_1 + 4.0x_2 &= 0 \\
@@ -240,7 +243,7 @@ We show how systems of ODEs are of practical importance as follows. We first ill
 
 ### EXAMPLE 1 Mixing Problem Involving Two Tanks
 
-A mixing problem involving a single tank is modeled by a single ODE, and you may first review the corresponding Example 3 in Sec. 1.3 because the principle of modeling will be the same for two tanks. The model will be a system of two first-order ODEs.
+A mixing problem involving a single tank is modeled by a single ODE, and you may first review the corresponding Example 3 in @sec-separable-odes because the principle of modeling will be the same for two tanks. The model will be a system of two first-order ODEs.
 
 ![Fig. 78: Fertilizer content in Tanks $T_1$ (lower curve) and $T_2$ (upper curve)](../images/chapter4/fig-4-78.png){#fig-4-78}
 
@@ -279,7 +282,7 @@ We need nontrivial solutions (solutions that are not identically zero). Hence we
 $$
 \det(\mathbf{A} - \lambda\mathbf{I}) = \begin{vmatrix} -0.02 - \lambda & 0.02 \\ 0.02 & -0.02 - \lambda \end{vmatrix} = (-0.02 - \lambda)^2 - 0.02^2 = \lambda(\lambda + 0.04) = 0
 $$ {#eq-4-19}
-We see that $\lambda_1 = 0$ (which can very well happen—don't get mixed up—it is eigenvectors that must not be zero) and $\lambda_2 = -0.04$. Eigenvectors are obtained from $(\mathbf{A} - \lambda\mathbf{I})\mathbf{x} = \mathbf{0}$ as in Sec. 4.0 with $\lambda = \lambda_1$ and $\lambda = \lambda_2$. For our present $\mathbf{A}$ this gives (we need only the first equation in the system):
+We see that $\lambda_1 = 0$ (which can very well happen—don't get mixed up—it is eigenvectors that must not be zero) and $\lambda_2 = -0.04$. Eigenvectors are obtained from $(\mathbf{A} - \lambda\mathbf{I})\mathbf{x} = \mathbf{0}$ as in @sec-4-0 with $\lambda = \lambda_1$ and $\lambda = \lambda_2$. For our present $\mathbf{A}$ this gives (we need only the first equation in the system):
 $$
 \begin{aligned}
 \text{For } \lambda_1 = 0: \quad -0.02x_1 + 0.02x_2 = 0 &\implies x_1 = x_2 \\
@@ -363,7 +366,7 @@ $$ {#eq-4-23}
 $$
 \mathbf{J}' = \lambda \mathbf{x} e^{\lambda t} = \mathbf{Ax} e^{\lambda t}, \quad \text{hence} \quad \mathbf{Ax} = \lambda \mathbf{x}
 $$
-Hence, to obtain a nontrivial solution, we again need the eigenvalues and eigenvectors. For the present matrix $\mathbf{A}$ they are derived in Example 1 in Sec. 4.0:
+Hence, to obtain a nontrivial solution, we again need the eigenvalues and eigenvectors. For the present matrix $\mathbf{A}$ they are derived in Example 1 in @sec-4-0:
 $$
 \lambda_1 = -2, \quad \mathbf{x}^{(1)} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}; \quad \lambda_2 = -0.8, \quad \mathbf{x}^{(2)} = \begin{bmatrix} 1 \\ 0.8 \end{bmatrix}
 $$
@@ -409,7 +412,7 @@ I_2(t) &= -4e^{-2t} + 4e^{-0.8t}
 \end{aligned}
 $$ {#eq-4-25}
 
-Now comes an important idea, on which we shall elaborate further, beginning in Sec. 4.3. @fig-4-80(a) shows $I_1(t)$ and $I_2(t)$ as two separate curves. @fig-4-80(b) shows these two currents as a single curve in the $I_1I_2$-plane. This is a parametric representation with time $t$ as the parameter. It is often important to know in which sense such a curve is traced. This can be indicated by an arrow in the sense of increasing $t$, as is shown.
+Now comes an important idea, on which we shall elaborate further, beginning in @sec-4-3. @fig-4-80(a) shows $I_1(t)$ and $I_2(t)$ as two separate curves. @fig-4-80(b) shows these two currents as a single curve in the $I_1I_2$-plane. This is a parametric representation with time $t$ as the parameter. It is often important to know in which sense such a curve is traced. This can be indicated by an arrow in the sense of increasing $t$, as is shown.
 
 The $I_1I_2$-plane is called the **phase plane** of our system (@eq-4-23), and the curve in @fig-4-80(b) is called a **trajectory**. We shall see that such "phase plane representations" are far more important than graphs as in @fig-4-80(a) because they will give a much better qualitative overall impression of the general behavior of whole families of solutions, not merely of one solution as in the present case. $\blacksquare$
 
@@ -465,7 +468,7 @@ The characteristic equation is
 $$
 \det(\mathbf{A} - \lambda\mathbf{I}) = \begin{vmatrix} -\lambda & 1 \\ -k/m & -c/m - \lambda \end{vmatrix} = \lambda^2 + \frac{c}{m}\lambda + \frac{k}{m} = 0
 $$
-It agrees with that in Sec. 2.4. For an illustrative computation, let $m = 1$, $c = 2$, and $k = 0.75$. Then
+It agrees with that in @sec-free-oscillations. For an illustrative computation, let $m = 1$, $c = 2$, and $k = 0.75$. Then
 $$
 \lambda^2 + 2\lambda + 0.75 = (\lambda + 0.5)(\lambda + 1.5) = 0
 $$
@@ -537,7 +540,7 @@ We can write this system as a vector equation by introducing the column vectors 
 $$
 \mathbf{y}' = \mathbf{f}(t, \mathbf{y})
 $$ {#eq-4-30}
-This system (@eq-4-30) includes almost all cases of practical interest. For $n = 1$ it becomes $y'_1 = f_1(t, y_1)$ or, simply, $y' = f(t, y)$, well known to us from Chap. 1.
+This system (@eq-4-30) includes almost all cases of practical interest. For $n = 1$ it becomes $y'_1 = f_1(t, y_1)$ or, simply, $y' = f(t, y)$, well known to us from @sec-first-order-odes.
 
 A **solution** of (@eq-4-30) on some interval $a < t < b$ is a set of $n$ differentiable functions $y_1 = h_1(t), \dots, y_n = h_n(t)$ on that interval that satisfy (@eq-4-30) throughout this interval. In vector form, introducing the "solution vector" $\mathbf{h} = [h_1\ \ \dots\ \ h_n]^T$ (a column vector!) we can write $\mathbf{y} = \mathbf{h}(t)$.
 
@@ -591,7 +594,7 @@ $$ $\blacksquare$
 
 ### Basis. General Solution. Wronskian
 
-The general theory of linear systems of ODEs is quite similar to that of a single linear ODE in Secs. 2.6 and 2.7. To see this, we explain the most basic concepts and facts. For proofs we refer to more advanced texts, such as [A7].
+The general theory of linear systems of ODEs is quite similar to that of a single linear ODE in @sec-ch2-existence-uniqueness and @sec-nonhomogeneous-odes. To see this, we explain the most basic concepts and facts. For proofs we refer to more advanced texts, such as [A7].
 
 By a **basis** or a **fundamental system** of solutions of the homogeneous system (@eq-4-33) on some interval $J$ we mean a linearly independent set of $n$ solutions of (@eq-4-33) on that interval. (We write $J$ because we need $I$ to denote the unit matrix.) We call a corresponding linear combination
 $$
@@ -618,11 +621,11 @@ If the solutions in (@eq-4-34) form a basis (a fundamental system), then (@eq-4-
 $$
 \mathbf{y} = \mathbf{Y}\mathbf{c}
 $$ {#eq-4-37}
-Furthermore, we can relate (@eq-4-36) to Sec. 2.6, as follows. If $y$ and $z$ are solutions of a second-order homogeneous linear ODE, their Wronskian is
+Furthermore, we can relate (@eq-4-36) to @sec-ch2-existence-uniqueness, as follows. If $y$ and $z$ are solutions of a second-order homogeneous linear ODE, their Wronskian is
 $$
 W(y, z) = \begin{vmatrix} y & z \\ y' & z' \end{vmatrix}
 $$
-To write this ODE as a system, we have to set $y = y_1, y' = y'_1 = y_2$, and similarly for $z$ (see Sec. 4.1). But then $W(y, z)$ becomes (@eq-4-36), except for notation.
+To write this ODE as a system, we have to set $y = y_1, y' = y'_1 = y_2$, and similarly for $z$ (see @sec-4-1). But then $W(y, z)$ becomes (@eq-4-36), except for notation.
 
 
 
@@ -821,7 +824,7 @@ say, $\mathbf{x} = [1\ \ -1]^T$ and nonzero multiples of it (which do not help).
 $$
 \mathbf{y}^{(2)} = \mathbf{x} t e^{\lambda t} + \mathbf{u} e^{\lambda t}
 $$
-with constant $\mathbf{u} = [u_1\ \ u_2]^T$ into (@eq-4-50). (The $\mathbf{x}te^{\lambda t}$-term alone, the analog of what we did in Sec. 2.2 in the case of a double root, would not be enough. Try it.) This gives
+with constant $\mathbf{u} = [u_1\ \ u_2]^T$ into (@eq-4-50). (The $\mathbf{x}te^{\lambda t}$-term alone, the analog of what we did in @sec-constant-coefficient-odes in the case of a double root, would not be enough. Try it.) This gives
 $$
 \mathbf{y}^{(2)\prime} = \mathbf{x} e^{\lambda t} + \lambda \mathbf{x} t e^{\lambda t} + \lambda \mathbf{u} e^{\lambda t} = \mathbf{A}\mathbf{y}^{(2)} = \mathbf{A}\mathbf{x} t e^{\lambda t} + \mathbf{A}\mathbf{u} e^{\lambda t}
 $$
@@ -907,7 +910,7 @@ We continue our discussion of homogeneous linear systems with constant coefficie
 $$
 \mathbf{y}' = \mathbf{A}\mathbf{y}
 $$ {#eq-4-52}
-Let us review where we are. From Sec. 4.3 we have:
+Let us review where we are. From @sec-4-3 we have:
 $$
 \begin{aligned}
 y'_1 &= a_{11} y_1 + a_{12} y_2 \\
@@ -926,7 +929,7 @@ Our examples in the last section show that the general form of the phase portrai
 $$
 \frac{dy_2}{dy_1} = \frac{y'_2}{y'_1} = \frac{a_{21}y_1 + a_{22}y_2}{a_{11}y_1 + a_{12}y_2}
 $$ {#eq-4-54}
-We also recall from Sec. 4.3 that there are various types of critical points.
+We also recall from @sec-4-3 that there are various types of critical points.
 
 What is now new, is that we shall see how these types of critical points are related to the eigenvalues. The latter are solutions $\lambda_1$ and $\lambda_2$ of the characteristic equation
 $$
@@ -999,13 +1002,13 @@ If $p = 0$, then $\lambda_2 = -\lambda_1$ and $q = -\lambda_1^2$. If also $q > 0
 
 ### EXAMPLE 1 Application of the Criteria in Tables 4.1 and 4.2
 
-In Example 1, Sec. 4.3, we have $\mathbf{y}' = \begin{bmatrix} -3 & 1 \\ 1 & -3 \end{bmatrix} \mathbf{y}$. Here $p = -6, \ q = 8, \ \Delta = 4$. By Table 4.1(a) we have a node, which is stable and attractive by Table 4.2(a). $\blacksquare$
+In Example 1, @sec-4-3, we have $\mathbf{y}' = \begin{bmatrix} -3 & 1 \\ 1 & -3 \end{bmatrix} \mathbf{y}$. Here $p = -6, \ q = 8, \ \Delta = 4$. By Table 4.1(a) we have a node, which is stable and attractive by Table 4.2(a). $\blacksquare$
 
 ### EXAMPLE 2 Free Motions of a Mass on a Spring
 
-What kind of critical point does $my'' + cy' + ky = 0$ in Sec. 2.4 have?
+What kind of critical point does $my'' + cy' + ky = 0$ in @sec-free-oscillations have?
 
-**Solution.** Division by $m$ gives $y'' + \frac{c}{m}y' + \frac{k}{m}y = 0$. To get a system, set $y_1 = y, \ y_2 = y'$ (see Sec. 4.1). Then $y'_1 = y_2, \ y'_2 = -\frac{k}{m}y_1 - \frac{c}{m}y_2$. Hence
+**Solution.** Division by $m$ gives $y'' + \frac{c}{m}y' + \frac{k}{m}y = 0$. To get a system, set $y_1 = y, \ y_2 = y'$ (see @sec-4-1). Then $y'_1 = y_2, \ y'_2 = -\frac{k}{m}y_1 - \frac{c}{m}y_2$. Hence
 $$
 \mathbf{y}' = \begin{bmatrix} 0 & 1 \\ -k/m & -c/m \end{bmatrix} \mathbf{y}
 $$
@@ -1038,14 +1041,14 @@ Determine the type and stability of the critical point. Then find a real general
 ### 11–18 TRAJECTORIES OF SYSTEMS AND SECOND-ORDER ODEs. CRITICAL POINTS
 11. **Damped oscillations.** Solve $y'' + 2y' + 2y = 0$. What kind of curves are the trajectories?
 12. **Harmonic oscillations.** Solve $y'' + 9y = 0$. Find the trajectories. Sketch or graph some of them.
-13. **Types of critical points.** Discuss the critical points in Examples 2–5 of Sec. 4.3 by using Tables 4.1 and 4.2.
+13. **Types of critical points.** Discuss the critical points in Examples 2–5 of @sec-4-3 by using Tables 4.1 and 4.2.
 14. **Transformation of parameter.** What happens to the critical point in Example 1 if you introduce $\tau = -t$ as a new independent variable?
-15. **Perturbation of center.** What happens in Example 4 of Sec. 4.3 if you change $\mathbf{A}$ to $\mathbf{A} + 0.1\mathbf{I}$, where $\mathbf{I}$ is the unit matrix?
+15. **Perturbation of center.** What happens in Example 4 of @sec-4-3 if you change $\mathbf{A}$ to $\mathbf{A} + 0.1\mathbf{I}$, where $\mathbf{I}$ is the unit matrix?
 16. **Perturbation of center.** If a system has a center as its critical point, what happens if you replace the matrix $\mathbf{A}$ by $\tilde{\mathbf{A}} = \mathbf{A} + k\mathbf{I}$ with any real number $k \neq 0$ (representing measurement errors in the diagonal entries)?
-17. **Perturbation.** The system in Example 4 in Sec. 4.3 has a center as its critical point. Replace each $a_{jk}$ in Example 4, Sec. 4.3, by $a_{jk} + b$. Find values of $b$ such that you get (a) a saddle point, (b) a stable and attractive node, (c) a stable and attractive spiral, (d) an unstable spiral, (e) an unstable node.
+17. **Perturbation.** The system in Example 4 in @sec-4-3 has a center as its critical point. Replace each $a_{jk}$ in Example 4, @sec-4-3, by $a_{jk} + b$. Find values of $b$ such that you get (a) a saddle point, (b) a stable and attractive node, (c) a stable and attractive spiral, (d) an unstable spiral, (e) an unstable node.
 18. **CAS EXPERIMENT. Phase Portraits.** Graph phase portraits for the systems in Prob. 17 with the values of $b$ suggested in the answer. Try to illustrate how the phase portrait changes "continuously" under a continuous change of $b$.
 19. **WRITING PROBLEM. Stability.** Stability concepts are basic in physics and engineering. Write a two-part report of 3 pages each (A) on general applications in which stability plays a role (be as precise as you can), and (B) on material related to stability in this section. Use your own formulations and examples; do not copy.
-20. **Stability chart.** Locate the critical points of the systems (10)–(14) in Sec. 4.3 and of Probs. 1, 3, 5 in this problem set on the stability chart.
+20. **Stability chart.** Locate the critical points of the systems (10)–(14) in @sec-4-3 and of Probs. 1, 3, 5 in this problem set on the stability chart.
 
 
 
@@ -1158,7 +1161,7 @@ $(u - \pi)' = \dot{u} = y_2$. This gives the new linearized system at $(\pi, 0)$
 $$
 y'_1 = y_2, \quad y'_2 = ky_1 - cy_2, \quad \text{thus} \quad \mathbf{y}' = \mathbf{Ay} = \begin{bmatrix} 0 & 1 \\ k & -c \end{bmatrix} \mathbf{y}
 $$ {#eq-4-65}
-For our criteria in Sec. 4.4 we calculate $p = a_{11} + a_{22} = -c$ and $q = \det \mathbf{A} = -k$ and $\Delta = p^2 - 4q = c^2 + 4k$.
+For our criteria in @sec-4-4 we calculate $p = a_{11} + a_{22} = -c$ and $q = \det \mathbf{A} = -k$ and $\Delta = p^2 - 4q = c^2 + 4k$.
 
 This gives the following results for the critical point at $(\pi, 0)$:
 
@@ -1265,7 +1268,7 @@ We see that these three terms are energies. Indeed, $y_2$ is the angular velocit
 
 @fig-4-93(b) shows trajectories for various values of $C$. These graphs continue periodically with period $2\pi$ to the left and to the right. We see that some of them are ellipse-like and closed, others are wavy, and there are two trajectories (passing through the saddle points $(\pm\pi, 0), (\pm 3\pi, 0), \dots$) that separate those two types of trajectories. From (@eq-4-69) we see that the smallest possible $C$ is $-k$; then $y_2 = 0$ and $\cos y_1 = 1$, so that the pendulum is at rest. The pendulum will change its direction of motion if there are points at which $y_2 = y'_1 = \dot{u} = 0$. Then by (@eq-4-69), $k\cos y_1 + C = 0$. If $|C| < k$, then $\cos y_1 = -C/k$ and $-1 < -C/k < 1$. Hence if $-k < C < k$, then the pendulum reverses its direction for an angle $y_1 = \pm \arccos(-C/k)$, and for these values of $C$ with $|C| < k$ the pendulum oscillates. This corresponds to the closed trajectories in the figure. However, if $C > k$, then $k\cos y_1 + C = 0$ is impossible and the pendulum makes a whirly motion that appears as a wavy trajectory in the $y_1 y_2$-plane. Finally, the value $C = k$ corresponds to the two "separating trajectories" in @fig-4-93(b) connecting the saddle points. $\blacksquare$
 
-The phase plane method of deriving a single first-order equation (@eq-4-68) may be of practical interest not only when (@eq-4-68) can be solved (as in Example 4) but also when a solution is not possible and we have to utilize direction fields (Sec. 1.2). We illustrate this with a very famous example:
+The phase plane method of deriving a single first-order equation (@eq-4-68) may be of practical interest not only when (@eq-4-68) can be solved (as in Example 4) but also when a solution is not possible and we have to utilize direction fields (@sec-geometric-meaning). We illustrate this with a very famous example:
 
 ### EXAMPLE 5 Self-Sustained Oscillations. Van der Pol Equation
 
@@ -1276,6 +1279,7 @@ $$ {#eq-4-70}
 It first occurred in the study of electrical circuits containing vacuum tubes. For $\mu = 0$ this becomes $\ddot{u} + u = 0$ and we obtain harmonic oscillations. Let $\mu > 0$. The damping term has the factor $(1 - u^2)$. This is negative for small oscillations, when $|u| < 1$, so that we have "negative damping," is zero for $|u| = 1$ (no damping), and is positive if $|u| > 1$ (positive damping, loss of energy). If $\mu$ is small, we expect a limit cycle that is almost a circle because then our equation differs but little from $\ddot{u} + u = 0$. If $\mu$ is large, the limit cycle will probably look different.
 
 Setting $y = y_1, y' = y_2$ and using $y'' = \frac{dy_2}{dy_1}y_2$ as in (@eq-4-68), we have from (@eq-4-70)
+
 $$
 \frac{dy_2}{dy_1} y_2 - \mu(1 - y_1^2)y_2 + y_1 = 0
 $$ {#eq-4-71}
@@ -1337,11 +1341,6 @@ where usually $|b|$ is small, thus characterizing a small deviation of the resto
 
 ![Fig. 98: Trajectories in Problem 15](../images/chapter4/fig-4-98.png){#fig-4-98}
 
-def append_text(path, text):
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n" + text + "\n")
-
-text = r"""
 ## 4.6 Nonhomogeneous Linear Systems {#sec-4-6}
 
 We continue with systems of ODEs, now turning from homogeneous to **nonhomogeneous linear systems**
@@ -1364,11 +1363,11 @@ where $\mathbf{c}$ is an arbitrary constant vector.
 $$
 (\tilde{\mathbf{y}} - \mathbf{y}^{(p)})' = \tilde{\mathbf{y}}' - \mathbf{y}^{(p)\prime} = (\mathbf{A}\tilde{\mathbf{y}} + \mathbf{g}) - (\mathbf{A}\mathbf{y}^{(p)} + \mathbf{g}) = \mathbf{A}(\tilde{\mathbf{y}} - \mathbf{y}^{(p)})
 $$
-Since $\mathbf{\Phi}(t)$ is a fundamental matrix, by Theorem 2 of Sec. 4.1, $\tilde{\mathbf{y}} - \mathbf{y}^{(p)} = \mathbf{\Phi}(t)\mathbf{c}$ for some constant vector $\mathbf{c}$, so that $\tilde{\mathbf{y}} = \mathbf{\Phi}(t)\mathbf{c} + \mathbf{y}^{(p)}$. This proves the theorem. $\square$
+Since $\mathbf{\Phi}(t)$ is a fundamental matrix, by Theorem 2 of @sec-4-1, $\tilde{\mathbf{y}} - \mathbf{y}^{(p)} = \mathbf{\Phi}(t)\mathbf{c}$ for some constant vector $\mathbf{c}$, so that $\tilde{\mathbf{y}} = \mathbf{\Phi}(t)\mathbf{c} + \mathbf{y}^{(p)}$. This proves the theorem. $\square$
 
 ### Method of Undetermined Coefficients
 
-In the case of constant $\mathbf{A}$ and a "simple" $\mathbf{g}(t)$, a particular solution can be found by the **method of undetermined coefficients**. In this method, one chooses for $\mathbf{y}^{(p)}$ a form similar to $\mathbf{g}$, substitutes into the system, and equates coefficients of like terms on both sides. This is completely analogous to the scalar case discussed in Sec. 2.7.
+In the case of constant $\mathbf{A}$ and a "simple" $\mathbf{g}(t)$, a particular solution can be found by the **method of undetermined coefficients**. In this method, one chooses for $\mathbf{y}^{(p)}$ a form similar to $\mathbf{g}$, substitutes into the system, and equates coefficients of like terms on both sides. This is completely analogous to the scalar case discussed in @sec-nonhomogeneous-odes.
 
 ### EXAMPLE 1 Method of Undetermined Coefficients
 
@@ -1392,7 +1391,7 @@ This gives $2u_1 - u_2 = -1$ and $-u_1 + 2u_2 = 2$. Adding the equations, $u_1 +
 
 ### Variation of Parameters
 
-A general method for solving (@eq-4-72) on an interval $J$ is **variation of parameters**, analogous to that in Sec. 2.10. Here we have a fundamental matrix $\mathbf{\Phi}(t)$ of $\mathbf{y}' = \mathbf{A}\mathbf{y}$ and we replace the constant vector $\mathbf{c}$ in $\mathbf{\Phi}(t)\mathbf{c}$ by a variable vector $\mathbf{u}(t)$, obtaining a particular solution of (@eq-4-72) in the form
+A general method for solving (@eq-4-72) on an interval $J$ is **variation of parameters**, analogous to that in @sec-variation-of-parameters. Here we have a fundamental matrix $\mathbf{\Phi}(t)$ of $\mathbf{y}' = \mathbf{A}\mathbf{y}$ and we replace the constant vector $\mathbf{c}$ in $\mathbf{\Phi}(t)\mathbf{c}$ by a variable vector $\mathbf{u}(t)$, obtaining a particular solution of (@eq-4-72) in the form
 $$
 \mathbf{y}^{(p)} = \mathbf{\Phi}(t)\mathbf{u}(t)
 $$ {#eq-4-74}

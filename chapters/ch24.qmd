@@ -2,11 +2,11 @@
 title: "CHAPTER 24: Data Analysis. Probability Theory"
 ---
 
-# PART G: Probability, Statistics
+# PART G: Probability, Statistics {#sec-data-analysis-probability-theory}
 
-Probability theory (Chap. 24) provides models of probability distributions (theoretical models of the observable reality involving chance effects) to be tested by statistical methods, and it will also supply the mathematical foundation of these methods in Chap. 25.
+Probability theory (@sec-data-analysis-probability-theory) provides models of probability distributions (theoretical models of the observable reality involving chance effects) to be tested by statistical methods, and it will also supply the mathematical foundation of these methods in @sec-mathematical-statistics.
 
-Modern mathematical statistics (Chap. 25) has various engineering applications, for instance, in testing materials, control of production processes, quality control of production outputs, performance tests of systems, robotics, and automatization in general, production planning, marketing analysis, and so on.
+Modern mathematical statistics (@sec-mathematical-statistics) has various engineering applications, for instance, in testing materials, control of production processes, quality control of production outputs, performance tests of systems, robotics, and automatization in general, production planning, marketing analysis, and so on.
 
 To this we could add a long list of fields of applications, for instance, in agriculture, biology, computer science, demography, economics, geography, management of natural resources, medicine, meteorology, politics, psychology, sociology, traffic control, urban planning, etc. Although these applications are very heterogeneous, we shall see that most statistical methods are universal in the sense that each of them can be applied in various fields.
 
@@ -24,7 +24,7 @@ See also the list of software at the beginning of Part E on Numerical Analysis.
 
 ---
 
-We first show how to handle data numerically or in terms of graphs, and how to extract information (average size, spread of data, etc.) from them. If these data are influenced by "chance," by factors whose effect we cannot predict exactly (e.g., weather data, stock prices, life spans of tires, etc.), we have to rely on probability theory. This theory originated in games of chance, such as flipping coins, rolling dice, or playing cards. Nowadays it gives mathematical models of chance processes called random experiments or, briefly, experiments. In such an experiment we observe a random variable $X$, that is, a function whose values in a trial (a performance of an experiment) occur "by chance" (Sec. 24.3) according to a probability distribution that gives the individual probabilities with which possible values of $X$ may occur in the long run. (Example: Each of the six faces of a die should occur with the same probability, $1/6$.) Or we may simultaneously observe more than one random variable, for instance, height and weight of persons or hardness and tensile strength of steel. This is discussed in Sec. 24.9, which will also give the basis for the mathematical justification of the statistical methods in Chapter 25.
+We first show how to handle data numerically or in terms of graphs, and how to extract information (average size, spread of data, etc.) from them. If these data are influenced by "chance," by factors whose effect we cannot predict exactly (e.g., weather data, stock prices, life spans of tires, etc.), we have to rely on probability theory. This theory originated in games of chance, such as flipping coins, rolling dice, or playing cards. Nowadays it gives mathematical models of chance processes called random experiments or, briefly, experiments. In such an experiment we observe a random variable $X$, that is, a function whose values in a trial (a performance of an experiment) occur "by chance" (@sec-probability) according to a probability distribution that gives the individual probabilities with which possible values of $X$ may occur in the long run. (Example: Each of the six faces of a die should occur with the same probability, $1/6$.) Or we may simultaneously observe more than one random variable, for instance, height and weight of persons or hardness and tensile strength of steel. This is discussed in @sec-several-variables, which will also give the basis for the mathematical justification of the statistical methods in @sec-mathematical-statistics.
 
 **Prerequisite:** Calculus.  
 **References and Answers to Problems:** App. 1 Part G, App. 2.
@@ -56,19 +56,19 @@ We shall now discuss standard graphic representations used in statistics for obt
 
 ### EXAMPLE 2 Stem-and-Leaf Plot
 
-This is one of the simplest but most useful representations of data. For (@eq-hastelloy-raw) it is shown in @fig-01. The numbers range from 78 to 99; see (@eq-hastelloy-sorted). We divide these numbers into 5 groups, 75–79, 80–84, 85–89, 90–94, 95–99. The integers in the tens position of the groups are 7, 8, 8, 9, 9. These form the stem in @fig-01. The first leaf is 789, representing 77, 78, 79. The second leaf is 1123344, representing 81, 81, 82, 83, 83, 84, 84. And so on.
+This is one of the simplest but most useful representations of data. For (@eq-hastelloy-raw) it is shown in @fig-24-01. The numbers range from 78 to 99; see (@eq-hastelloy-sorted). We divide these numbers into 5 groups, 75–79, 80–84, 85–89, 90–94, 95–99. The integers in the tens position of the groups are 7, 8, 8, 9, 9. These form the stem in @fig-24-01. The first leaf is 789, representing 77, 78, 79. The second leaf is 1123344, representing 81, 81, 82, 83, 83, 84, 84. And so on.
 
-The number of times a value occurs is called its **absolute frequency**. Thus 78 has absolute frequency 1, the value 89 has absolute frequency 5, etc. The column to the extreme left in @fig-01 shows the **cumulative absolute frequencies**, that is, the sum of the absolute frequencies of the values up to the line of the leaf. Thus, the number 10 in the second line on the left shows that (@eq-hastelloy-raw) has 10 values up to and including 84. The number 23 in the next line shows that there are 23 values not exceeding 89, etc. Dividing the cumulative absolute frequencies by $n$ ($= 30$ in @fig-01) gives the **cumulative relative frequencies** 0.1, 0.33, 0.76, 0.93, 1.00.
+The number of times a value occurs is called its **absolute frequency**. Thus 78 has absolute frequency 1, the value 89 has absolute frequency 5, etc. The column to the extreme left in @fig-24-01 shows the **cumulative absolute frequencies**, that is, the sum of the absolute frequencies of the values up to the line of the leaf. Thus, the number 10 in the second line on the left shows that (@eq-hastelloy-raw) has 10 values up to and including 84. The number 23 in the next line shows that there are 23 values not exceeding 89, etc. Dividing the cumulative absolute frequencies by $n$ ($= 30$ in @fig-24-01) gives the **cumulative relative frequencies** 0.1, 0.33, 0.76, 0.93, 1.00.
 $\blacksquare$
 
-![Fig. 507. Stem-and-leaf plot of the data in Example 1](../images/chapter24/fig-24-507.png){#fig-01}
+![Fig. 507. Stem-and-leaf plot of the data in Example 1](../images/chapter24/fig-24-507.png){#fig-24-01}
 
 ### EXAMPLE 3 Histogram
 
-For large sets of data, histograms are better in displaying the distribution of data than stem-and-leaf plots. The principle is explained in @fig-02. (An application to a larger data set is shown in Sec. 25.7). The bases of the rectangles in @fig-02 are the $x$-intervals (known as **class intervals**) 74.5–79.5, 79.5–84.5, 84.5–89.5, 89.5–94.5, 94.5–99.5, whose midpoints (known as **class marks**) are $x = 77, 82, 87, 92, 97$, respectively. The height of a rectangle with class mark $x$ is the **relative class frequency** $f_{\text{rel}}(x)$, defined as the number of data values in that class interval, divided by $n$ ($= 30$ in our case). Hence the areas of the rectangles are proportional to these relative frequencies, 0.10, 0.23, 0.43, 0.17, 0.07, so that histograms give a good impression of the distribution of data.
+For large sets of data, histograms are better in displaying the distribution of data than stem-and-leaf plots. The principle is explained in @fig-24-02. (An application to a larger data set is shown in @sec-goodness-of-fit). The bases of the rectangles in @fig-24-02 are the $x$-intervals (known as **class intervals**) 74.5–79.5, 79.5–84.5, 84.5–89.5, 89.5–94.5, 94.5–99.5, whose midpoints (known as **class marks**) are $x = 77, 82, 87, 92, 97$, respectively. The height of a rectangle with class mark $x$ is the **relative class frequency** $f_{\text{rel}}(x)$, defined as the number of data values in that class interval, divided by $n$ ($= 30$ in our case). Hence the areas of the rectangles are proportional to these relative frequencies, 0.10, 0.23, 0.43, 0.17, 0.07, so that histograms give a good impression of the distribution of data.
 $\blacksquare$
 
-![Fig. 508. Histogram of the data in Example 1 (grouped as in Fig. 507)](../images/chapter24/fig-24-508.png){#fig-02}
+![Fig. 508. Histogram of the data in Example 1 (grouped as in Fig. 507)](../images/chapter24/fig-24-508.png){#fig-24-02}
 
 ### EXAMPLE 4 Boxplot. Median. Interquartile Range. Outlier
 
@@ -80,9 +80,9 @@ The spread of values can be measured by the **range** $R = x_{\text{max}} - x_{\
 
 Better information on the spread gives the **interquartile range** $\text{IQR} = q_U - q_L$. Here $q_U$ is the middlemost value (or the average of the two middlemost values) in the data above the median; and $q_L$ is the middlemost value (or the average of the two middlemost values) in the data below the median. Hence in (@eq-hastelloy-sorted) we have $q_U = x_{23} = 89$, $q_L = x_8 = 83$, and $\text{IQR} = 89 - 83 = 6$.
 
-The box in @fig-03 extends vertically from $q_L$ to $q_U$; it has height $\text{IQR} = 6$. The vertical lines below and above the box extend from $x_{\text{min}} = 77$ to $x_{\text{max}} = 99$, so that they show $R = 22$.
+The box in @fig-24-03 extends vertically from $q_L$ to $q_U$; it has height $\text{IQR} = 6$. The vertical lines below and above the box extend from $x_{\text{min}} = 77$ to $x_{\text{max}} = 99$, so that they show $R = 22$.
 
-![Fig. 509. Boxplot of the data set (1)](../images/chapter24/fig-24-509.png){#fig-03}
+![Fig. 509. Boxplot of the data set (1)](../images/chapter24/fig-24-509.png){#fig-24-03}
 
 The line above the box is suspiciously long. This suggests the concept of an **outlier**, a value that is more than $1.5$ times the $\text{IQR}$ away from either end of the box; here $1.5$ is purely conventional. An outlier indicates that something might have gone wrong in the data collection. In (@eq-hastelloy-sorted) we have $89 + 1.5 \, \text{IQR} = 98$, and we regard $99$ as an outlier.
 $\blacksquare$
@@ -107,15 +107,15 @@ $$
 s^2 = \frac{1}{n - 1} \sum_{j=1}^{n} (x_j - \bar{x})^2 = \frac{1}{n - 1} \left[ (x_1 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right].
 $$ {#eq-variance-def}
 
-Thus, to obtain the variance of the data, take the difference $x_j - \bar{x}$ of each data value from the mean, square it, take the sum of these $n$ squares, and divide it by $n - 1$ (not $n$, as we motivate in Sec. 25.2). To get the standard deviation $s$, take the square root of $s^2$.
+Thus, to obtain the variance of the data, take the difference $x_j - \bar{x}$ of each data value from the mean, square it, take the sum of these $n$ squares, and divide it by $n - 1$ (not $n$, as we motivate in @sec-point-estimation). To get the standard deviation $s$, take the square root of $s^2$.
 
 For example, using $\bar{x} = 260/3$, we get for the data (@eq-hastelloy-raw) the variance
 $$
 s^2 = \frac{1}{29} \left[ \left(89 - \frac{260}{3}\right)^2 + \left(77 - \frac{260}{3}\right)^2 + \dots + \left(89 - \frac{260}{3}\right)^2 \right] = \frac{2006}{87} \approx 23.06
 $$
-Hence the standard deviation is $s = \sqrt{2006/87} \approx 4.802$. Note that the standard deviation has the same dimension as the data values ($1000\text{ lb/sq in.}$), which is an advantage. On the other hand, the variance is preferable to the standard deviation in developing statistical methods, as we shall see in Chap. 25.
+Hence the standard deviation is $s = \sqrt{2006/87} \approx 4.802$. Note that the standard deviation has the same dimension as the data values ($1000\text{ lb/sq in.}$), which is an advantage. On the other hand, the variance is preferable to the standard deviation in developing statistical methods, as we shall see in @sec-mathematical-statistics.
 
-**CAUTION!** Your CAS (Maple, for instance) may use $1/n$ instead of $1/(n - 1)$ in (@eq-variance-def), but the latter is better when $n$ is small (see Sec. 25.2).
+**CAUTION!** Your CAS (Maple, for instance) may use $1/n$ instead of $1/(n - 1)$ in (@eq-variance-def), but the latter is better when $n$ is small (see @sec-point-estimation).
 
 Mean and standard deviation, introduced to give center and spread, actually give much more information according to this rule.
 
@@ -240,11 +240,11 @@ $$
 $$
 of $A_1, \dots, A_m$ consists of the points of $S$ that are in each of these events. Similarly for the intersection $A_1 \cap A_2 \cap \dots$ of infinitely many subsets of $S$.
 
-Working with events can be illustrated and facilitated by Venn diagrams for showing unions, intersections, and complements, as in @fig-04 and @fig-05.
+Working with events can be illustrated and facilitated by Venn diagrams for showing unions, intersections, and complements, as in @fig-24-04 and @fig-24-05.
 
-![Fig. 510. Venn diagrams showing two events $A$ and $B$ in a sample space $S$ and their union $A \cup B$ (colored) and intersection $A \cap B$ (colored)](../images/chapter24/fig-24-510.png){#fig-04}
+![Fig. 510. Venn diagrams showing two events $A$ and $B$ in a sample space $S$ and their union $A \cup B$ (colored) and intersection $A \cap B$ (colored)](../images/chapter24/fig-24-510.png){#fig-24-04}
 
-![Fig. 511. Venn diagram for the experiment of rolling a die, showing $S$, $A = \{1, 3, 5\}$, $C = \{5, 6\}$, $A \cup C = \{1, 3, 5, 6\}$, $A \cap C = \{5\}$](../images/chapter24/fig-24-511.png){#fig-05}
+![Fig. 511. Venn diagram for the experiment of rolling a die, showing $S$, $A = \{1, 3, 5\}$, $C = \{5, 6\}$, $A \cup C = \{1, 3, 5, 6\}$, $A \cap C = \{5\}$](../images/chapter24/fig-24-511.png){#fig-24-05}
 
 ### EXAMPLE 8 Unions and Intersections of 3 Events
 
@@ -280,7 +280,7 @@ $\blacksquare$
 
 15. In connection with a trip to Europe by some students, consider the events $P$ that they see Paris, $G$ that they have a good time, and $M$ that they run out of money, and describe in words the events 1 to 7 in the diagram.
     
-    ![Venn diagram for Problem 15](../images/chapter24/fig-24-p15.png){#fig-06 width=25%}
+    ![Venn diagram for Problem 15](../images/chapter24/fig-24-p15.png){#fig-24-06 width=25%}
 
 16. Show that, by the definition of complement, for any subset $A$ of a sample space $S$:
     $$
@@ -422,13 +422,13 @@ P(A \cup B) = P(A) + P(B) - P(A \cap B).
 $$ {#eq-addition-rule-arbitrary}
 
 **PROOF**  
-$C, D, E$ in @fig-07 make up $A \cup B$ and are mutually exclusive (disjoint). Hence by Theorem 2,
+$C, D, E$ in @fig-24-07 make up $A \cup B$ and are mutually exclusive (disjoint). Hence by Theorem 2,
 $$
 P(A \cup B) = P(C) + P(D) + P(E).
 $$
 This gives (@eq-addition-rule-arbitrary) because on the right $P(C) + P(D) = P(A)$ by Axiom 3 and disjointness; and $P(E) = P(B) - P(D) = P(B) - P(A \cap B)$, also by Axiom 3 and disjointness. $\blacksquare$
 
-![Fig. 512. Proof of Theorem 3](../images/chapter24/fig-24-512.png){#fig-07}
+![Fig. 512. Proof of Theorem 3](../images/chapter24/fig-24-512.png){#fig-24-07}
 
 Note that for mutually exclusive events $A$ and $B$ we have $A \cap B = \emptyset$ by definition and, by comparing (@eq-addition-rule-arbitrary) and (@eq-prob-axiom3),
 $$
@@ -694,6 +694,7 @@ $$
 $$ {#eq-binom-zero}
 
 For integer $a = n$ we obtain from (@eq-binom-def)
+
 $$
 \binom{n}{k} = \binom{n}{n - k} \quad (n \ge 0, \ 0 \le k \le n).
 $$ {#eq-binom-symmetry}
@@ -802,13 +803,13 @@ where for any given $x$ we sum all the probabilities $p_j$ for which $x_j$ is sm
 
 ### EXAMPLE 1: Probability Function and Distribution Function
 
-@fig-08 shows the probability function $f(x)$ and the distribution function $F(x)$ of the discrete random variable $X = \text{Number a fair die turns up}$.
+@fig-24-08 shows the probability function $f(x)$ and the distribution function $F(x)$ of the discrete random variable $X = \text{Number a fair die turns up}$.
 
 $X$ has the possible values $x = 1, 2, 3, 4, 5, 6$ with probability $1/6$ each. At these $x$ the distribution function has upward jumps of magnitude $1/6$. Hence from the graph of $f(x)$ we can construct the graph of $F(x)$ and conversely.
 
-In @fig-08 (and the next one) at each jump the fat dot indicates the function value at the jump! $\blacksquare$
+In @fig-24-08 (and the next one) at each jump the fat dot indicates the function value at the jump! $\blacksquare$
 
-![Fig. 513. Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Number obtained in tossing a fair die once}$](../images/chapter24/fig-24-513.png){#fig-08}
+![Fig. 513. Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Number obtained in tossing a fair die once}$](../images/chapter24/fig-24-513.png){#fig-24-08}
 
 ### EXAMPLE 2: Probability Function and Distribution Function
 
@@ -819,11 +820,12 @@ The random variable $X = \text{Sum of the two numbers two fair dice turn up}$ is
 | $f(x)$ | $1/36$ | $2/36$ | $3/36$ | $4/36$ | $5/36$ | $6/36$ | $5/36$ | $4/36$ | $3/36$ | $2/36$ | $1/36$ |
 | $F(x)$ | $1/36$ | $3/36$ | $6/36$ | $10/36$ | $15/36$ | $21/36$ | $26/36$ | $30/36$ | $33/36$ | $35/36$ | $36/36$ |
 
-@fig-09 shows a bar chart of this function and the graph of the distribution function, which is again a step function, with jumps (of different height!) at the possible values of $X$. $\blacksquare$
+@fig-24-09 shows a bar chart of this function and the graph of the distribution function, which is again a step function, with jumps (of different height!) at the possible values of $X$. $\blacksquare$
 
-![Fig. 514. Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Sum of the two numbers obtained in tossing two fair dice once}$](../images/chapter24/fig-24-514.png){#fig-09}
+![Fig. 514. Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Sum of the two numbers obtained in tossing two fair dice once}$](../images/chapter24/fig-24-514.png){#fig-24-09}
 
 Two useful formulas for discrete distributions are readily obtained as follows. For the probability corresponding to intervals we have from (@eq-interval-prob) and (@eq-dist-func-discrete)
+
 $$
 P(a < X \le b) = F(b) - F(a) = \sum_{a < x_j \le b} p_j \quad (X \text{ discrete}).
 $$ {#eq-interval-prob-discrete}
@@ -882,11 +884,11 @@ $$
 \int_{-\infty}^{\infty} f(v) \, dv = 1.
 $$ {#eq-density-integral-one}
 
-Continuous random variables are simpler than discrete ones with respect to intervals. Indeed, in the continuous case the four probabilities corresponding to $a < X \le b$, $a < X < b$, $a \le X < b$, and $a \le X \le b$ with any fixed $a$ and $b$ ($> a$) are all the same. Can you see why? (Answer: This probability is the area under the density curve, as in @fig-10, and does not change by adding or subtracting a single point in the interval of integration.) This is different from the discrete case! (Explain.)
+Continuous random variables are simpler than discrete ones with respect to intervals. Indeed, in the continuous case the four probabilities corresponding to $a < X \le b$, $a < X < b$, $a \le X < b$, and $a \le X \le b$ with any fixed $a$ and $b$ ($> a$) are all the same. Can you see why? (Answer: This probability is the area under the density curve, as in @fig-24-10, and does not change by adding or subtracting a single point in the interval of integration.) This is different from the discrete case! (Explain.)
 
 The next example illustrates notations and typical applications of our present formulas.
 
-![Fig. 515. Example illustrating formula (9)](../images/chapter24/fig-24-515.png){#fig-10}
+![Fig. 515. Example illustrating formula (9)](../images/chapter24/fig-24-515.png){#fig-24-10}
 
 ### EXAMPLE 5: Continuous Distribution
 
@@ -980,9 +982,9 @@ $$
 \sigma^2 = \int_{a}^{b} \left( x - \frac{a+b}{2} \right)^2 \frac{1}{b-a} \, dx = \frac{(b - a)^2}{12}.
 $$
 
-@fig-11 illustrates that the spread is large if and only if $\sigma^2$ is large. $\blacksquare$
+@fig-24-11 illustrates that the spread is large if and only if $\sigma^2$ is large. $\blacksquare$
 
-![Fig. 516. Uniform distributions having the same mean (0.5) but different variances $\sigma^2$](../images/chapter24/fig-24-516.png){#fig-11}
+![Fig. 516. Uniform distributions having the same mean (0.5) but different variances $\sigma^2$](../images/chapter24/fig-24-516.png){#fig-24-11}
 
 ### Symmetry
 
@@ -1057,12 +1059,16 @@ $$ {#eq-central-moment-k}
 
 This includes the first moment, the mean of $X$
 $$
-\mu = E(X) \quad \text{[(@eq-moment-k) with } k = 1\].
+\mu = E(X).
 $$ {#eq-mean-moment}
+
+[(@eq-moment-k) with $k = 1$].
 It also includes the second central moment, the variance of $X$
 $$
-\sigma^2 = E([X - \mu]^2) \quad \text{[(@eq-central-moment-k) with } k = 2\].
+\sigma^2 = E([X - \mu]^2).
 $$ {#eq-var-moment}
+
+[(@eq-central-moment-k) with $k = 2$].
 
 For later use you may prove
 $$
@@ -1136,7 +1142,7 @@ Accordingly, (@eq-binomial-seq-prob), multiplied by this binomial coefficient, g
 $$
 f(x) = \binom{n}{x} p^x q^{n - x} \quad (x = 0, 1, \dots, n)
 $$ {#eq-binomial-prob-func}
-and $f(x) = 0$ otherwise. The distribution of $X$ with probability function (@eq-binomial-prob-func) is called the **binomial distribution** or **Bernoulli distribution**. The occurrence of $A$ is called **success** (regardless of what it actually is; it may mean that you miss your plane or lose your watch) and the nonoccurrence of $A$ is called **failure**. @fig-12 shows typical examples. Numeric values can be obtained from Table A5 in App. 5 or from your CAS.
+and $f(x) = 0$ otherwise. The distribution of $X$ with probability function (@eq-binomial-prob-func) is called the **binomial distribution** or **Bernoulli distribution**. The occurrence of $A$ is called **success** (regardless of what it actually is; it may mean that you miss your plane or lose your watch) and the nonoccurrence of $A$ is called **failure**. @fig-24-12 shows typical examples. Numeric values can be obtained from Table A5 in App. 5 or from your CAS.
 
 The mean of the binomial distribution is (see Team Project 16)
 $$
@@ -1152,7 +1158,7 @@ $$
 f(x) = \binom{n}{x} \left(\frac{1}{2}\right)^n \quad (x = 0, 1, \dots, n).
 $$ {#eq-binomial-symmetric}
 
-![Fig. 517. Probability function (2) of the binomial distribution for $n = 5$ and various values of $p$](../images/chapter24/fig-24-517.png){#fig-12}
+![Fig. 517. Probability function (2) of the binomial distribution for $n = 5$ and various values of $p$](../images/chapter24/fig-24-517.png){#fig-24-12}
 
 ### EXAMPLE 1: Binomial Distribution
 
@@ -1177,14 +1183,14 @@ The discrete distribution with infinitely many possible values and probability f
 $$
 f(x) = \frac{\mu^x}{x!} e^{-\mu} \quad (x = 0, 1, \dots)
 $$ {#eq-poisson-prob-func}
-is called the **Poisson distribution**, named after S. D. Poisson (Sec. 18.5). @fig-13 shows (@eq-poisson-prob-func) for some values of $\mu$. It can be proved that this distribution is obtained as a limiting case of the binomial distribution, if we let $p \to 0$ and $n \to \infty$ so that the mean $\mu = np$ approaches a finite value. (For instance, $\mu = np$ may be kept constant.) The Poisson distribution has the mean $\mu$ and the variance (see Team Project 16)
+is called the **Poisson distribution**, named after S. D. Poisson (Sec. 18.5). @fig-24-13 shows (@eq-poisson-prob-func) for some values of $\mu$. It can be proved that this distribution is obtained as a limiting case of the binomial distribution, if we let $p \to 0$ and $n \to \infty$ so that the mean $\mu = np$ approaches a finite value. (For instance, $\mu = np$ may be kept constant.) The Poisson distribution has the mean $\mu$ and the variance (see Team Project 16)
 $$
 \sigma^2 = \mu.
 $$ {#eq-poisson-var}
 
-@fig-13 gives the impression that, with increasing mean, the spread of the distribution increases, thereby illustrating formula (@eq-poisson-var), and that the distribution becomes more and more (approximately) symmetric.
+@fig-24-13 gives the impression that, with increasing mean, the spread of the distribution increases, thereby illustrating formula (@eq-poisson-var), and that the distribution becomes more and more (approximately) symmetric.
 
-![Fig. 518. Probability function (5) of the Poisson distribution for various values of $\mu$](../images/chapter24/fig-24-518.png){#fig-13}
+![Fig. 518. Probability function (5) of the Poisson distribution for various values of $\mu$](../images/chapter24/fig-24-518.png){#fig-24-13}
 
 ### EXAMPLE 2: Poisson Distribution
 
@@ -1228,7 +1234,7 @@ $$
 f(x) = \frac{\binom{M}{x} \binom{N-M}{n-x}}{\binom{N}{n}} \quad (x = 0, 1, \dots, n).
 $$ {#eq-hypergeometric-prob-func}
 
-The distribution with this probability function is called the **hypergeometric distribution** (because its moment generating function (see Team Project 16) can be expressed by the hypergeometric function defined in Sec. 5.4, a fact that we shall not use).
+The distribution with this probability function is called the **hypergeometric distribution** (because its moment generating function (see Team Project 16) can be expressed by the hypergeometric function defined in @sec-bessels-equation, a fact that we shall not use).
 
 **Derivation of (@eq-hypergeometric-prob-func).** By (@eq-comb-without-rep) in @sec-permutations-combinations there are
 a) $\binom{N}{n}$ different ways of picking $n$ things from $N$,
@@ -1272,8 +1278,8 @@ Hence, in sampling from an indefinitely large population ("infinite population")
 
 ## PROBLEM SET 24.7
 
-1. Mark the positions of $\mu$ in @fig-12. Comment.
-2. Graph (@eq-binomial-prob-func) for $n = 8$ as in @fig-12 and compare with @fig-12.
+1. Mark the positions of $\mu$ in @fig-24-12. Comment.
+2. Graph (@eq-binomial-prob-func) for $n = 8$ as in @fig-24-12 and compare with @fig-24-12.
 3. In Example 3, if 5 cars enter the lot on the average, what is the probability that during any given minute 6 or more cars will enter? First guess. Compare with Example 3.
 4. How do the probabilities in Example 4 of the text change if you double the numbers: drawing 4 gaskets from 20, 6 of which are defective? First guess.
 5. Five fair coins are tossed simultaneously. Find the probability function of the random variable $X = \text{Number of heads}$ and compute the probabilities of obtaining no heads, precisely 1 head, at least 1 head, not more than 4 heads.
@@ -1321,14 +1327,14 @@ The **normal distribution** or **Gauss distribution** is defined as the distribu
 $$
 f(x) = \frac{1}{\sigma \sqrt{2\pi}} \exp \left[ -\frac{1}{2} \left( \frac{x - \mu}{\sigma} \right)^2 \right] \quad (\sigma > 0)
 $$ {#eq-normal-density}
-where $\exp$ is the exponential function with base $e = 2.718 \dots$. This is simpler than it may at first look. $f(x)$ has these features (see also @fig-14):
+where $\exp$ is the exponential function with base $e = 2.718 \dots$. This is simpler than it may at first look. $f(x)$ has these features (see also @fig-24-14):
 
 1. $\mu$ is the mean and $\sigma$ the standard deviation.
 2. $1/(\sigma \sqrt{2\pi})$ is a constant factor that makes the area under the curve of $f(x)$ from $-\infty$ to $\infty$ equal to 1, as it must be by (@eq-density-integral-one) in @sec-random-variables-distributions.
-3. The curve of $f(x)$ is symmetric with respect to $x = \mu$ because the exponent is quadratic. Hence for $\mu = 0$ it is symmetric with respect to the $y$-axis $x = 0$ (@fig-14, "bell-shaped curves").
-4. The exponential function in (@eq-normal-density) goes to zero very fast—the faster the smaller the standard deviation $\sigma$ is, as it should be (@fig-14).
+3. The curve of $f(x)$ is symmetric with respect to $x = \mu$ because the exponent is quadratic. Hence for $\mu = 0$ it is symmetric with respect to the $y$-axis $x = 0$ (@fig-24-14, "bell-shaped curves").
+4. The exponential function in (@eq-normal-density) goes to zero very fast—the faster the smaller the standard deviation $\sigma$ is, as it should be (@fig-24-14).
 
-![Fig. 519. Density (1) of the normal distribution with $\mu = 0$ for various values of $\sigma$](../images/chapter24/fig-24-519.png){#fig-14}
+![Fig. 519. Density (1) of the normal distribution with $\mu = 0$ for various values of $\sigma$](../images/chapter24/fig-24-519.png){#fig-24-14}
 
 ### Distribution Function $F(x)$
 
@@ -1340,15 +1346,16 @@ $$ {#eq-normal-dist-func}
 Here we needed $x$ as the upper limit of integration and wrote $v$ (instead of $x$) in the integrand.
 
 For the corresponding standardized normal distribution with mean 0 and standard deviation 1 we denote $F(x)$ by $\Phi(z)$. Then we simply have from (@eq-normal-dist-func)
+
 $$
 \Phi(z) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{z} e^{-u^2 / 2} \, du.
 $$ {#eq-phi-def}
 
-This integral cannot be integrated by one of the methods of calculus. But this is no serious handicap because its values can be obtained from Table A7 in App. 5 or from your CAS. These values are needed in working with the normal distribution. The curve of $\Phi(z)$ is S-shaped. It increases monotone (why?) from 0 to 1 and intersects the vertical axis at $1/2$ (why?), as shown in @fig-15.
+This integral cannot be integrated by one of the methods of calculus. But this is no serious handicap because its values can be obtained from Table A7 in App. 5 or from your CAS. These values are needed in working with the normal distribution. The curve of $\Phi(z)$ is S-shaped. It increases monotone (why?) from 0 to 1 and intersects the vertical axis at $1/2$ (why?), as shown in @fig-24-15.
 
 **Relation Between $F(x)$ and $\Phi(z)$.** Although your CAS will give you values of $F(x)$ in (@eq-normal-dist-func) with any $\mu$ and $\sigma$ directly, it is important to comprehend that and why any such $F(x)$ can be expressed in terms of the tabulated standard $\Phi(z)$, as follows.
 
-![Fig. 520. Distribution function $\Phi(z)$ of the normal distribution with mean 0 and variance 1](../images/chapter24/fig-24-520.png){#fig-15}
+![Fig. 520. Distribution function $\Phi(z)$ of the normal distribution with mean 0 and variance 1](../images/chapter24/fig-24-520.png){#fig-24-15}
 
 ### THEOREM 1: Use of the Normal Table A7 in App. 5 {#thm-normal-table}
 
@@ -1372,7 +1379,7 @@ F(x) = \frac{1}{\sigma \sqrt{2\pi}} \int_{-\infty}^{(x - \mu)/\sigma} e^{-u^2 / 
 $$
 $\blacksquare$
 
-Probabilities corresponding to intervals will be needed quite frequently in statistics in Chap. 25. These are obtained as follows.
+Probabilities corresponding to intervals will be needed quite frequently in statistics in @sec-mathematical-statistics. These are obtained as follows.
 
 ### THEOREM 2: Normal Probabilities for Intervals {#thm-normal-interval-probs}
 
@@ -1395,13 +1402,13 @@ P(\mu - 3\sigma < X \le \mu + 3\sigma) &\approx 99.7\%.
 \end{aligned}
 $$ {#eq-normal-sigma-intervals}
 
-Formulas (@eq-normal-sigma-intervals) are illustrated in @fig-16.
+Formulas (@eq-normal-sigma-intervals) are illustrated in @fig-24-16.
 
-![Fig. 521. Illustration of formula (6)](../images/chapter24/fig-24-521.png){#fig-16}
+![Fig. 521. Illustration of formula (6)](../images/chapter24/fig-24-521.png){#fig-24-16}
 
 The formulas in (@eq-normal-sigma-intervals) show that a value deviating from $\mu$ by more than $\sigma$, $2\sigma$, or $3\sigma$ will occur in one of about 3, 20, and 300 trials, respectively.
 
-In tests (Chap. 25) we shall ask, conversely, for the intervals that correspond to certain given probabilities; practically most important are the probabilities of 95%, 99%, and 99.9%. For these, Table A8 in App. 5 gives the answers $\mu \pm 1.96\sigma$, $\mu \pm 2.58\sigma$, and $\mu \pm 3.29\sigma$, respectively. More precisely,
+In tests (@sec-mathematical-statistics) we shall ask, conversely, for the intervals that correspond to certain given probabilities; practically most important are the probabilities of 95%, 99%, and 99.9%. For these, Table A8 in App. 5 gives the answers $\mu \pm 1.96\sigma$, $\mu \pm 2.58\sigma$, and $\mu \pm 3.29\sigma$, respectively. More precisely,
 $$
 \begin{aligned}
 P(\mu - 1.96\sigma < X \le \mu + 1.96\sigma) &= 95\% \\
@@ -1551,7 +1558,7 @@ A proof of this theorem can be found in [G3] listed in App. 1. The proof shows t
 Distributions of two or more random variables are of interest for two reasons:
 
 1. They occur in experiments in which we observe several random variables, for example, carbon content $X$ and hardness $Y$ of steel, amount of fertilizer $X$ and yield of corn $Y$, height $X_1$, weight $X_2$, and blood pressure $X_3$ of persons, and so on.
-2. They will be needed in the mathematical justification of the methods of statistics in Chap. 25.
+2. They will be needed in the mathematical justification of the methods of statistics in @sec-mathematical-statistics.
 
 In this section we consider two random variables $X$ and $Y$ or, as we also say, a two-dimensional random variable $(X, Y)$. For $(X, Y)$ the outcome of a trial is a pair of numbers $X = x, Y = y$, briefly $(X, Y) = (x, y)$, which we can plot as a point in the $XY$-plane.
 
@@ -1560,14 +1567,14 @@ $$
 F(x, y) = P(X \le x, Y \le y).
 $$ {#eq-two-dim-dist}
 
-This is the probability that in a trial, $X$ will assume any value not greater than $x$ and in the same trial, $Y$ will assume any value not greater than $y$. This corresponds to the shaded region in @fig-17, which extends to $-\infty$ to the left and below. $F(x, y)$ determines the probability distribution uniquely, because in analogy to formula (@eq-interval-prob) in @sec-random-variables-distributions, that is, $P(a < X \le b) = F(b) - F(a)$, we now have for a rectangle (see Prob. 16)
+This is the probability that in a trial, $X$ will assume any value not greater than $x$ and in the same trial, $Y$ will assume any value not greater than $y$. This corresponds to the shaded region in @fig-24-17, which extends to $-\infty$ to the left and below. $F(x, y)$ determines the probability distribution uniquely, because in analogy to formula (@eq-interval-prob) in @sec-random-variables-distributions, that is, $P(a < X \le b) = F(b) - F(a)$, we now have for a rectangle (see Prob. 16)
 $$
 P(a_1 < X \le b_1, \ a_2 < Y \le b_2) = F(b_1, b_2) - F(a_1, b_2) - F(b_1, a_2) + F(a_1, a_2).
 $$ {#eq-two-dim-interval}
 
 As before, in the two-dimensional case we shall also have discrete and continuous random variables and distributions.
 
-![Fig. 522. Formula (1)](../images/chapter24/fig-24-522.png){#fig-17}
+![Fig. 522. Formula (1)](../images/chapter24/fig-24-522.png){#fig-24-17}
 
 ### Discrete Two-Dimensional Distributions
 
@@ -1602,7 +1609,7 @@ f(0, 0) = f(1, 0) = f(0, 1) = f(1, 1) = \frac{1}{4}, \quad f(x, y) = 0 \text{ ot
 $$
 $\blacksquare$
 
-![Fig. 523. Notion of a two-dimensional distribution](../images/chapter24/fig-24-523.png){#fig-18}
+![Fig. 523. Notion of a two-dimensional distribution](../images/chapter24/fig-24-523.png){#fig-24-18}
 
 ### Continuous Two-Dimensional Distributions
 
@@ -1612,7 +1619,7 @@ F(x, y) = \int_{-\infty}^{y} \int_{-\infty}^{x} f(x^*, y^*) \, dx^* \, dy^*
 $$ {#eq-dist-func-two-dim-continuous}
 whose integrand $f$, called the **density** of $(X, Y)$, is nonnegative everywhere, and is continuous, possibly except on finitely many curves.
 
-From (@eq-dist-func-two-dim-continuous) we obtain the probability that $(X, Y)$ assume any value in a rectangle (@fig-18) given by the formula
+From (@eq-dist-func-two-dim-continuous) we obtain the probability that $(X, Y)$ assume any value in a rectangle (@fig-24-18) given by the formula
 $$
 P(a_1 < X \le b_1, \ a_2 < Y \le b_2) = \int_{a_2}^{b_2} \int_{a_1}^{b_1} f(x, y) \, dx \, dy.
 $$ {#eq-interval-prob-two-dim-continuous}
@@ -1626,11 +1633,11 @@ f(x, y) = \begin{cases}
 0 & \text{otherwise}
 \end{cases}
 $$
-defines the so-called **uniform distribution** in the rectangle $R$; here $k = (b_1 - a_1)(b_2 - a_2)$ is the area of $R$. The distribution function is shown in @fig-20. $lacksquare$
+defines the so-called **uniform distribution** in the rectangle $R$; here $k = (b_1 - a_1)(b_2 - a_2)$ is the area of $R$. The distribution function is shown in @fig-24-20. $lacksquare$
 
-![Fig. 524. Density function (8) of the uniform distribution](../images/chapter24/fig-24-524.png){#fig-19}
+![Fig. 524. Density function (8) of the uniform distribution](../images/chapter24/fig-24-524.png){#fig-24-19}
 
-![Fig. 525. Distribution function of the uniform distribution defined by (8)](../images/chapter24/fig-24-525.png){#fig-20}
+![Fig. 525. Distribution function of the uniform distribution defined by (8)](../images/chapter24/fig-24-525.png){#fig-24-20}
 
 ### Marginal Distributions of a Discrete Distribution
 
@@ -1732,7 +1739,7 @@ Otherwise these random variables are said to be **dependent**.
 
 ### Functions of Random Variables
 
-When $n = 2$, we write $X_1 = X, X_2 = Y, x_1 = x, x_2 = y$. Taking a nonconstant continuous function $g(x, y)$ defined for all $x, y$, we obtain a random variable $Z = g(X, Y)$. For example, if we roll two dice and $X$ and $Y$ are the numbers the dice turn up in a trial, then $Z = X + Y$ is the sum of those two numbers (see @fig-09 in @sec-random-variables-distributions).
+When $n = 2$, we write $X_1 = X, X_2 = Y, x_1 = x, x_2 = y$. Taking a nonconstant continuous function $g(x, y)$ defined for all $x, y$, we obtain a random variable $Z = g(X, Y)$. For example, if we roll two dice and $X$ and $Y$ are the numbers the dice turn up in a trial, then $Z = X + Y$ is the sum of those two numbers (see @fig-24-09 in @sec-random-variables-distributions).
 
 In the case of a discrete random variable $(X, Y)$ we may obtain the probability function $f(z)$ of $Z = g(X, Y)$ by summing all $f(x, y)$ for which $g(x, y)$ equals the value of $z$ considered; thus
 $$
@@ -1762,6 +1769,7 @@ $$
 E(g(X, Y)) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} g(x, y) f(x, y) \, dx \, dy \quad [(X, Y) \text{ continuous}]
 $$ {#eq-expectation-continuous}
 is called the mathematical expectation or, briefly, the **expectation** of $g(X, Y)$. Here it is assumed that the double series converges absolutely and the integral of $|g(x, y)| f(x, y)$ over the $xy$-plane exists (is finite). Since summation and integration are linear processes, we have from (@eq-expectation-discrete) and (@eq-expectation-continuous)
+
 $$
 E(a g(X, Y) + b h(X, Y)) = a E(g(X, Y)) + b E(h(X, Y)).
 $$ {#eq-exp-linearity-two-dim}
@@ -1814,7 +1822,7 @@ $$
 \sigma^2 = E(X^2) - [E(X)]^2 + E(Y^2) - [E(Y)]^2 + 2[E(XY) - E(X)E(Y)].
 $$
 
-From Team Project 20, Sec. 24.6, we see that the expression in the first line on the right is the sum of the variances of $X$ and $Y$, which we denote by $\sigma_1^2$ and $\sigma_2^2$, respectively. The quantity in the second line (except for the factor 2) is
+From Team Project 20, @sec-mean-variance, we see that the expression in the first line on the right is the sum of the variances of $X$ and $Y$, which we denote by $\sigma_1^2$ and $\sigma_2^2$, respectively. The quantity in the second line (except for the factor 2) is
 $$
 \sigma_{XY} = E(XY) - E(X)E(Y)
 $$ {#eq-covariance-def-2}
@@ -1848,7 +1856,7 @@ This is the end of Chap. 24 on probability theory. Most of the concepts, methods
 2. Find $P(X > 4, \ Y > 4)$ and $P(X \le 1, \ Y \le 1)$ if $(X, Y)$ has the density $f(x, y) = 1/32$ if $x \ge 0, y \ge 0, x + y \le 8$.
 3. Let $f(x, y) = k$ if $x > 0, y > 0, x + y < 3$ and 0 otherwise. Find $k$. Sketch $f(x, y)$. Find $P(X + Y \le 1)$, $P(Y > X)$.
 4. Find the density of the marginal distribution of $X$ in Prob. 2.
-5. Find the density of the marginal distribution of $Y$ in @fig-19.
+5. Find the density of the marginal distribution of $Y$ in @fig-24-19.
 6. If certain sheets of wrapping paper have a mean weight of $10\text{ g}$ each, with a standard deviation of $0.05\text{ g}$, what are the mean weight and standard deviation of a pack of 10,000 sheets?
 7. What are the mean thickness and the standard deviation of transformer cores each consisting of 50 layers of sheet metal and 49 insulating paper layers if the metal sheets have mean thickness $0.5\text{ mm}$ each with a standard deviation of $0.05\text{ mm}$ and the paper layers have mean $0.05\text{ mm}$ each with a standard deviation of $0.02\text{ mm}$?
 8. Let $X$ [cm] and $Y$ [cm] be the diameters of a pin and hole, respectively. Suppose that $(X, Y)$ has the density $f(x, y) = 625$ if $0.98 < x < 1.02, \ 1.00 < y < 1.04$ and 0 otherwise.  
@@ -1916,6 +1924,7 @@ This is the end of Chap. 24 on probability theory. Most of the concepts, methods
 ## Summary of Chapter 24 {#sec-ch24-summary}
 
 A **random experiment**, briefly called **experiment**, is a process in which the result ("outcome") depends on "chance" (effects of factors unknown to us). Examples are games of chance with dice or cards, measuring the hardness of steel, observing weather conditions, or recording the number of accidents in a city. (Thus the word "experiment" is used here in a much wider sense than in common language.) The outcomes are regarded as points (elements) of a set $S$, called the **sample space**, whose subsets are called **events**. For events $E$ we define a probability $P(E)$ by the axioms (@sec-probability)
+
 $$
 \begin{aligned}
 &0 \le P(E) \le 1 \\
@@ -1931,6 +1940,7 @@ P(E^c) = 1 - P(E).
 $$ {#eq-sum-complement}
 
 The conditional probability of an event $B$ under the condition that an event $A$ happens is (@sec-probability)
+
 $$
 P(B \mid A) = \frac{P(A \cap B)}{P(A)} \quad [P(A) > 0].
 $$ {#eq-sum-conditional}
@@ -1952,6 +1962,7 @@ $$
 f(x) = P(X = x).
 $$ {#eq-sum-discrete-prob}
 Its mean $\mu$ and variance $\sigma^2$ are (@sec-mean-variance)
+
 $$
 \mu = \sum_j x_j f(x_j) \quad \text{and} \quad \sigma^2 = \sum_j (x_j - \mu)^2 f(x_j)
 $$ {#eq-sum-discrete-mean-var}
@@ -1963,6 +1974,7 @@ f(x) = F'(x)
 $$ {#eq-sum-continuous-density}
 [see (@eq-sum-dist-func)].
 Its mean and variance are (@sec-mean-variance)
+
 $$
 \mu = \int_{-\infty}^{\infty} x f(x) \, dx \quad \text{and} \quad \sigma^2 = \int_{-\infty}^{\infty} (x - \mu)^2 f(x) \, dx.
 $$ {#eq-sum-continuous-mean-var}
@@ -1977,11 +1989,13 @@ F(x) = \Phi\left(\frac{x - \mu}{\sigma}\right).
 $$ {#eq-sum-normal-dist-func}
 
 A **two-dimensional random variable** $(X, Y)$ occurs if we simultaneously observe two quantities (for example, height $X$ and weight $Y$ of adults). Its distribution function is (@sec-several-variables)
+
 $$
 F(x, y) = P(X \le x, Y \le y).
 $$ {#eq-sum-two-dim-dist-func}
 
 $X$ and $Y$ have the distribution functions (@sec-several-variables)
+
 $$
 F_1(x) = P(X \le x, Y \text{ arbitrary}) \quad \text{and} \quad F_2(y) = P(X \text{ arbitrary}, Y \le y)
 $$ {#eq-sum-two-dim-marginal-dist}

@@ -2,11 +2,13 @@
 title: "Fourier Analysis"
 ---
 
+# Fourier Analysis {#sec-fourier-analysis}
+
 This chapter on Fourier analysis covers three broad areas: Fourier series in @sec-fourier-series to @sec-approximation-trigonometric-polynomials, more general orthonormal series called Sturm–Liouville expansions in @sec-sturm-liouville-problems and @sec-orthogonal-series, and Fourier integrals and transforms in @sec-fourier-integral to @sec-fourier-transform.
 
-The central starting point of Fourier analysis is Fourier series. They are infinite series designed to represent general periodic functions in terms of simple ones, namely, cosines and sines. This trigonometric system is orthogonal, allowing the computation of the coefficients of the Fourier series by use of the well-known Euler formulas, as shown in @sec-fourier-series. Fourier series are very important to the engineer and physicist because they allow the solution of ODEs in connection with forced oscillations (@sec-forced-oscillations) and the approximation of periodic functions (@sec-approximation-trigonometric-polynomials). Moreover, applications of Fourier analysis to PDEs are given in <!-- TODO: replace Chap. 12 with actual chapter label -->Chap. 12. Fourier series are, in a certain sense, more universal than the familiar Taylor series in calculus because many discontinuous periodic functions that come up in applications can be developed in Fourier series but do not have Taylor series expansions.
+The central starting point of Fourier analysis is Fourier series. They are infinite series designed to represent general periodic functions in terms of simple ones, namely, cosines and sines. This trigonometric system is orthogonal, allowing the computation of the coefficients of the Fourier series by use of the well-known Euler formulas, as shown in @sec-fourier-series. Fourier series are very important to the engineer and physicist because they allow the solution of ODEs in connection with forced oscillations (@sec-ch11-forced-oscillations) and the approximation of periodic functions (@sec-approximation-trigonometric-polynomials). Moreover, applications of Fourier analysis to PDEs are given in @sec-partial-differential-equations. Fourier series are, in a certain sense, more universal than the familiar Taylor series in calculus because many discontinuous periodic functions that come up in applications can be developed in Fourier series but do not have Taylor series expansions.
 
-The underlying idea of the Fourier series can be extended in two important ways. We can replace the trigonometric system by other families of orthogonal functions, e.g., Bessel functions and obtain the Sturm–Liouville expansions. Note that related @sec-sturm-liouville-problems and @sec-orthogonal-series used to be part of <!-- TODO: replace Chap. 5 with actual chapter label -->Chap. 5 but, for greater readability and logical coherence, are now part of Chapter 11. The second expansion is applying Fourier series to nonperiodic phenomena and obtaining Fourier integrals and Fourier transforms. Both extensions have important applications to solving PDEs as will be shown in <!-- TODO: replace Chap. 12 with actual chapter label -->Chap. 12.
+The underlying idea of the Fourier series can be extended in two important ways. We can replace the trigonometric system by other families of orthogonal functions, e.g., Bessel functions and obtain the Sturm–Liouville expansions. Note that related @sec-sturm-liouville-problems and @sec-orthogonal-series used to be part of @sec-series-solutions-of-odes-special-functions but, for greater readability and logical coherence, are now part of @sec-fourier-analysis. The second expansion is applying Fourier series to nonperiodic phenomena and obtaining Fourier integrals and Fourier transforms. Both extensions have important applications to solving PDEs as will be shown in @sec-partial-differential-equations.
 
 In a digital age, the discrete Fourier transform plays an important role. Signals, such as voice or music, are sampled and analyzed for frequencies. An important algorithm, in this context, is the fast Fourier transform. This is discussed in @sec-fourier-transform.
 
@@ -14,7 +16,7 @@ Note that the two extensions of Fourier series are independent of each other and
 
 **Prerequisite:** Elementary integral calculus (needed for Fourier coefficients).  
 **Sections that may be omitted in a shorter course:** @sec-approximation-trigonometric-polynomials to @sec-fourier-transform.  
-**References and Answers to Problems:** <!-- TODO: replace App. 1 with actual link -->App. 1 Part C, <!-- TODO: replace App. 2 with actual link -->App. 2.
+**References and Answers to Problems:** App. 1 Part C, App. 2.
 
 
 ## Fourier Series {#sec-fourier-series}
@@ -76,7 +78,7 @@ $$
 b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx \, dx, \quad n = 1, 2, \dots
 $$ {#eq-11-6-b}
 
-The name "Fourier series" is sometimes also used in the exceptional case that (@eq-11-5) with coefficients (@eq-11-6-0)–(@eq-11-6-b) does not converge or does not have the sum $f(x)$—this may happen but is merely of theoretical interest. (For Euler see footnote 4 in Sec. 2.5.)
+The name "Fourier series" is sometimes also used in the exceptional case that (@eq-11-5) with coefficients (@eq-11-6-0)–(@eq-11-6-b) does not converge or does not have the sum $f(x)$—this may happen but is merely of theoretical interest. (For Euler see footnote 4 in @sec-euler-cauchy.)
 
 ### A Basic Example
 Before we derive the Euler formulas (@eq-11-6-0)–(@eq-11-6-b), let us consider how (@eq-11-5) and (@eq-11-6-0)–(@eq-11-6-b) are applied in this important basic example. Be fully alert, as the way we approach and solve this example will be the technique you will use for other functions. Note that the integration is a little bit different from what you are familiar with in calculus because of the $n$. Do not just routinely use your software but try to get a good understanding and make observations: How are continuous functions (cosines and sines) able to represent a given discontinuous function? How does the quality of the approximation increase if you take more and more terms of the series? Why are the approximating functions, called the partial sums of the series, in this example always zero at $0$ and $\pi$? Why is the factor $1/n$ (obtained in the integration) important?
@@ -143,7 +145,7 @@ $$
 This is a famous result obtained by Leibniz in 1673 from geometric considerations. It illustrates that the values of various series with constant terms can be obtained by evaluating Fourier series at specific points. $\blacksquare$
 
 ### Derivation of the Euler Formulas (6)
-The key to the Euler formulas (@eq-11-6-0)–(@eq-11-6-b) is the orthogonality of (@eq-11-3), a concept of basic importance, as follows. Here we generalize the concept of inner product (Sec. 9.3) to functions.
+The key to the Euler formulas (@eq-11-6-0)–(@eq-11-6-b) is the orthogonality of (@eq-11-3), a concept of basic importance, as follows. Here we generalize the concept of inner product (@sec-vector-product-cross-product) to functions.
 
 **THEOREM 1 Orthogonality of the Trigonometric System (3)**
 The trigonometric system (@eq-11-3) is orthogonal on the interval $[-\pi, \pi]$ (hence also on $[0, 2\pi]$ or any other interval of length $2\pi$ because of periodicity); that is, the integral of the product of any two functions in (@eq-11-3) over that interval is 0, so that for any integers $n$ and $m$,
@@ -594,11 +596,11 @@ Find (a) the Fourier cosine series, (b) the Fourier sine series. Sketch $f(x)$ a
 30. Obtain the solution to Prob. 26 from that of Prob. 27.
 
 
-## Forced Oscillations {#sec-forced-oscillations}
+## Forced Oscillations {#sec-ch11-forced-oscillations}
 
-Fourier series have important applications for both ODEs and PDEs. In this section we shall focus on ODEs and cover similar applications for PDEs in Chap. 12. All these applications will show our indebtedness to Euler’s and Fourier’s ingenious idea of splitting up periodic functions into the simplest ones possible.
+Fourier series have important applications for both ODEs and PDEs. In this section we shall focus on ODEs and cover similar applications for PDEs in @sec-partial-differential-equations. All these applications will show our indebtedness to Euler’s and Fourier’s ingenious idea of splitting up periodic functions into the simplest ones possible.
 
-From Sec. 2.8 we know that forced oscillations of a body of mass $m$ on a spring of modulus $k$ are governed by the ODE:
+From @sec-forced-oscillations we know that forced oscillations of a body of mass $m$ on a spring of modulus $k$ are governed by the ODE:
 $$
 m y'' + c y' + k y = r(t)
 $$ {#eq-11-3-1}
@@ -606,9 +608,9 @@ where $y = y(t)$ is the displacement from rest, $c$ the damping constant, $k$ th
 $$
 L I'' + R I' + \frac{1}{C} I = E'(t)
 $$ {#eq-11-3-1-star}
-(See Sec. 2.9).
+(See @sec-electric-circuits).
 
-We consider (@eq-11-3-1). If $r(t)$ is a sine or cosine function and if there is damping ($c > 0$), then the steady-state solution is a harmonic oscillation with frequency equal to that of $r(t)$. However, if $r(t)$ is not a pure sine or cosine function but is any other periodic function, then the steady-state solution will be a superposition of harmonic oscillations with frequencies equal to that of $r(t)$ and integer multiples of these frequencies. And if one of these frequencies is close to the (practical) resonant frequency of the vibrating system (see Sec. 2.8), then the corresponding oscillation may be the dominant part of the response of the system to the external force. This is what the use of Fourier series will show us. Of course, this is quite surprising to an observer unfamiliar with Fourier series, which are highly important in the study of vibrating systems and resonance. Let us discuss the entire situation in terms of a typical example.
+We consider (@eq-11-3-1). If $r(t)$ is a sine or cosine function and if there is damping ($c > 0$), then the steady-state solution is a harmonic oscillation with frequency equal to that of $r(t)$. However, if $r(t)$ is not a pure sine or cosine function but is any other periodic function, then the steady-state solution will be a superposition of harmonic oscillations with frequencies equal to that of $r(t)$ and integer multiples of these frequencies. And if one of these frequencies is close to the (practical) resonant frequency of the vibrating system (see @sec-forced-oscillations), then the corresponding oscillation may be the dominant part of the response of the system to the external force. This is what the use of Fourier series will show us. Of course, this is quite surprising to an observer unfamiliar with Fourier series, which are highly important in the study of vibrating systems and resonance. Let us discuss the entire situation in terms of a typical example.
 
 ![Fig. 274: Vibrating system under consideration](../images/chapter11/fig-11-274.png){#fig-11-274}
 
@@ -635,7 +637,7 @@ Then we consider the ODE:
 $$
 y'' + 0.05 y' + 25 y = \frac{4}{n^2 \pi} \cos nt \quad (n = 1, 3, 5, \dots)
 $$ {#eq-11-3-5}
-whose right side is a single term of the series (@eq-11-3-4). From Sec. 2.8 we know that the steady-state solution $y_n(t)$ of (@eq-11-3-5) is of the form:
+whose right side is a single term of the series (@eq-11-3-4). From @sec-forced-oscillations we know that the steady-state solution $y_n(t)$ of (@eq-11-3-5) is of the form:
 $$
 y_n(t) = A_n \cos nt + B_n \sin nt
 $$ {#eq-11-3-6}
@@ -651,7 +653,7 @@ Since the ODE (@eq-11-3-2) is linear, we may expect the steady-state solution to
 $$
 y(t) = y_1(t) + y_3(t) + y_5(t) + \dots
 $$ {#eq-11-3-9}
-where $y_n(t)$ is given by (@eq-11-3-6) and (@eq-11-3-7). In fact, this follows readily by substituting (@eq-11-3-9) into (@eq-11-3-2) and using the Fourier series of $r(t)$, provided that termwise differentiation of (@eq-11-3-9) is permissible. (Readers already familiar with the notion of uniform convergence [Sec. 15.5] may prove that (@eq-11-3-9) may be differentiated term by term.)
+where $y_n(t)$ is given by (@eq-11-3-6) and (@eq-11-3-7). In fact, this follows readily by substituting (@eq-11-3-9) into (@eq-11-3-2) and using the Fourier series of $r(t)$, provided that termwise differentiation of (@eq-11-3-9) is permissible. (Readers already familiar with the notion of uniform convergence [@sec-uniform-convergence] may prove that (@eq-11-3-9) may be differentiated term by term.)
 
 From (@eq-11-3-7) we find that the amplitude of (@eq-11-3-6) is (a factor $\sqrt{D_n}$ cancels out):
 $$
@@ -691,7 +693,7 @@ Find the steady-state oscillations of $y'' + c y' + y = r(t)$ with $c > 0$ and $
 16. $r(t) = \begin{cases} t & \text{if } -\pi/2 < t < \pi/2 \\ \pi - t & \text{if } \pi/2 < t < 3\pi/2 \end{cases} \quad \text{and} \quad r(t+2\pi) = r(t)$
 
 ### 17–19 RLC-CIRCUIT
-Find the steady-state current $I(t)$ in the RLC-circuit in @fig-11-275, where $R = 10\ \Omega$, $L = 1$ H, $C = 10^{-4}$ F and with $E(t)$ V as follows and periodic with period $2\pi$. Graph or sketch the first four partial sums. Note that the coefficients of the solution decrease rapidly. *Hint.* Remember that the ODE contains $E'(t)$, not $E(t)$, cf. Sec. 2.9.
+Find the steady-state current $I(t)$ in the RLC-circuit in @fig-11-275, where $R = 10\ \Omega$, $L = 1$ H, $C = 10^{-4}$ F and with $E(t)$ V as follows and periodic with period $2\pi$. Graph or sketch the first four partial sums. Note that the coefficients of the solution decrease rapidly. *Hint.* Remember that the ODE contains $E'(t)$, not $E(t)$, cf. @sec-electric-circuits.
 17. $E(t) = \begin{cases} -50t^2 & \text{if } -\pi < t < 0 \\ 50t^2 & \text{if } 0 < t < \pi \end{cases}$
 18. $E(t) = \begin{cases} 100(t - t^2) & \text{if } -\pi < t < 0 \\ 100(t + t^2) & \text{if } 0 < t < \pi \end{cases}$
 19. $E(t) = 200t(\pi^2 - t^2) \quad (-\pi < t < \pi)$
@@ -770,9 +772,9 @@ Since $E^* \ge 0$ and (@eq-11-4-6) holds for every $N$, we obtain from (@eq-11-4
 $$
 2a_0^2 + \sum_{n=1}^{N} \left( a_n^2 + b_n^2 \right) \le \frac{1}{\pi} \int_{-\pi}^{\pi} f(x)^2 \, dx
 $$ {#eq-11-4-7}
-for the Fourier coefficients of any function $f$ for which the integral on the right exists. (For F. W. Bessel see <!-- TODO: replace Sec. 5.5 with actual link -->Sec. 5.5.)
+for the Fourier coefficients of any function $f$ for which the integral on the right exists. (For F. W. Bessel see @sec-bessel-functions-y-nu.)
 
-It can be shown (see <!-- TODO: replace C12 in App. 1 with actual link -->[C12] in App. 1) that for such a function $f$, **Parseval's theorem** holds; that is, formula (@eq-11-4-7) holds with the equality sign, so that it becomes **Parseval's identity**
+It can be shown (see [C12] in App. 1) that for such a function $f$, **Parseval's theorem** holds; that is, formula (@eq-11-4-7) holds with the equality sign, so that it becomes **Parseval's identity**
 $$
 2a_0^2 + \sum_{n=1}^{\infty} \left( a_n^2 + b_n^2 \right) = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x)^2 \, dx
 $$ {#eq-11-4-8}
@@ -803,7 +805,7 @@ Numeric values are:
 | 4 | 2.7812 | 9 | 1.3216 | 50 | 0.2488 | 100 | 0.1250 |
 | 5 | 2.2786 | 10 | 1.1959 | 60 | 0.2077 | 1000 | 0.0126 |
 
-$F = S_1, S_2, S_3$ are shown in Fig. 269 in @sec-arbitrary-period-even-odd-functions, and $F = S_{20}$ is shown in @fig-11-279. Although $|f(x) - F(x)|$ is large at the endpoints $-\pi$ and $\pi$ (how large?), where $f$ is discontinuous, $F$ approximates $f$ quite well on the whole interval, except near $\pm\pi$, where "waves" remain owing to the **Gibbs phenomenon**, which we shall discuss in the next section.
+$F = S_1, S_2, S_3$ are shown in @fig-11-269 in @sec-arbitrary-period-even-odd-functions, and $F = S_{20}$ is shown in @fig-11-279. Although $|f(x) - F(x)|$ is large at the endpoints $-\pi$ and $\pi$ (how large?), where $f$ is discontinuous, $F$ approximates $f$ quite well on the whole interval, except near $\pm\pi$, where "waves" remain owing to the **Gibbs phenomenon**, which we shall discuss in the next section.
 
 Can you think of functions $f$ for which $E^*$ decreases more quickly with increasing $N$? $\blacksquare$
 
@@ -871,7 +873,7 @@ Find the eigenvalues and eigenfunctions of the Sturm–Liouville problem
 $$
 y'' + \lambda y = 0, \quad y(0) = 0, \quad y(\pi) = 0
 $$ {#eq-11-5-3}
-This problem arises, for instance, if an elastic string (a violin string, for example) is stretched a little and fixed at its ends $x = 0$ and $x = \pi$ and then allowed to vibrate. Then $y(x)$ is the "space function" of the deflection $u(x, t)$ of the string, assumed in the form $u(x, t) = y(x) w(t)$, where $t$ is time. (This model will be discussed in great detail in <!-- TODO: replace Secs. 12.2–12.4 with actual links -->Secs. 12.2–12.4.)
+This problem arises, for instance, if an elastic string (a violin string, for example) is stretched a little and fixed at its ends $x = 0$ and $x = \pi$ and then allowed to vibrate. Then $y(x)$ is the "space function" of the deflection $u(x, t)$ of the string, assumed in the form $u(x, t) = y(x) w(t)$, where $t$ is time. (This model will be discussed in great detail in @sec-modeling-vibrating-string-wave-equation–@sec-dalemberts-solution-wave-equation.)
 
 **Solution.** From (@eq-11-5-1) and (@eq-11-5-2) we see that $p = 1, q = 0, r = 1$ in (@eq-11-5-1), and $a = 0, b = \pi, k_1 = 1, k_2 = 0, l_1 = 1, l_2 = 0$ in (@eq-11-5-2).
 
@@ -901,9 +903,9 @@ y_n(x) = \sin n x \quad (n = 1, 2, \dots)
 $$
 $\blacksquare$
 
-Note that the solution to this problem is precisely the trigonometric system of the Fourier series considered earlier. It can be shown that, under rather general conditions on the functions $p, q, r$ in (@eq-11-5-1), the Sturm–Liouville problem (@eq-11-5-1), (@eq-11-5-2) has infinitely many eigenvalues. The corresponding rather complicated theory can be found in <!-- TODO: replace Ref. [A11] with actual link -->Ref. [A11] listed in App. 1.
+Note that the solution to this problem is precisely the trigonometric system of the Fourier series considered earlier. It can be shown that, under rather general conditions on the functions $p, q, r$ in (@eq-11-5-1), the Sturm–Liouville problem (@eq-11-5-1), (@eq-11-5-2) has infinitely many eigenvalues. The corresponding rather complicated theory can be found in Ref. [A11] listed in App. 1.
 
-Furthermore, if $p, q, r$, and $p'$ in (@eq-11-5-1) are real-valued and continuous on the interval $a \le x \le b$ and $r(x)$ is positive throughout that interval (or negative throughout that interval), then all the eigenvalues of the Sturm–Liouville problem (@eq-11-5-1), (@eq-11-5-2) are real. (Proof in <!-- TODO: replace App. 4 with actual link -->App. 4.) This is what the engineer would expect since eigenvalues are often related to frequencies, energies, or other physical quantities that must be real.
+Furthermore, if $p, q, r$, and $p'$ in (@eq-11-5-1) are real-valued and continuous on the interval $a \le x \le b$ and $r(x)$ is positive throughout that interval (or negative throughout that interval), then all the eigenvalues of the Sturm–Liouville problem (@eq-11-5-1), (@eq-11-5-2) are real. (Proof in App. 4.) This is what the engineer would expect since eigenvalues are often related to frequencies, energies, or other physical quantities that must be real.
 
 The most remarkable and important property of eigenfunctions of Sturm–Liouville problems is their **orthogonality**, which will be crucial in series developments in terms of eigenfunctions, as we shall see in the next section. This suggests that we should next consider orthogonal functions.
 
@@ -931,7 +933,7 @@ $$
 The next example serves as an illustration of the material on orthogonal functions just discussed.
 
 ### EXAMPLE 2 Orthogonal Functions. Orthonormal Functions. Notation {#ex-11-5-2}
-The functions $y_m(x) = \sin mx$, $m = 1, 2, \dots$ form an orthogonal set on the interval $-\pi \le x \le \pi$, because for $m \neq n$ we obtain by integration (see formula (11) in <!-- TODO: replace App. A3.1 with actual link -->App. A3.1):
+The functions $y_m(x) = \sin mx$, $m = 1, 2, \dots$ form an orthogonal set on the interval $-\pi \le x \le \pi$, because for $m \neq n$ we obtain by integration (see formula (11) in App. A3.1):
 $$
 (y_m, y_n) = \int_{-\pi}^{\pi} \sin mx \sin nx \, dx = \frac{1}{2} \int_{-\pi}^{\pi} \cos (m - n)x \, dx - \frac{1}{2} \int_{-\pi}^{\pi} \cos (m + n)x \, dx = 0 \quad (m \neq n)
 $$
@@ -1052,7 +1054,7 @@ Find the eigenvalues and eigenfunctions. Verify orthogonality. Start by writing 
 13. $y'' + 8y' + (\lambda + 16) y = 0, \quad y(0) = 0, \quad y(\pi) = 0$
 
 ### 14 TEAM PROJECT. Special Functions. Orthogonal Polynomials {#team-11-5-14}
-Orthogonal polynomials play a great role in applications. For this reason, Legendre polynomials and various other orthogonal polynomials have been studied extensively; see <!-- TODO: replace Refs. [GenRef1], [GenRef10] in App. 1 with actual links -->Refs. [GenRef1], [GenRef10] in App. 1. Consider some of the most important ones as follows.
+Orthogonal polynomials play a great role in applications. For this reason, Legendre polynomials and various other orthogonal polynomials have been studied extensively; see Refs. [GenRef1], [GenRef10] in App. 1. Consider some of the most important ones as follows.
 (a) **Chebyshev polynomials**[^cheby] of the first and second kind are defined by
 $$
 T_n(x) = \cos (n \arccos x)
@@ -1096,7 +1098,7 @@ f(x) = \sum_{m=0}^{\infty} a_m y_m(x) = a_0 y_0(x) + a_1 y_1(x) + \dots
 $$ {#eq-11-6-1}
 This is called an **orthogonal series**, **orthogonal expansion**, or **generalized Fourier series**. If the $y_m$ are the eigenfunctions of a Sturm–Liouville problem, we call (@eq-11-6-1) an **eigenfunction expansion**. In (@eq-11-6-1) we use again $m$ for summation since $n$ will be used as a fixed order of Bessel functions.
 
-Given $f(x)$, we have to determine the coefficients in (@eq-11-6-1), called the **Fourier constants** of $f(x)$ with respect to $y_0, y_1, \dots$. Because of the orthogonality, this is simple. Similarly to @sec-fourier-series, we multiply both sides of (@eq-11-6-1) by $r(x)y_n(x)$ ($n$ fixed) and then integrate on both sides from $a$ to $b$. We assume that term-by-term integration is permissible. (This is justified, for instance, in the case of "uniform convergence," as is shown in <!-- TODO: replace Sec. 15.5 with actual link -->Sec. 15.5.) Then we obtain:
+Given $f(x)$, we have to determine the coefficients in (@eq-11-6-1), called the **Fourier constants** of $f(x)$ with respect to $y_0, y_1, \dots$. Because of the orthogonality, this is simple. Similarly to @sec-fourier-series, we multiply both sides of (@eq-11-6-1) by $r(x)y_n(x)$ ($n$ fixed) and then integrate on both sides from $a$ to $b$. We assume that term-by-term integration is permissible. (This is justified, for instance, in the case of "uniform convergence," as is shown in @sec-uniform-convergence.) Then we obtain:
 $$
 (f, y_n) = \int_a^b r f y_n \, dx = \int_a^b r \left( \sum_{m=0}^{\infty} a_m y_m \right) y_n \, dx = \sum_{m=0}^{\infty} a_m \int_a^b r y_m y_n \, dx = \sum_{m=0}^{\infty} a_m (y_m, y_n)
 $$
@@ -1119,7 +1121,7 @@ A **Fourier–Legendre series** is an eigenfunction expansion
 $$
 f(x) = \sum_{m=0}^{\infty} a_m P_m(x) = a_0 P_0 + a_1 P_1(x) + a_2 P_2(x) + \dots = a_0 \cdot 1 + a_1 x + a_2 \cdot \frac{1}{2} (3x^2 - 1) + \dots
 $$
-in terms of Legendre polynomials (<!-- TODO: replace Sec. 5.3 with actual link -->Sec. 5.3). The latter are the eigenfunctions of the Sturm–Liouville problem in Example 4 of @sec-sturm-liouville-problems on the interval $-1 \le x \le 1$. We have $r(x) = 1$ for Legendre’s equation, and (@eq-11-6-2) gives:
+in terms of Legendre polynomials (@sec-frobenius-method). The latter are the eigenfunctions of the Sturm–Liouville problem in Example 4 of @sec-sturm-liouville-problems on the interval $-1 \le x \le 1$. We have $r(x) = 1$ for Legendre’s equation, and (@eq-11-6-2) gives:
 $$
 a_m = \frac{2m + 1}{2} \int_{-1}^{1} f(x) P_m(x) \, dx, \quad m = 0, 1, \dots
 $$ {#eq-11-6-3}
@@ -1127,7 +1129,7 @@ because the norm is
 $$
 \|P_m\|^2 = \int_{-1}^{1} P_m(x)^2 \, dx = \frac{2}{2m + 1} \quad (m = 0, 1, \dots)
 $$ {#eq-11-6-4}
-as we state without proof. The proof of (@eq-11-6-4) is tricky; it uses Rodrigues’s formula in <!-- TODO: replace Problem Set 5.2 with actual link -->Problem Set 5.2 and a reduction of the resulting integral to a quotient of gamma functions.
+as we state without proof. The proof of (@eq-11-6-4) is tricky; it uses Rodrigues’s formula in @sec-ps-5-2 and a reduction of the resulting integral to a quotient of gamma functions.
 
 For instance, let $f(x) = \sin \pi x$. Then we obtain the coefficients:
 $$
@@ -1148,9 +1150,9 @@ $$
 The coefficient of $P_{13}$ is about $3 \times 10^{-7}$. The sum of the first three nonzero terms gives a curve that practically coincides with the sine curve. Can you see why the even-numbered coefficients are zero? Why $a_3$ is the absolutely biggest coefficient? $\blacksquare$
 
 ### EXAMPLE 2 Fourier–Bessel Series {#ex-11-6-2}
-These series model vibrating membranes (<!-- TODO: replace Sec. 12.9 with actual link -->Sec. 12.9) and other physical systems of circular symmetry. We derive these series in three steps.
+These series model vibrating membranes (@sec-rectangular-membrane-double-fourier-series) and other physical systems of circular symmetry. We derive these series in three steps.
 
-**Step 1. Bessel’s equation as a Sturm–Liouville equation.** The Bessel function $J_n(x)$ with fixed integer $n \ge 0$ satisfies Bessel's equation (<!-- TODO: replace Sec. 5.5 with actual link -->Sec. 5.5):
+**Step 1. Bessel’s equation as a Sturm–Liouville equation.** The Bessel function $J_n(x)$ with fixed integer $n \ge 0$ satisfies Bessel's equation (@sec-bessel-functions-y-nu):
 $$
 \tilde{x}^2 \frac{d^2 J_n}{d\tilde{x}^2} + \tilde{x} \frac{d J_n}{d\tilde{x}} + \left( \tilde{x}^2 - n^2 \right) J_n = 0
 $$
@@ -1168,11 +1170,11 @@ J_n(kR) = 0 \quad (n \text{ fixed})
 $$ {#eq-11-6-6}
 Note that $q(x) = -n^2/x$ is discontinuous at 0, but this does not affect the proof of Theorem 2.
 
-**Step 2. Orthogonality.** It can be shown (see <!-- TODO: replace Ref. [A13] with actual link -->Ref. [A13]) that $J_n(x)$ has infinitely many positive zeros, say,
+**Step 2. Orthogonality.** It can be shown (see Ref. [A13]) that $J_n(x)$ has infinitely many positive zeros, say,
 $$
 x = \alpha_{n,1} < \alpha_{n,2} < \dots < \alpha_{n,m} < \dots
 $$
-(see Fig. 110 in <!-- TODO: replace Sec. 5.4 with actual link -->Sec. 5.4 for $n = 0$ and $1$). Hence we must have
+(see Fig. 110 in @sec-bessels-equation for $n = 0$ and $1$). Hence we must have
 $$
 k_m R = \alpha_{n,m} \quad \text{thus} \quad k_m = \frac{\alpha_{n,m}}{R} \quad (m = 1, 2, \dots)
 $$ {#eq-11-6-7}
@@ -1198,7 +1200,7 @@ because the square of the norm is
 $$
 \|J_n(k_{n,m} x)\|^2 = \int_{0}^R x J_n^2(k_{n,m} x) \, dx = \frac{R^2}{2} J_{n+1}^2(\alpha_{n,m})
 $$ {#eq-11-6-11}
-as we state without proof (which is tricky; see the discussion beginning on p. 576 of <!-- TODO: replace [A13] with actual link -->[A13]). $\blacksquare$
+as we state without proof (which is tricky; see the discussion beginning on p. 576 of [A13]). $\blacksquare$
 
 ### EXAMPLE 3 Special Fourier–Bessel Series {#ex-11-6-3}
 For instance, let us consider $f(x) = 1 - x^2$ and take $R = 1$ and $n = 0$ in the series (@eq-11-6-9), simply writing $\lambda_m$ for $\alpha_{0,m}$. Then $k_m = \lambda_m$, where the first few values are $\lambda_1 = 2.405, \lambda_2 = 5.520, \lambda_3 = 8.654, \lambda_4 = 11.792$, etc. (use a CAS or Table A1 in App. 5). Next we calculate the coefficients $a_m$ by (@eq-11-6-10):
@@ -1206,11 +1208,11 @@ $$
 a_m = \frac{2}{J_1^2(\lambda_m)} \int_0^1 x(1-x^2) J_0(\lambda_m x) \, dx
 $$
 
-This can be integrated by a CAS or by formulas as follows. First use $[x J_1(\lambda x)]' = \lambda x J_0(\lambda x)$ from Theorem 1 in <!-- TODO: replace Sec. 5.4 with actual link -->Sec. 5.4 and then integration by parts:
+This can be integrated by a CAS or by formulas as follows. First use $[x J_1(\lambda x)]' = \lambda x J_0(\lambda x)$ from Theorem 1 in @sec-bessels-equation and then integration by parts:
 $$
 \int_0^1 x(1-x^2) J_0(\lambda_m x) \, dx = \left. \frac{1-x^2}{\lambda_m} x J_1(\lambda_m x) \right|_0^1 - \int_0^1 \frac{x J_1(\lambda_m x)}{\lambda_m} (-2x) \, dx
 $$
-The integral-free part is zero. The remaining integral can be evaluated by $[x^2 J_2(\lambda x)]' = \lambda x^2 J_1(\lambda x)$ from Theorem 1 in <!-- TODO: replace Sec. 5.4 with actual link -->Sec. 5.4. This gives
+The integral-free part is zero. The remaining integral can be evaluated by $[x^2 J_2(\lambda x)]' = \lambda x^2 J_1(\lambda x)$ from Theorem 1 in @sec-bessels-equation. This gives
 $$
 a_m = \frac{4 J_2(\lambda_m)}{\lambda_m^2 J_1^2(\lambda_m)} \quad (\lambda_m = \alpha_{0,m})
 $$
@@ -1219,7 +1221,7 @@ $$
 a_m = \frac{8}{\lambda_m^3 J_1(\lambda_m)}
 $$
 
-Numeric values can be obtained from a CAS (or from the table on p. 409 of Ref. [GenRef1] in App. 1, together with the recurrence formula in Theorem 1 of <!-- TODO: replace Sec. 5.4 with actual link -->Sec. 5.4). This gives the eigenfunction expansion of $1-x^2$ in terms of Bessel functions $J_0$, that is:
+Numeric values can be obtained from a CAS (or from the table on p. 409 of Ref. [GenRef1] in App. 1, together with the recurrence formula in Theorem 1 of @sec-bessels-equation). This gives the eigenfunction expansion of $1-x^2$ in terms of Bessel functions $J_0$, that is:
 $$
 1-x^2 = 1.1081 J_0(2.405x) - 0.1398 J_0(5.520x) + 0.0455 J_0(8.654x) - 0.0210 J_0(11.792x) + \dots
 $$
@@ -1269,7 +1271,7 @@ $$
 \sum_{m=0}^k a_m^2 \le \|f\|^2 = \int_a^b r(x) f(x)^2 \, dx \quad (k = 1, 2, \dots)
 $$ {#eq-11-6-16}
 
-Here we can let $k \to \infty$, because the left sides form a monotone increasing sequence that is bounded by the right side, so that we have convergence by the familiar Theorem 1 in <!-- TODO: replace App. A3.3 with actual link -->App. A3.3. Hence:
+Here we can let $k \to \infty$, because the left sides form a monotone increasing sequence that is bounded by the right side, so that we have convergence by the familiar Theorem 1 in App. A3.3. Hence:
 $$
 \sum_{m=0}^{\infty} a_m^2 \le \|f\|^2
 $$ {#eq-11-6-17}
@@ -1359,7 +1361,7 @@ with the zeros $\lambda_m = \alpha_{0,m}$ from your CAS (see also Table A1 in Ap
 
 ## Fourier Integral {#sec-fourier-integral}
 
-Fourier series are powerful tools for problems involving functions that are periodic or are of interest on a finite interval only. @sec-arbitrary-period-even-odd-functions and @sec-forced-oscillations first illustrated this, and various further applications follow in <!-- TODO: replace Chap. 12 with actual link -->Chap. 12. Since, of course, many problems involve functions that are nonperiodic and are of interest on the whole $x$-axis, we ask what can be done to extend the method of Fourier series to such functions. This idea will lead to "Fourier integrals."
+Fourier series are powerful tools for problems involving functions that are periodic or are of interest on a finite interval only. @sec-arbitrary-period-even-odd-functions and @sec-ch11-forced-oscillations first illustrated this, and various further applications follow in @sec-partial-differential-equations. Since, of course, many problems involve functions that are nonperiodic and are of interest on the whole $x$-axis, we ask what can be done to extend the method of Fourier series to such functions. This idea will lead to "Fourier integrals."
 
 In Example 1 we start from a special function $f_L$ of period $2L$ and see what happens to its Fourier series if we let $L \to \infty$. Then we do the same for an arbitrary function $f$ of period $2L$. This will motivate and suggest the main result of this section, which is an integral representation given in Theorem 5 below.
 
@@ -1434,10 +1436,10 @@ This is called a representation of $f(x)$ by a **Fourier integral**.
 It is clear that our naive approach merely suggests the representation (@eq-11-7-5), but by no means establishes it; in fact, the limit of the series in (@eq-11-7-1) as $\Delta w$ approaches zero is not the definition of the integral (@eq-11-7-3). Sufficient conditions for the validity of (@eq-11-7-5) are as follows.
 
 ### THEOREM 5 Fourier Integral {#thm-11-7-5}
-If $f(x)$ is piecewise continuous (see <!-- TODO: replace Sec. 6.1 with actual link -->Sec. 6.1) in every finite interval and has a right-hand derivative and a left-hand derivative at every point (see @sec-fourier-series) and if the integral (@eq-11-7-2) exists, then $f(x)$ can be represented by a Fourier integral (@eq-11-7-5) with $A$ and $B$ given by (@eq-11-7-4). At a point where $f(x)$ is discontinuous the value of the Fourier integral equals the average of the left- and right-hand limits of $f(x)$ at that point. (Proof in <!-- TODO: replace Ref. [C12] with actual link -->Ref. [C12]; see App. 1.)
+If $f(x)$ is piecewise continuous (see @sec-laplace-transform-linearity) in every finite interval and has a right-hand derivative and a left-hand derivative at every point (see @sec-fourier-series) and if the integral (@eq-11-7-2) exists, then $f(x)$ can be represented by a Fourier integral (@eq-11-7-5) with $A$ and $B$ given by (@eq-11-7-4). At a point where $f(x)$ is discontinuous the value of the Fourier integral equals the average of the left- and right-hand limits of $f(x)$ at that point. (Proof in Ref. [C12]; see App. 1.)
 
 ### Applications of Fourier Integrals
-The main application of Fourier integrals is in solving ODEs and PDEs, as we shall see for PDEs in <!-- TODO: replace Sec. 12.6 with actual link -->Sec. 12.6. However, we can also use Fourier integrals in integration and in discussing functions defined by integrals, as in the next example.
+The main application of Fourier integrals is in solving ODEs and PDEs, as we shall see for PDEs in @sec-heat-equation-solution-fourier-series. However, we can also use Fourier integrals in integration and in discussing functions defined by integrals, as in the next example.
 
 ### EXAMPLE 2 Single Pulse. Sine Integral. Dirichlet’s Discontinuous Factor. Gibbs Phenomenon {#ex-11-7-2}
 Find the Fourier integral representation of the function
@@ -1461,7 +1463,7 @@ The average of the left- and right-hand limits of $f(x)$ at $x = 1$ is equal to 
 $$
 \int_0^{\infty} \frac{\cos wx \sin w}{w} \, dw = \begin{cases} \pi/2 & \text{if } 0 \le x < 1 \\ \pi/4 & \text{if } x = 1 \\ 0 & \text{if } x > 1 \end{cases}
 $$ {#eq-11-7-7}
-We mention that this integral is called **Dirichlet’s discontinuous factor**. (For P. L. Dirichlet see <!-- TODO: replace Sec. 10.8 with actual link -->Sec. 10.8.)
+We mention that this integral is called **Dirichlet’s discontinuous factor**. (For P. L. Dirichlet see @sec-further-applications-divergence-theorem.)
 
 The case $x = 0$ is of particular interest. If $x = 0$, then (@eq-11-7-7) gives
 $$
@@ -1483,7 +1485,7 @@ approximates the right side in (@eq-11-7-6) and therefore $f(x)$.
 
 ![Fig. 283: The integral (@eq-11-7-9) for $a=8, 16$, and $32$, illustrating the development of the Gibbs phenomenon](../images/chapter11/fig-11-283.png){#fig-11-283}
 
-@fig-11-283 shows oscillations near the points of discontinuity of $f(x)$. We might expect that these oscillations disappear as $a \to \infty$. But this is not true; with increasing $a$, they are shifted closer to the points $x = \pm 1$. This unexpected behavior, which also occurs in connection with Fourier series (see @sec-arbitrary-period-even-odd-functions), is known as the **Gibbs phenomenon**. We can explain it by representing (@eq-11-7-9) in terms of sine integrals as follows. Using formula (11) in <!-- TODO: replace App. A3.1 with actual link -->App. A3.1, we have
+@fig-11-283 shows oscillations near the points of discontinuity of $f(x)$. We might expect that these oscillations disappear as $a \to \infty$. But this is not true; with increasing $a$, they are shifted closer to the points $x = \pm 1$. This unexpected behavior, which also occurs in connection with Fourier series (see @sec-arbitrary-period-even-odd-functions), is known as the **Gibbs phenomenon**. We can explain it by representing (@eq-11-7-9) in terms of sine integrals as follows. Using formula (11) in App. A3.1, we have
 $$
 \frac{2}{\pi} \int_0^a \frac{\cos wx \sin w}{w} \, dw = \frac{1}{\pi} \int_0^a \frac{\sin (w+wx)}{w} \, dw + \frac{1}{\pi} \int_0^a \frac{\sin (w-wx)}{w} \, dw
 $$
@@ -1599,7 +1601,7 @@ Represent $f(x)$ as an integral (@eq-11-7-11).
 
 ## Fourier Cosine and Sine Transforms {#sec-fourier-cosine-sine-transforms}
 
-An integral transform is a transformation in the form of an integral that produces from given functions new functions depending on a different variable. One is mainly interested in these transforms because they can be used as tools in solving ODEs, PDEs, and integral equations and can often be of help in handling and applying special functions. The Laplace transform of <!-- TODO: replace Chap. 6 with actual link -->Chap. 6 serves as an example and is by far the most important integral transform in engineering.
+An integral transform is a transformation in the form of an integral that produces from given functions new functions depending on a different variable. One is mainly interested in these transforms because they can be used as tools in solving ODEs, PDEs, and integral equations and can often be of help in handling and applying special functions. The Laplace transform of @sec-laplace-transforms serves as an example and is by far the most important integral transform in engineering.
 
 Next in order of importance are Fourier transforms. They can be obtained from the Fourier integral in @sec-fourier-integral in a straightforward way. In this section we derive two such transforms that are real, and in @sec-fourier-transform a complex one.
 
@@ -1642,8 +1644,9 @@ and $\mathcal{F}_c^{-1}$ and $\mathcal{F}_s^{-1}$ for the inverses of $\hat{f}_c
 ### EXAMPLE 1 Fourier Cosine and Fourier Sine Transforms {#ex-11-8-1}
 Find the Fourier cosine and Fourier sine transforms of the function
 $$
-f(x) = \begin{cases} k & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases} \quad (\text{see @fig-11-285}).
+f(x) = \begin{cases} k & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}
 $$
+(see @fig-11-285).
 
 **Solution.** From the definitions (@eq-11-8-1a) and (@eq-11-8-2a) we obtain by integration:
 $$
@@ -1717,7 +1720,7 @@ $$
 \mathcal{F}_s\left\{ f''(x) \right\} = -w^2 \mathcal{F}_s\left\{ f(x) \right\} + \sqrt{\frac{2}{\pi}} w f(0)
 $$ {#eq-11-8-5b}
 
-A basic application of (@eq-11-8-5a) and (@eq-11-8-5b) to PDEs will be given in <!-- TODO: replace Sec. 12.7 with actual link -->Sec. 12.7. For the time being we show how (@eq-11-8-5a) can be used for deriving transforms.
+A basic application of (@eq-11-8-5a) and (@eq-11-8-5b) to PDEs will be given in @sec-heat-equation-modeling-very-long-bars. For the time being we show how (@eq-11-8-5a) can be used for deriving transforms.
 
 ### EXAMPLE 3 An Application of the Operational Formula (5a) {#ex-11-8-3}
 Find the Fourier cosine transform $\mathcal{F}_c(e^{-ax})$ of $f(x) = e^{-ax}$, where $a > 0$.
@@ -1761,7 +1764,7 @@ Tables of Fourier cosine and sine transforms are included in @sec-tables-transfo
 11. Find $\hat{f}_s(w)$ for $f(x) = x^2$ if $0 < x < 1$, and $f(x) = 0$ if $x > 1$.
 12. Find $\mathcal{F}_s(x e^{-x^2/2})$ from ((@eq-11-8-4)) and a suitable formula in Table I of @sec-tables-transforms.
 13. Find $\mathcal{F}_s(e^{-x})$ from ((@eq-11-8-4)) and formula 3 of Table I in @sec-tables-transforms.
-14. **Gamma function.** Using formulas 2 and 4 in Table II of @sec-tables-transforms, prove $\Gamma(1/2) = \sqrt{\pi}$ (formula (30) in <!-- TODO: replace App. A3.1 with actual link -->App. A3.1), a value needed for Bessel functions and other applications.
+14. **Gamma function.** Using formulas 2 and 4 in Table II of @sec-tables-transforms, prove $\Gamma(1/2) = \sqrt{\pi}$ (formula (30) in App. A3.1), a value needed for Bessel functions and other applications.
 15. **WRITING PROJECT. Finding Fourier Cosine and Sine Transforms.** Write a short report on ways of obtaining these transforms, with illustrations by examples of your own.
 
 
@@ -1828,7 +1831,7 @@ and is called the **inverse Fourier transform** of $\hat{f}(w)$.
 
 Another notation for the Fourier transform is $\hat{f} = \mathcal{F}(f)$, so that $f = \mathcal{F}^{-1}(\hat{f})$. The process of obtaining the Fourier transform $\mathcal{F}(f) = \hat{f}$ from a given $f$ is also called the **Fourier transform** or the **Fourier transform method**.
 
-Using concepts defined in <!-- TODO: replace Sec. 6.1 with actual link -->Sec. 6.1 and @sec-fourier-integral we now state (without proof) conditions that are sufficient for the existence of the Fourier transform.
+Using concepts defined in @sec-laplace-transform-linearity and @sec-fourier-integral we now state (without proof) conditions that are sufficient for the existence of the Fourier transform.
 
 ### THEOREM 8 Existence of the Fourier Transform {#thm-11-9-8}
 If $f(x)$ is absolutely integrable on the $x$-axis and piecewise continuous on every finite interval, then the Fourier transform $\hat{f}(w)$ of $f(x)$ given by (@eq-11-9-6) exists.
@@ -1868,7 +1871,7 @@ $$
 $$
 can be interpreted as the total energy of the physical system. Hence an integral of $|\hat{f}(w)|^2$ from $a$ to $b$ gives the contribution of the frequencies $w$ between $a$ and $b$ to the total energy.
 
-To make this plausible, we begin with a mechanical system giving a single frequency, namely, the harmonic oscillator (mass on a spring, <!-- TODO: replace Sec. 2.4 with actual link -->Sec. 2.4):
+To make this plausible, we begin with a mechanical system giving a single frequency, namely, the harmonic oscillator (mass on a spring, @sec-free-oscillations):
 $$
 m y'' + k y = 0
 $$
@@ -1936,7 +1939,7 @@ Two successive applications of (@eq-11-9-9) give $\mathcal{F}(f'') = iw \mathcal
 $$
 \mathcal{F}\left\{ f''(x) \right\} = -w^2 \mathcal{F}\left\{ f(x) \right\}
 $$ {#eq-11-9-10}
-Similarly for higher derivatives. An application of (@eq-11-9-10) to differential equations will be given in <!-- TODO: replace Sec. 12.6 with actual link -->Sec. 12.6. For the time being we show how (@eq-11-9-9) can be used to derive transforms.
+Similarly for higher derivatives. An application of (@eq-11-9-10) to differential equations will be given in @sec-heat-equation-solution-fourier-series. For the time being we show how (@eq-11-9-9) can be used to derive transforms.
 
 ### EXAMPLE 3 Application of the Operational Formula (9) {#ex-11-9-3}
 Find the Fourier transform of $x e^{-x^2}$ from Table III, @sec-tables-transforms.
@@ -1959,7 +1962,7 @@ The **convolution** $f * g$ of functions $f$ and $g$ is defined by
 $$
 (f * g)(x) = \int_{-\infty}^{\infty} f(p) g(x-p) \, dp = \int_{-\infty}^{\infty} f(x-p) g(p) \, dp
 $$ {#eq-11-9-11}
-The purpose is the same as in the case of Laplace transforms (<!-- TODO: replace Sec. 6.5 with actual link -->Sec. 6.5): taking the convolution of two functions and then taking the transform of the convolution is the same as multiplying the transforms of these functions (and multiplying them by $\sqrt{2\pi}$):
+The purpose is the same as in the case of Laplace transforms (@sec-convolution): taking the convolution of two functions and then taking the transform of the convolution is the same as multiplying the transforms of these functions (and multiplying them by $\sqrt{2\pi}$):
 
 ### THEOREM 11 Convolution Theorem {#thm-11-9-11}
 Suppose that $f(x)$ and $g(x)$ are piecewise continuous, bounded, and absolutely integrable on the $x$-axis. Then
@@ -1988,7 +1991,7 @@ By taking the inverse Fourier transform on both sides of (@eq-11-9-12), writing 
 $$
 (f * g)(x) = \int_{-\infty}^{\infty} \hat{f}(w) \hat{g}(w) e^{iwx} \, dw
 $$ {#eq-11-9-13}
-a formula that will help us in solving partial differential equations (<!-- TODO: replace Sec. 12.6 with actual link -->Sec. 12.6).
+a formula that will help us in solving partial differential equations (@sec-heat-equation-solution-fourier-series).
 
 ### Discrete Fourier Transform (DFT). Fast Fourier Transform (FFT)
 In using Fourier series, Fourier transforms, and trigonometric approximations (@sec-orthogonal-series) we have to assume that a function $f(x)$, to be developed or transformed, is given on some interval, over which we integrate in the Euler formulas, etc. Now very often a function $f(x)$ is given only in terms of values at finitely many points, and one is interested in extending Fourier analysis to this case.
@@ -2016,7 +2019,7 @@ Now:
 $$
 e^{i(n-m)2\pi k/N} = \left[ e^{i(n-m)2\pi/N} \right]^k
 $$
-We denote $[ \dots ]$ by $r$. For $n = m$ we have $r = e^0 = 1$. The sum of these terms over $k$ equals $N$. For $n \neq m$ we have $r \neq 1$ and by the formula for a geometric sum (formula (6) in <!-- TODO: replace Sec. 15.1 with actual link -->Sec. 15.1 with $q = r$ and $n = N-1$):
+We denote $[ \dots ]$ by $r$. For $n = m$ we have $r = e^0 = 1$. The sum of these terms over $k$ equals $N$. For $n \neq m$ we have $r \neq 1$ and by the formula for a geometric sum (formula (6) in @sec-sequences-series-tests with $q = r$ and $n = N-1$):
 $$
 \sum_{k=0}^{N-1} r^k = \frac{1 - r^N}{1 - r} = 0
 $$
@@ -2320,6 +2323,7 @@ Sketch the given function and represent it as indicated. If you have a CAS, grap
 ## Summary {#sec-summary-chapter-11}
 
 **Fourier series** concern periodic functions $f(x)$ of period $p = 2L$, that is, by definition $f(x + p) = f(x)$ for all $x$ and some fixed $p \neq 0$; thus, $f(x + np) = f(x)$ for any integer $n$. These series are of the form (@sec-arbitrary-period-even-odd-functions)
+
 $$
 f(x) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos \frac{n\pi x}{L} + b_n \sin \frac{n\pi x}{L} \right)
 $$ {#eq-11-sum-1}
@@ -2328,6 +2332,7 @@ $$
 a_0 = \frac{1}{2L} \int_{-L}^{L} f(x) \, dx, \quad a_n = \frac{1}{L} \int_{-L}^{L} f(x) \cos \frac{n\pi x}{L} \, dx, \quad b_n = \frac{1}{L} \int_{-L}^{L} f(x) \sin \frac{n\pi x}{L} \, dx
 $$ {#eq-11-sum-2}
 where $n = 1, 2, \dots$. For period $2\pi$ we simply have (@sec-fourier-series)
+
 $$
 f(x) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos nx + b_n \sin nx \right)
 $$ {#eq-11-sum-1-star}
@@ -2336,7 +2341,7 @@ $$
 a_0 = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(x) \, dx, \quad a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx \, dx, \quad b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx \, dx
 $$
 
-Fourier series are fundamental in connection with periodic phenomena, particularly in models involving differential equations (@sec-forced-oscillations, <!-- TODO: replace Chap. 12 with actual link -->Chap. 12). If $f(x)$ is even [$f(-x) = f(x)$] or odd [$f(-x) = -f(x)$], they reduce to Fourier cosine or Fourier sine series, respectively (@sec-arbitrary-period-even-odd-functions). If $f(x)$ is given for $0 < x < L$ only, it has two **half-range expansions** of period $2L$, namely, a cosine and a sine series (@sec-arbitrary-period-even-odd-functions).
+Fourier series are fundamental in connection with periodic phenomena, particularly in models involving differential equations (@sec-ch11-forced-oscillations, @sec-partial-differential-equations). If $f(x)$ is even [$f(-x) = f(x)$] or odd [$f(-x) = -f(x)$], they reduce to Fourier cosine or Fourier sine series, respectively (@sec-arbitrary-period-even-odd-functions). If $f(x)$ is given for $0 < x < L$ only, it has two **half-range expansions** of period $2L$, namely, a cosine and a sine series (@sec-arbitrary-period-even-odd-functions).
 
 The set of cosine and sine functions in (@eq-11-sum-1) is called the **trigonometric system**. Its most basic property is its **orthogonality** on an interval of length $2L$; that is, for all integers $m \neq n$ we have
 $$
