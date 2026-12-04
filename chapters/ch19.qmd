@@ -291,6 +291,8 @@ $$x = g_2(x) = 3 - \frac{1}{x}, \quad \text{thus} \quad x_{n+1} = 3 - \frac{1}{x
 
 and if we choose $x_0 = 1$, we obtain the sequence $x_0 = 1.000, x_1 = 2.000, x_2 = 2.500, x_3 = 2.600, x_4 = 2.615, \ldots$, which seems to approach the larger solution. $\blacksquare$
 
+![Fig. 426. Example 1, iterations (@eq-sec192-4a) and (@eq-sec192-4b)](../images/chapter19/fig-19-426.png){#fig-19-426 width=55%}
+
 An iteration process defined by (@eq-sec192-3) is called **convergent** for an $x_0$ if the corresponding sequence $\{x_n\}$ is convergent. A sufficient condition for convergence is given in the following theorem.
 
 ::: {#thm-fixed-point-convergence}
@@ -319,6 +321,8 @@ $$x_1 = 0.500, \quad x_2 = 0.800, \quad x_3 = 0.610, \quad x_4 = 0.729, \quad x_
 
 The solution exact to 6D is $s = 0.682328$. $\blacksquare$
 
+![Fig. 427. Iteration in Example 2](../images/chapter19/fig-19-427.png){#fig-19-427 width=35%}
+
 ### Newton's Method for Solving Equations
 
 **Newton's method**, also known as Newton–Raphson's method, is another iteration method for solving equations $f(x) = 0$ where $f$ is assumed to have a continuous derivative $f'$. The method is commonly used because of its simplicity and great speed.
@@ -326,6 +330,8 @@ The solution exact to 6D is $s = 0.682328$. $\blacksquare$
 The underlying idea is that we approximate the graph of $f$ by suitable tangents. Using an approximate value $x_0$ obtained from the graph of $f$, we let $x_1$ be the point of intersection of the $x$-axis and the tangent to the curve of $f$ at $(x_0, f(x_0))$. Then
 
 $$\tan \beta = f'(x_0) = \frac{f(x_0)}{x_0 - x_1}, \quad \text{hence} \quad x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}.$$
+
+![Fig. 428. Newton's method](../images/chapter19/fig-19-428.png){#fig-19-428 width=35%}
 
 In the second step we compute $x_2$ from $x_1$, in the third step $x_3$ from $x_2$, again by the same formula. We thus have the algorithm shown in the Table below. Formula (@eq-sec192-5) in this algorithm can also be obtained if we algebraically solve Taylor's formula
 
@@ -453,6 +459,8 @@ $$x_{n+1} = x_n - f(x_n) \cdot \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}.$$ {#eq
 
 Geometrically, we intersect the $x$-axis with the secant of $y = f(x)$ passing through $(x_{n-1}, f(x_{n-1}))$ and $(x_n, f(x_n))$. We need two starting values $x_0$ and $x_1$. Evaluation of derivatives is now avoided. It can be shown that convergence is superlinear (that is, more rapid than linear), almost quadratic like Newton's method. The algorithm is similar to that of Newton's method.
 
+![Fig. 429. Secant method](../images/chapter19/fig-19-429.png){#fig-19-429 width=35%}
+
 **CAUTION!** It is not good to write (@eq-sec192-10) as $x_{n+1} = [x_{n-1}f(x_n) - x_n f(x_{n-1})]/[f(x_n) - f(x_{n-1})]$ because this may lead to loss of significant digits if $f(x_n)$ and $f(x_{n-1})$ are about equal.
 
 ### PROBLEM SET {#sec-ps19-2}
@@ -513,6 +521,8 @@ The simplest case is $n = 1$, which gives the linear interpolation polynomial
 
 $$p_1(x) = f_0 + (x - x_0)\frac{f_1 - f_0}{x_1 - x_0}.$$
 
+![Fig. 431. Linear Interpolation](../images/chapter19/fig-19-431.png){#fig-19-431 width=35%}
+
 ### EXAMPLE 1 Linear Interpolation {#exm-linear-interp}
 
 From the table $\ln 9.0 = 2.1972$ and $\ln 9.5 = 2.2513$, find $\ln 9.2$ by linear interpolation.
@@ -522,6 +532,8 @@ From the table $\ln 9.0 = 2.1972$ and $\ln 9.5 = 2.2513$, find $\ln 9.2$ by line
 $$p_1(9.2) = 2.1972 + (9.2 - 9.0)\frac{2.2513 - 2.1972}{9.5 - 9.0} = 2.1972 + 0.2 \cdot 0.1082 = 2.2189.$$
 
 The true value is $\ln 9.2 = 2.2192$ (4D), so the error is $\approx 0.0003$. $\blacksquare$
+
+![Fig. 432. $L_0$ and $L_1$ in Example 1](../images/chapter19/fig-19-432.png){#fig-19-432 width=35%}
 
 ### Lagrange Interpolation Polynomial
 
@@ -546,6 +558,8 @@ $$L_1(9.2) = \frac{(9.2 - 9.0)(9.2 - 11.0)}{(9.5 - 9.0)(9.5 - 11.0)} = \frac{(0.
 $$L_2(9.2) = \frac{(9.2 - 9.0)(9.2 - 9.5)}{(11.0 - 9.0)(11.0 - 9.5)} = \frac{(0.2)(-0.3)}{(2.0)(1.5)} = -0.0200$$
 
 So $\ln 9.2 \approx 0.5400 \times 2.1972 + 0.4800 \times 2.2513 + (-0.0200) \times 2.3979 = 2.2192$. $\blacksquare$
+
+![Fig. 433. $L_0$, $L_1$, $L_2$ in Example 2](../images/chapter19/fig-19-433.png){#fig-19-433 width=35%}
 
 ### Error Estimate
 
@@ -741,6 +755,8 @@ Given data $(x_0, f_0), (x_1, f_1), \ldots, (x_n, f_n)$ can be interpolated by a
 
 Now if $n$ is large, there may be trouble: $P_n(x)$ may tend to oscillate for $x$ between the nodes $x_0, \ldots, x_n$. Hence we must be prepared for numeric instability (@sec-introduction). A famous example by C. Runge shows that the maximum error even approaches $\infty$ as $n \to \infty$ (with the nodes kept equidistant and their number increased). Those undesirable oscillations are avoided by the method of **splines** initiated by I. J. Schoenberg in 1946. This method is widely used in practice. It also laid the foundation for much of modern CAD (computer-aided design). Its name is borrowed from a draftman's spline, which is an elastic rod bent to pass through given points and held in place by weights.
 
+![Fig. 434. Runge's example $f(x) = 1/(1 + x^2)$ and interpolating polynomial $P_{10}(x)$](../images/chapter19/fig-19-434.png){#fig-19-434 width=55%}
+
 Instead of using a single high-degree polynomial over the entire interval $[x_0, x_n]$:
 
 $$a = x_0 < x_1 < \cdots < x_n = b$$ {#eq-sec194-1}
@@ -750,6 +766,8 @@ we use $n$ low-degree, e.g., cubic, polynomials $q_0(x), q_1(x), \ldots, q_{n-1}
 $$g(x_0) = f_0, \quad g(x_1) = f_1, \quad \ldots, \quad g(x_n) = f_n.$$ {#eq-sec194-2}
 
 Thus **spline interpolation is piecewise polynomial interpolation**.
+
+![Fig. 435. Piecewise linear function $f(x)$ and interpolation polynomials of increasing degrees](../images/chapter19/fig-19-435.png){#fig-19-435 width=45%}
 
 We shall consider **cubic splines** because these are the most important ones in applications. By definition, a cubic spline $g(x)$ interpolating given data $(x_0, f_0), \ldots, (x_n, f_n)$ is a continuous function on the interval $[x_0, x_n]$ that has continuous first and second derivatives and satisfies the interpolation condition (@eq-sec194-2); furthermore, between adjacent nodes, $g(x)$ is given by a polynomial $q_j(x)$ of degree 3 or less.
 
@@ -843,9 +861,13 @@ $$q_0(x) = 1 - 4(x+1) + 5(x+1)^2 - 2(x+1)^3 = -x^2 - 2x^3 \quad (-1 \le x \le 0)
 
 $$q_1(x) = -x^2 + 2x^3 \quad (0 \le x \le 1). \quad \blacksquare$$
 
+![Fig. 436. Function $f(x) = x^4$ and cubic spline $g(x)$ in Example 1](../images/chapter19/fig-19-436.png){#fig-19-436 width=35%}
+
 ### EXAMPLE 2 Natural Spline. Arbitrarily Spaced Nodes {#exm-natural-spline}
 
-Find a spline approximation and a polynomial approximation for the curve of the cross section of the circular-shaped Shrine of the Book in Jerusalem (<!-- TODO: replace Fig. 437 with actual figure label if added -->).
+Find a spline approximation and a polynomial approximation for the curve of the cross section of the circular-shaped Shrine of the Book in Jerusalem (@fig-19-437).
+
+![Fig. 437. Shrine of the Book in Jerusalem (Architects F. Kissler and A. M. Bartus)](../images/chapter19/fig-19-437.png){#fig-19-437 width=55%}
 
 **Solution.** Thirteen points, about equally distributed along the contour, give these data:
 
@@ -898,6 +920,8 @@ Find the cubic spline $g(x)$ for the given data with $k_0$ and $k_n$ as given.
 
 11. If we started from the piecewise linear function, we would obtain in Prob. 10 the spline satisfying $g'(-2) = f'(-2) = 0, g'(2) = f'(2) = 0$. Find $g(x)$ and sketch or graph the corresponding interpolation polynomial of 4th degree and compare it with the spline.
 
+![Fig. 438. Spline and interpolation polynomial in Problem 11](../images/chapter19/fig-19-438.png){#fig-19-438 width=40%}
+
 12. $f_0 = f(0) = 2, f_1 = f(2) = 8, f_2 = f(4) = 41, f_3 = f(6) = 41$, $k_0 = 0, k_3 = -12$.
 
 13. $f_0 = f(0) = 4, f_1 = f(1) = 9, f_2 = f(2) = 41, f_3 = f(3) = 12$, $k_0 = 0, k_3 = -6$.
@@ -920,6 +944,8 @@ $$\mathbf{r}(t) = \mathbf{r}_0 + \mathbf{v}_0 t + (3(\mathbf{r}_1 - \mathbf{r}_0
 
 The two guidepoints $\mathbf{g}_0 = \mathbf{r}_0 + \mathbf{v}_0$ and $\mathbf{g}_1 = \mathbf{r}_1 - \mathbf{v}_1$ specify the tangents graphically. A curve consisting of such Hermite interpolation polynomials is called a **Bezier curve**, after the French engineer P. Bezier of the Renault Automobile Company, who introduced them in the early 1960s in designing car bodies. (b) Find and graph the Bezier curve and its guidepoints if $A: [0, 0], B: [1, 0], \mathbf{v}_0 = [1/2, 1/2], \mathbf{v}_1 = [-1/2, -1/4 + 1/3]$.
 
+![Fig. 439. Team Project 20(b) and (c): Bezier curves](../images/chapter19/fig-19-439.png){#fig-19-439 width=45%}
+
 ## Numeric Integration and Differentiation {#sec-numeric-integration}
 
 In applications, the engineer often encounters integrals that are very difficult or even impossible to solve analytically. For example, the error function, the Fresnel integrals, and others cannot be evaluated by the usual methods of calculus. We then need methods from **numerical analysis** to evaluate such integrals.
@@ -930,6 +956,8 @@ $$J = \int_a^b f(x) \, dx$$
 
 where $a$ and $b$ are given and $f$ is a function given analytically by a formula or empirically by a table of values. Geometrically, $J$ is the area under the curve of $f$ between $a$ and $b$, taken with a minus sign where $f$ is negative.
 
+![Fig. 440. Geometric interpretation of a definite integral](../images/chapter19/fig-19-440.png){#fig-19-440 width=35%}
+
 ### Rectangular Rule. Trapezoidal Rule
 
 Numeric integration methods are obtained by approximating the integrand $f$ by functions that can easily be integrated.
@@ -938,9 +966,13 @@ The simplest formula, the **rectangular rule**, is obtained if we subdivide the 
 
 $$J = \int_a^b f(x) \, dx \approx h[f(x_1^*) + f(x_2^*) + \cdots + f(x_n^*)].$$ {#eq-sec195-1}
 
+![Fig. 441. Rectangular rule](../images/chapter19/fig-19-441.png){#fig-19-441 width=40%}
+
 The **trapezoidal rule** is generally more accurate. We take the same subdivision as before and approximate $f$ by a broken line of segments (chords) with endpoints on the curve of $f$. Then the area under the curve of $f$ between $a$ and $b$ is approximated by $n$ trapezoids, giving the trapezoidal rule
 
 $$J = \int_a^b f(x) \, dx \approx h\left[\frac{1}{2}f(a) + f(x_1) + f(x_2) + \cdots + f(x_{n-1}) + \frac{1}{2}f(b)\right].$$ {#eq-sec195-2}
+
+![Fig. 442. Trapezoidal rule](../images/chapter19/fig-19-442.png){#fig-19-442 width=40%}
 
 ### EXAMPLE 1 Trapezoidal Rule {#exm-trapezoidal}
 
@@ -1002,6 +1034,8 @@ To derive Simpson's rule, we divide the interval of integration $[a, b]$ into an
 $$J = \int_a^b f(x) \, dx \approx \frac{h}{3}(f_0 + 4f_1 + 2f_2 + 4f_3 + \cdots + 2f_{2m-2} + 4f_{2m-1} + f_{2m}).$$ {#eq-sec195-7}
 
 where $h = (b-a)/(2m)$ and $f_j = f(x_j)$.
+
+![Fig. 443. Simpson's rule](../images/chapter19/fig-19-443.png){#fig-19-443 width=45%}
 
 **Table 19.4: Simpson's Rule of Integration**
 
@@ -1081,6 +1115,8 @@ Integrate $f(x) = \frac{1}{4}\pi x^4 \cos \frac{1}{4}\pi x$ from 0 to 2 by adapt
 $$J \approx 0.123716 + 0.528895 + 0.388263 + 0.218483 = 1.25936.$$
 
 The exact 5D-value is $J = 1.25953$. Hence the error is 0.00017, about $1/200$ of the absolute value of that in Example 5. $\blacksquare$
+
+![Fig. 444. Adaptive integration in Example 6](../images/chapter19/fig-19-444.png){#fig-19-444 width=40%}
 
 | Interval | Integral | Error (10) | TOL | Comment |
 |----------|----------|-----------|-----|---------|
@@ -1245,6 +1281,8 @@ Integrate by (@eq-sec195-11) with $n = 5$:
 **Step 1.** Apply the trapezoidal rule (@eq-sec195-2) with $h = 2$ (hence $n = 1$) to get an approximation $J_{11}$. Halve $h$ and use (@eq-sec195-2) to get $J_{21}$ and an error estimate $P_{21} = \frac{1}{3}(J_{21} - J_{11})$. If $|P_{21}| \le$ TOL, stop.
 
 **Step 2.** Go on with $h/4$. Use (@eq-sec195-2) with $h/4$ to get $J_{31}$. Add error estimate $P_{31} = \frac{1}{3}(J_{31} - J_{21})$ to get better $J_{32} = J_{31} + P_{31}$. Calculate $P_{32} = \frac{1}{15}(J_{32} - J_{22})$. If $|P_{32}| \le$ TOL, stop. The result is $J_{33} = J_{32} + P_{32}$. Arrange your $J$- and $P$-values in a table.
+
+![Romberg integration tableau (Team Project 26)](../images/chapter19/fig-19-romberg.png){#fig-19-romberg width=35%}
 
 **27–30 DIFFERENTIATION**
 

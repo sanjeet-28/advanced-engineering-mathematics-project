@@ -1,0 +1,183 @@
+================================================================================
+PROJECT CONTEXT: ADVANCED ENGINEERING MATHEMATICS (QUARTO BOOK DIGITIZATION)
+================================================================================
+
+1. WHAT THIS PROJECT IS
+--------------------------------------------------------------------------------
+This project is a full digitization of the textbook:
+  Title:    Advanced Engineering Mathematics (Tenth Edition)
+  Author:   Erwin Kreyszig
+  Format:   Quarto Book (`project: type: book` in `_quarto.yml`), rendering to HTML
+            with the `cosmo` theme into `_book/`.
+
+The goal is NOT to summarize or rewrite the textbook. As defined in
+`guidelines.txt` (and `guidelines.pdf` / `guidelines_extracted.txt`), this is a
+faithful, complete technical digitization of every chapter (Chapters 1–25),
+preserving:
+  - All prose, definitions, theorems, proofs, examples, remarks, exercises,
+    problem sets, review questions, and summaries without omitting or shortening
+    explanations.
+  - All mathematical expressions converted to LaTeX (display `$$ ... $$` and
+    inline `$ ... $`), preserving equation numbering and symbols.
+  - All figures/diagrams/charts extracted from the PDFs as `.png` files and
+    referenced via Quarto image syntax.
+  - Text-based tables converted to Markdown tables (graphical/scanned tables
+    treated as images).
+  - Quarto cross-references (`@fig-...`, `@eq-...`, `@sec-...`, `@ch-...`).
+
+Note on `README.md`: `README.md` describes a broader long-term vision ("Interactive
+Computational Learning Framework" with simulations/visualizations), whereas the
+actual active codebase and `guidelines.txt` are focused on completing the
+faithful Quarto Book digitization of Kreyszig's 10th Edition first.
+
+
+2. TECH STACK & TOOLING
+--------------------------------------------------------------------------------
+- Publishing System : Quarto (`_quarto.yml`, `quarto render` / `quarto preview`)
+- Output Format     : HTML (`theme: cosmo`), generated into `_book/`
+- Math Rendering    : LaTeX inside `.qmd` files
+- Bibliography      : `references.bib` (currently only contains sample `knuth84`
+                      entry) and `references.qmd` (not yet in `_quarto.yml`)
+- PDF Extraction    : Python (`fitz`/PyMuPDF, `pypdf`, `PyPDF2`, `pdfplumber`
+                      listed in `.claude/settings.local.json`)
+- Version Control   : Git (`main` branch, synced with `origin/main`; note `_book/`
+                      and `.quarto/xref/` currently have uncommitted render changes)
+
+
+3. REPOSITORY STRUCTURE
+--------------------------------------------------------------------------------
+c:\Users\sanje\Music\advanced-engineering-mathematics-project\
+├── _quarto.yml                 # Quarto book config (title, chapters list, html/cosmo)
+├── index.qmd                   # Cover image (`cover.png`), Units & Conversion table,
+│                               # Differentiation & Integration reference tables
+├── partE.qmd                   # Part E: Numeric Analysis intro + Software list
+│                               # (only Part intro file currently created; Parts A-D, F-G missing)
+├── summary.qmd                 # Placeholder ("In summary, this book has no content whatsoever.") - not in _quarto.yml
+├── references.qmd              # Placeholder (`# References {.unnumbered}`) - not in _quarto.yml
+├── references.bib              # Contains only sample `@article{knuth84}`
+├── cover.png                   # Book cover image
+├── guidelines.txt              # Digitization rules & prompt specification (4 pages)
+├── guidelines.pdf              # Original PDF version of guidelines.txt
+├── guidelines_extracted.txt    # Page-by-page extracted text of guidelines.pdf
+├── ch4.pdf                     # Chapter 4 PDF (in root instead of `book pdfs/`)
+├── README.md                   # High-level project vision
+├── chapters/                   # Digitized chapter files: `ch1.qmd` through `ch25.qmd`
+├── images/                     # Extracted figures organized into `chapter1/` .. `chapter25/`
+├── book pdfs/                  # Source PDFs: full book PDF + split PDFs
+│                               # (`ch1.pdf`, `ch2.pdf`, `ch3.pdf`, `ch5.pdf`, `ch9.pdf`,
+│                               #  `ch10.pdf`, `ch11.pdf`, `ch16 of admathsbook.pdf`,
+│                               #  `ch17.pdf`, `ch18.pdf`, `ch19.pdf`, `ch20.pdf`, `ch21.pdf`,
+│                               #  `partE.pdf`, and `advanced-engineering-mathematics-10nbsped-11...pdf`)
+├── _book/                      # Rendered HTML output (tracked in git)
+└── .claude/settings.local.json # Allowed Python/PDF commands for Claude Code
+
+
+4. DIGITIZATION & FORMATTING CONVENTIONS
+--------------------------------------------------------------------------------
+From `guidelines.txt` and the latest work in `chapters/ch1.qmd` (commit `1fcee30`):
+
+A. Headings & IDs:
+   - YAML frontmatter at top of each chapter:
+     ```yaml
+     ---
+     title: "Chapter Title"
+     ---
+     ```
+     (Note: `ch17`–`ch21` also include `# Chapter Title {#ch-...}`; `ch23`–`ch25`
+     currently have `"CHAPTER 23: ..."` in the title which is inconsistent.)
+   - Sections: `## Section Title {#sec-section-slug}`
+   - Subsections: `### Subsection Title` (Examples, Theorems, etc.)
+   - Subsubsections: `#### Subsubsection Title`
+
+B. Equations & Cross-References (Quarto Native Numbering):
+   - Display math with label:
+     ```markdown
+     $$y' = \cos x$$ {#eq-1}
+     ```
+   - Referenced in prose as `(@eq-1)` or `@eq-1`.
+   - Sections referenced as `@sec-section-slug`.
+   - Figures referenced as `@fig-1-3`.
+   - Unresolved cross-chapter references in `ch1.qmd` use explicit TODO comments, e.g.:
+     `<!-- TODO: replace Chap. 12 with actual chapter label -->Chap. 12`
+
+C. Figures & Image Paths:
+   - Image syntax in `chapters/*.qmd`:
+     `![Caption](../images/chapter<N>/<filename>.png){#fig-<label>}`
+   - `guidelines.txt` originally suggested `../images/fig-01.png`, but the
+     actual project convention evolved to per-chapter subdirectories:
+     `../images/chapter1/fig-1-1.png`, `../images/chapter2/fig-2-29.png`, etc.
+   - Note: `ch23.qmd`, `ch24.qmd`, and `ch25.qmd` still use the broken
+     `../images/fig-01.png` pattern instead of `../images/chapter23/...`, etc.
+
+
+5. CURRENT STATUS & AUDIT OF ALL 25 CHAPTERS
+--------------------------------------------------------------------------------
+All 25 chapters (`ch1.qmd` to `ch25.qmd`) exist and are listed in `_quarto.yml`.
+However, their completeness, image links, and Quarto cross-referencing vary:
+
+Chapter | Title | Lines | Eq IDs | Sec IDs | Img Refs | Img Files on Disk | Status / Issues
+--------|-------|-------|--------|---------|----------|-------------------|----------------
+ch1.qmd | First-Order ODEs | 1781 | 76 | 16 | 29 | 29 (chapter1/) | 0 broken imgs. ONLY chapter updated to Quarto auto-numbering/cross-refs (`@eq-`, `@fig-`, `@sec-`), with `<!-- TODO -->` for cross-chapter refs.
+ch2.qmd | Second-Order Linear ODEs | 2742 | 50 | 10 | 41 | 44 (chapter2/) | 0 broken imgs. Needs Quarto cross-ref pass (`@eq-`, `@fig-`, `@sec-`).
+ch3.qmd | Higher Order Linear ODEs | 840 | 36 | 3 | 5 | 5 (chapter3/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch4.qmd | Systems of ODEs. Phase Plane. Qualitative Methods | 1622 | 80 | 14 | 24 | 26 (chapter4/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch5.qmd | Series Solutions of ODEs. Special Functions | 967 | 95 | 12 | 9 | 9 (chapter5/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch6.qmd | Laplace Transforms | 2033 | 51 | 18 | 42 | 42 (chapter6/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch7.qmd | Linear Algebra: Matrices, Vectors, Determinants. Linear Systems | 2280 | 60 | 11 | 5 | 5 (chapter7/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch8.qmd | Linear Algebra: Matrix Eigenvalue Problems | 1615 | 52 | 12 | 4 | 4 (chapter8/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch9.qmd | Vector Differential Calculus. Grad, Div, Curl | 2253 | 141 | 19 | 55 | 55 (chapter9/) | 1 BROKEN IMG (`../images/cover.png` placeholder). Needs cross-ref pass.
+ch10.qmd | Vector Integral Calculus. Integral Theorems | 2303 | 108 | 11 | 47 | 39 (chapter10/) | 8 BROKEN IMGS (`../images/cover.png` placeholders; missing extracted figures).
+ch11.qmd | Fourier Analysis | 2386 | 150 | 21 | 26 | 27 (chapter11/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch12.qmd | Partial Differential Equations (PDEs) | 2909 | 180 | 44 | 32 | 32 (chapter12/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch13.qmd | Complex Numbers and Functions. Complex Differentiation | 1438 | 88 | 16 | 21 | 21 (chapter13/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch14.qmd | Complex Integration | 914 | 34 | 10 | 21 | 22 (chapter14/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch15.qmd | Power Series, Taylor Series | 1444 | 57 | 12 | 9 | 9 (chapter15/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch16.qmd | Laurent Series. Residue Integration | 1194 | 46 | 10 | 8 | 8 (chapter16/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch17.qmd | Conformal Mapping | 659 | 28 | 12 | 19 | 17 (chapter17/) | 2 BROKEN IMGS (e.g. `../images/chapter17/fig-17-08.png` missing). Has `{#ch-...}`.
+ch18.qmd | Complex Analysis and Potential Theory | 916 | 34 | 14 | 30 | 43 (chapter18/) | 0 broken imgs (folder also has extra `10.png`.. files). Has `{#ch-...}`.
+ch19.qmd | Numerics in General | 1381 | 68 | 12 | 0 | 19 (chapter19/) | IMAGES NOT LINKED! 0 img refs in QMD, while `images/chapter19/` has 19 files named `Fig. 426..png`, `Fig. 427.png`, etc. Needs renaming + insertion into `ch19.qmd`. Has `{#ch-...}`.
+ch20.qmd | Numeric Linear Algebra | 2488 | 65 | 20 | 6 | 6 (chapter20/) | 0 broken imgs. Has `{#ch-...}`.
+ch21.qmd | Numerics for ODEs and PDEs | 1836 | 113 | 16 | 22 | 22 (chapter21/) | 0 broken imgs. Has `{#ch-...}`.
+ch22.qmd | Unconstrained Optimization. Linear Programming | 855 | 35 | 10 | 4 | 4 (chapter22/) | 0 broken imgs. Needs Quarto cross-ref pass.
+ch23.qmd | CHAPTER 23: Graphs. Combinatorial Optimization | 1308 | 12 | 10 | 85 | 30 (chapter23/) | 85 BROKEN IMGS (uses `../images/fig-01.png` instead of `../images/chapter23/fig-23-477.png`; only 30 files on disk vs 85 refs). Raw PDF-paste indentation at top, inconsistent title `"CHAPTER 23: ..."`.
+ch24.qmd | CHAPTER 24: Data Analysis. Probability Theory | 1992 | 135 | 11 | 20 | 19 (chapter24/) | 20 BROKEN IMGS (uses `../images/fig-01.png` instead of `../images/chapter24/fig-24-507.png`; 19 files on disk vs 20 refs). Inconsistent title `"CHAPTER 24: ..."`.
+ch25.qmd | CHAPTER 25: Mathematical Statistics | 1552 | 91 | 11 | 19 | 19 (chapter25/) | 19 BROKEN IMGS (uses `../images/fig-01.png` instead of `../images/chapter25/fig-25-526.png`). Inconsistent title `"CHAPTER 25: ..."`.
+
+
+6. WHAT STILL NEEDS TO BE DONE (WORK ROADMAP)
+--------------------------------------------------------------------------------
+1. Fix Broken / Missing Image References:
+   - `ch9.qmd`: Replace 1 `../images/cover.png` placeholder with actual figure.
+   - `ch10.qmd`: Extract and link 8 missing figures (currently `../images/cover.png`).
+   - `ch17.qmd`: Fix/extract 2 missing figures (e.g., `fig-17-08.png`).
+   - `ch19.qmd`: Rename the 19 `Fig. XXX.png` files in `images/chapter19/` to
+     `fig-19-XXX.png` (or `fig-19-XX.png`) and insert `![...](../images/chapter19/...){#fig-...}`
+     references at the appropriate places in `ch19.qmd`.
+   - `ch23.qmd`, `ch24.qmd`, `ch25.qmd`: Remap all `../images/fig-XX.png` paths
+     to `../images/chapter23/...`, `../images/chapter24/...`, `../images/chapter25/...`
+     and extract any missing figures (especially in `ch23` where 85 refs exist
+     vs 30 image files, and `ch24` with 20 refs vs 19 files).
+
+2. Roll Out Quarto Automatic Numbering & Cross-Referencing (`ch2`–`ch25`):
+   - `ch1.qmd` was recently updated (commit `1fcee30`) to use Quarto's native
+     cross-references (`@fig-...`, `@eq-...`, `@sec-...`).
+   - Add `{#ch-...}` chapter IDs consistently across all 25 chapters so
+     cross-chapter references (including the `<!-- TODO -->` placeholders in
+     `ch1.qmd` and `partE.qmd`'s `@ch-numerics-general` etc.) resolve cleanly.
+   - Convert hardcoded prose references like `Fig. 4`, `(5)`, `Sec. 2.1`,
+     `Chap. 12` into `@fig-...`, `(@eq-...)`, `@sec-...`, `@ch-...` across
+     `ch2.qmd`–`ch25.qmd`.
+
+3. Structural & Formatting Cleanup:
+   - Standardize YAML `title:` in `ch23.qmd`–`ch25.qmd` (remove `"CHAPTER XX: "`
+     prefix to match `ch1`–`ch22`) and clean up raw PDF indentation in `ch23.qmd`.
+   - Decide on Part intro files (currently only `partE.qmd` exists; Parts A, B,
+     C, D, F, G from Kreyszig 10th ed. do not have `.qmd` files yet).
+   - Clean up or populate `summary.qmd`, `references.qmd`, `references.bib`, and
+     Appendices (App. 1 References, App. 2 Answers to Odd-Numbered Problems,
+     App. 3 Auxiliary Material) if they are to be included in `_quarto.yml`.
+
+4. Build & Verification:
+   - Run `quarto render` across the full book and verify zero broken image links,
+     zero unresolved `@` cross-reference warnings, and valid LaTeX rendering in
+     `_book/`.
