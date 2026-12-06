@@ -1,5 +1,5 @@
 ---
-title: "CHAPTER 23: Graphs. Combinatorial Optimization"
+title: "Graphs. Combinatorial Optimization"
 ---
 
 # Graphs. Combinatorial Optimization {#sec-graphs-combinatorial-optimization}
@@ -20,7 +20,7 @@ Combinatorial optimization deals with optimization problems that are of a pronou
 
             
 
-## 23.1 Graphs and Digraphs {#sec-graphs-digraphs}
+## Graphs and Digraphs {#sec-graphs-digraphs}
 
 Roughly, a graph consists of points, called vertices, and lines connecting them, called edges. For example, these may be four cities and five highways connecting them, as in @fig-23-01. Or the points may represent some people, and we connect by an edge those who do business with each other. Or the vertices may represent computers in a network and the edge connections between them. Let us now give a formal definition.
 
@@ -215,7 +215,7 @@ $$
 Find the incidence matrix of the digraph in Prob. 11.
 20. Make the vertex incidence list of the digraph in Prob. 11.
 
-## 23.2 Shortest Path Problems. Complexity {#sec-shortest-path}
+## Shortest Path Problems. Complexity {#sec-shortest-path}
 
 The rest of this chapter is devoted to the most important classes of problems of combinatorial optimization that can be represented by graphs and digraphs. We selected these problems because of their importance in applications, and present their solutions in algorithmic form. Although basic ideas and algorithms will be explained and illustrated by small graphs, you should keep in mind that real-life problems may often involve many thousands or even millions of vertices and edges. Think of computer networks, telephone networks, electric power grids, worldwide air travel, and companies that have offices and stores in all larger cities. You can also think of other ideas for networks related to the Internet, such as electronic commerce (networks of buyers and sellers of goods over the Internet) and social networks and related websites, such as Facebook. Hence reliable and efficient systematic methods are an absolute necessity—solutions by trial and error would no longer work, even if "nearly optimal" solutions were acceptable.
 
@@ -385,7 +385,7 @@ Complexity should be investigated for every algorithm, so that one can also comp
 19. Show that $\sqrt{1 + m^2} = O(m)$, $0.02e^m + 100m^2 = O(e^m)$.
 20. If we switch from one computer to another that is 100 times as fast, what is our gain in problem size per hour in the use of an algorithm that is $O(m)$, $O(m^2)$, $O(m^5)$, $O(e^m)$?
 
-## 23.3 Bellman's Principle. Dijkstra's Algorithm {#sec-dijkstra}
+## Bellman's Principle. Dijkstra's Algorithm {#sec-dijkstra}
 
 We continue our discussion of the shortest path problem in a graph $G$. The last section concerned the special case that all edges had length 1. But in most applications the edges $(i, j)$ will have any lengths $l_{ij} > 0$, and we now turn to this general case, which is of greater practical importance. We write $l_{ij} = \infty$ for any edge $(i, j)$ that does not exist in $G$ (setting $\infty + a = \infty$ for any number $a$, as usual).
 
@@ -487,7 +487,7 @@ Step 2 requires comparison of elements, first $n - 2$, the next time $n - 3$, et
 8. ![Graph for Problem 8](../images/chapter23/fig-23-27.png){#fig-23-27 width=25%}
 9. ![Graph for Problem 9](../images/chapter23/fig-23-28.png){#fig-23-28 width=25%}
 
-## 23.4 Shortest Spanning Trees: Greedy Algorithm {#sec-kruskal}
+## Shortest Spanning Trees: Greedy Algorithm {#sec-kruskal}
 
 So far we have discussed shortest path problems. We now turn to a particularly important kind of graph, called a **tree**, along with related optimization problems that arise quite often in practice.
 
@@ -620,7 +620,7 @@ Ordering is the more expensive part of the algorithm. It is a standard process i
 19. If two vertices in a tree are joined by a new edge, a cycle is formed.
 20. A graph with $n$ vertices is a tree if and only if it has $n - 1$ edges and has no cycles.
 
-## 23.5 Shortest Spanning Trees: Prim's Algorithm {#sec-prim}
+## Shortest Spanning Trees: Prim's Algorithm {#sec-prim}
 
 Prim's^[ROBERT CLAY PRIM (1921– ), American computer scientist at General Electric, Bell Laboratories, and Sandia National Laboratories. For an improved version of the algorithm, see Cheriton and Tarjan, *SIAM Journal on Computation* 5 (1976), 724–742.] algorithm, shown in Table 23.6, is another popular algorithm for the shortest spanning tree problem (see Sec. 23.4). This algorithm avoids ordering edges and gives a tree $T$ at each stage, a property that Kruskal's algorithm in the last section did not have (look back at @fig-23-31 if you did not notice it).
 
@@ -723,7 +723,7 @@ The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find
     (e) Show that a tree $T$ whose edges all have length 1 has center consisting of either one vertex or two adjacent vertices.  
     (f) Set up an algorithm of complexity $O(n)$ for finding the center of a tree $T$.
 
-## 23.6 Flows in Networks {#sec-flows}
+## Flows in Networks {#sec-flows}
 
 After shortest path problems and problems for trees, as a third large area in combinatorial optimization we discuss flow problems in networks (electrical, water, communication, traffic, business connections, etc.), turning from graphs to digraphs (directed graphs; see Sec. 23.1).
 
@@ -936,7 +936,7 @@ The two basic tools in connection with networks are flow augmenting paths and cu
     
 20. Find another maximum flow $f = 15$ in Prob. 19.
 
-## 23.7 Maximum Flow: Ford–Fulkerson Algorithm {#sec-ford-fulkerson}
+## Maximum Flow: Ford–Fulkerson Algorithm {#sec-ford-fulkerson}
 
 Flow augmenting paths, as discussed in the last section, are used as the basic tool in the Ford–Fulkerson^[LESTER RANDOLPH FORD Jr. (1927– ) and DELBERT RAY FULKERSON (1924–1976), American mathematicians known for their pioneering work on flow algorithms. The algorithm appeared in *Canadian Journal of Mathematics* 9 (1957), 210–218.] algorithm in Table 23.8 in which a given flow (for instance, zero flow in all edges) is increased until it is maximum. The algorithm accomplishes the increase by a stepwise construction of flow augmenting paths, one at a time, until no further such paths can be constructed, which happens precisely when the flow is maximum.
 
@@ -1060,7 +1060,7 @@ One can now scan 1 and then scan 2, as before, but in scanning 4 and then 5 one 
 
 ![Fig. 502. Problem 20](../images/chapter23/fig-23-502.png){#fig-23-59}
 
-## 23.8 Bipartite Graphs. Assignment Problems {#sec-bipartite}
+## Bipartite Graphs. Assignment Problems {#sec-bipartite}
 
 From digraphs we return to graphs and discuss another important class of combinatorial optimization problems that arises in assignment problems of workers to jobs, jobs to machines, goods to storage, ships to piers, classes to classrooms, exams to time periods, and so on. To explain the problem, we need the following concepts.
 
