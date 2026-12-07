@@ -1317,14 +1317,31 @@ $$ {#eq-2-40}
 where $A, B$ are arbitrary constants.
 
 ### EXAMPLE 3 Real General Solution in the Case of Complex Roots
-Solve the Euler-Cauchy equation $x^2 y'' + 0.6xy' + 16.04y = 0$ for $x > 0$.
+Solve the Euler–Cauchy equation $x^2 y'' + 0.6xy' + 16.04y = 0$ for $x > 0$.
 
 **Solution.**
-The auxiliary equation is $m^2 - 0.4m + 16.04 = 0$ (since $a-1 = 0.6-1 = -0.4$). The roots are $m = 0.2 \pm 4i$. Here $\mu = 0.2$ and $\nu = 4$. This gives the real general solution
-
+The auxiliary equation is $m^2 - 0.4m + 16.04 = 0$, which has complex conjugate roots $m_1 = 0.2 + 4i$ and $m_2 = 0.2 - 4i$. Writing $x = e^{\ln x}$ yields
 $$
-y = x^{0.2} [ A \cos(4 \ln x) + B \sin(4 \ln x) ].
-$$ $\square$
+\begin{aligned}
+x^{m_1} &= x^{0.2+4i} = x^{0.2}(e^{\ln x})^{4i} = x^{0.2}e^{(4\ln x)i}, \\
+x^{m_2} &= x^{0.2-4i} = x^{0.2}(e^{\ln x})^{-4i} = x^{0.2}e^{-(4\ln x)i}.
+\end{aligned}
+$$
+Applying Euler's formula (@eq-2-18) in @sec-constant-coefficient-odes with $t = 4 \ln x$ gives
+$$
+\begin{aligned}
+x^{m_1} &= x^{0.2}[\cos(4\ln x) + i\sin(4\ln x)], \\
+x^{m_2} &= x^{0.2}[\cos(4\ln x) - i\sin(4\ln x)].
+\end{aligned}
+$$
+Adding these two equations and dividing by $2$, and subtracting the second from the first and dividing by $2i$, gives the real solutions $x^{0.2}\cos(4\ln x)$ and $x^{0.2}\sin(4\ln x)$ of (@eq-2-34) by the superposition principle (@sec-homogeneous-linear-odes). Their quotient $\cot(4\ln x)$ is nonconstant, so they form a basis of solutions for $x > 0$, giving the real general solution
+$$
+y = x^{0.2}[A \cos(4\ln x) + B \sin(4\ln x)].
+$$ {#eq-2-40a}
+
+@fig-2-48 illustrates typical solution curves across all three cases, including the real basis functions from Examples 1 and 3. $\square$
+
+![Fig. 48. Euler–Cauchy equations](../images/chapter2/fig-2-48.png){#fig-2-48}
 
 ### EXAMPLE 4 Boundary Value Problem. Electric Potential Field Between Two Concentric Spheres
 Find the electrostatic potential $v(r)$ between two concentric spheres of radii $r_1 = 5\text{ cm}$ and $r_2 = 10\text{ cm}$ kept at potentials $v_1 = 110\text{ V}$ and $v_2 = 0\text{ V}$, respectively.
