@@ -2,3 +2,13 @@
 .header-section-number {
   display: none;
 }
+
+/* Remove the index/cover entry from the left sidebar so Chapter 1 is first */
+#quarto-sidebar .sidebar-item:has(a[href$="index.html"]) {
+  display: none;
+}
+
+/* Hide duplicate YAML title-block-header on chapter pages, keeping the #sec-* H1 and sidebar/TOC numbering */
+#title-block-header:not(:has(.subtitle)) {
+  display: none;
+}

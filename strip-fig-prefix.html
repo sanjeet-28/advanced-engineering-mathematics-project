@@ -1,0 +1,9 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("figcaption.quarto-float-caption").forEach(function (cap) {
+    if (cap.firstChild && cap.firstChild.nodeType === Node.TEXT_NODE) {
+      cap.firstChild.nodeValue = cap.firstChild.nodeValue.replace(/^\s*Figure(?:\s|\u00a0)+\d+(?:\.\d+)?:\s*/, "");
+    }
+  });
+});
+</script>
