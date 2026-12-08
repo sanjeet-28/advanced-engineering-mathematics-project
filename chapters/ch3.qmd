@@ -85,7 +85,7 @@ Note that when $n = 2$ these concepts reduce to those defined in @sec-homogeneou
 Show that the functions $y_1 = x, y_2 = 5x, y_3 = 2x$ are linearly dependent on any interval.
 **Solution.** $y_2 = 5y_1 + 0y_3$. This proves linear dependence on any interval.
 
-### EXAMPLE 2 Linear Independence
+### EXAMPLE 2 Linear Independence {#sec-ch3-example-2}
 Show that $y_1 = x, y_2 = x^2, y_3 = x^3$ are linearly independent on any interval, for instance, on $-1 \le x \le 2$.
 **Solution.** Equation (@eq-3-4) is $k_1x + k_2x^2 + k_3x^3 = 0$. Taking (a) $x=-1$, (b) $x=1$, (c) $x=2$, we get
 (a) $-k_1 + k_2 - k_3 = 0$
@@ -138,7 +138,7 @@ $$
 $$
 x^3m(m-1)(m-2)x^{m-3} - 3x^2m(m-1)x^{m-2} + 6xmx^{m-1} - 6x^m = 0.
 $$
-Dropping $x^m$ and ordering gives $m^3 - 6m^2 + 11m - 6 = 0$. If we can guess the root $m = 1$, we can divide by $m-1$ and find the other roots 2 and 3, thus obtaining the solutions $x, x^2, x^3$, which are linearly independent on $I$ (see Example 2). [In general one shall need a root-finding method, such as Newton's (@sec-solution-equations), also available in a CAS (Computer Algebra System).] Hence a general solution is
+Dropping $x^m$ and ordering gives $m^3 - 6m^2 + 11m - 6 = 0$. If we can guess the root $m = 1$, we can divide by $m-1$ and find the other roots 2 and 3, thus obtaining the solutions $x, x^2, x^3$, which are linearly independent on $I$ (see [Example 2](#sec-ch3-example-2)). \[In general one shall need a root-finding method, such as Newton's (@sec-solution-equations), also available in a CAS (Computer Algebra System).\] Hence a general solution is
 $$
 y = c_1 x + c_2 x^2 + c_3 x^3
 $$
@@ -283,35 +283,46 @@ This completes our theory of the homogeneous linear ODE (@eq-3-2). Note that for
 ### PROBLEM SET 3.1
 
 **1–6 BASES: TYPICAL EXAMPLES**
+
 To get a feel for higher order ODEs, show that the given functions are solutions and form a basis on any interval. Use Wronskians. In Prob. 6, $x > 0$.
-1. $1, x^2, x^4, \quad x^2y''' - 3xy'' + 3y' = 0$
-2. $e^{-x}\cos 2x, e^{-x}\sin 2x, \quad y'' + 2y' + 5y = 0$
-3. $e^{-4x}, xe^{-4x}, x^2e^{-4x}, \quad y''' + 12y'' + 48y' + 64y = 0$
-4. $\cos x, \sin x, x \cos x, x \sin x, \quad y^{iv} + 2y'' + y = 0$
-5. $e^x, e^{-x}, e^{2x}, \quad y''' - 2y'' - y' + 2y = 0$
-6. $1, x, x^2, x^3, \quad y^{iv} = 0$
+
+1. $1, x, x^2, x^3, \quad y^{\text{iv}} = 0$
+2. $e^x, e^{-x}, e^{2x}, \quad y''' - 2y'' - y' + 2y = 0$
+3. $\cos x, \sin x, x \cos x, x \sin x, \quad y^{\text{iv}} + 2y'' + y = 0$
+4. $e^{-4x}, xe^{-4x}, x^2e^{-4x}, \quad y''' + 12y'' + 48y' + 64y = 0$
+5. $1, e^{-x}\cos 2x, e^{-x}\sin 2x, \quad y''' + 2y'' + 5y' = 0$
+6. $1, x^2, x^4, \quad x^2y''' - 3xy'' + 3y' = 0$
 
 7. **TEAM PROJECT. General Properties of Solutions of Linear ODEs.** These properties are important in obtaining new solutions from given ones. Therefore extend Team Project 38 in @sec-constant-coefficient-odes to $n$th-order ODEs. Explore statements on sums and multiples of solutions of (@eq-3-1) and (@eq-3-2) systematically and with proofs. Recognize clearly that no new ideas are needed in this extension from $n = 2$ to general $n$.
 
 **8–15 LINEAR INDEPENDENCE**
+
 Are the given functions linearly independent or dependent on the half-axis $x \ge 0$? Give reason.
-8. $\tan x, \cot x, 1$
-9. $x^2, 1/x^2, 0$
-10. $\cosh 2x, \sinh 2x, e^{2x}$
-11. $\sin^2 x, \cos^2 x, 2\pi$
-12. $\sin x, \cos x, \sin 2x$
-13. $\sin^2 x, \cos^2 x, \cos 2x$
-14. $e^x \cos x, e^x \sin x, e^x$
-15. $e^{2x}, xe^{2x}, x^2e^{2x}$
+
+8. $x^2, 1/x^2, 0$
+9. $\tan x, \cot x, 1$
+10. $e^{2x}, xe^{2x}, x^2e^{2x}$
+11. $e^x \cos x, e^x \sin x, e^x$
+12. $\sin^2 x, \cos^2 x, \cos 2x$
+13. $\sin x, \cos x, \sin 2x$
+14. $\cos^2 x, \sin^2 x, 2\pi$
+15. $\cosh 2x, \sinh 2x, e^{2x}$
 
 16. **TEAM PROJECT. Linear Independence and Dependence.** (a) Investigate the given question about a set $S$ of functions on an interval $I$. Give an example. Prove your answer.
-(1) If $S$ contains the zero function, can $S$ be linearly independent?
-(2) If $S$ is linearly independent on a subinterval $J$ of $I$, is it linearly independent on $I$?
-(3) If $S$ is linearly dependent on a subinterval $J$ of $I$, is it linearly dependent on $I$?
-(4) If $S$ is linearly independent on $I$, is it linearly independent on a subinterval $J$?
-(5) If $S$ is linearly dependent on $I$, is it linearly independent on a subinterval $J$?
-(6) If $S$ is linearly dependent on $I$, and if $T$ contains $S$, is $T$ linearly dependent on $I$?
-(b) In what cases can you use the Wronskian for testing linear independence? By what other means can you perform such a test?
+
+    &#40;1) If $S$ contains the zero function, can $S$ be linearly independent?
+
+    &#40;2) If $S$ is linearly independent on a subinterval $J$ of $I$, is it linearly independent on $I$?
+
+    &#40;3) If $S$ is linearly dependent on a subinterval $J$ of $I$, is it linearly dependent on $I$?
+
+    &#40;4) If $S$ is linearly independent on $I$, is it linearly independent on a subinterval $J$?
+
+    &#40;5) If $S$ is linearly dependent on $I$, is it linearly independent on a subinterval $J$?
+
+    &#40;6) If $S$ is linearly dependent on $I$, and if $T$ contains $S$, is $T$ linearly dependent on $I$?
+
+    **(b)** In what cases can you use the Wronskian for testing linear independence? By what other means can you perform such a test?
 
 
 ## Homogeneous Linear ODEs with Constant Coefficients {#sec-homogeneous-linear-odes-constant-coeff}
@@ -484,7 +495,9 @@ For complex triple roots (which hardly ever occur in applications), one would ob
 ### PROBLEM SET 3.2
 
 **1–6 GENERAL SOLUTION**
+
 Solve the given ODE. Show the details of your work.
+
 1. $y''' + 25y' = 0$
 2. $y^{iv} + 2y'' + y = 0$
 3. $y^{iv} + 4y'' = 0$
@@ -493,30 +506,35 @@ Solve the given ODE. Show the details of your work.
 6. $(D^5 + 8D^3 + 16D)y = 0$
 
 **7–13 INITIAL VALUE PROBLEM**
+
 Solve the IVP by a CAS, giving a general solution and the particular solution and its graph.
+
 7. $y''' + 3.2y'' + 4.81y' = 0, \quad y(0) = 3.4, \quad y'(0) = -4.6, \quad y''(0) = 9.91$
 8. $y''' + 7.5y'' + 14.25y' - 9.125y = 0, \quad y(0) = 10.05, \quad y'(0) = -54.975, \quad y''(0) = 257.5125$
 9. $4y''' + 8y'' + 41y' + 37y = 0, \quad y(0) = 9, \quad y'(0) = -6.5, \quad y''(0) = -39.75$
-10. $y^{iv} + 4y = 0, \quad y(0) = 1/2, \quad y'(0) = -3/2, \quad y''(0) = 5/2, \quad y'''(0) = -7/2$
+10. $y^{iv} + 4y = 0, \quad y(0) = \frac{1}{2}, \quad y'(0) = -\frac{3}{2}, \quad y''(0) = \frac{5}{2}, \quad y'''(0) = -\frac{7}{2}$
 11. $y^{iv} - 9y'' - 400y = 0, \quad y(0) = 0, \quad y'(0) = 0, \quad y''(0) = 41, \quad y'''(0) = 0$
 12. $y^v - 5y''' + 4y' = 0, \quad y(0) = 3, \quad y'(0) = -5, \quad y''(0) = 11, \quad y'''(0) = -23, \quad y^{iv}(0) = 47$
 13. $y^{iv} + 0.45y''' - 0.165y'' + 0.0045y' - 0.00175y = 0, \quad y(0) = 17.4, \quad y'(0) = -2.82, \quad y''(0) = 2.0485, \quad y'''(0) = -1.458675$
 
 14. **PROJECT. Reduction of Order.** This is of practical interest since a single solution of an ODE can often be guessed. For second order, see Example 7 in @sec-homogeneous-linear-odes.
-(a) How could you reduce the order of a linear constant-coefficient ODE if a solution is known?
-(b) ethod to a variable-coefficient ODE
-$$
-y''' + p_2(x)y'' + p_1(x)y' + p_0(x)y = 0.
-$$
-Assuming a solution $y_1$ to be known, show that another solution is $y_2(x) = u(x)y_1(x)$ with $u(x) = \int z(x) dx$ and $z$ obtained by solving
-$$
-y_1 z'' + (3y_1' + p_2 y_1)z' + (3y_1'' + 2p_2 y_1' + p_1 y_1)z = 0.
-$$
-(c) Reduce
-$$
-x^3 y''' - 3x^2 y'' + (6 - x^2)x y' - (6 - x^2)y = 0,
-$$
-using $y_1 = x$ (perhaps obtainable by inspection).
+
+    **(a)** How could you reduce the order of a linear constant-coefficient ODE if a solution is known?
+
+    **(b)** Extend the method to a variable-coefficient ODE
+    $$
+    y''' + p_2(x)y'' + p_1(x)y' + p_0(x)y = 0.
+    $$
+    Assuming a solution $y_1$ to be known, show that another solution is $y_2(x) = u(x)y_1(x)$ with $u(x) = \int z(x) dx$ and $z$ obtained by solving
+    $$
+    y_1 z'' + (3y_1' + p_2 y_1)z' + (3y_1'' + 2p_2 y_1' + p_1 y_1)z = 0.
+    $$
+
+    **(c)** Reduce
+    $$
+    x^3 y''' - 3x^2 y'' + (6 - x^2)x y' - (6 - x^2)y = 0,
+    $$
+    using $y_1 = x$ (perhaps obtainable by inspection).
 
 15. **CAS EXPERIMENT. Reduction of Order.** Starting with a basis, find third-order linear ODEs with variable coefficients for which the reduction to second order turns out to be relatively simple.
 
@@ -752,7 +770,9 @@ From this we can see that the maximum deflection in the middle at $u = 0$ ($x = 
 ### PROBLEM SET 3.3
 
 **1–7 GENERAL SOLUTION**
+
 Solve the following ODEs, showing the details of your work.
+
 1. $y''' + 3y'' + 3y' + y = e^x - x - 1$
 2. $y''' + 2y'' - y' - 2y = 1 - 4x^3$
 3. $(D^4 + 10D^2 + 9I) y = 6.5 \sinh 2x$
@@ -762,15 +782,27 @@ Solve the following ODEs, showing the details of your work.
 7. $(D^3 - 9D^2 + 27D - 27I) y = 27 \sin 3x$
 
 **8–13 INITIAL VALUE PROBLEM**
+
 Solve the given IVP, showing the details of your work.
+
 8. $y^{iv} - 5y'' + 4y = 10e^{-3x}, \quad y(0) = 1, \quad y'(0) = 0, \quad y''(0) = 0, \quad y'''(0) = 0$
 9. $y^{iv} + 5y'' + 4y = 90 \sin 4x, \quad y(0) = 1, \quad y'(0) = 2, \quad y''(0) = -1, \quad y'''(0) = -32$
 10. $x^3 y''' + x y' - y = x^2, \quad y(1) = 1, \quad y'(1) = 3, \quad y''(1) = 14$
 11. $(D^3 - 2D^2 - 3D) y = 74e^{-3x} \sin x, \quad y(0) = -1.4, \quad y'(0) = 3.2, \quad y''(0) = -5.2$
 12. $(D^3 - 2D^2 - 9D + 18I) y = e^{2x}, \quad y(0) = 4.5, \quad y'(0) = 8.8, \quad y''(0) = 17.2$
-13. $y''' - 3y'' + 3y' - y = x^{1/2} e^x$
+13. $(D^3 - 4D)y = 10\cos x + 5\sin x, \quad y(0) = 3, \quad y'(0) = -2, \quad y''(0) = -1$
 
-14. **CAS EXPERIMENT. Undetermined Coefficients.** Since variation of parameters is generally complicated, it seems worthwhile to try to extend the other method. Find out experimentally for what ODEs this is possible and for what not. Hint: Work backward, solving ODEs with a CAS and then looking whether the solution could be obtained by undetermined coefficients. For example, consider $3y''' + x^2y'' - 2xy' + 2y = x^3 \ln x$ and $y''' - 3y'' + 3y' - y = x^{1/2}e^x$.
+14. **CAS EXPERIMENT. Undetermined Coefficients.** Since variation of parameters is generally complicated, it seems worthwhile to try to extend the other method. Find out experimentally for what ODEs this is possible and for what not. *Hint:* Work backward, solving ODEs with a CAS and then looking whether the solution could be obtained by undetermined coefficients. For example, consider
+
+    $$
+    y''' - 3y'' + 3y' - y = x^{1/2} e^x
+    $$
+
+    and
+
+    $$
+    x^3 y''' + x^2 y'' - 2xy' + 2y = x^3 \ln x.
+    $$
 
 15. **WRITING REPORT. Comparison of Methods.** Write a report on the method of undetermined coefficients and the method of variation of parameters, discussing and comparing the advantages and disadvantages of each method. Illustrate your findings with typical examples. Try to show that the method of undetermined coefficients, say, for a third-order ODE with constant coefficients and an exponential function on the right, can be derived from the method of variation of parameters.
 

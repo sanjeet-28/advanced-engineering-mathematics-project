@@ -1637,78 +1637,78 @@ Find the Wronskian. Show linear independence by using quotients and confirm it b
 We now advance from homogeneous to nonhomogeneous linear ODEs. Consider the second-order nonhomogeneous linear ODE
 
 $$
-y'' + p(x)y' + q(x)y = r(x) \tag{1}
-$$
+y'' + p(x)y' + q(x)y = r(x)
+$$ {#eq-2-50}
 
-where $r(x) \not\equiv 0$. We shall see that a "general solution" of (1) is the sum of a general solution of the corresponding homogeneous ODE
+where $r(x) \not\equiv 0$. We shall see that a "general solution" of (@eq-2-50) is the sum of a general solution of the corresponding homogeneous ODE
 
 $$
-y'' + p(x)y' + q(x)y = 0 \tag{2}
-$$
+y'' + p(x)y' + q(x)y = 0
+$$ {#eq-2-51}
 
-and a "particular solution" of (1). These two new terms "general solution of (1)" and "particular solution of (1)" are defined as follows.
+and a "particular solution" of (@eq-2-50). These two new terms "general solution of (@eq-2-50)" and "particular solution of (@eq-2-50)" are defined as follows.
 
 ::: {.callout-note appearance="simple" icon=false}
 **DEFINITION &emsp; General Solution, Particular Solution**
 
-A **general solution** of the nonhomogeneous ODE (1) on an open interval $I$ is a solution of the form
+A **general solution** of the nonhomogeneous ODE (@eq-2-50) on an open interval $I$ is a solution of the form
 
 $$
-y(x) = y_h(x) + y_p(x); \tag{3}
-$$
+y(x) = y_h(x) + y_p(x);
+$$ {#eq-2-52}
 
-here, $y_h = c_1 y_1 + c_2 y_2$ is a general solution of the homogeneous ODE (2) on $I$ and $y_p$ is any solution of (1) on $I$ containing no arbitrary constants. A **particular solution** of (1) on $I$ is a solution obtained from (3) by assigning specific values to the arbitrary constants $c_1$ and $c_2$ in $y_h$.
+here, $y_h = c_1 y_1 + c_2 y_2$ is a general solution of the homogeneous ODE (@eq-2-51) on $I$ and $y_p$ is any solution of (@eq-2-50) on $I$ containing no arbitrary constants. A **particular solution** of (@eq-2-50) on $I$ is a solution obtained from (@eq-2-52) by assigning specific values to the arbitrary constants $c_1$ and $c_2$ in $y_h$.
 :::
 
-Our task is now twofold, first to justify these definitions and then to develop a method for finding a solution of (1). Accordingly, we first show that a general solution as just defined satisfies (1) and that the solutions of (1) and (2) are related in a very simple way.
+Our task is now twofold, first to justify these definitions and then to develop a method for finding a solution of (@eq-2-50). Accordingly, we first show that a general solution as just defined satisfies (@eq-2-50) and that the solutions of (@eq-2-50) and (@eq-2-51) are related in a very simple way.
 
-### THEOREM 1 Relations of Solutions of (1) to Those of (2)
+### THEOREM 1 Relations of Solutions of (@eq-2-50) to Those of (@eq-2-51)
 
-**(a)** The sum of a solution $y$ of (1) on some open interval $I$ and a solution $\tilde{y}$ of (2) on $I$ is a solution of (1) on $I$. In particular, (3) is a solution of (1) on $I$.
+**(a)** The sum of a solution $y$ of (@eq-2-50) on some open interval $I$ and a solution $\tilde{y}$ of (@eq-2-51) on $I$ is a solution of (@eq-2-50) on $I$. In particular, (@eq-2-52) is a solution of (@eq-2-50) on $I$.
 
-**(b)** The difference of two solutions of (1) on $I$ is a solution of (2) on $I$.
+**(b)** The difference of two solutions of (@eq-2-50) on $I$ is a solution of (@eq-2-51) on $I$.
 
-**PROOF** (a) Let $L[y]$ denote the left side of (1). Then for any solutions $y$ of (1) and $\tilde{y}$ of (2) on $I$,
+**PROOF** (a) Let $L[y]$ denote the left side of (@eq-2-50). Then for any solutions $y$ of (@eq-2-50) and $\tilde{y}$ of (@eq-2-51) on $I$,
 $$
 L[y + \tilde{y}] = L[y] + L[\tilde{y}] = r + 0 = r.
 $$
-(b) For any solutions $y$ and $y^*$ of (1) on $I$ we have $L[y - y^*] = L[y] - L[y^*] = r - r = 0$. $\square$
+(b) For any solutions $y$ and $y^*$ of (@eq-2-50) on $I$ we have $L[y - y^*] = L[y] - L[y^*] = r - r = 0$. $\square$
 
-Now for homogeneous ODEs (2) we know that general solutions include all solutions. We show that the same is true for nonhomogeneous ODEs (1).
+Now for homogeneous ODEs (@eq-2-51) we know that general solutions include all solutions. We show that the same is true for nonhomogeneous ODEs (@eq-2-50).
 
 ### THEOREM 2 A General Solution of a Nonhomogeneous ODE Includes All Solutions
 
-If the coefficients $p(x)$, $q(x)$, and the function $r(x)$ in (1) are continuous on some open interval $I$, then every solution of (1) on $I$ is obtained by assigning suitable values to the arbitrary constants $c_1$ and $c_2$ in a general solution (3) of (1) on $I$.
+If the coefficients $p(x)$, $q(x)$, and the function $r(x)$ in (@eq-2-50) are continuous on some open interval $I$, then every solution of (@eq-2-50) on $I$ is obtained by assigning suitable values to the arbitrary constants $c_1$ and $c_2$ in a general solution (@eq-2-52) of (@eq-2-50) on $I$.
 
-**PROOF** Let $y^*$ be any solution of (1) on $I$ and $x_0$ any $x$ in $I$. Let (3) be any general solution of (1) on $I$. This solution exists: $y_h = c_1 y_1 + c_2 y_2$ exists by Theorem 3 in @sec-ch2-existence-uniqueness because of the continuity assumption, and $y_p$ exists according to a construction to be shown in @sec-variation-of-parameters. Now, by Theorem 1(b) just proved, the difference $Y = y^* - y_p$ is a solution of (2) on $I$. At $x_0$ we have
+**PROOF** Let $y^*$ be any solution of (@eq-2-50) on $I$ and $x_0$ any $x$ in $I$. Let (@eq-2-52) be any general solution of (@eq-2-50) on $I$. This solution exists: $y_h = c_1 y_1 + c_2 y_2$ exists by Theorem 3 in @sec-ch2-existence-uniqueness because of the continuity assumption, and $y_p$ exists according to a construction to be shown in @sec-variation-of-parameters. Now, by Theorem 1(b) just proved, the difference $Y = y^* - y_p$ is a solution of (@eq-2-51) on $I$. At $x_0$ we have
 $$
 Y(x_0) = y^*(x_0) - y_p(x_0), \qquad Y'(x_0) = y^{*'}(x_0) - y_p'(x_0).
 $$
-Theorem 1 in @sec-ch2-existence-uniqueness implies that for these conditions, as for any other initial conditions in $I$, there exists a unique particular solution of (2) obtained by assigning suitable values to $c_1, c_2$ in $y_h$. From this and $y^* = Y + y_p$ the statement follows. $\square$
+Theorem 1 in @sec-ch2-existence-uniqueness implies that for these conditions, as for any other initial conditions in $I$, there exists a unique particular solution of (@eq-2-51) obtained by assigning suitable values to $c_1, c_2$ in $y_h$. From this and $y^* = Y + y_p$ the statement follows. $\square$
 
 ### Method of Undetermined Coefficients
 
-Our discussion suggests the following. To solve the nonhomogeneous ODE (1) or an initial value problem for (1), we have to solve the homogeneous ODE (2) and find any solution $y_p$ of (1), so that we obtain a general solution (3) of (1).
+Our discussion suggests the following. To solve the nonhomogeneous ODE (@eq-2-50) or an initial value problem for (@eq-2-50), we have to solve the homogeneous ODE (@eq-2-51) and find any solution $y_p$ of (@eq-2-50), so that we obtain a general solution (@eq-2-52) of (@eq-2-50).
 
-How can we find a solution $y_p$ of (1)? One method is the so-called **method of undetermined coefficients**. It is much simpler than another, more general, method (given in @sec-variation-of-parameters). Since it applies to models of vibrational systems and electric circuits to be shown in the next two sections, it is frequently used in engineering.
+How can we find a solution $y_p$ of (@eq-2-50)? One method is the so-called **method of undetermined coefficients**. It is much simpler than another, more general, method (given in @sec-variation-of-parameters). Since it applies to models of vibrational systems and electric circuits to be shown in the next two sections, it is frequently used in engineering.
 
 More precisely, the method of undetermined coefficients is suitable for linear ODEs with constant coefficients $a$ and $b$
 
 $$
-y'' + ay' + by = r(x) \tag{4}
-$$
+y'' + ay' + by = r(x)
+$$ {#eq-2-53}
 
 when $r(x)$ is an exponential function, a power of $x$, a cosine or sine, or sums or products of such functions. These functions have derivatives similar to $r(x)$ itself. This gives the idea. We choose a form for $y_p$ similar to $r(x)$, but with unknown coefficients to be determined by substituting that $y_p$ and its derivatives into the ODE. @tbl-2-1 shows the choice of $y_p$ for practically important forms of $r(x)$. Corresponding rules are as follows.
 
 **Choice Rules for the Method of Undetermined Coefficients**
 
-**(a) Basic Rule.** If $r(x)$ in (4) is one of the functions in the first column in @tbl-2-1, choose $y_p$ in the same line and determine its undetermined coefficients by substituting $y_p$ and its derivatives into (4).
+**(a) Basic Rule.** If $r(x)$ in (@eq-2-53) is one of the functions in the first column in @tbl-2-1, choose $y_p$ in the same line and determine its undetermined coefficients by substituting $y_p$ and its derivatives into (@eq-2-53).
 
-**(b) Modification Rule.** If a term in your choice for $y_p$ happens to be a solution of the homogeneous ODE corresponding to (4), multiply this term by $x$ (or by $x^2$ if this solution corresponds to a double root of the characteristic equation of the homogeneous ODE).
+**(b) Modification Rule.** If a term in your choice for $y_p$ happens to be a solution of the homogeneous ODE corresponding to (@eq-2-53), multiply this term by $x$ (or by $x^2$ if this solution corresponds to a double root of the characteristic equation of the homogeneous ODE).
 
 **(c) Sum Rule.** If $r(x)$ is a sum of functions in the first column of @tbl-2-1, choose for $y_p$ the sum of the functions in the corresponding lines of the second column.
 
-The Basic Rule applies when $r(x)$ is a single term. The Modification Rule helps in the indicated case, and to recognize such a case, we have to solve the homogeneous ODE first. The Sum Rule follows by noting that the sum of two solutions of (1) with $r = r_1$ and $r = r_2$ (and the same left side!) is a solution of (1) with $r = r_1 + r_2$. (Verify!)
+The Basic Rule applies when $r(x)$ is a single term. The Modification Rule helps in the indicated case, and to recognize such a case, we have to solve the homogeneous ODE first. The Sum Rule follows by noting that the sum of two solutions of (@eq-2-50) with $r = r_1$ and $r = r_2$ (and the same left side!) is a solution of (@eq-2-50) with $r = r_1 + r_2$. (Verify!)
 
 The method is self-correcting. A false choice for $y_p$ or one with too few terms will lead to a contradiction. A choice with too many terms will give a correct result, with superfluous coefficients coming out zero.
 
@@ -1730,8 +1730,8 @@ Let us illustrate Rules (a)–(c) by the typical Examples 1–3.
 Solve the initial value problem
 
 $$
-y'' + y = 0.001x^2, \qquad y(0) = 0,\quad y'(0) = 1.5. \tag{5}
-$$
+y'' + y = 0.001x^2, \qquad y(0) = 0,\quad y'(0) = 1.5.
+$$ {#eq-2-54}
 
 **Solution.** **Step 1. General solution of the homogeneous ODE.** The ODE $y'' + y = 0$ has the general solution
 $$
@@ -1767,8 +1767,8 @@ Figure 50 shows $y$ as well as the quadratic parabola $y_p$ about which $y$ is o
 Solve the initial value problem
 
 $$
-y'' + 3y' + 2.25y = -10e^{-1.5x}, \qquad y(0) = 1,\quad y'(0) = 0. \tag{6}
-$$
+y'' + 3y' + 2.25y = -10e^{-1.5x}, \qquad y(0) = 1,\quad y'(0) = 0.
+$$ {#eq-2-55}
 
 **Solution.** **Step 1. General solution of the homogeneous ODE.** The characteristic equation of the homogeneous ODE is $\lambda^2 + 3\lambda + 2.25 = (\lambda + 1.5)^2 = 0$. Hence the homogeneous ODE has the general solution
 $$
@@ -1807,8 +1807,8 @@ The curve begins with a horizontal tangent, crosses the $x$-axis at $x \approx 0
 Solve the initial value problem
 
 $$
-y'' + 2y' + 0.75y = 2\cos x - 0.25\sin x + 0.09x, \qquad y(0) = 2.78,\quad y'(0) = -0.43. \tag{7}
-$$
+y'' + 2y' + 0.75y = 2\cos x - 0.25\sin x + 0.09x, \qquad y(0) = 2.78,\quad y'(0) = -0.43.
+$$ {#eq-2-56}
 
 **Solution.** **Step 1. General solution of the homogeneous ODE.** The characteristic equation of the homogeneous ODE is
 $$
@@ -1820,16 +1820,16 @@ which gives the general solution $y_h = c_1 e^{-x/2} + c_2 e^{-3x/2}$.
 $$
 y_{p1} = K\cos x + M\sin x \qquad \text{and} \qquad y_{p2} = K_1 x + K_0.
 $$
-Differentiation gives $y_{p1}' = -K\sin x + M\cos x$ and $y_{p1}'' = -K\cos x - M\sin x$. Substitution of $y_{p1}$ into the ODE in (7) gives, by comparing the cosine and sine terms,
+Differentiation gives $y_{p1}' = -K\sin x + M\cos x$ and $y_{p1}'' = -K\cos x - M\sin x$. Substitution of $y_{p1}$ into the ODE in (@eq-2-56) gives, by comparing the cosine and sine terms,
 $$
 -K + 2M + 0.75K = 2 \implies -0.25K + 2M = 2,
 $$
 $$
 -M - 2K + 0.75M = -0.25 \implies -2K - 0.25M = -0.25,
 $$
-hence $K = 0$ and $M = 1$. Substituting $y_{p2}$ into the ODE in (7) and comparing the $x$- and $x^0$-terms gives $0.75K_1 = 0.09$, thus $K_1 = 0.12$, and $2K_1 + 0.75K_0 = 0$, thus $K_0 = -0.32$.
+hence $K = 0$ and $M = 1$. Substituting $y_{p2}$ into the ODE in (@eq-2-56) and comparing the $x$- and $x^0$-terms gives $0.75K_1 = 0.09$, thus $K_1 = 0.12$, and $2K_1 + 0.75K_0 = 0$, thus $K_0 = -0.32$.
 
-Hence a general solution of the ODE in (7) is
+Hence a general solution of the ODE in (@eq-2-56) is
 $$
 y = c_1 e^{-x/2} + c_2 e^{-3x/2} + \sin x + 0.12x - 0.32.
 $$
@@ -1844,7 +1844,7 @@ $$
 
 $\square$
 
-**Stability.** The following is important. If (and only if) all the roots of the characteristic equation of the homogeneous ODE in (4) are negative, or have a negative real part, then a general solution $y_h$ of this ODE goes to 0 as $x \to \infty$, so that the "transient solution" $y = y_h + y_p$ of (4) approaches the "steady-state solution" $y_p$. In this case the nonhomogeneous ODE and the physical or other system modeled by the ODE are called **stable**; otherwise they are called **unstable**. For instance, the ODE in Example 1 is unstable. Applications follow in the next two sections.
+**Stability.** The following is important. If (and only if) all the roots of the characteristic equation of the homogeneous ODE in (@eq-2-53) are negative, or have a negative real part, then a general solution $y_h$ of this ODE goes to 0 as $x \to \infty$, so that the "transient solution" $y = y_h + y_p$ of (@eq-2-53) approaches the "steady-state solution" $y_p$. In this case the nonhomogeneous ODE and the physical or other system modeled by the ODE are called **stable**; otherwise they are called **unstable**. For instance, the ODE in Example 1 is unstable. Applications follow in the next two sections.
 
 ## PROBLEM SET 2.7
 
@@ -1885,8 +1885,8 @@ Solve the initial value problem. State which rule you are using. Show each step 
 In @sec-free-oscillations we considered vertical motions of a mass–spring system (vibration of a mass $m$ on an elastic spring, as in @fig-2-33 and @fig-2-53) and modeled it by the homogeneous linear ODE
 
 $$
-m y'' + c y' + k y = 0 \tag{1}
-$$
+m y'' + c y' + k y = 0
+$$ {#eq-2-57}
 
 Here $y(t)$ as a function of time $t$ is the displacement of the body of mass $m$ from rest.
 
@@ -1897,26 +1897,26 @@ The mass–spring system of @sec-free-oscillations exhibited only free motion. T
 We now extend our model by including an additional force, that is, the external force $r(t)$ on the right. Then we have
 
 $$
-m y'' + c y' + k y = r(t) \tag{2*}
-$$
+m y'' + c y' + k y = r(t)
+$$ {#eq-2-58}
 
 Mechanically this means that at each instant $t$ the resultant of the internal forces is in equilibrium with $r(t)$. The resulting motion is called a **forced motion** with forcing function $r(t)$, which is also known as **input** or **driving force**, and the solution $y(t)$ to be obtained is called the **output** or the **response** of the system to the driving force.
 
 Of special interest are periodic external forces, and we shall consider a driving force of the form $r(t) = F_0 \cos \omega t$ ($F_0 > 0$, $\omega > 0$). Then we have the nonhomogeneous ODE
 
 $$
-m y'' + c y' + k y = F_0 \cos \omega t \tag{2}
-$$
+m y'' + c y' + k y = F_0 \cos \omega t
+$$ {#eq-2-59}
 
 Its solution will reveal facts that are fundamental in engineering mathematics and allow us to model resonance.
 
-### Solving the Nonhomogeneous ODE (2)
+### Solving the Nonhomogeneous ODE (@eq-2-59)
 
-From @sec-nonhomogeneous-odes we know that a general solution of (2) is the sum of a general solution $y_h$ of the homogeneous ODE (1) plus any particular solution $y_p$ of (2). To find $y_p$ we use the method of undetermined coefficients (@sec-nonhomogeneous-odes), starting from
+From @sec-nonhomogeneous-odes we know that a general solution of (@eq-2-59) is the sum of a general solution $y_h$ of the homogeneous ODE (@eq-2-57) plus any particular solution $y_p$ of (@eq-2-59). To find $y_p$ we use the method of undetermined coefficients (@sec-nonhomogeneous-odes), starting from
 
 $$
-y_p(t) = a \cos \omega t + b \sin \omega t \tag{3}
-$$
+y_p(t) = a \cos \omega t + b \sin \omega t
+$$ {#eq-2-60}
 
 By differentiating this function (chain rule!) we obtain
 
@@ -1928,7 +1928,7 @@ $$
 y_p''(t) = -\omega^2 a \cos \omega t - \omega^2 b \sin \omega t.
 $$
 
-Substituting $y_p, y_p', y_p''$ into (2) and collecting the cosine and the sine terms, we get
+Substituting $y_p, y_p', y_p''$ into (@eq-2-59) and collecting the cosine and the sine terms, we get
 
 $$
 [(k - m\omega^2)a + \omega c b] \cos \omega t + [-\omega c a + (k - m\omega^2)b] \sin \omega t = F_0 \cos \omega t.
@@ -1941,8 +1941,8 @@ $$
 $$
 
 $$
--\omega c a + (k - m\omega^2)b = 0 \tag{4}
-$$
+-\omega c a + (k - m\omega^2)b = 0
+$$ {#eq-2-61}
 
 for determining the unknown coefficients $a$ and $b$. This is a linear system. We can solve it by elimination. To eliminate $b$, multiply the first equation by $(k - m\omega^2)$ and the second by $-\omega c$, and add the results, obtaining
 
@@ -1965,78 +1965,78 @@ $$
 If we set $\omega_0 = \sqrt{k/m}$ as in Sec. 2.4, then $k = m\omega_0^2$ and we obtain
 
 $$
-a = F_0 \frac{m(\omega_0^2 - \omega^2)}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}, \qquad b = F_0 \frac{\omega c}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2} \tag{5}
-$$
+a = F_0 \frac{m(\omega_0^2 - \omega^2)}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}, \qquad b = F_0 \frac{\omega c}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}
+$$ {#eq-2-62}
 
-We thus obtain the general solution of the nonhomogeneous ODE (2) in the form
+We thus obtain the general solution of the nonhomogeneous ODE (@eq-2-59) in the form
 
 $$
-y(t) = y_h(t) + y_p(t) \tag{6}
-$$
+y(t) = y_h(t) + y_p(t)
+$$ {#eq-2-63}
 
-Here $y_h$ is a general solution of the homogeneous ODE (1) and $y_p$ is given by (3) with coefficients (5).
+Here $y_h$ is a general solution of the homogeneous ODE (@eq-2-57) and $y_p$ is given by (@eq-2-60) with coefficients (@eq-2-62).
 
 We shall now discuss the behavior of the mechanical system, distinguishing between the two cases $c = 0$ (no damping) and $c > 0$ (damping). These cases will correspond to two basically different types of output.
 
 ### Case 1. Undamped Forced Oscillations. Resonance
 
-If the damping of the physical system is so small that its effect can be neglected over the time interval considered, we can set $c = 0$. Then (5) reduces to $a = F_0/[m(\omega_0^2 - \omega^2)]$ and $b = 0$. Hence (3) becomes (use $k = m\omega_0^2$)
+If the damping of the physical system is so small that its effect can be neglected over the time interval considered, we can set $c = 0$. Then (@eq-2-62) reduces to $a = F_0/[m(\omega_0^2 - \omega^2)]$ and $b = 0$. Hence (@eq-2-60) becomes (use $k = m\omega_0^2$)
 
 $$
-y_p(t) = \frac{F_0}{m(\omega_0^2 - \omega^2)} \cos \omega t = \frac{F_0}{k[1 - (\omega/\omega_0)^2]} \cos \omega t \tag{7}
-$$
+y_p(t) = \frac{F_0}{m(\omega_0^2 - \omega^2)} \cos \omega t = \frac{F_0}{k[1 - (\omega/\omega_0)^2]} \cos \omega t
+$$ {#eq-2-64}
 
-Here we must assume that $\omega^2 \neq \omega_0^2$; physically, the frequency $\omega/(2\pi)$ [cycles/sec] of the driving force is different from the natural frequency $\omega_0/(2\pi)$ of the system, which is the frequency of the free undamped motion [see (@eq-2-27star) in @sec-free-oscillations]. From (7) and from (@eq-2-27star) in @sec-free-oscillations we have the general solution of the "undamped system"
+Here we must assume that $\omega^2 \neq \omega_0^2$; physically, the frequency $\omega/(2\pi)$ [cycles/sec] of the driving force is different from the natural frequency $\omega_0/(2\pi)$ of the system, which is the frequency of the free undamped motion [see (@eq-2-27star) in @sec-free-oscillations]. From (@eq-2-64) and from (@eq-2-27star) in @sec-free-oscillations we have the general solution of the "undamped system"
 
 $$
-y(t) = C \cos (\omega_0 t - \delta) + \frac{F_0}{m(\omega_0^2 - \omega^2)} \cos \omega t \tag{8}
-$$
+y(t) = C \cos (\omega_0 t - \delta) + \frac{F_0}{m(\omega_0^2 - \omega^2)} \cos \omega t
+$$ {#eq-2-65}
 
 We see that this output is a superposition of two harmonic oscillations of the frequencies just mentioned.
 
-**Resonance.** We discuss (7). We see that the maximum amplitude of $y_p$ is (put $\cos \omega t = 1$)
+**Resonance.** We discuss (@eq-2-64). We see that the maximum amplitude of $y_p$ is (put $\cos \omega t = 1$)
 
 $$
-a_0 = \frac{F_0}{k} \rho \tag{9}
-$$
+a_0 = \frac{F_0}{k} \rho
+$$ {#eq-2-66}
 
 where
 
 $$
-\rho = \frac{1}{\left|1 - \left(\frac{\omega}{\omega_0}\right)^2\right|} \tag{9*}
-$$
+\rho = \frac{1}{\left|1 - \left(\frac{\omega}{\omega_0}\right)^2\right|}
+$$ {#eq-2-67}
 
-depends on $\omega$ and $\omega_0$. If $\omega \to \omega_0$, then $\rho$ and $a_0$ tend to infinity. This excitation of large oscillations by matching input and natural frequencies is called **resonance**. $\rho$ is called the **resonance factor** (Fig. 54), and from (9) we see that $\rho$ is the ratio of the amplitude $a_0$ of the particular solution $y_p$ and the static displacement $F_0/k$ under a constant force $F_0$. We shall see later in this section that resonance is of basic importance in the study of vibrating systems.
+depends on $\omega$ and $\omega_0$. If $\omega \to \omega_0$, then $\rho$ and $a_0$ tend to infinity. This excitation of large oscillations by matching input and natural frequencies is called **resonance**. $\rho$ is called the **resonance factor** (Fig. 54), and from (@eq-2-66) we see that $\rho$ is the ratio of the amplitude $a_0$ of the particular solution $y_p$ and the static displacement $F_0/k$ under a constant force $F_0$. We shall see later in this section that resonance is of basic importance in the study of vibrating systems.
 
 ![Fig. 54. Resonance factor $\rho(\omega)$](../images/chapter2/fig-2-54.png){#fig-2-54}
 
-In the case of resonance the nonhomogeneous ODE (2) becomes
+In the case of resonance the nonhomogeneous ODE (@eq-2-59) becomes
 
 $$
-y'' + \omega_0^2 y = \frac{F_0}{m} \cos \omega_0 t \tag{10}
-$$
+y'' + \omega_0^2 y = \frac{F_0}{m} \cos \omega_0 t
+$$ {#eq-2-68}
 
-Then (7) is no longer valid, and, from the Modification Rule in @sec-nonhomogeneous-odes, we conclude that a particular solution of (10) is of the form
+Then (@eq-2-64) is no longer valid, and, from the Modification Rule in @sec-nonhomogeneous-odes, we conclude that a particular solution of (@eq-2-68) is of the form
 
 $$
 y_p(t) = t(a \cos \omega_0 t + b \sin \omega_0 t).
 $$
 
-By substituting this into (10) we find $a = 0$ and $b = F_0 / (2m\omega_0)$. Hence (Fig. 55)
+By substituting this into (@eq-2-68) we find $a = 0$ and $b = F_0 / (2m\omega_0)$. Hence (Fig. 55)
 
 $$
-y_p(t) = \frac{F_0}{2m\omega_0} t \sin \omega_0 t \tag{11}
-$$
+y_p(t) = \frac{F_0}{2m\omega_0} t \sin \omega_0 t
+$$ {#eq-2-69}
 
 ![Fig. 55. Particular solution in the case of resonance](../images/chapter2/fig-2-55.png){#fig-2-55}
 
 We see that, because of the factor $t$, the amplitude of the vibration becomes larger and larger. Practically speaking, systems with very little damping may undergo large vibrations that can destroy the system. We shall return to this practical aspect of resonance later in this section.
 
-**Beats.** Another interesting and highly important type of oscillation is obtained if $\omega$ is close to $\omega_0$. Take, for example, the particular solution [see (8)]
+**Beats.** Another interesting and highly important type of oscillation is obtained if $\omega$ is close to $\omega_0$. Take, for example, the particular solution [see (@eq-2-65)]
 
 $$
-y(t) = \frac{F_0}{m(\omega_0^2 - \omega^2)} (\cos \omega t - \cos \omega_0 t) \tag{12}
-$$
+y(t) = \frac{F_0}{m(\omega_0^2 - \omega^2)} (\cos \omega t - \cos \omega_0 t)
+$$ {#eq-2-70}
 
 satisfying the initial conditions $y(0) = 0, y'(0) = 0$ (when $\omega \neq \omega_0$). Using formula (12) in App. 3.1 [which is $\cos \alpha - \cos \beta = 2 \sin \frac{\beta + \alpha}{2} \sin \frac{\beta - \alpha}{2}$], we may write this as
 
@@ -2050,30 +2050,30 @@ Since $\omega$ is close to $\omega_0$, the difference $\omega_0 - \omega$ is sma
 
 ### Case 2. Damped Forced Oscillations
 
-If the damping of the mass–spring system is not negligibly small, we have $c > 0$ and a damping term $c y'$ in (1) and (2). Then the general solution $y_h$ of the homogeneous ODE (1) approaches zero as $t$ goes to infinity, as we know from @sec-free-oscillations. Practically, it is zero after a sufficiently long time. Hence the "transient solution" (6) of (2), given by $y = y_h + y_p$, approaches the "steady-state solution" $y_p$. This proves the following.
+If the damping of the mass–spring system is not negligibly small, we have $c > 0$ and a damping term $c y'$ in (@eq-2-57) and (@eq-2-59). Then the general solution $y_h$ of the homogeneous ODE (@eq-2-57) approaches zero as $t$ goes to infinity, as we know from @sec-free-oscillations. Practically, it is zero after a sufficiently long time. Hence the "transient solution" (@eq-2-63) of (@eq-2-59), given by $y = y_h + y_p$, approaches the "steady-state solution" $y_p$. This proves the following.
 
 ::: {.callout-note appearance="simple" icon=false}
 ### THEOREM 1 Steady-State Solution
-After a sufficiently long time the output of a damped vibrating system under a purely sinusoidal driving force [see (2)] will practically be a harmonic oscillation whose frequency is that of the input.
+After a sufficiently long time the output of a damped vibrating system under a purely sinusoidal driving force [see (@eq-2-59)] will practically be a harmonic oscillation whose frequency is that of the input.
 :::
 
 **Amplitude of the Steady-State Solution. Practical Resonance.** Whereas in the undamped case the amplitude of $y_p$ approaches infinity as $\omega$ approaches $\omega_0$, this will not happen in the damped case. In this case the amplitude will always be finite. But it may have a maximum for some $\omega_{max}$ depending on the damping constant $c$. This may be called **practical resonance**. It is of great importance because if $c$ is not too large, then some input may excite oscillations large enough to damage or even destroy the system. Machines, cars, ships, airplanes, bridges, and high-rising buildings are vibrating mechanical systems, and it is sometimes rather difficult to find constructions that are completely free of undesired resonance effects, caused, for instance, by an engine or by strong winds.
 
-To study the amplitude of $y_p$ as a function of $\omega$, we write (3) in the form
+To study the amplitude of $y_p$ as a function of $\omega$, we write (@eq-2-60) in the form
 
 $$
-y_p(t) = C^* \cos (\omega t - \eta) \tag{13}
-$$
+y_p(t) = C^* \cos (\omega t - \eta)
+$$ {#eq-2-71}
 
-$C^*$ is called the amplitude of $y_p$ and $\eta$ the phase angle or phase lag because it measures the lag of the output behind the input. According to (5), these quantities are
-
-$$
-C^*(\omega) = \sqrt{a^2 + b^2} = \frac{F_0}{\sqrt{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}} \tag{14}
-$$
+$C^*$ is called the amplitude of $y_p$ and $\eta$ the phase angle or phase lag because it measures the lag of the output behind the input. According to (@eq-2-62), these quantities are
 
 $$
-\tan \eta(\omega) = \frac{b}{a} = \frac{\omega c}{m(\omega_0^2 - \omega^2)} \tag{14*}
+C^*(\omega) = \sqrt{a^2 + b^2} = \frac{F_0}{\sqrt{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}}
+$$ {#eq-2-72}
+
 $$
+\tan \eta(\omega) = \frac{b}{a} = \frac{\omega c}{m(\omega_0^2 - \omega^2)}
+$$ {#eq-2-73}
 
 Let us see whether $C^*(\omega)$ has a maximum and, if so, find its location and then its size. We denote the radicand in the denominator of $C^*$ by $R$. Equating the derivative of $C^*$ to zero, we obtain
 
@@ -2084,8 +2084,8 @@ $$
 The expression in the brackets $[\dots]$ is zero if
 
 $$
-2m^2(\omega_0^2 - \omega^2) - c^2 = 0 \tag{15}
-$$
+2m^2(\omega_0^2 - \omega^2) - c^2 = 0
+$$ {#eq-2-74}
 
 By reshuffling terms we have
 
@@ -2093,19 +2093,19 @@ $$
 2m^2\omega^2 = 2m^2\omega_0^2 - c^2 = 2mk - c^2
 $$
 
-since $\omega_0^2 = k/m$. The right side of this equation becomes negative if $c^2 > 2mk$, so that then (15) has no real solution and $C^*$ decreases monotonically as $\omega$ increases, as the lowest curve in Fig. 57 shows. If $c$ is smaller, then (15) has a real solution at $\omega = \omega_{max}$ where
+since $\omega_0^2 = k/m$. The right side of this equation becomes negative if $c^2 > 2mk$, so that then (@eq-2-74) has no real solution and $C^*$ decreases monotonically as $\omega$ increases, as the lowest curve in Fig. 57 shows. If $c$ is smaller, then (@eq-2-74) has a real solution at $\omega = \omega_{max}$ where
 
 $$
-\omega_{max}^2 = \omega_0^2 - \frac{c^2}{2m^2} \tag{15*}
-$$
+\omega_{max}^2 = \omega_0^2 - \frac{c^2}{2m^2}
+$$ {#eq-2-75}
 
-From (15*) we see that this solution increases as $c$ decreases and approaches $\omega_0$ as $c$ approaches zero. See also Fig. 57.
+From (@eq-2-75) we see that this solution increases as $c$ decreases and approaches $\omega_0$ as $c$ approaches zero. See also Fig. 57.
 
 ![Fig. 57. Amplification as a function of $\omega$ for $m=1, k=1$ and various values of the damping constant $c$](../images/chapter2/fig-2-57.png){#fig-2-57}
 
 ![Fig. 58. Phase lag as a function of $\omega$ for $m=1, k=1$ and various values of the damping constant $c$](../images/chapter2/fig-2-58.png){#fig-2-58}
 
-The size of $C^*(\omega_{max})$ is obtained from (14), with $\omega^2$ given by (15*). For this we obtain in the radicand in the denominator of (14) from (15*):
+The size of $C^*(\omega_{max})$ is obtained from (@eq-2-72), with $\omega^2$ given by (@eq-2-75). For this we obtain in the radicand in the denominator of (@eq-2-72) from (@eq-2-75):
 
 $$
 m^2(\omega_0^2 - \omega_{max}^2)^2 = m^2\left(\frac{c^2}{2m^2}\right)^2 = \frac{c^4}{4m^2}
@@ -2123,13 +2123,13 @@ $$
 \frac{c^4}{4m^2} + \omega_0^2 c^2 - \frac{c^4}{2m^2} = c^2 \left( \omega_0^2 - \frac{c^2}{4m^2} \right) = \frac{c^2}{4m^2}(4mk - c^2)
 $$
 
-Substitution into (14) gives
+Substitution into (@eq-2-72) gives
 
 $$
-C^*(\omega_{max}) = \frac{2m F_0}{c\sqrt{4m^2\omega_0^2 - c^2}} \tag{16}
-$$
+C^*(\omega_{max}) = \frac{2m F_0}{c\sqrt{4m^2\omega_0^2 - c^2}}
+$$ {#eq-2-76}
 
-We see that $C^*(\omega_{max})$ is always finite when $c > 0$. Furthermore, since the expression in the denominator of (16) decreases monotonically to zero as $c$ goes to zero, the maximum amplitude (16) increases monotonically to infinity, in agreement with our result in Case 1. Figure 57 shows the amplification (ratio of the amplitudes of output and input) $C^*/F_0$ as a function of $\omega$ for $m=1, k=1$, hence $\omega_0 = 1$, and various values of the damping constant $c$. Figure 58 shows the phase angle $\eta$ (the lag of the output behind the input), which is less than $\pi/2$ when $\omega < \omega_0$, equal to $\pi/2$ when $\omega = \omega_0$, and greater than $\pi/2$ for $\omega > \omega_0$.
+We see that $C^*(\omega_{max})$ is always finite when $c > 0$. Furthermore, since the expression in the denominator of (@eq-2-76) decreases monotonically to zero as $c$ goes to zero, the maximum amplitude (@eq-2-76) increases monotonically to infinity, in agreement with our result in Case 1. Figure 57 shows the amplification (ratio of the amplitudes of output and input) $C^*/F_0$ as a function of $\omega$ for $m=1, k=1$, hence $\omega_0 = 1$, and various values of the damping constant $c$. Figure 58 shows the phase angle $\eta$ (the lag of the output behind the input), which is less than $\pi/2$ when $\omega < \omega_0$, equal to $\pi/2$ when $\omega = \omega_0$, and greater than $\pi/2$ for $\omega > \omega_0$.
 
 ---
 
@@ -2169,12 +2169,12 @@ Find the motion of the mass–spring system modeled by the ODE and the initial c
 19. $(D^2 + 8D + 17I)y = 474.5 \sin 0.5t, \quad y(0) = -5.4, \quad y'(0) = 3$
 20. $y'' + 25y = 24 \sin t, \quad y(0) = 1, \quad y'(0) = 1$
 
-21. **Beats.** Derive the formula after (12) from (12). Can we have beats in a damped system?
+21. **Beats.** Derive the formula after (@eq-2-70) from (@eq-2-70). Can we have beats in a damped system?
 
 22. **Beats.** Solve $y'' + 25y = 99 \cos 4.9t, \quad y(0) = 2, \quad y'(0) = 0$ (which is Problem 16). How does the graph of the solution change if you change (a) $y(0)$, (b) the frequency of the driving force?
 
 23. **TEAM EXPERIMENT. Practical Resonance.**
-    (a) Derive, in detail, the crucial formula (16).
+    (a) Derive, in detail, the crucial formula (@eq-2-76).
     (b) By considering $dC^*(\omega_{max})/dc$ show that $C^*(\omega_{max})$ increases as $c$ decreases (with $c^2 < 2mk$).
     (c) Illustrate practical resonance with an ODE of your own in which you vary $c$, and sketch or graph corresponding curves as in Fig. 57.
     (d) Take your ODE with $c$ fixed and an input of two terms, one with frequency close to the practical resonance frequency and the other not. Discuss and sketch or graph the output.
@@ -2224,36 +2224,36 @@ $$
 Assuming a sinusoidal EMF as in Fig. 61, we thus have the model of the RLC-circuit:
 
 $$
-L I' + R I + \frac{1}{C} \int I \, dt = E(t) = E_0 \sin \omega t \tag{1*}
-$$
+L I' + R I + \frac{1}{C} \int I \, dt = E(t) = E_0 \sin \omega t
+$$ {#eq-2-77}
 
-This is an "integro-differential equation." To get rid of the integral, we differentiate (1*) with respect to $t$, obtaining:
+This is an "integro-differential equation." To get rid of the integral, we differentiate (@eq-2-77) with respect to $t$, obtaining:
 
 $$
-L I'' + R I' + \frac{1}{C} I = E'(t) = E_0 \omega \cos \omega t \tag{1}
-$$
+L I'' + R I' + \frac{1}{C} I = E'(t) = E_0 \omega \cos \omega t
+$$ {#eq-2-78}
 
-This shows that the current in an RLC-circuit is obtained as the solution of this nonhomogeneous second-order ODE (1) with constant coefficients.
+This shows that the current in an RLC-circuit is obtained as the solution of this nonhomogeneous second-order ODE (@eq-2-78) with constant coefficients.
 
 In connection with initial value problems, we shall occasionally use
 
 $$
-L Q'' + R Q' + \frac{1}{C} Q = E(t) \tag{1'}
-$$
+L Q'' + R Q' + \frac{1}{C} Q = E(t)
+$$ {#eq-2-79}
 
-obtained from $I = Q'$ and (1*).
+obtained from $I = Q'$ and (@eq-2-77).
 
 [^footnote1]: GUSTAV ROBERT KIRCHHOFF (1824–1887), German physicist. Later we shall also need Kirchhoff's Current Law (KCL): At any point of a circuit, the sum of the inflowing currents is equal to the sum of the outflowing currents. The units of measurement of electrical quantities are named after ANDRÉ MARIE AMPÈRE (1775–1836), French physicist, CHARLES AUGUSTIN DE COULOMB (1736–1806), French physicist and engineer, MICHAEL FARADAY (1791–1867), English physicist, JOSEPH HENRY (1797–1878), American physicist, GEORG SIMON OHM (1789–1854), German physicist, and ALESSANDRO VOLTA (1745–1827), Italian physicist.
 
-### Solving the ODE (1) for the Current in an RLC-Circuit
+### Solving the ODE (@eq-2-78) for the Current in an RLC-Circuit
 
-A general solution of (1) is the sum $I = I_h + I_p$, where $I_h$ is a general solution of the homogeneous ODE corresponding to (1) and $I_p$ is a particular solution of (1). We first determine $I_p$ by the method of undetermined coefficients, proceeding as in the previous section. We substitute
+A general solution of (@eq-2-78) is the sum $I = I_h + I_p$, where $I_h$ is a general solution of the homogeneous ODE corresponding to (@eq-2-78) and $I_p$ is a particular solution of (@eq-2-78). We first determine $I_p$ by the method of undetermined coefficients, proceeding as in the previous section. We substitute
 
 $$
-I_p(t) = a \cos \omega t + b \sin \omega t \tag{2}
-$$
+I_p(t) = a \cos \omega t + b \sin \omega t
+$$ {#eq-2-80}
 
-into (1). Then we collect the cosine terms and equate them to $E_0 \omega$ on the right, and we equate the sine terms to zero because there is no sine term on the right, obtaining:
+into (@eq-2-78). Then we collect the cosine terms and equate them to $E_0 \omega$ on the right, and we equate the sine terms to zero because there is no sine term on the right, obtaining:
 
 $$
 L\omega^2(-a) + R\omega b + \frac{a}{C} = E_0 \omega \qquad \text{(Cosine terms)}
@@ -2266,8 +2266,8 @@ $$
 Before solving this system for $a$ and $b$, we first introduce a combination of $L$ and $C$, called the **reactance**:
 
 $$
-S = \omega L - \frac{1}{\omega C} \tag{3}
-$$
+S = \omega L - \frac{1}{\omega C}
+$$ {#eq-2-81}
 
 Dividing the previous two equations by $\omega$, ordering them, and substituting $S$ gives:
 
@@ -2292,26 +2292,26 @@ $$
 We can solve for $a$ and $b$:
 
 $$
-a = \frac{-E_0 S}{R^2 + S^2}, \qquad b = \frac{E_0 R}{R^2 + S^2} \tag{4}
-$$
+a = \frac{-E_0 S}{R^2 + S^2}, \qquad b = \frac{E_0 R}{R^2 + S^2}
+$$ {#eq-2-82}
 
-Equation (2) with coefficients $a$ and $b$ given by (4) is the desired particular solution of the nonhomogeneous ODE (1) governing the current $I$ in an RLC-circuit with sinusoidal electromotive force.
+@eq-2-80 with coefficients $a$ and $b$ given by (@eq-2-82) is the desired particular solution of the nonhomogeneous ODE (@eq-2-78) governing the current $I$ in an RLC-circuit with sinusoidal electromotive force.
 
-Using (4), we can write $I_p$ in terms of "physically visible" quantities, namely, amplitude $I_0$ and phase lag $\theta$ of the current behind the EMF, that is,
+Using (@eq-2-82), we can write $I_p$ in terms of "physically visible" quantities, namely, amplitude $I_0$ and phase lag $\theta$ of the current behind the EMF, that is,
 
 $$
-I_p(t) = I_0 \sin(\omega t - \theta) \tag{5}
-$$
+I_p(t) = I_0 \sin(\omega t - \theta)
+$$ {#eq-2-83}
 
 where
 
 $$
-I_0 = \sqrt{a^2 + b^2} = \frac{E_0}{\sqrt{R^2 + S^2}}, \qquad \tan \theta = -\frac{a}{b} = \frac{S}{R} \tag{5*}
-$$
+I_0 = \sqrt{a^2 + b^2} = \frac{E_0}{\sqrt{R^2 + S^2}}, \qquad \tan \theta = -\frac{a}{b} = \frac{S}{R}
+$$ {#eq-2-84}
 
 The quantity $Z = \sqrt{R^2 + S^2}$ is called the **impedance**. Our formula shows that the impedance equals the ratio $E_0 / I_0$. This is somewhat analogous to $R = E/I$ (Ohm's law) and, because of this analogy, the impedance is also known as the **apparent resistance**.
 
-A general solution of the homogeneous equation corresponding to (1) is
+A general solution of the homogeneous equation corresponding to (@eq-2-78) is
 
 $$
 I_h(t) = c_1 e^{\lambda_1 t} + c_2 e^{\lambda_2 t}
@@ -2329,13 +2329,13 @@ $$
 \alpha = \frac{R}{2L}, \qquad \beta = \sqrt{\frac{R^2}{4L^2} - \frac{1}{LC}} = \frac{1}{2L}\sqrt{R^2 - \frac{4L}{C}}.
 $$
 
-Now in an actual circuit, $R$ is never zero (hence $R > 0$). From this it follows that $I_h$ approaches zero, theoretically as $t \to \infty$, but practically after a relatively short time. Hence the transient current $I = I_h + I_p$ tends to the steady-state current $I_p$, and after some time the output will practically be a harmonic oscillation, which is given by (5) and whose frequency is that of the input (of the electromotive force).
+Now in an actual circuit, $R$ is never zero (hence $R > 0$). From this it follows that $I_h$ approaches zero, theoretically as $t \to \infty$, but practically after a relatively short time. Hence the transient current $I = I_h + I_p$ tends to the steady-state current $I_p$, and after some time the output will practically be a harmonic oscillation, which is given by (@eq-2-83) and whose frequency is that of the input (of the electromotive force).
 
 ### EXAMPLE 1 RLC-Circuit
 
 Find the current in an RLC-circuit with $R = 11\ \Omega$, $L = 0.1\text{ H}$, $C = 10^{-2}\text{ F}$, which is connected to a source of EMF $E(t) = 110 \sin (60 \cdot 2\pi t) = 110 \sin 377t\text{ V}$ (hence $60\text{ Hz}$, the usual frequency in the U.S. and Canada; in Europe it would be $220\text{ V}$ and $50\text{ Hz}$). Assume that current and capacitor charge are $0$ when $t = 0$.
 
-**Solution.** **Step 1. General solution of the homogeneous ODE.** Substituting $R, L, C$ and the derivative $E'(t)$ into (1), we obtain:
+**Solution.** **Step 1. General solution of the homogeneous ODE.** Substituting $R, L, C$ and the derivative $E'(t)$ into (@eq-2-78), we obtain:
 
 $$
 0.1 I'' + 11 I' + 100 I = 110 \cdot 377 \cos 377 t.
@@ -2353,7 +2353,7 @@ $$
 I_h(t) = c_1 e^{-10t} + c_2 e^{-100t}.
 $$
 
-**Step 2. Particular solution of (1).** We calculate the reactance $S$ and the steady-state current $I_p(t) = a \cos 377t + b \sin 377t$:
+**Step 2. Particular solution of (@eq-2-78).** We calculate the reactance $S$ and the steady-state current $I_p(t) = a \cos 377t + b \sin 377t$:
 
 $$
 S = 377 \cdot 0.1 - \frac{1}{377 \cdot 10^{-2}} = 37.7 - 2.65 = 35.05.
@@ -2365,25 +2365,25 @@ $$
 S \approx 37.7 - 0.3 = 37.4\ \Omega.
 $$
 
-Let's check the coefficients $a$ and $b$ obtained from (4) (and rounded):
+Let's check the coefficients $a$ and $b$ obtained from (@eq-2-82) (and rounded):
 
 $$
 a = \frac{-110 \cdot 37.4}{11^2 + 37.4^2} \approx -2.71, \qquad b = \frac{110 \cdot 11}{11^2 + 37.4^2} \approx 0.796.
 $$
 
-Hence in our present case, a general solution of the nonhomogeneous ODE (1) is:
+Hence in our present case, a general solution of the nonhomogeneous ODE (@eq-2-78) is:
 
 $$
-I(t) = c_1 e^{-10t} + c_2 e^{-100t} - 2.71 \cos 377t + 0.796 \sin 377t \tag{6}
-$$
+I(t) = c_1 e^{-10t} + c_2 e^{-100t} - 2.71 \cos 377t + 0.796 \sin 377t
+$$ {#eq-2-85}
 
-**Step 3. Particular solution satisfying the initial conditions.** How to use $Q(0) = 0$? We finally determine $c_1$ and $c_2$ from the initial conditions $I(0) = 0$ and $Q(0) = 0$. From the first condition and (6) we have:
+**Step 3. Particular solution satisfying the initial conditions.** How to use $Q(0) = 0$? We finally determine $c_1$ and $c_2$ from the initial conditions $I(0) = 0$ and $Q(0) = 0$. From the first condition and (@eq-2-85) we have:
 
 $$
-I(0) = c_1 + c_2 - 2.71 = 0, \qquad \text{hence} \qquad c_2 = 2.71 - c_1 \tag{7}
-$$
+I(0) = c_1 + c_2 - 2.71 = 0, \qquad \text{hence} \qquad c_2 = 2.71 - c_1
+$$ {#eq-2-86}
 
-We turn to $Q(0) = 0$. The integral in (1*) equals $Q(t)$, see near the beginning of this section. Hence for $t = 0$, Eq. (1*) becomes:
+We turn to $Q(0) = 0$. The integral in (@eq-2-77) equals $Q(t)$, see near the beginning of this section. Hence for $t = 0$, (@eq-2-77) becomes:
 
 $$
 L I'(0) + R I(0) + \frac{1}{C} Q(0) = E(0) = 0.
@@ -2395,13 +2395,13 @@ $$
 L I'(0) = 0 \implies I'(0) = 0.
 $$
 
-Differentiating (6) and setting $t = 0$, we thus obtain:
+Differentiating (@eq-2-85) and setting $t = 0$, we thus obtain:
 
 $$
 I'(0) = -10 c_1 - 100 c_2 + 377 \cdot 0.796 = 0.
 $$
 
-Since $377 \cdot 0.796 \approx 300.1$, this gives by (7):
+Since $377 \cdot 0.796 \approx 300.1$, this gives by (@eq-2-86):
 
 $$
 -10 c_1 - 100(2.71 - c_1) + 300.1 = 0 \implies 90 c_1 = 271 - 300.1 = -29.1 \implies c_1 \approx -0.323.
@@ -2413,7 +2413,7 @@ $$
 I(t) = -0.323 e^{-10t} + 3.033 e^{-100t} - 2.71 \cos 377t + 0.796 \sin 377t
 $$
 
-You may get slightly different values depending on the rounding. Figure 63 shows $I(t)$ as well as $I_p(t)$ which practically coincide, except for a very short time near $t = 0$ because the exponential terms go to zero very rapidly. Thus after a very short time the current will practically execute harmonic oscillations of the input frequency $60\text{ cycles/sec}$. Its maximum amplitude and phase lag can be seen from (5), which here takes the form:
+You may get slightly different values depending on the rounding. Figure 63 shows $I(t)$ as well as $I_p(t)$ which practically coincide, except for a very short time near $t = 0$ because the exponential terms go to zero very rapidly. Thus after a very short time the current will practically execute harmonic oscillations of the input frequency $60\text{ cycles/sec}$. Its maximum amplitude and phase lag can be seen from (@eq-2-83), which here takes the form:
 
 $$
 I_p(t) = 2.824 \sin(377t - 1.29). \qquad \square
@@ -2423,7 +2423,7 @@ $$
 
 ### Analogy of Electrical and Mechanical Quantities
 
-Entirely different physical or other systems may have the same mathematical model. For instance, we have seen this from the various applications of the ODE in Chap. 1. Another impressive demonstration of this unifying power of mathematics is given by the ODE (1) for an electric RLC-circuit and the ODE (2) in the last section for a mass–spring system. Both equations:
+Entirely different physical or other systems may have the same mathematical model. For instance, we have seen this from the various applications of the ODE in Chap. 1. Another impressive demonstration of this unifying power of mathematics is given by the ODE (@eq-2-78) for an electric RLC-circuit and the ODE (@eq-2-59) in the last section for a mass–spring system. Both equations:
 
 $$
 L I'' + R I' + \frac{1}{C} I = E_0 \omega \cos \omega t
@@ -2485,7 +2485,7 @@ Related to this analogy are transducers, devices that convert changes in a mecha
 
 ### 7–18 GENERAL RLC-CIRCUITS
 
-7. **Tuning.** In tuning a stereo system to a radio station, we adjust the tuning control (turn a knob) that changes $C$ (or perhaps $L$) in an RLC-circuit so that the amplitude of the steady-state current (5) becomes maximum. For what $C$ will this happen?
+7. **Tuning.** In tuning a stereo system to a radio station, we adjust the tuning control (turn a knob) that changes $C$ (or perhaps $L$) in an RLC-circuit so that the amplitude of the steady-state current (@eq-2-83) becomes maximum. For what $C$ will this happen?
 
 **8–13 Find the steady-state current in the RLC-circuit in Fig. 61 for the given data. Show the details of your work.**
 
@@ -2508,7 +2508,7 @@ Related to this analogy are transducers, devices that convert changes in a mecha
 
 19. **WRITING REPORT. Mechanic-Electric Analogy.** Explain Table 2.2 in a 1–2 page report with examples, e.g., the analog (with $L = 1\text{ H}$) of a mass–spring system of mass $5\text{ kg}$, damping constant $10\text{ kg/sec}$, spring constant $60\text{ kg/sec}^2$, and driving force $220 \cos 10t\text{ N}$.
 
-20. **Complex Solution Method.** Solve $L I_p'' + R I_p' + \frac{1}{C} I_p = E_0 \omega \cos \omega t$ by substituting $I_p = K e^{i\omega t}$ ($K$ unknown) and its derivatives and taking the real part of the solution $\tilde{I}_p$. Show agreement with (2), (4). Hint: Use $e^{i\omega t} = \cos \omega t + i \sin \omega t$ and $i^2 = -1$.
+20. **Complex Solution Method.** Solve $L I_p'' + R I_p' + \frac{1}{C} I_p = E_0 \omega \cos \omega t$ by substituting $I_p = K e^{i\omega t}$ ($K$ unknown) and its derivatives and taking the real part of the solution $\tilde{I}_p$. Show agreement with (@eq-2-80), (@eq-2-82). Hint: Use $e^{i\omega t} = \cos \omega t + i \sin \omega t$ and $i^2 = -1$.
 
 ---
 
@@ -2517,46 +2517,46 @@ Related to this analogy are transducers, devices that convert changes in a mecha
 We continue our discussion of nonhomogeneous linear ODEs, that is:
 
 $$
-y'' + p(x) y' + q(x) y = r(x) \tag{1}
+y'' + p(x) y' + q(x) y = r(x)
+$$ {#eq-2-87}
+
+In @sec-ch2-existence-uniqueness we have seen that a general solution of (@eq-2-87) is the sum of a general solution $y_h$ of the corresponding homogeneous ODE and any particular solution $y_p$ of (@eq-2-87). To obtain $y_p$ when $r(x)$ is not too complicated, we can often use the method of undetermined coefficients, as we have shown in @sec-nonhomogeneous-odes and applied to basic engineering models in @sec-forced-oscillations and @sec-electric-circuits.
+
+However, since this method is restricted to functions whose derivatives are of a form similar to itself (powers, exponential functions, etc.), it is desirable to have a method valid for more general ODEs (@eq-2-87), which we shall now develop. It is called the **method of variation of parameters** and is credited to Lagrange (@sec-homogeneous-linear-odes). Here $p, q, r$ in (@eq-2-87) may be variable (given functions of $x$), but we assume that they are continuous on some open interval $I$.
+
+Lagrange's method gives a particular solution of (@eq-2-87) on $I$ in the form:
+
 $$
-
-In @sec-ch2-existence-uniqueness we have seen that a general solution of (1) is the sum of a general solution $y_h$ of the corresponding homogeneous ODE and any particular solution $y_p$ of (1). To obtain $y_p$ when $r(x)$ is not too complicated, we can often use the method of undetermined coefficients, as we have shown in @sec-nonhomogeneous-odes and applied to basic engineering models in @sec-forced-oscillations and @sec-electric-circuits.
-
-However, since this method is restricted to functions whose derivatives are of a form similar to itself (powers, exponential functions, etc.), it is desirable to have a method valid for more general ODEs (1), which we shall now develop. It is called the **method of variation of parameters** and is credited to Lagrange (@sec-homogeneous-linear-odes). Here $p, q, r$ in (1) may be variable (given functions of $x$), but we assume that they are continuous on some open interval $I$.
-
-Lagrange's method gives a particular solution of (1) on $I$ in the form:
-
-$$
-y_p(x) = -y_1 \int \frac{y_2 r}{W} \, dx + y_2 \int \frac{y_1 r}{W} \, dx \tag{2}
-$$
+y_p(x) = -y_1 \int \frac{y_2 r}{W} \, dx + y_2 \int \frac{y_1 r}{W} \, dx
+$$ {#eq-2-88}
 
 where $y_1, y_2$ form a basis of solutions of the corresponding homogeneous ODE:
 
 $$
-y'' + p(x) y' + q(x) y = 0 \tag{3}
-$$
+y'' + p(x) y' + q(x) y = 0
+$$ {#eq-2-89}
 
 on $I$, and $W$ is the Wronskian of $y_1, y_2$:
 
 $$
-W = y_1 y_2' - y_2 y_1' \tag{4}
-$$
+W = y_1 y_2' - y_2 y_1'
+$$ {#eq-2-90}
 
 (see @sec-ch2-existence-uniqueness).
 
 ::: {.callout-caution}
-The solution formula (2) is obtained under the assumption that the ODE is written in standard form, with $y''$ as the first term as shown in (1). If it starts with $f(x) y''$, divide first by $f(x)$.
+The solution formula (@eq-2-88) is obtained under the assumption that the ODE is written in standard form, with $y''$ as the first term as shown in (@eq-2-87). If it starts with $f(x) y''$, divide first by $f(x)$.
 :::
 
-The integration in (2) may often cause difficulties, and so may the determination of $y_1, y_2$ if (1) has variable coefficients. If you have a choice, use the previous method. It is simpler. Before deriving (2) let us work an example for which you do need the new method. (Try otherwise.)
+The integration in (@eq-2-88) may often cause difficulties, and so may the determination of $y_1, y_2$ if (@eq-2-87) has variable coefficients. If you have a choice, use the previous method. It is simpler. Before deriving (@eq-2-88) let us work an example for which you do need the new method. (Try otherwise.)
 
 ### EXAMPLE 1 Method of Variation of Parameters
 
 Solve the nonhomogeneous ODE:
 
 $$
-y'' + y = \sec x \tag{5}
-$$
+y'' + y = \sec x
+$$ {#eq-2-91}
 
 **Solution.** A basis of solutions of the homogeneous ODE $y'' + y = 0$ on any interval is $y_1 = \cos x, \quad y_2 = \sin x$. This gives the Wronskian:
 
@@ -2564,7 +2564,7 @@ $$
 W(y_1, y_2) = \cos x \cos x - \sin x (-\sin x) = \cos^2 x + \sin^2 x = 1.
 $$
 
-From (2), choosing zero constants of integration, we get the particular solution of the given ODE (@fig-2-70):
+From (@eq-2-88), choosing zero constants of integration, we get the particular solution of the given ODE (@fig-2-70):
 
 $$
 y_p = -\cos x \int \sin x \sec x \, dx + \sin x \int \cos x \sec x \, dx
@@ -2581,14 +2581,14 @@ $$
 @fig-2-70 shows $y_p$ and its first term, which is small, so that $x \sin x$ essentially determines the shape of the curve of $y_p$. (Recall from @sec-forced-oscillations that we have seen $x \sin x$ in connection with resonance, except for notation.) From $y_p$ and the general solution $y_h = c_1 \cos x + c_2 \sin x$ of the homogeneous ODE we obtain the answer:
 
 $$
-y = y_h + y_p = (c_1 + \ln|\cos x|) \cos x + (c_2 + x) \sin x. \tag{6}
-$$
+y = y_h + y_p = (c_1 + \ln|\cos x|) \cos x + (c_2 + x) \sin x.
+$$ {#eq-2-92}
 
-Had we included integration constants in (2), then (2) would have given the additional $c_1 y_1 + c_2 y_2$, that is, a general solution of the given ODE directly from (2). This will always be the case. $\square$
+Had we included integration constants in (@eq-2-88), then (@eq-2-88) would have given the additional $c_1 y_1 + c_2 y_2$, that is, a general solution of the given ODE directly from (@eq-2-88). This will always be the case. $\square$
 
 ![Fig. 70. Particular solution $y_p$ and its first term in Example 1](../images/chapter2/fig-2-70.png){#fig-2-70}
 
-### Idea of the Method. Derivation of (2)
+### Idea of the Method. Derivation of (@eq-2-88)
 
 What idea did Lagrange have? What gave the method the name? Where do we use the continuity assumptions?
 
@@ -2598,57 +2598,57 @@ $$
 y_h(x) = c_1 y_1(x) + c_2 y_2(x)
 $$
 
-of the homogeneous ODE (3) on an open interval $I$ and to replace the constants ("the parameters") $c_1$ and $c_2$ by functions $u(x)$ and $v(x)$; this suggests the name of the method. We shall determine $u$ and $v$ so that the resulting function
+of the homogeneous ODE (@eq-2-89) on an open interval $I$ and to replace the constants ("the parameters") $c_1$ and $c_2$ by functions $u(x)$ and $v(x)$; this suggests the name of the method. We shall determine $u$ and $v$ so that the resulting function
 
 $$
-y_p(x) = u(x) y_1(x) + v(x) y_2(x) \tag{7}
-$$
+y_p(x) = u(x) y_1(x) + v(x) y_2(x)
+$$ {#eq-2-93}
 
-is a particular solution of the nonhomogeneous ODE (1). Note that $y_p$ exists by Theorem 3 in @sec-ch2-existence-uniqueness because of the continuity of $p$ and $q$ on $I$. (The continuity of $r$ will be used later.)
+is a particular solution of the nonhomogeneous ODE (@eq-2-87). Note that $y_p$ exists by Theorem 3 in @sec-ch2-existence-uniqueness because of the continuity of $p$ and $q$ on $I$. (The continuity of $r$ will be used later.)
 
-We determine $u$ and $v$ by substituting (7) and its derivatives into (1). Differentiating (7), we obtain:
+We determine $u$ and $v$ by substituting (@eq-2-93) and its derivatives into (@eq-2-87). Differentiating (@eq-2-93), we obtain:
 
 $$
 y_p' = u' y_1 + u y_1' + v' y_2 + v y_2'
 $$
 
-Now $y_p$ must satisfy (1). This is one condition for two functions $u$ and $v$. It seems plausible that we may impose a second condition. Indeed, our calculation will show that we can determine $u$ and $v$ such that $y_p$ satisfies (1) and $u$ and $v$ satisfy as a second condition the equation:
+Now $y_p$ must satisfy (@eq-2-87). This is one condition for two functions $u$ and $v$. It seems plausible that we may impose a second condition. Indeed, our calculation will show that we can determine $u$ and $v$ such that $y_p$ satisfies (@eq-2-87) and $u$ and $v$ satisfy as a second condition the equation:
 
 $$
-u' y_1 + v' y_2 = 0 \tag{8}
-$$
+u' y_1 + v' y_2 = 0
+$$ {#eq-2-94}
 
 This reduces the first derivative $y_p'$ to the simpler form:
 
 $$
-y_p' = u y_1' + v y_2' \tag{9}
-$$
+y_p' = u y_1' + v y_2'
+$$ {#eq-2-95}
 
-Differentiating (9), we obtain:
+Differentiating (@eq-2-95), we obtain:
 
 $$
-y_p'' = u' y_1' + u y_1'' + v' y_2' + v y_2'' \tag{10}
-$$
+y_p'' = u' y_1' + u y_1'' + v' y_2' + v y_2''
+$$ {#eq-2-96}
 
-We now substitute $y_p$ and its derivatives according to (7), (9), and (10) into (1). Collecting terms in $u$ and terms in $v$, we obtain:
+We now substitute $y_p$ and its derivatives according to (@eq-2-93), (@eq-2-95), and (@eq-2-96) into (@eq-2-87). Collecting terms in $u$ and terms in $v$, we obtain:
 
 $$
 u(y_1'' + p y_1' + q y_1) + v(y_2'' + p y_2' + q y_2) + u' y_1' + v' y_2' = r(x).
 $$
 
-Since $y_1$ and $y_2$ are solutions of the homogeneous ODE (3), the parenthetical expressions are zero, and this reduces to:
+Since $y_1$ and $y_2$ are solutions of the homogeneous ODE (@eq-2-89), the parenthetical expressions are zero, and this reduces to:
 
 $$
-u' y_1' + v' y_2' = r(x) \tag{11a}
-$$
+u' y_1' + v' y_2' = r(x)
+$$ {#eq-2-97}
 
-Equation (8) is:
+@eq-2-94 is:
 
 $$
-u' y_1 + v' y_2 = 0 \tag{11b}
-$$
+u' y_1 + v' y_2 = 0
+$$ {#eq-2-98}
 
-This is a linear system of two algebraic equations for the unknown functions $u'$ and $v'$. We can solve it by elimination as follows (or by Cramer's rule in Sec. 7.6). To eliminate $v'$, we multiply (11a) by $y_2$ and (11b) by $-y_2'$, and add, obtaining:
+This is a linear system of two algebraic equations for the unknown functions $u'$ and $v'$. We can solve it by elimination as follows (or by Cramer's rule in Sec. 7.6). To eliminate $v'$, we multiply (@eq-2-97) by $y_2$ and (@eq-2-98) by $-y_2'$, and add, obtaining:
 
 $$
 u'(y_1' y_2 - y_1 y_2') = y_2 r.
@@ -2660,7 +2660,7 @@ $$
 u'(y_1 y_2' - y_2 y_1') = -y_2 r \implies u' W = -y_2 r \implies u' = -\frac{y_2 r}{W}.
 $$
 
-Here, $W$ is the Wronskian (4) of $y_1, y_2$. To eliminate $u'$, we multiply (11a) by $-y_1$ and (11b) by $y_1'$, and add, obtaining:
+Here, $W$ is the Wronskian (@eq-2-90) of $y_1, y_2$. To eliminate $u'$, we multiply (@eq-2-97) by $-y_1$ and (@eq-2-98) by $y_1'$, and add, obtaining:
 
 $$
 v'(y_1 y_2' - y_2 y_1') = y_1 r \implies v' W = y_1 r \implies v' = \frac{y_1 r}{W}.
@@ -2669,8 +2669,8 @@ $$
 Since $y_1, y_2$ form a basis, we have $W \neq 0$ (by Theorem 2 in @sec-ch2-existence-uniqueness) and can divide by $W$:
 
 $$
-u' = -\frac{y_2 r}{W}, \qquad v' = \frac{y_1 r}{W} \tag{12}
-$$
+u' = -\frac{y_2 r}{W}, \qquad v' = \frac{y_1 r}{W}
+$$ {#eq-2-99}
 
 By integration:
 
@@ -2678,7 +2678,7 @@ $$
 u = -\int \frac{y_2 r}{W} \, dx, \qquad v = \int \frac{y_1 r}{W} \, dx.
 $$
 
-These integrals exist because $r(x)$ and the other functions are continuous. Inserting them into (7) gives (2) and completes the derivation. $\square$
+These integrals exist because $r(x)$ and the other functions are continuous. Inserting them into (@eq-2-93) gives (@eq-2-88) and completes the derivation. $\square$
 
 ---
 
@@ -2762,46 +2762,46 @@ Solve the problem, showing the details of your work. Sketch or graph the solutio
 Second-order linear ODEs are particularly important in applications, for instance, in mechanics (Secs. 2.4, 2.8) and electrical engineering (Sec. 2.9). A second-order ODE is called **linear** if it can be written:
 
 $$
-y'' + p(x) y' + q(x) y = r(x) \tag{1}
-$$
+y'' + p(x) y' + q(x) y = r(x)
+$$ {#eq-2-100}
 
-(Sec. 2.1). If the first term is, say, $f(x) y''$, divide by $f(x)$ to get the "standard form" (1) with $y''$ as the first term.
+(Sec. 2.1). If the first term is, say, $f(x) y''$, divide by $f(x)$ to get the "standard form" (@eq-2-100) with $y''$ as the first term.
 
-Equation (1) is called **homogeneous** if $r(x)$ is zero for all $x$ considered, usually in some open interval; this is written:
-
-$$
-y'' + p(x) y' + q(x) y = 0 \tag{2}
-$$
-
-Equation (1) is called **nonhomogeneous** if $r(x) \neq 0$ (meaning $r(x)$ is not zero for some $x$ considered).
-
-For the homogeneous ODE (2) we have the important **superposition principle** (Sec. 2.1) that a linear combination of two solutions is again a solution.
-
-Two linearly independent solutions of (2) on an open interval $I$ form a **basis** (or fundamental system) of solutions on $I$, and $y = c_1 y_1 + c_2 y_2$ with arbitrary constants $c_1, c_2$ is a **general solution** of (2) on $I$. From it we obtain a **particular solution** if we specify numeric values for $c_1$ and $c_2$, usually by prescribing two **initial conditions**:
+@eq-2-100 is called **homogeneous** if $r(x)$ is zero for all $x$ considered, usually in some open interval; this is written:
 
 $$
-y(x_0) = K_0, \qquad y'(x_0) = K_1 \tag{3}
-$$
+y'' + p(x) y' + q(x) y = 0
+$$ {#eq-2-101}
 
-($x_0, K_0, K_1$ given numbers; Sec. 2.1). (2) and (3) together form an **initial value problem**. Similarly for (1) and (3).
+@eq-2-100 is called **nonhomogeneous** if $r(x) \neq 0$ (meaning $r(x)$ is not zero for some $x$ considered).
 
-For a nonhomogeneous ODE (1) a general solution is of the form:
+For the homogeneous ODE (@eq-2-101) we have the important **superposition principle** (Sec. 2.1) that a linear combination of two solutions is again a solution.
 
-$$
-y = y_h + y_p \tag{4}
-$$
-
-(Sec. 2.7). Here $y_h$ is a general solution of (2) and $y_p$ is a particular solution of (1). Such a $y_p$ can be determined by a general method (variation of parameters, Sec. 2.10) or in many practical cases by the method of undetermined coefficients. The latter applies when (1) has constant coefficients $p$ and $q$, and $r(x)$ is a power of $x$, sine, cosine, exponential, etc. (Sec. 2.7). Then we write (1) as:
+Two linearly independent solutions of (@eq-2-101) on an open interval $I$ form a **basis** (or fundamental system) of solutions on $I$, and $y = c_1 y_1 + c_2 y_2$ with arbitrary constants $c_1, c_2$ is a **general solution** of (@eq-2-101) on $I$. From it we obtain a **particular solution** if we specify numeric values for $c_1$ and $c_2$, usually by prescribing two **initial conditions**:
 
 $$
-y'' + a y' + b y = r(x) \tag{5}
+y(x_0) = K_0, \qquad y'(x_0) = K_1
+$$ {#eq-2-102}
+
+($x_0, K_0, K_1$ given numbers; Sec. 2.1). (@eq-2-101) and (@eq-2-102) together form an **initial value problem**. Similarly for (@eq-2-100) and (@eq-2-102).
+
+For a nonhomogeneous ODE (@eq-2-100) a general solution is of the form:
+
 $$
+y = y_h + y_p
+$$ {#eq-2-103}
+
+(Sec. 2.7). Here $y_h$ is a general solution of (@eq-2-101) and $y_p$ is a particular solution of (@eq-2-100). Such a $y_p$ can be determined by a general method (variation of parameters, Sec. 2.10) or in many practical cases by the method of undetermined coefficients. The latter applies when (@eq-2-100) has constant coefficients $p$ and $q$, and $r(x)$ is a power of $x$, sine, cosine, exponential, etc. (Sec. 2.7). Then we write (@eq-2-100) as:
+
+$$
+y'' + a y' + b y = r(x)
+$$ {#eq-2-104}
 
 (Sec. 2.7). The corresponding homogeneous ODE has solutions $y = e^{\lambda x}$, where $\lambda$ is a root of the **characteristic equation**:
 
 $$
-\lambda^2 + a \lambda + b = 0 \tag{6}
-$$
+\lambda^2 + a \lambda + b = 0
+$$ {#eq-2-105}
 
 Hence there are three cases (Sec. 2.2):
 
@@ -2815,21 +2815,21 @@ Hence there are three cases (Sec. 2.2):
 
 Here $\omega^*$ is used since $\omega$ is needed for driving force frequency in Sec. 2.8.
 
-Important applications of (5) in mechanical and electrical engineering in connection with vibrations and resonance are discussed in Secs. 2.4, 2.7, and 2.8.
+Important applications of (@eq-2-104) in mechanical and electrical engineering in connection with vibrations and resonance are discussed in Secs. 2.4, 2.7, and 2.8.
 
 Another large class of ODEs solvable "algebraically" consists of the **Euler–Cauchy equations**:
 
 $$
-x^2 y'' + a x y' + b y = 0 \tag{7}
-$$
+x^2 y'' + a x y' + b y = 0
+$$ {#eq-2-106}
 
 (Sec. 2.5). These have solutions of the form $y = x^m$, where $m$ is a solution of the auxiliary equation:
 
 $$
-m^2 + (a - 1)m + b = 0 \tag{8}
-$$
+m^2 + (a - 1)m + b = 0
+$$ {#eq-2-107}
 
-Existence and uniqueness of solutions of (1) and (2) is discussed in Secs. 2.6 and 2.7, and reduction of order in Sec. 2.1.
+Existence and uniqueness of solutions of (@eq-2-100) and (@eq-2-101) is discussed in Secs. 2.6 and 2.7, and reduction of order in Sec. 2.1.
 
 
 
