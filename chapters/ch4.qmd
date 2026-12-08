@@ -615,7 +615,7 @@ y_2^{(1)} & y_2^{(2)} & \dots & y_2^{(n)} \\
 y_n^{(1)} & y_n^{(2)} & \dots & y_n^{(n)}
 \end{vmatrix}
 $$ {#eq-4-36}
-The columns are these solutions, each in terms of components. These solutions form a basis on $J$ if and only if $W$ is not zero at any $t_1$ in this interval. $W$ is either identically zero or nowhere zero in $J$. (This is similar to Secs. 2.6 and 3.1.)
+The columns are these solutions, each in terms of components. These solutions form a basis on $J$ if and only if $W$ is not zero at any $t_1$ in this interval. $W$ is either identically zero or nowhere zero in $J$. (This is similar to @sec-ch2-existence-uniqueness and @sec-ch3-homogeneous-linear-odes.)
 
 If the solutions in (@eq-4-34) form a basis (a fundamental system), then (@eq-4-35) is often called a **fundamental matrix**. Introducing a column vector $\mathbf{c} = [c_1\ \ \dots\ \ c_n]^T$, we can now write (@eq-4-34) simply as
 $$
@@ -683,7 +683,7 @@ Of course, we can graph solutions of this system,
 $$
 \mathbf{y}(t) = \begin{bmatrix} y_1(t) \\ y_2(t) \end{bmatrix}
 $$
-as two curves over the $t$-axis, one for each component of $\mathbf{y}(t)$. (@fig-4-80(a) in Sec. 4.1 shows an example.) But we can also graph them as a single curve in the $y_1 y_2$-plane. This is a parametric representation (parametric equation) with parameter $t$. (See @fig-4-80(b) for an example. Many more follow. Parametric equations also occur in calculus.) Such a curve is called a **trajectory** (or sometimes an orbit or path) of the system. The $y_1 y_2$-plane is called the **phase plane**.^1^ If we fill the phase plane with trajectories, we obtain the so-called **phase portrait** of the system.
+as two curves over the $t$-axis, one for each component of $\mathbf{y}(t)$. (@fig-4-80(a) in @sec-4-1 shows an example.) But we can also graph them as a single curve in the $y_1 y_2$-plane. This is a parametric representation (parametric equation) with parameter $t$. (See @fig-4-80(b) for an example. Many more follow. Parametric equations also occur in calculus.) Such a curve is called a **trajectory** (or sometimes an orbit or path) of the system. The $y_1 y_2$-plane is called the **phase plane**.^1^ If we fill the phase plane with trajectories, we obtain the so-called **phase portrait** of the system.
 
 Studies of solutions in the phase plane have become quite important, along with advances in computer graphics, because a phase portrait gives a good general qualitative impression of the entire family of solutions. Consider the following example, in which we develop such a phase portrait.
 
@@ -1132,7 +1132,14 @@ We see that $p = 0, q = -k < 0$, and $\Delta = 4k > 0$. Hence, by Table 4.1(b), 
 
 These results agree with the impression we get from @fig-4-93(b). $\blacksquare$
 
-![Fig. 93: Example 1. (a) Pendulum. (b) Solution curves $y_2(y_1)$ of (4) in the phase plane](../images/chapter4/fig-4-93.png){#fig-4-93}
+::: {#fig-4-93 layout-ncol=2}
+
+![Pendulum](../images/chapter4/fig-4-93a.png){#fig-4-93a}
+
+![Solution curves $y_2(y_1)$ of (4) in the phase plane](../images/chapter4/fig-4-93b.png){#fig-4-93b}
+
+Fig. 93. Example 1. (a) Pendulum. (b) Solution curves $y_2(y_1)$ of (4) in the phase plane
+:::
 
 ### EXAMPLE 2 Linearization of the Damped Pendulum Equation
 
@@ -1491,45 +1498,66 @@ The terms with $t\sin t$ and $t\cos t$ represent **resonance**, analogous to the
 
 ## PROBLEM SET 4.6 {#sec-4-6-problems}
 
-### 1–8 UNDETERMINED COEFFICIENTS
-Find a particular solution. Show all your work.
-1. $y'_1 = y_1 + y_2 + 2e^t, \quad y'_2 = y_1 + y_2 + 2t$
-2. $y'_1 = y_2 + e^{-t}, \quad y'_2 = -y_1 + t$
-3. $y'_1 = y_2 + t^2, \quad y'_2 = y_1 - 1$
-4. $y'_1 = 3y_1 - 2y_2 + e^t, \quad y'_2 = 4y_1 - y_2 - e^t$
-5. $y'_1 = y_2 + \cos 2t, \quad y'_2 = -y_1 + \sin 2t$
-6. $y'_1 = 2y_2 + 8e^t, \quad y'_2 = 2y_1 + 8e^t$
-7. $y'_1 = y_2 + 1, \quad y'_2 = y_1 + t^2$
-8. $y'_1 = y_2 + e^{2t}, \quad y'_2 = y_1 + e^{2t}$
+1. Prove that (@eq-4-73) includes every solution of (@eq-4-72).
 
-### 9–16 VARIATION OF PARAMETERS
-Solve the IVP using variation of parameters. Show all details.
-9. $\mathbf{y}' = \begin{bmatrix}0&1\\-1&0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\e^t\end{bmatrix}, \quad \mathbf{y}(0) = \begin{bmatrix}1\\0\end{bmatrix}$
-10. $\mathbf{y}' = \begin{bmatrix}1&1\\0&1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t\\t\end{bmatrix}$
-11. $\mathbf{y}' = \begin{bmatrix}2&-5\\1&-2\end{bmatrix}\mathbf{y} + \begin{bmatrix}\cos t\\\sin t\end{bmatrix}$
-12. $\mathbf{y}' = \begin{bmatrix}0&1\\-4&0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\\sin 2t\end{bmatrix}, \quad \mathbf{y}(0) = \begin{bmatrix}0\\0\end{bmatrix}$
-13. $\mathbf{y}' = \begin{bmatrix}1&0\\1&1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t\\e^t\end{bmatrix}$
-14. $\mathbf{y}' = \begin{bmatrix}0&1\\-1&0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\\csc t\end{bmatrix}$
-15. $\mathbf{y}' = \begin{bmatrix}0&1\\-1&0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\\sec t\end{bmatrix}$
-16. $\mathbf{y}' = \begin{bmatrix}1&1\\-1&1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t\cos t\\e^t \sin t\end{bmatrix}$
+### 2–7 GENERAL SOLUTION
 
-17. **Electrical network.** Find the general solution of
-$$
-\mathbf{I}' = \mathbf{A}\mathbf{I} + \mathbf{g}(t)
-$$
-where $\mathbf{A} = \begin{bmatrix}-2 & 2 \\ 2 & -2\end{bmatrix}$ and $\mathbf{g}(t) = \begin{bmatrix}6\sin t\\ 0\end{bmatrix}$.
+Find a general solution. Show the details of your work.
 
-18. **Nonhomogeneous system.** Find the general solution of
-$$
-\mathbf{y}' = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t \\ -e^t\end{bmatrix}
-$$
+2. $y'_1 = y_1 + y_2 + 10\cos t$  
+   $y'_2 = 3y_1 - y_2 - 10\sin t$
+3. $y'_1 = y_2 + e^{3t}$  
+   $y'_2 = y_1 - 3e^{3t}$
+4. $y'_1 = 4y_1 - 8y_2 + 2\cosh t$  
+   $y'_2 = 2y_1 - 6y_2 + \cosh t + 2\sinh t$
+5. $y'_1 = 4y_1 + y_2 + 0.6t$  
+   $y'_2 = 2y_1 + 3y_2 - 2.5t$
+6. $y'_1 = 4y_2$  
+   $y'_2 = 4y_1 - 16t^2 + 2$
+7. $y'_1 = -3y_1 - 4y_2 + 11t + 15$  
+   $y'_2 = 5y_1 + 6y_2 + 3e^{-t} - 15t - 20$
 
-19. **Undetermined coefficients.** Verify that if $\mathbf{g}(t) = \mathbf{g}_1\cos\omega t + \mathbf{g}_2\sin\omega t$ and the matrix $\mathbf{A}$ has no eigenvalue $\pm i\omega$, then a particular solution of $\mathbf{y}' = \mathbf{A}\mathbf{y} + \mathbf{g}(t)$ has the form $\mathbf{y}^{(p)} = \mathbf{a}\cos\omega t + \mathbf{b}\sin\omega t$.
+8. **CAS EXPERIMENT. Undetermined Coefficients.** Find out experimentally how general you must choose $\mathbf{y}^{(p)}$, in particular when the components of $\mathbf{g}$ have a different form (e.g., as in Prob. 7). Write a short report, covering also the situation in the case of the modification rule.
+9. **Undetermined Coefficients.** Explain why, in Example 1 of the text, we have some freedom in choosing the vector $\mathbf{v}$.
 
-20. **IVP.** Solve the initial value problem
-$$
-\mathbf{y}' = \begin{bmatrix}1 & -1 \\ 1 & 1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t \\ 0\end{bmatrix}, \quad \mathbf{y}(0) = \begin{bmatrix}0 \\ 2\end{bmatrix}
-$$
+### 10–15 INITIAL VALUE PROBLEM
+
+Solve, showing details:
+
+10. $y'_1 = -3y_1 - 4y_2 + 5e^t$  
+    $y'_2 = 5y_1 + 6y_2 - 6e^t$  
+    $y_1(0) = 19, \quad y_2(0) = -23$
+11. $y'_1 = y_2 + 6e^{2t}$  
+    $y'_2 = y_1 - e^{2t}$  
+    $y_1(0) = 1, \quad y_2(0) = 0$
+12. $y'_1 = y_1 + 4y_2 - t^2 + 6t$  
+    $y'_2 = y_1 + y_2 - t^2 + t - 1$  
+    $y_1(0) = 2, \quad y_2(0) = -1$
+13. $y'_1 = y_2 - 5\sin t$  
+    $y'_2 = -4y_1 + 17\cos t$  
+    $y_1(0) = 5, \quad y_2(0) = 2$
+14. $y'_1 = 4y_2 + 5e^t$  
+    $y'_2 = -y_1 - 20e^{-t}$  
+    $y_1(0) = 1, \quad y_2(0) = 0$
+15. $y'_1 = y_1 + 2y_2 + e^{2t} - 2t$  
+    $y'_2 = -y_2 + 1 + t$  
+    $y_1(0) = 1, \quad y_2(0) = -4$
+
+16. **WRITING PROJECT. Undetermined Coefficients.** Write a short report in which you compare the application of the method of undetermined coefficients to a single ODE and to a system of ODEs, using ODEs and systems of your choice.
+
+### 17–20 NETWORK
+
+Find the currents in @fig-4-99 (Probs. 17–19) and @fig-4-100 (Prob. 20) for the following data, showing the details of your work.
+
+17. $R_1 = 2\ \Omega, R_2 = 8\ \Omega, L = 1\text{ H}, C = 0.5\text{ F}, E = 200\text{ V}$
+18. Solve Prob. 17 with $E = 440\sin t\text{ V}$ and the other data as before.
+19. In Prob. 17 find the particular solution when currents and charge at $t = 0$ are zero.
+
+![Fig. 99. Problems 17–19](../images/chapter4/fig-4-99.png){#fig-4-99}
+
+20. $R_1 = 1\ \Omega, R_2 = 1.4\ \Omega, L_1 = 0.8\text{ H}, L_2 = 1\text{ H}, E = 100\text{ V}, I_1(0) = I_2(0) = 0$
+
+![Fig. 100. Problem 20](../images/chapter4/fig-4-100.png){#fig-4-100}
 
 ## Chapter 4 Review Questions and Problems {#sec-ch4-review}
 

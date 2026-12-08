@@ -82,13 +82,14 @@ y'' &= 2 a_2 + 6 a_3 x + 12 a_4 x^2 + 20 a_5 x^3 + 30 a_6 x^4 + \cdots \\
 \end{aligned}
 $$
 Add terms of like powers of $x$. For each power $x^0, x, x^2, \dots$ equate the sum obtained to zero. Denote these sums by [0] (constant terms), [1] (first power of $x$), and so on:
+
 | Sum | Power | Equations |
-|---|---|---|
-| [0] | [$x^0$] | $2 a_2 + 2 a_0 = 0$, hence $a_2 = -a_0$ |
-| [1] | [$x$] | $6 a_3 = 0$, hence $a_3 = 0$ |
-| [2] | [$x^2$] | $12 a_4 - 4 a_2 = 0$, hence $a_4 = \frac{4}{12} a_2 = -\frac{1}{3} a_0$ |
-| [3] | [$x^3$] | $20 a_5 = 0$ since $a_3 = 0$, hence $a_5 = 0$ |
-| [4] | [$x^4$] | $30 a_6 - 18 a_4 = 0$, hence $a_6 = \frac{18}{30} a_4 = \frac{18}{30} \left(-\frac{1}{3}\right)a_0 = -\frac{1}{5} a_0$ |
+|:---|:---|:---|
+| [0] | [$x^0$] | $a_2 = -a_0$ |
+| [1] | [$x$] | $a_3 = 0$ |
+| [2] | [$x^2$] | $12a_4 = 4a_2, \quad a_4 = \frac{4}{12} a_2 = -\frac{1}{3} a_0$ |
+| [3] | [$x^3$] | $a_5 = 0 \quad \text{since} \quad a_3 = 0$ |
+| [4] | [$x^4$] | $30a_6 = 18a_4, \quad a_6 = \frac{18}{30} a_4 = \frac{18}{30} \left(-\frac{1}{3}\right)a_0 = -\frac{1}{5} a_0.$ |
 
 This gives the solution
 $$ y = a_1 x + a_0 \left( 1 - x^2 - \frac{1}{3} x^4 - \frac{1}{5} x^6 - \cdots \right) $$
@@ -447,8 +448,13 @@ Solve the ODE
 $$ x(x - 1)y'' + (3x - 1)y' + y = 0 $$ {#eq-sec53-11}
 (This is a special hypergeometric equation, as we shall see in the problem set.)
 
-**Solution.** Writing (@eq-sec53-11) in the standard form (@eq-sec53-1), we see that it satisfies the assumptions in Theorem 1. [What are $b(x)$ and $c(x)$ in (@eq-sec53-11)?] By inserting (@eq-sec53-2) and its derivatives (@eq-sec53-2star) into (@eq-sec53-11) we obtain
-$$ \sum_{m=0}^{\infty} (m+r)(m+r-1)a_m x^{m+r} - \sum_{m=0}^{\infty} (m+r)(m+r-1)a_m x^{m+r-1} + 3 \sum_{m=0}^{\infty} (m+r)a_m x^{m+r} - \sum_{m=0}^{\infty} (m+r)a_m x^{m+r-1} + \sum_{m=0}^{\infty} a_m x^{m+r} = 0 $$ {#eq-sec53-12}
+**Solution.** Writing (@eq-sec53-11) in the standard form (@eq-sec53-1), we see that it satisfies the assumptions in Theorem 1. \[What are $b(x)$ and $c(x)$ in (@eq-sec53-11)?\] By inserting (@eq-sec53-2) and its derivatives (@eq-sec53-2star) into (@eq-sec53-11) we obtain
+$$
+\begin{aligned}
+\sum_{m=0}^{\infty} (m+r)(m+r-1)a_m x^{m+r} &- \sum_{m=0}^{\infty} (m+r)(m+r-1)a_m x^{m+r-1} \\
+&+ 3 \sum_{m=0}^{\infty} (m+r)a_m x^{m+r} - \sum_{m=0}^{\infty} (m+r)a_m x^{m+r-1} + \sum_{m=0}^{\infty} a_m x^{m+r} = 0
+\end{aligned}
+$$ {#eq-sec53-12}
 
 The smallest power is $x^{r-1}$, occurring in the second and the fourth series; by equating the sum of its coefficients to zero we have
 $$ [-r(r-1) - r] a_0 = 0, \quad \text{thus} \quad r^2 = 0 $$
