@@ -1795,7 +1795,7 @@ $$
 
 The divergence theorem has many important applications: In fluid flow, it helps characterize sources and sinks of fluids. In heat flow, it leads to the heat equation. In potential theory, it gives properties of the solutions of Laplace's equation. In this section, we assume that the region $T$ and its boundary surface $S$ are such that the divergence theorem applies.
 
-### Physical Interpretation of the Divergence
+### EXAMPLE 1 Fluid Flow. Physical Interpretation of the Divergence
 From the divergence theorem we may obtain an intuitive interpretation of the divergence of a vector. For this purpose we consider the flow of an incompressible fluid (see @sec-divergence-vector-field) of constant density $\rho = 1$ which is steady, that is, does not vary with time. Such a flow is determined by the field of its velocity vector $\mathbf{v}(P)$ at any point $P$.
 
 Let $S$ be the boundary surface of a region $T$ in space, and let $\mathbf{n}$ be the outer unit normal vector of $S$. Then $\mathbf{v} \cdot \mathbf{n}$ is the normal component of $\mathbf{v}$ in the direction of $\mathbf{n}$, and $|\mathbf{v} \cdot \mathbf{n}| \, dA$ is the mass of fluid leaving $T$ (if $\mathbf{v} \cdot \mathbf{n} \ge 0$ at some $P$) or entering $T$ (if $\mathbf{v} \cdot \mathbf{n} < 0$ at $P$) per unit time through a small portion $\Delta S$ of $S$ of area $\Delta A$. Hence the total mass of fluid that flows across $S$ from $T$ to the outside per unit time is given by the surface integral:
@@ -1822,7 +1822,7 @@ $$
 \iint_S \mathbf{v} \cdot \mathbf{n} \, dA = 0. \quad \square
 $$
 
-### EXAMPLE 1 Modeling of Heat Flow. Heat or Diffusion Equation
+### EXAMPLE 2 Modeling of Heat Flow. Heat or Diffusion Equation
 Physical experiments show that in a body, heat flows in the direction of decreasing temperature, and the rate of flow is proportional to the gradient of the temperature. This means that the velocity $\mathbf{v}$ of the heat flow in a body is of the form:
 $$
 \mathbf{v} = -K \operatorname{grad} U
@@ -1877,7 +1877,7 @@ $$
 $$ {#eq-10-8-6}
 is called **potential theory**. A solution of (@eq-10-8-6) with continuous second-order partial derivatives is called a **harmonic function**. That continuity is needed for application of the divergence theorem in potential theory, where the theorem plays a key role that we want to explore. Further details of potential theory follow in @sec-partial-differential-equations and @sec-complex-analysis-potential-theory.
 
-### EXAMPLE 2 A Basic Property of Solutions of Laplace's Equation
+### EXAMPLE 3 A Basic Property of Solutions of Laplace's Equation
 The integrands in the divergence theorem are $\operatorname{div} \mathbf{F}$ and $\mathbf{F} \cdot \mathbf{n}$ (@sec-triple-integrals-divergence-theorem-gauss). If $\mathbf{F}$ is the gradient of a scalar function, say, $\mathbf{F} = \operatorname{grad} f$, then $\operatorname{div} \mathbf{F} = \operatorname{div}(\operatorname{grad} f) = \nabla^2 f$; see (3), @sec-divergence-vector-field. Also, $\mathbf{F} \cdot \mathbf{n} = \mathbf{n} \cdot \mathbf{F} = \mathbf{n} \cdot \operatorname{grad} f$. This is the directional derivative of $f$ in the outer normal direction of $S$, the boundary surface of the region $T$ in the theorem. This derivative is called the (outer) **normal derivative** of $f$ and is denoted by $\partial f / \partial n$. Thus the formula in the divergence theorem becomes:
 $$
 \iiint_T \nabla^2 f \, dV = \iint_S \frac{\partial f}{\partial n} \, dA.
@@ -1888,7 +1888,7 @@ This is the three-dimensional analog of (9) in @sec-greens-theorem-plane. Becaus
 ### THEOREM 1 A Basic Property of Harmonic Functions
 Let $f(x, y, z)$ be a harmonic function in some domain $D$ in space. Let $S$ be any piecewise smooth closed orientable surface in $D$ whose entire region $T$ it encloses belongs to $D$. Then the integral of the normal derivative of $f$ taken over $S$ is zero. (For "piecewise smooth" see @sec-surfaces-surface-integrals.) $\square$
 
-### EXAMPLE 3 Green's Theorems
+### EXAMPLE 4 Green's Theorems
 Let $f$ and $g$ be scalar functions such that $\mathbf{F} = f \operatorname{grad} g$ satisfies the assumptions of the divergence theorem in some region $T$. Then
 $$
 \operatorname{div} \mathbf{F} = \operatorname{div}(f \operatorname{grad} g) = \operatorname{div} \left[ f \frac{\partial g}{\partial x}, \, f \frac{\partial g}{\partial y}, \, f \frac{\partial g}{\partial z} \right]
@@ -1915,7 +1915,7 @@ $$ {#eq-10-8-9}
 
 This formula is called **Green's second formula** or (together with the assumptions) the **second form of Green's theorem**. $\square$
 
-### EXAMPLE 4 Uniqueness of Solutions of Laplace's Equation
+### EXAMPLE 5 Uniqueness of Solutions of Laplace's Equation
 Let $f$ be harmonic in a domain $D$ and let $f$ be zero everywhere on a piecewise smooth closed orientable surface $S$ in $D$ whose entire region $T$ it encloses belongs to $D$. Then $\nabla^2 f$ is zero in $T$, and the surface integral in (@eq-10-8-8) is zero, so that (@eq-10-8-8) with $g = f$ gives:
 $$
 \iiint_T \operatorname{grad} f \cdot \operatorname{grad} f \, dV = \iiint_T |\operatorname{grad} f|^2 \, dV = 0.
@@ -2126,7 +2126,7 @@ $$
 -28 \times 4\pi = -112\pi \approx -352. \quad \square
 $$
 
-### Physical Meaning of the Curl in Fluid Motion. Circulation
+### EXAMPLE 4 Physical Meaning of the Curl in Fluid Motion. Circulation
 Let $S_{r_0}$ be a circular disk of radius $r_0$ and center $P$ bounded by the circle $C_{r_0}$ (@fig-10-257), and let $\mathbf{F}(Q) = \mathbf{F}(x, y, z)$ be a continuously differentiable vector function in a domain containing $S_{r_0}$. Then by Stokes's theorem and the mean value theorem for surface integrals (see @sec-surface-integrals),
 $$
 \oint_{C_{r_0}} \mathbf{F} \cdot d\mathbf{r} = \iint_{S_{r_0}} (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} \, dA = (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n}(P^*) A_{r_0}

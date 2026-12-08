@@ -404,8 +404,9 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-4-6-problems" id="toc-sec-4-6-problems" class="nav-link" data-scroll-target="#sec-4-6-problems"><span class="header-section-number">5.12</span> PROBLEM SET 4.6</a>
   <ul class="collapse">
-  <li><a href="#undetermined-coefficients" id="toc-undetermined-coefficients" class="nav-link" data-scroll-target="#undetermined-coefficients"><span class="header-section-number">5.12.1</span> 1–8 UNDETERMINED COEFFICIENTS</a></li>
-  <li><a href="#variation-of-parameters-1" id="toc-variation-of-parameters-1" class="nav-link" data-scroll-target="#variation-of-parameters-1"><span class="header-section-number">5.12.2</span> 9–16 VARIATION OF PARAMETERS</a></li>
+  <li><a href="#general-solution-1" id="toc-general-solution-1" class="nav-link" data-scroll-target="#general-solution-1"><span class="header-section-number">5.12.1</span> 2–7 GENERAL SOLUTION</a></li>
+  <li><a href="#initial-value-problem" id="toc-initial-value-problem" class="nav-link" data-scroll-target="#initial-value-problem"><span class="header-section-number">5.12.2</span> 10–15 INITIAL VALUE PROBLEM</a></li>
+  <li><a href="#network" id="toc-network" class="nav-link" data-scroll-target="#network"><span class="header-section-number">5.12.3</span> 17–20 NETWORK</a></li>
   </ul></li>
   <li><a href="#sec-ch4-review" id="toc-sec-ch4-review" class="nav-link" data-scroll-target="#sec-ch4-review"><span class="header-section-number">5.13</span> Chapter 4 Review Questions and Problems</a>
   <ul class="collapse">
@@ -1366,13 +1367,38 @@ y'_1 = y_2, \quad y'_2 = -ky_1, \quad \text{thus} \quad \mathbf{y}' = \mathbf{Ay
 y'_1 = y_2, \quad y'_2 = ky_1, \quad \text{thus} \quad \mathbf{y}' = \mathbf{Ay} = \begin{bmatrix} 0 &amp; 1 \\ k &amp; 0 \end{bmatrix} \mathbf{y}
 \]</span> We see that <span class="math inline">\(p = 0, q = -k &lt; 0\)</span>, and <span class="math inline">\(\Delta = 4k &gt; 0\)</span>. Hence, by Table 4.1(b), this gives a saddle point, which is always unstable. Because of periodicity, the critical points <span class="math inline">\((\pm\pi, 0), (\pm 3\pi, 0), \dots\)</span> are all saddle points.</p>
 <p>These results agree with the impression we get from <a href="#fig-4-93" class="quarto-xref">Figure&nbsp;<span>5.16</span></a>(b). <span class="math inline">\(\blacksquare\)</span></p>
-<div id="fig-4-93" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-4-93" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-4-93-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../images/chapter4/fig-4-93.png" class="img-fluid figure-img">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-4-93" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-4-93a" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-4-93a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/chapter4/fig-4-93a.png" class="img-fluid figure-img" data-ref-parent="fig-4-93">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-4-93a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Pendulum
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-4-93" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-4-93b" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-4-93b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/chapter4/fig-4-93b.png" class="img-fluid figure-img" data-ref-parent="fig-4-93">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-4-93b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Solution curves <span class="math inline">\(y_2(y_1)\)</span> of (4) in the phase plane
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-4-93-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Fig. 93: Example 1. (a) Pendulum. (b) Solution curves <span class="math inline">\(y_2(y_1)\)</span> of (4) in the phase plane
+Fig. 93. Example 1. (a) Pendulum. (b) Solution curves <span class="math inline">\(y_2(y_1)\)</span> of (4) in the phase plane
 </figcaption>
 </figure>
 </div>
@@ -1662,25 +1688,85 @@ y_2 &amp;= -(c_1 + \tfrac{1}{4})\sin t + (c_2 + \tfrac{1}{2}t)\cos t + \tfrac{1}
 </section>
 <section id="sec-4-6-problems" class="level2" data-number="5.12">
 <h2 data-number="5.12" class="anchored" data-anchor-id="sec-4-6-problems"><span class="header-section-number">5.12</span> PROBLEM SET 4.6</h2>
-<section id="undetermined-coefficients" class="level3" data-number="5.12.1">
-<h3 data-number="5.12.1" class="anchored" data-anchor-id="undetermined-coefficients"><span class="header-section-number">5.12.1</span> 1–8 UNDETERMINED COEFFICIENTS</h3>
-<p>Find a particular solution. Show all your work. 1. <span class="math inline">\(y'_1 = y_1 + y_2 + 2e^t, \quad y'_2 = y_1 + y_2 + 2t\)</span> 2. <span class="math inline">\(y'_1 = y_2 + e^{-t}, \quad y'_2 = -y_1 + t\)</span> 3. <span class="math inline">\(y'_1 = y_2 + t^2, \quad y'_2 = y_1 - 1\)</span> 4. <span class="math inline">\(y'_1 = 3y_1 - 2y_2 + e^t, \quad y'_2 = 4y_1 - y_2 - e^t\)</span> 5. <span class="math inline">\(y'_1 = y_2 + \cos 2t, \quad y'_2 = -y_1 + \sin 2t\)</span> 6. <span class="math inline">\(y'_1 = 2y_2 + 8e^t, \quad y'_2 = 2y_1 + 8e^t\)</span> 7. <span class="math inline">\(y'_1 = y_2 + 1, \quad y'_2 = y_1 + t^2\)</span> 8. <span class="math inline">\(y'_1 = y_2 + e^{2t}, \quad y'_2 = y_1 + e^{2t}\)</span></p>
-</section>
-<section id="variation-of-parameters-1" class="level3" data-number="5.12.2">
-<h3 data-number="5.12.2" class="anchored" data-anchor-id="variation-of-parameters-1"><span class="header-section-number">5.12.2</span> 9–16 VARIATION OF PARAMETERS</h3>
-<p>Solve the IVP using variation of parameters. Show all details. 9. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\e^t\end{bmatrix}, \quad \mathbf{y}(0) = \begin{bmatrix}1\\0\end{bmatrix}\)</span> 10. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t\\t\end{bmatrix}\)</span> 11. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}2&amp;-5\\1&amp;-2\end{bmatrix}\mathbf{y} + \begin{bmatrix}\cos t\\\sin t\end{bmatrix}\)</span> 12. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}0&amp;1\\-4&amp;0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\\sin 2t\end{bmatrix}, \quad \mathbf{y}(0) = \begin{bmatrix}0\\0\end{bmatrix}\)</span> 13. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t\\e^t\end{bmatrix}\)</span> 14. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\\csc t\end{bmatrix}\)</span> 15. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\mathbf{y} + \begin{bmatrix}0\\\sec t\end{bmatrix}\)</span> 16. <span class="math inline">\(\mathbf{y}' = \begin{bmatrix}1&amp;1\\-1&amp;1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t\cos t\\e^t \sin t\end{bmatrix}\)</span></p>
-<ol start="17" type="1">
-<li><p><strong>Electrical network.</strong> Find the general solution of <span class="math display">\[
-\mathbf{I}' = \mathbf{A}\mathbf{I} + \mathbf{g}(t)
-\]</span> where <span class="math inline">\(\mathbf{A} = \begin{bmatrix}-2 &amp; 2 \\ 2 &amp; -2\end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{g}(t) = \begin{bmatrix}6\sin t\\ 0\end{bmatrix}\)</span>.</p></li>
-<li><p><strong>Nonhomogeneous system.</strong> Find the general solution of <span class="math display">\[
-\mathbf{y}' = \begin{bmatrix}0 &amp; 1 \\ -2 &amp; -3\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t \\ -e^t\end{bmatrix}
-\]</span></p></li>
-<li><p><strong>Undetermined coefficients.</strong> Verify that if <span class="math inline">\(\mathbf{g}(t) = \mathbf{g}_1\cos\omega t + \mathbf{g}_2\sin\omega t\)</span> and the matrix <span class="math inline">\(\mathbf{A}\)</span> has no eigenvalue <span class="math inline">\(\pm i\omega\)</span>, then a particular solution of <span class="math inline">\(\mathbf{y}' = \mathbf{A}\mathbf{y} + \mathbf{g}(t)\)</span> has the form <span class="math inline">\(\mathbf{y}^{(p)} = \mathbf{a}\cos\omega t + \mathbf{b}\sin\omega t\)</span>.</p></li>
-<li><p><strong>IVP.</strong> Solve the initial value problem <span class="math display">\[
-\mathbf{y}' = \begin{bmatrix}1 &amp; -1 \\ 1 &amp; 1\end{bmatrix}\mathbf{y} + \begin{bmatrix}e^t \\ 0\end{bmatrix}, \quad \mathbf{y}(0) = \begin{bmatrix}0 \\ 2\end{bmatrix}
-\]</span></p></li>
+<ol type="1">
+<li>Prove that (<a href="#eq-4-73" class="quarto-xref">Equation&nbsp;<span>5.77</span></a>) includes every solution of (<a href="#eq-4-72" class="quarto-xref">Equation&nbsp;<span>5.76</span></a>).</li>
 </ol>
+<section id="general-solution-1" class="level3" data-number="5.12.1">
+<h3 data-number="5.12.1" class="anchored" data-anchor-id="general-solution-1"><span class="header-section-number">5.12.1</span> 2–7 GENERAL SOLUTION</h3>
+<p>Find a general solution. Show the details of your work.</p>
+<ol start="2" type="1">
+<li><p><span class="math inline">\(y'_1 = y_1 + y_2 + 10\cos t\)</span><br>
+<span class="math inline">\(y'_2 = 3y_1 - y_2 - 10\sin t\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = y_2 + e^{3t}\)</span><br>
+<span class="math inline">\(y'_2 = y_1 - 3e^{3t}\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = 4y_1 - 8y_2 + 2\cosh t\)</span><br>
+<span class="math inline">\(y'_2 = 2y_1 - 6y_2 + \cosh t + 2\sinh t\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = 4y_1 + y_2 + 0.6t\)</span><br>
+<span class="math inline">\(y'_2 = 2y_1 + 3y_2 - 2.5t\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = 4y_2\)</span><br>
+<span class="math inline">\(y'_2 = 4y_1 - 16t^2 + 2\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = -3y_1 - 4y_2 + 11t + 15\)</span><br>
+<span class="math inline">\(y'_2 = 5y_1 + 6y_2 + 3e^{-t} - 15t - 20\)</span></p></li>
+<li><p><strong>CAS EXPERIMENT. Undetermined Coefficients.</strong> Find out experimentally how general you must choose <span class="math inline">\(\mathbf{y}^{(p)}\)</span>, in particular when the components of <span class="math inline">\(\mathbf{g}\)</span> have a different form (e.g., as in Prob. 7). Write a short report, covering also the situation in the case of the modification rule.</p></li>
+<li><p><strong>Undetermined Coefficients.</strong> Explain why, in Example 1 of the text, we have some freedom in choosing the vector <span class="math inline">\(\mathbf{v}\)</span>.</p></li>
+</ol>
+</section>
+<section id="initial-value-problem" class="level3" data-number="5.12.2">
+<h3 data-number="5.12.2" class="anchored" data-anchor-id="initial-value-problem"><span class="header-section-number">5.12.2</span> 10–15 INITIAL VALUE PROBLEM</h3>
+<p>Solve, showing details:</p>
+<ol start="10" type="1">
+<li><p><span class="math inline">\(y'_1 = -3y_1 - 4y_2 + 5e^t\)</span><br>
+<span class="math inline">\(y'_2 = 5y_1 + 6y_2 - 6e^t\)</span><br>
+<span class="math inline">\(y_1(0) = 19, \quad y_2(0) = -23\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = y_2 + 6e^{2t}\)</span><br>
+<span class="math inline">\(y'_2 = y_1 - e^{2t}\)</span><br>
+<span class="math inline">\(y_1(0) = 1, \quad y_2(0) = 0\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = y_1 + 4y_2 - t^2 + 6t\)</span><br>
+<span class="math inline">\(y'_2 = y_1 + y_2 - t^2 + t - 1\)</span><br>
+<span class="math inline">\(y_1(0) = 2, \quad y_2(0) = -1\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = y_2 - 5\sin t\)</span><br>
+<span class="math inline">\(y'_2 = -4y_1 + 17\cos t\)</span><br>
+<span class="math inline">\(y_1(0) = 5, \quad y_2(0) = 2\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = 4y_2 + 5e^t\)</span><br>
+<span class="math inline">\(y'_2 = -y_1 - 20e^{-t}\)</span><br>
+<span class="math inline">\(y_1(0) = 1, \quad y_2(0) = 0\)</span></p></li>
+<li><p><span class="math inline">\(y'_1 = y_1 + 2y_2 + e^{2t} - 2t\)</span><br>
+<span class="math inline">\(y'_2 = -y_2 + 1 + t\)</span><br>
+<span class="math inline">\(y_1(0) = 1, \quad y_2(0) = -4\)</span></p></li>
+<li><p><strong>WRITING PROJECT. Undetermined Coefficients.</strong> Write a short report in which you compare the application of the method of undetermined coefficients to a single ODE and to a system of ODEs, using ODEs and systems of your choice.</p></li>
+</ol>
+</section>
+<section id="network" class="level3" data-number="5.12.3">
+<h3 data-number="5.12.3" class="anchored" data-anchor-id="network"><span class="header-section-number">5.12.3</span> 17–20 NETWORK</h3>
+<p>Find the currents in <a href="#fig-4-99" class="quarto-xref">Figure&nbsp;<span>5.22</span></a> (Probs. 17–19) and <a href="#fig-4-100" class="quarto-xref">Figure&nbsp;<span>5.23</span></a> (Prob. 20) for the following data, showing the details of your work.</p>
+<ol start="17" type="1">
+<li><span class="math inline">\(R_1 = 2\ \Omega, R_2 = 8\ \Omega, L = 1\text{ H}, C = 0.5\text{ F}, E = 200\text{ V}\)</span></li>
+<li>Solve Prob. 17 with <span class="math inline">\(E = 440\sin t\text{ V}\)</span> and the other data as before.</li>
+<li>In Prob. 17 find the particular solution when currents and charge at <span class="math inline">\(t = 0\)</span> are zero.</li>
+</ol>
+<div id="fig-4-99" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-4-99-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/chapter4/fig-4-99.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-4-99-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Fig. 99. Problems 17–19
+</figcaption>
+</figure>
+</div>
+<ol start="20" type="1">
+<li><span class="math inline">\(R_1 = 1\ \Omega, R_2 = 1.4\ \Omega, L_1 = 0.8\text{ H}, L_2 = 1\text{ H}, E = 100\text{ V}, I_1(0) = I_2(0) = 0\)</span></li>
+</ol>
+<div id="fig-4-100" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-4-100-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/chapter4/fig-4-100.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-4-100-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Fig. 100. Problem 20
+</figcaption>
+</figure>
+</div>
 </section>
 </section>
 <section id="sec-ch4-review" class="level2" data-number="5.13">

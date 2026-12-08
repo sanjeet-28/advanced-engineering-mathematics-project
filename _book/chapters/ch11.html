@@ -379,8 +379,9 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-problem-set-11-5" id="toc-sec-problem-set-11-5" class="nav-link" data-scroll-target="#sec-problem-set-11-5"><span class="header-section-number">12.10</span> Problem Set 11.5</a>
   <ul class="collapse">
-  <li><a href="#sturmliouville-problems" id="toc-sturmliouville-problems" class="nav-link" data-scroll-target="#sturmliouville-problems"><span class="header-section-number">12.10.1</span> 7–13 STURM–LIOUVILLE PROBLEMS</a></li>
-  <li><a href="#team-11-5-14" id="toc-team-11-5-14" class="nav-link" data-scroll-target="#team-11-5-14"><span class="header-section-number">12.10.2</span> 14 TEAM PROJECT. Special Functions. Orthogonal Polynomials</a></li>
+  <li><a href="#orthogonality" id="toc-orthogonality" class="nav-link" data-scroll-target="#orthogonality"><span class="header-section-number">12.10.1</span> 2–6 ORTHOGONALITY</a></li>
+  <li><a href="#sturmliouville-problems" id="toc-sturmliouville-problems" class="nav-link" data-scroll-target="#sturmliouville-problems"><span class="header-section-number">12.10.2</span> 7–15 STURM–LIOUVILLE PROBLEMS</a></li>
+  <li><a href="#team-11-5-14" id="toc-team-11-5-14" class="nav-link" data-scroll-target="#team-11-5-14"><span class="header-section-number">12.10.3</span> 14 TEAM PROJECT. Special Functions. Orthogonal Polynomials</a></li>
   </ul></li>
   <li><a href="#sec-orthogonal-series" id="toc-sec-orthogonal-series" class="nav-link" data-scroll-target="#sec-orthogonal-series"><span class="header-section-number">12.11</span> Orthogonal Series. Generalized Fourier Series</a>
   <ul class="collapse">
@@ -675,7 +676,7 @@ a_n = \frac{1}{n^2\pi} \left. f'(x) \cos nx \right|_{-\pi}^{\pi} - \frac{1}{n^2\
 \]</span> Similarly, <span class="math inline">\(|b_n| \le \frac{2M}{n^2}\)</span> for all <span class="math inline">\(n\)</span>. Hence the absolute value of each term of the Fourier series of <span class="math inline">\(f(x)\)</span> is at most equal to the corresponding term of the series <span class="math display">\[
 |a_0| + 2M \left( 1 + \frac{1}{2^2} + \frac{1}{3^2} + \dots \right)
 \]</span> which is convergent. Hence that Fourier series converges and the proof is complete. <span class="math inline">\(\square\)</span></p>
-<p>(Readers already familiar with uniform convergence will see that, by the Weierstrass test in Sec. 15.5, under our present assumptions the Fourier series converges uniformly, and our derivation of (6) by integrating term by term is then justified by Theorem 3 of Sec. 15.5.)</p>
+<p>(Readers already familiar with uniform convergence will see that, by the Weierstrass test in <a href="ch15.html#sec-uniform-convergence" class="quarto-xref"><span>Section 16.9</span></a>, under our present assumptions the Fourier series converges uniformly, and our derivation of (6) by integrating term by term is then justified by Theorem 3 of <a href="ch15.html#sec-uniform-convergence" class="quarto-xref"><span>Section 16.9</span></a>.)</p>
 </section>
 <section id="ex-11-2" class="level3" data-number="12.1.6">
 <h3 data-number="12.1.6" class="anchored" data-anchor-id="ex-11-2"><span class="header-section-number">12.1.6</span> EXAMPLE 2 Convergence at a Jump as Indicated in Theorem 2</h3>
@@ -687,35 +688,58 @@ a_n = \frac{1}{n^2\pi} \left. f'(x) \cos nx \right|_{-\pi}^{\pi} - \frac{1}{n^2\
 <h2 data-number="12.2" class="anchored" data-anchor-id="sec-problem-set-11-1"><span class="header-section-number">12.2</span> Problem Set 11.1</h2>
 <section id="period-fundamental-period" class="level3" data-number="12.2.1">
 <h3 data-number="12.2.1" class="anchored" data-anchor-id="period-fundamental-period"><span class="header-section-number">12.2.1</span> 1–5 PERIOD, FUNDAMENTAL PERIOD</h3>
-<p>The fundamental period is the smallest positive period. Find it for: 1. <span class="math inline">\(\cos x, \sin x, \cos 2x, \sin 2x, \cos \pi x, \sin \pi x, \cos 2\pi x, \sin 2\pi x\)</span> 2. <span class="math inline">\(\cos nx, \sin nx, \cos \frac{2\pi n x}{k}, \sin \frac{2\pi n x}{k}\)</span> 3. If <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(g(x)\)</span> have period <span class="math inline">\(p\)</span>, show that <span class="math inline">\(h(x) = af(x) + bg(x)\)</span> (<span class="math inline">\(a, b\)</span> constant) has the period <span class="math inline">\(p\)</span>. Thus all functions of period <span class="math inline">\(p\)</span> form a vector space. 4. <strong>Change of scale.</strong> If <span class="math inline">\(f(x)\)</span> has period <span class="math inline">\(p\)</span>, show that <span class="math inline">\(f(ax)\)</span>, <span class="math inline">\(a \neq 0\)</span>, and <span class="math inline">\(f(x/b)\)</span>, <span class="math inline">\(b \neq 0\)</span>, are periodic functions of <span class="math inline">\(x\)</span> of periods <span class="math inline">\(p/a\)</span> and <span class="math inline">\(bp\)</span>, respectively. Give examples. 5. Show that <span class="math inline">\(f(x) = \text{const}\)</span> is periodic with any period but has no fundamental period.</p>
+<p>The <em>fundamental period</em> is the smallest positive period. Find it for</p>
+<ol type="1">
+<li><span class="math inline">\(\cos x, \quad \sin x, \quad \cos 2x, \quad \sin 2x, \quad \cos \pi x, \quad \sin \pi x, \quad \cos 2\pi x, \quad \sin 2\pi x\)</span></li>
+<li><span class="math inline">\(\cos nx, \quad \sin nx, \quad \cos \frac{2\pi x}{k}, \quad \sin \frac{2\pi x}{k}, \quad \cos \frac{2\pi nx}{k}, \quad \sin \frac{2\pi nx}{k}\)</span></li>
+<li>If <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(g(x)\)</span> have period <span class="math inline">\(p\)</span>, show that <span class="math inline">\(h(x) = af(x) + bg(x)\)</span> (<span class="math inline">\(a, b\)</span>, constant) has the period <span class="math inline">\(p\)</span>. Thus all functions of period <span class="math inline">\(p\)</span> form a <strong>vector space</strong>.</li>
+<li><strong>Change of scale.</strong> If <span class="math inline">\(f(x)\)</span> has period <span class="math inline">\(p\)</span>, show that <span class="math inline">\(f(ax)\)</span>, <span class="math inline">\(a \neq 0\)</span>, and <span class="math inline">\(f(x/b)\)</span>, <span class="math inline">\(b \neq 0\)</span>, are periodic functions of <span class="math inline">\(x\)</span> of periods <span class="math inline">\(p/a\)</span> and <span class="math inline">\(bp\)</span>, respectively. Give examples.</li>
+<li>Show that <span class="math inline">\(f = \text{const}\)</span> is periodic with any period but has no fundamental period.</li>
+</ol>
 </section>
 <section id="graphs-of-2pi-periodic-functions" class="level3" data-number="12.2.2">
 <h3 data-number="12.2.2" class="anchored" data-anchor-id="graphs-of-2pi-periodic-functions"><span class="header-section-number">12.2.2</span> 6–10 GRAPHS OF <span class="math inline">\(2\pi\)</span>-PERIODIC FUNCTIONS</h3>
-<p>Sketch or graph <span class="math inline">\(f(x)\)</span> which for <span class="math inline">\(-\pi &lt; x &lt; \pi\)</span> is given as follows: 6. <span class="math inline">\(f(x) = |x|\)</span> 7. <span class="math inline">\(f(x) = |\sin x|, \quad f(x) = \sin |x|\)</span> 8. <span class="math inline">\(f(x) = e^{-|x|}, \quad f(x) = |e^{-x}|\)</span> 9. <span class="math inline">\(f(x) = \begin{cases} x &amp; \text{if } -\pi &lt; x &lt; 0 \\ \pi - x &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span> 10. <span class="math inline">\(f(x) = \begin{cases} -\cos^2 x &amp; \text{if } -\pi &lt; x &lt; 0 \\ \cos^2 x &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span></p>
-<ol start="11" type="1">
-<li><strong>Calculus review.</strong> Review integration techniques for integrals as they are likely to arise from the Euler formulas, for instance, definite integrals of <span class="math inline">\(e^{-2x} \cos nx\)</span>, <span class="math inline">\(x \cos nx\)</span>, <span class="math inline">\(x^2 \sin nx\)</span>, etc.</li>
+<p>Sketch or graph <span class="math inline">\(f(x)\)</span> which for <span class="math inline">\(-\pi &lt; x &lt; \pi\)</span> is given as follows.</p>
+<ol start="6" type="1">
+<li><p><span class="math inline">\(f(x) = |x|\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = |\sin x|, \quad f(x) = \sin |x|\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{-|x|}, \quad f(x) = |e^{-x}|\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = \begin{cases} x &amp; \text{if } -\pi &lt; x &lt; 0 \\ \pi - x &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = \begin{cases} -\cos^2 x &amp; \text{if } -\pi &lt; x &lt; 0 \\ \cos^2 x &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span></p></li>
+<li><p><strong>Calculus review.</strong> Review integration techniques for integrals as they are likely to arise from the Euler formulas, for instance, definite integrals of <span class="math inline">\(x \cos nx\)</span>, <span class="math inline">\(x^2 \sin nx\)</span>, <span class="math inline">\(e^{-2x} \cos nx\)</span>, etc.</p></li>
 </ol>
 </section>
 <section id="fourier-series" class="level3" data-number="12.2.3">
 <h3 data-number="12.2.3" class="anchored" data-anchor-id="fourier-series"><span class="header-section-number">12.2.3</span> 12–21 FOURIER SERIES</h3>
-<p>Find the Fourier series of the given function <span class="math inline">\(f(x)\)</span>, which is assumed to have the period <span class="math inline">\(2\pi\)</span>. Show the details of your work. Sketch or graph the partial sums up to that including <span class="math inline">\(S_5\)</span> (or <span class="math inline">\(S_3\)</span> if the terms are zero). 12. <span class="math inline">\(f(x)\)</span> in Prob. 6 13. <span class="math inline">\(f(x)\)</span> in Prob. 9 14. <span class="math inline">\(f(x) = x^2 \quad (-\pi &lt; x &lt; \pi)\)</span> 15. <span class="math inline">\(f(x) = x^2 \quad (0 &lt; x &lt; 2\pi)\)</span> 16. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -\pi &lt; x &lt; 0 \\ x &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span> 17. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -\pi &lt; x &lt; 0 \\ \pi &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span> 18. <span class="math inline">\(f(x) = \begin{cases} -k &amp; \text{if } -\pi &lt; x &lt; 0 \\ k &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span> (Wait, isn’t this Example 1?) 19. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -\pi &lt; x &lt; -\pi/2 \\ 1 &amp; \text{if } -\pi/2 &lt; x &lt; \pi/2 \\ 0 &amp; \text{if } \pi/2 &lt; x &lt; \pi \end{cases}\)</span> 20. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -\pi &lt; x &lt; 0 \\ 1 &amp; \text{if } 0 &lt; x &lt; \pi/2 \\ 0 &amp; \text{if } \pi/2 &lt; x &lt; \pi \end{cases}\)</span> 21. <span class="math inline">\(f(x) = \begin{cases} -1 &amp; \text{if } -\pi &lt; x &lt; -\pi/2 \\ 1 &amp; \text{if } -\pi/2 &lt; x &lt; \pi/2 \\ -1 &amp; \text{if } \pi/2 &lt; x &lt; \pi \end{cases}\)</span></p>
+<p>Find the Fourier series of the given function <span class="math inline">\(f(x)\)</span>, which is assumed to have the period <span class="math inline">\(2\pi\)</span>. Show the details of your work. Sketch or graph the partial sums up to that including <span class="math inline">\(\cos 5x\)</span> and <span class="math inline">\(\sin 5x\)</span>.</p>
+<ol start="12" type="1">
+<li><span class="math inline">\(f(x)\)</span> in Prob. 6</li>
+<li><span class="math inline">\(f(x)\)</span> in Prob. 9</li>
+<li><span class="math inline">\(f(x) = x^2 \quad (-\pi &lt; x &lt; \pi)\)</span></li>
+<li><span class="math inline">\(f(x) = x^2 \quad (0 &lt; x &lt; 2\pi)\)</span></li>
+<li><span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -\pi &lt; x &lt; -\frac{1}{2}\pi \\ x &amp; \text{if } -\frac{1}{2}\pi &lt; x &lt; \frac{1}{2}\pi \\ 0 &amp; \text{if } \frac{1}{2}\pi &lt; x &lt; \pi \end{cases}\)</span></li>
+</ol>
+<p><img src="../images/chapter11/ps11.1 images.png" class="img-fluid" alt="Graphs for Problems 17–21"></p>
 <ol start="22" type="1">
-<li><strong>CAS EXPERIMENT. Graphing.</strong> Write a program for graphing partial sums of the following series. Guess from the graph what <span class="math inline">\(f(x)\)</span> the series may represent. Confirm or disprove your guess by using the Euler formulas.
-<ol type="a">
-<li><span class="math inline">\(2 \left( \sin x - \frac{1}{2} \sin 2x + \frac{1}{3} \sin 3x - \frac{1}{4} \sin 4x + \dots \right)\)</span></li>
-<li><span class="math inline">\(\frac{1}{2} - \frac{4}{\pi^2} \left( \cos x + \frac{1}{9} \cos 3x + \frac{1}{25} \cos 5x + \dots \right)\)</span></li>
-<li><span class="math inline">\(\frac{2}{3}\pi^2 - 4 \left( \cos x - \frac{1}{4} \cos 2x + \frac{1}{9} \cos 3x - \frac{1}{16} \cos 4x + \dots \right)\)</span></li>
-</ol></li>
-<li><strong>Discontinuities.</strong> Verify the last statement in Theorem 2 for the discontinuities of <span class="math inline">\(f(x)\)</span> in Prob. 21.</li>
-<li><strong>CAS EXPERIMENT. Orthogonality.</strong> Integrate and graph the integral of the product <span class="math inline">\(\cos mx \cos nx\)</span> (with various integer <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> of your choice) from <span class="math inline">\(-a\)</span> to <span class="math inline">\(a\)</span> as a function of <span class="math inline">\(a\)</span> and conclude orthogonality of <span class="math inline">\(\cos mx\)</span> and <span class="math inline">\(\cos nx\)</span> (<span class="math inline">\(m \neq n\)</span>) for <span class="math inline">\(a = \pi\)</span> from the graph. For what <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> will you get orthogonality for <span class="math inline">\(a = \pi/2\)</span>? <span class="math inline">\(a = \pi/3\)</span>, <span class="math inline">\(a = \pi/4\)</span>? Other <span class="math inline">\(a\)</span>? Extend the experiment to <span class="math inline">\(\sin mx \sin nx\)</span> and <span class="math inline">\(\cos mx \sin nx\)</span>.</li>
-<li><strong>CAS EXPERIMENT. Order of Fourier Coefficients.</strong> The order seems to be <span class="math inline">\(1/n\)</span> if <span class="math inline">\(f\)</span> is discontinuous, and <span class="math inline">\(1/n^2\)</span> if <span class="math inline">\(f\)</span> is continuous but <span class="math inline">\(f' = df/dx\)</span> is discontinuous, <span class="math inline">\(1/n^3\)</span> if <span class="math inline">\(f\)</span> and <span class="math inline">\(f'\)</span> are continuous but <span class="math inline">\(f''\)</span> is discontinuous, etc. Try to verify this for examples. Try to prove it by integrating the Euler formulas by parts. What is the practical significance of this?</li>
+<li><p><strong>CAS EXPERIMENT. Graphing.</strong> Write a program for graphing partial sums of the following series. Guess from the graph what <span class="math inline">\(f(x)\)</span> the series may represent. Confirm or disprove your guess by using the Euler formulas.</p>
+<p><strong>(a)</strong> <span class="math inline">\(2\left(\sin x + \frac{1}{3}\sin 3x + \frac{1}{5}\sin 5x + \cdots\right) - 2\left(\frac{1}{2}\sin 2x + \frac{1}{4}\sin 4x + \frac{1}{6}\sin 6x \cdots\right)\)</span></p>
+<p><strong>(b)</strong> <span class="math inline">\(\frac{1}{2} + \frac{4}{\pi^2}\left(\cos x + \frac{1}{9}\cos 3x + \frac{1}{25}\cos 5x + \cdots\right)\)</span></p>
+<p><strong>(c)</strong> <span class="math inline">\(\frac{2}{3}\pi^2 + 4\left(\cos x - \frac{1}{4}\cos 2x + \frac{1}{9}\cos 3x - \frac{1}{16}\cos 4x + - \cdots\right)\)</span></p></li>
+<li><p><strong>Discontinuities.</strong> Verify the last statement in Theorem 2 for the discontinuities of <span class="math inline">\(f(x)\)</span> in Prob. 21.</p></li>
+<li><p><strong>CAS EXPERIMENT. Orthogonality.</strong> Integrate and graph the integral of the product <span class="math inline">\(\cos mx \cos nx\)</span> (with various integer <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> of your choice) from <span class="math inline">\(-a\)</span> to <span class="math inline">\(a\)</span> as a function of <span class="math inline">\(a\)</span> and conclude orthogonality of <span class="math inline">\(\cos mx\)</span> and <span class="math inline">\(\cos nx\)</span> (<span class="math inline">\(m \neq n\)</span>) for <span class="math inline">\(a = \pi\)</span> from the graph. For what <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> will you get orthogonality for <span class="math inline">\(a = \pi/2\)</span>, <span class="math inline">\(\pi/3\)</span>, <span class="math inline">\(\pi/4\)</span>? Other <span class="math inline">\(a\)</span>? Extend the experiment to <span class="math inline">\(\cos mx \sin nx\)</span> and <span class="math inline">\(\sin mx \sin nx\)</span>.</p></li>
+<li><p><strong>CAS EXPERIMENT. Order of Fourier Coefficients.</strong> The order seems to be <span class="math inline">\(1/n\)</span> if <span class="math inline">\(f\)</span> is discontinuous, and <span class="math inline">\(1/n^2\)</span> if <span class="math inline">\(f\)</span> is continuous but <span class="math inline">\(f' = df/dx\)</span> is discontinuous, <span class="math inline">\(1/n^3\)</span> if <span class="math inline">\(f\)</span> and <span class="math inline">\(f'\)</span> are continuous but <span class="math inline">\(f''\)</span> is discontinuous, etc. Try to verify this for examples. Try to prove it by integrating the Euler formulas by parts. What is the practical significance of this?</p></li>
 </ol>
 </section>
 </section>
 <section id="sec-arbitrary-period-even-odd-functions" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="sec-arbitrary-period-even-odd-functions"><span class="header-section-number">12.3</span> Arbitrary Period. Even and Odd Functions. Half-Range Expansions</h2>
 <p>We now expand our initial basic discussion of Fourier series.</p>
-<p><strong>Orientation.</strong> This section concerns three topics: 1. Transition from period <span class="math inline">\(2\pi\)</span> to any period <span class="math inline">\(2L\)</span>, for the function <span class="math inline">\(f\)</span>, simply by a transformation of scale on the <span class="math inline">\(x\)</span>-axis. 2. Simplifications. Only cosine terms if <span class="math inline">\(f\)</span> is even (“Fourier cosine series”). Only sine terms if <span class="math inline">\(f\)</span> is odd (“Fourier sine series”). 3. Expansion of <span class="math inline">\(f\)</span> given for <span class="math inline">\(0 \le x \le L\)</span> in two Fourier series, one having only cosine terms and the other only sine terms (“half-range expansions”).</p>
+<p><strong>Orientation.</strong> This section concerns three topics:</p>
+<ol type="1">
+<li>Transition from period <span class="math inline">\(2\pi\)</span> to any period <span class="math inline">\(2L\)</span>, for the function <span class="math inline">\(f\)</span>, simply by a transformation of scale on the <span class="math inline">\(x\)</span>-axis.</li>
+<li>Simplifications. Only cosine terms if <span class="math inline">\(f\)</span> is even (“Fourier cosine series”). Only sine terms if <span class="math inline">\(f\)</span> is odd (“Fourier sine series”).</li>
+<li>Expansion of <span class="math inline">\(f\)</span> given for <span class="math inline">\(0 \le x \le L\)</span> in two Fourier series, one having only cosine terms and the other only sine terms (“half-range expansions”).</li>
+</ol>
 <section id="from-period-2pi-to-any-period-p-2l" class="level3" data-number="12.3.1">
 <h3 data-number="12.3.1" class="anchored" data-anchor-id="from-period-2pi-to-any-period-p-2l"><span class="header-section-number">12.3.1</span> 1. From Period <span class="math inline">\(2\pi\)</span> to Any Period <span class="math inline">\(p = 2L\)</span></h3>
 <p>Clearly, periodic functions in applications may have any period, not just <span class="math inline">\(2\pi\)</span> as in the last section (chosen to have simple formulas). The notation <span class="math inline">\(p = 2L\)</span> for the period is practical because <span class="math inline">\(L\)</span> will be a length of a violin string in Sec. 12.2, of a rod in heat conduction in Sec. 12.5, and so on.</p>
@@ -972,26 +996,52 @@ Fig. 272: Periodic extensions of <span class="math inline">\(f(x)\)</span> in Ex
 <h2 data-number="12.4" class="anchored" data-anchor-id="sec-problem-set-11-2"><span class="header-section-number">12.4</span> Problem Set 11.2</h2>
 <section id="even-and-odd-functions" class="level3" data-number="12.4.1">
 <h3 data-number="12.4.1" class="anchored" data-anchor-id="even-and-odd-functions"><span class="header-section-number">12.4.1</span> 1–7 EVEN AND ODD FUNCTIONS</h3>
-<p>Are the following functions even or odd or neither even nor odd? 1. <span class="math inline">\(e^x, \quad e^{-|x|}, \quad x^3 \cos nx, \quad x^2 \tan \pi x, \quad \sinh x \cosh x\)</span> 2. <span class="math inline">\(\sin^2 x, \quad \sin(x^2), \quad \ln x, \quad x(x^2+1), \quad x \cot x\)</span> 3. Sums and products of even functions 4. Sums and products of odd functions 5. Absolute values of odd functions 6. Product of an odd times an even function 7. Find all functions that are both even and odd.</p>
+<p>Are the following functions even or odd or neither even nor odd?</p>
+<ol type="1">
+<li><span class="math inline">\(e^x, \quad e^{-|x|}, \quad x^3 \cos nx, \quad x^2 \tan \pi x, \quad \sinh x - \cosh x\)</span></li>
+<li><span class="math inline">\(\sin^2 x, \quad \sin(x^2), \quad \ln x, \quad x/(x^2 + 1), \quad x \cot x\)</span></li>
+<li>Sums and products of even functions</li>
+<li>Sums and products of odd functions</li>
+<li>Absolute values of odd functions</li>
+<li>Product of an odd times an even function</li>
+<li>Find all functions that are both even and odd.</li>
+</ol>
 </section>
 <section id="fourier-series-for-period-p-2l" class="level3" data-number="12.4.2">
 <h3 data-number="12.4.2" class="anchored" data-anchor-id="fourier-series-for-period-p-2l"><span class="header-section-number">12.4.2</span> 8–17 FOURIER SERIES FOR PERIOD <span class="math inline">\(p = 2L\)</span></h3>
-<p>Find the Fourier series of the given function <span class="math inline">\(f(x)\)</span>, which is assumed to have period <span class="math inline">\(p = 2L\)</span>. Show details of your work. 8. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -1 &lt; x &lt; 0 \\ 1 &amp; \text{if } 0 &lt; x &lt; 1 \end{cases} \quad (L=1)\)</span> 9. <span class="math inline">\(f(x) = \begin{cases} -1 &amp; \text{if } -2 &lt; x &lt; -1 \\ x &amp; \text{if } -1 &lt; x &lt; 1 \\ 1 &amp; \text{if } 1 &lt; x &lt; 2 \end{cases} \quad (L=2)\)</span> 10. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -4 &lt; x &lt; 0 \\ x &amp; \text{if } 0 &lt; x &lt; 4 \end{cases} \quad (L=4)\)</span> 11. <span class="math inline">\(f(x) = x^2 \quad (-1 &lt; x &lt; 1), \quad p = 2\)</span> 12. <span class="math inline">\(f(x) = 1 - x^2/4 \quad (-2 &lt; x &lt; 2), \quad p = 4\)</span> 13. <span class="math inline">\(f(x) = \begin{cases} 0 &amp; \text{if } -2 &lt; x &lt; -1 \\ k &amp; \text{if } -1 &lt; x &lt; 1 \\ 0 &amp; \text{if } 1 &lt; x &lt; 2 \end{cases} \quad (L=2)\)</span> 14. <span class="math inline">\(f(x) = \cos \pi x \quad (-1 &lt; x &lt; 1), \quad p = 2\)</span> 15. <span class="math inline">\(f(x) = \sin \pi x \quad (0 &lt; x &lt; 1), \quad p = 1\)</span> 16. <span class="math inline">\(f(x) = x|x| \quad (-1 &lt; x &lt; 1), \quad p = 2\)</span> 17. <span class="math inline">\(f(x) = \begin{cases} -1 &amp; \text{if } -1 &lt; x &lt; 0 \\ 1 &amp; \text{if } 0 &lt; x &lt; 1 \end{cases} \quad (L=1)\)</span></p>
+<p>Is the given function even or odd or neither even nor odd? Find its Fourier series. Show details of your work.</p>
+<p><img src="../images/chapter11/ps11.2 q8.png" class="img-fluid" alt="Graph for Problem 8"></p>
+<p><img src="../images/chapter11/ps11.2 q9-10.png" class="img-fluid" alt="Graphs for Problems 9–10"></p>
+<ol start="11" type="1">
+<li><span class="math inline">\(f(x) = x^2 \quad (-1 &lt; x &lt; 1), \quad p = 2\)</span></li>
+<li><span class="math inline">\(f(x) = 1 - x^2/4 \quad (-2 &lt; x &lt; 2), \quad p = 4\)</span></li>
+</ol>
+<p><img src="../images/chapter11/ps11.2 q13.png" class="img-fluid" alt="Graph for Problem 13"></p>
+<ol start="14" type="1">
+<li><span class="math inline">\(f(x) = \cos \pi x \quad (-\frac{1}{2} &lt; x &lt; \frac{1}{2}), \quad p = 1\)</span></li>
+</ol>
+<p><img src="../images/chapter11/ps11.2 q15.png" class="img-fluid" alt="Graph for Problem 15"></p>
+<ol start="16" type="1">
+<li><span class="math inline">\(f(x) = x|x| \quad (-1 &lt; x &lt; 1), \quad p = 2\)</span></li>
+</ol>
+<p><img src="../images/chapter11/ps11.2 q17.png" class="img-fluid" alt="Graph for Problem 17"></p>
 <ol start="18" type="1">
-<li><strong>Rectifier.</strong> Find the Fourier series of the function obtained by passing the voltage <span class="math inline">\(v(t) = V \cos 100\pi t\)</span> through a half-wave rectifier that clips the negative half-waves.</li>
-<li><strong>Trigonometric Identities.</strong> Show that the familiar identities <span class="math inline">\(\cos^3 x = \frac{3}{4} \cos x + \frac{1}{4} \cos 3x\)</span> and <span class="math inline">\(\sin^3 x = \frac{3}{4} \sin x - \frac{1}{4} \sin 3x\)</span> can be interpreted as Fourier series expansions. Develop <span class="math inline">\(\cos^4 x\)</span>.</li>
-<li><strong>Numeric Values.</strong> Using Prob. 11, show that <span class="math inline">\(1 - \frac{1}{4} + \frac{1}{9} - \frac{1}{16} + \dots = \frac{\pi^2}{12}\)</span> and <span class="math inline">\(1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \dots = \frac{\pi^2}{6}\)</span>.</li>
-<li><strong>CAS PROJECT. Fourier Series of <span class="math inline">\(2L\)</span>-Periodic Functions.</strong>
-<ol type="a">
-<li>Write a program for obtaining partial sums of a Fourier series (<a href="#eq-11-2-4" class="quarto-xref">Equation&nbsp;<span>12.21</span></a>).</li>
-<li>Apply the program to Probs. 8–11, graphing the first few partial sums of each of the four series on common axes. Choose the first five or more partial sums until they approximate the given function reasonably well. Compare and comment.</li>
-</ol></li>
-<li>Obtain the Fourier series in Prob. 8 from that in Prob. 17.</li>
+<li><p><strong>Rectifier.</strong> Find the Fourier series of the function obtained by passing the voltage <span class="math inline">\(v(t) = V_0 \cos 100\pi t\)</span> through a half-wave rectifier that clips the negative half-waves.</p></li>
+<li><p><strong>Trigonometric Identities.</strong> Show that the familiar identities <span class="math inline">\(\cos^3 x = \frac{3}{4} \cos x + \frac{1}{4} \cos 3x\)</span> and <span class="math inline">\(\sin^3 x = \frac{3}{4} \sin x - \frac{1}{4} \sin 3x\)</span> can be interpreted as Fourier series expansions. Develop <span class="math inline">\(\cos^4 x\)</span>.</p></li>
+<li><p><strong>Numeric Values.</strong> Using Prob. 11, show that <span class="math inline">\(1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \frac{1}{6}\pi^2\)</span>.</p></li>
+<li><p><strong>CAS PROJECT. Fourier Series of <span class="math inline">\(2L\)</span>-Periodic Functions.</strong> <strong>(a)</strong> Write a program for obtaining partial sums of a Fourier series (<a href="#eq-11-2-5" class="quarto-xref">Equation&nbsp;<span>12.22</span></a>).</p>
+<p><strong>(b)</strong> Apply the program to Probs. 8–11, graphing the first few partial sums of each of the four series on common axes. Choose the first five or more partial sums until they approximate the given function reasonably well. Compare and comment.</p></li>
+<li><p>Obtain the Fourier series in Prob. 8 from that in Prob. 17.</p></li>
 </ol>
 </section>
 <section id="half-range-expansions-1" class="level3" data-number="12.4.3">
 <h3 data-number="12.4.3" class="anchored" data-anchor-id="half-range-expansions-1"><span class="header-section-number">12.4.3</span> 23–29 HALF-RANGE EXPANSIONS</h3>
-<p>Find (a) the Fourier cosine series, (b) the Fourier sine series. Sketch <span class="math inline">\(f(x)\)</span> and its two periodic extensions. Show the details. 23. <span class="math inline">\(f(x) = 1 \quad (0 &lt; x &lt; L)\)</span> 24. <span class="math inline">\(f(x) = \begin{cases} 1 &amp; \text{if } 0 &lt; x &lt; L/2 \\ 0 &amp; \text{if } L/2 &lt; x &lt; L \end{cases}\)</span> 25. <span class="math inline">\(f(x) = \begin{cases} x &amp; \text{if } 0 &lt; x &lt; L/2 \\ L - x &amp; \text{if } L/2 &lt; x &lt; L \end{cases}\)</span> (This is Example 6) 26. <span class="math inline">\(f(x) = x^2 \quad (0 &lt; x &lt; L)\)</span> 27. <span class="math inline">\(f(x) = L - x \quad (0 &lt; x &lt; L)\)</span> 28. <span class="math inline">\(f(x) = \begin{cases} x &amp; \text{if } 0 &lt; x &lt; L/2 \\ 0 &amp; \text{if } L/2 &lt; x &lt; L \end{cases}\)</span> 29. <span class="math inline">\(f(x) = \sin x \quad (0 &lt; x &lt; \pi)\)</span> 30. Obtain the solution to Prob. 26 from that of Prob. 27.</p>
+<p>Find <strong>(a)</strong> the Fourier cosine series, <strong>(b)</strong> the Fourier sine series. Sketch <span class="math inline">\(f(x)\)</span> and its two periodic extensions. Show the details.</p>
+<p><img src="../images/chapter11/ps11.2 q23-28.png" class="img-fluid" alt="Graphs for Problems 23–28"></p>
+<ol start="29" type="1">
+<li><span class="math inline">\(f(x) = \sin x \ (0 &lt; x &lt; \pi)\)</span></li>
+<li>Obtain the solution to Prob. 26 from that of Prob. 27.</li>
+</ol>
 </section>
 </section>
 <section id="sec-ch11-forced-oscillations" class="level2" data-number="12.5">
@@ -1081,17 +1131,35 @@ Fig. 277: Input and steady-state output in Example 1
 </ol>
 <section id="general-solution" class="level3" data-number="12.6.1">
 <h3 data-number="12.6.1" class="anchored" data-anchor-id="general-solution"><span class="header-section-number">12.6.1</span> 6–11 GENERAL SOLUTION</h3>
-<p>Find a general solution of the ODE <span class="math inline">\(y'' + \omega^2 y = r(t)\)</span> with <span class="math inline">\(r(t)\)</span> as given. Show the details of your work. 6. <span class="math inline">\(r(t) = \sin at + \sin bt, \quad \omega^2 \neq a^2, b^2\)</span> 7. <span class="math inline">\(r(t) = \sin t, \quad \omega = 0.5, 0.9, 1.1, 1.5, 10\)</span> 8. <strong>Rectifier.</strong> <span class="math inline">\(r(t) = \frac{\pi}{4} |\cos t| \quad \text{if } -\pi &lt; t &lt; \pi \quad \text{and} \quad r(t+2\pi) = r(t), \quad |\omega| \neq 0, 2, 4, \dots\)</span> 9. What kind of solution is excluded in Prob. 8 by <span class="math inline">\(|\omega| \neq 0, 2, 4, \dots\)</span>? 10. <strong>Rectifier.</strong> <span class="math inline">\(r(t) = \frac{\pi}{4} |\sin t| \quad \text{if } 0 &lt; t &lt; 2\pi \quad \text{and} \quad r(t+2\pi) = r(t), \quad |\omega| \neq 0, 2, 4, \dots\)</span> 11. <span class="math inline">\(r(t) = \begin{cases} -1 &amp; \text{if } -\pi &lt; t &lt; 0 \\ 1 &amp; \text{if } 0 &lt; t &lt; \pi \end{cases} \quad \text{and} \quad r(t+2\pi) = r(t), \quad |\omega| \neq 1, 3, 5, \dots\)</span> 12. <strong>CAS Program.</strong> Write a program for solving the ODE and for jointly graphing input and output of an initial value problem involving that ODE. Apply the program to Probs. 7 and 11 with initial values of your choice.</p>
+<p>Find a general solution of the ODE <span class="math inline">\(y'' + \omega^2 y = r(t)\)</span> with <span class="math inline">\(r(t)\)</span> as given. Show the details of your work.</p>
+<ol start="6" type="1">
+<li><span class="math inline">\(r(t) = \sin \alpha t + \sin \beta t, \quad \omega^2 \neq \alpha^2, \beta^2\)</span></li>
+<li><span class="math inline">\(r(t) = \sin t, \quad \omega = 0.5, 0.9, 1.1, 1.5, 10\)</span></li>
+<li><strong>Rectifier.</strong> <span class="math inline">\(r(t) = \frac{\pi}{4} |\cos t| \quad \text{if } -\pi &lt; t &lt; \pi \quad \text{and} \quad r(t+2\pi) = r(t), \quad |\omega| \neq 0, 2, 4, \cdots\)</span></li>
+<li>What kind of solution is excluded in Prob. 8 by <span class="math inline">\(|\omega| \neq 0, 2, 4, \cdots\)</span>?</li>
+<li><strong>Rectifier.</strong> <span class="math inline">\(r(t) = \frac{\pi}{4} |\sin t| \quad \text{if } 0 &lt; t &lt; 2\pi \quad \text{and} \quad r(t+2\pi) = r(t), \quad |\omega| \neq 0, 2, 4, \cdots\)</span></li>
+<li><span class="math inline">\(r(t) = \begin{cases} -1 &amp; \text{if } -\pi &lt; t &lt; 0 \\ 1 &amp; \text{if } 0 &lt; t &lt; \pi, \end{cases} \quad |\omega| \neq 1, 3, 5, \cdots\)</span></li>
+<li><strong>CAS Program.</strong> Write a program for solving the ODE just considered and for jointly graphing input and output of an initial value problem involving that ODE. Apply the program to Probs. 7 and 11 with initial values of your choice.</li>
+</ol>
 </section>
 <section id="steady-state-damped-oscillations" class="level3" data-number="12.6.2">
 <h3 data-number="12.6.2" class="anchored" data-anchor-id="steady-state-damped-oscillations"><span class="header-section-number">12.6.2</span> 13–16 STEADY-STATE DAMPED OSCILLATIONS</h3>
-<p>Find the steady-state oscillations of <span class="math inline">\(y'' + c y' + y = r(t)\)</span> with <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(r(t)\)</span> as given. Show the details. In Probs. 14–16 sketch <span class="math inline">\(r(t)\)</span>. 13. <span class="math inline">\(r(t) = \sum_{n=1}^{N} (a_n \cos nt + b_n \sin nt)\)</span> 14. <span class="math inline">\(r(t) = \begin{cases} -1 &amp; \text{if } -\pi &lt; t &lt; 0 \\ 1 &amp; \text{if } 0 &lt; t &lt; \pi \end{cases} \quad \text{and} \quad r(t+2\pi) = r(t)\)</span> 15. <span class="math inline">\(r(t) = t(\pi^2 - t^2) \quad (-\pi &lt; t &lt; \pi) \quad \text{and} \quad r(t+2\pi) = r(t)\)</span> 16. <span class="math inline">\(r(t) = \begin{cases} t &amp; \text{if } -\pi/2 &lt; t &lt; \pi/2 \\ \pi - t &amp; \text{if } \pi/2 &lt; t &lt; 3\pi/2 \end{cases} \quad \text{and} \quad r(t+2\pi) = r(t)\)</span></p>
+<p>Find the steady-state oscillations of <span class="math inline">\(y'' + c y' + y = r(t)\)</span> with <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(r(t)\)</span> as given. Show the details. In Probs. 14–16 sketch <span class="math inline">\(r(t)\)</span>.</p>
+<ol start="13" type="1">
+<li><span class="math inline">\(r(t) = \sum_{n=1}^{N} (a_n \cos nt + b_n \sin nt)\)</span></li>
+<li><span class="math inline">\(r(t) = \begin{cases} -1 &amp; \text{if } -\pi &lt; t &lt; 0 \\ 1 &amp; \text{if } 0 &lt; t &lt; \pi \end{cases} \quad \text{and} \quad r(t+2\pi) = r(t)\)</span></li>
+<li><span class="math inline">\(r(t) = t(\pi^2 - t^2) \quad \text{if } -\pi &lt; t &lt; \pi \quad \text{and} \quad r(t+2\pi) = r(t)\)</span></li>
+<li><span class="math inline">\(r(t) = \begin{cases} t &amp; \text{if } -\pi/2 &lt; t &lt; \pi/2 \\ \pi - t &amp; \text{if } \pi/2 &lt; t &lt; 3\pi/2 \end{cases} \quad \text{and} \quad r(t+2\pi) = r(t)\)</span></li>
+</ol>
 </section>
 <section id="rlc-circuit" class="level3" data-number="12.6.3">
 <h3 data-number="12.6.3" class="anchored" data-anchor-id="rlc-circuit"><span class="header-section-number">12.6.3</span> 17–19 RLC-CIRCUIT</h3>
-<p>Find the steady-state current <span class="math inline">\(I(t)\)</span> in the RLC-circuit in <a href="#fig-11-275" class="quarto-xref">Figure&nbsp;<span>12.17</span></a>, where <span class="math inline">\(R = 10\ \Omega\)</span>, <span class="math inline">\(L = 1\)</span> H, <span class="math inline">\(C = 10^{-4}\)</span> F and with <span class="math inline">\(E(t)\)</span> V as follows and periodic with period <span class="math inline">\(2\pi\)</span>. Graph or sketch the first four partial sums. Note that the coefficients of the solution decrease rapidly. <em>Hint.</em> Remember that the ODE contains <span class="math inline">\(E'(t)\)</span>, not <span class="math inline">\(E(t)\)</span>, cf. <a href="ch2.html#sec-electric-circuits" class="quarto-xref"><span>Section 3.17</span></a>. 17. <span class="math inline">\(E(t) = \begin{cases} -50t^2 &amp; \text{if } -\pi &lt; t &lt; 0 \\ 50t^2 &amp; \text{if } 0 &lt; t &lt; \pi \end{cases}\)</span> 18. <span class="math inline">\(E(t) = \begin{cases} 100(t - t^2) &amp; \text{if } -\pi &lt; t &lt; 0 \\ 100(t + t^2) &amp; \text{if } 0 &lt; t &lt; \pi \end{cases}\)</span> 19. <span class="math inline">\(E(t) = 200t(\pi^2 - t^2) \quad (-\pi &lt; t &lt; \pi)\)</span></p>
-<ol start="20" type="1">
-<li><strong>CAS EXPERIMENT. Maximum Output Term.</strong> Graph and discuss outputs of <span class="math inline">\(y'' + c y' + k y = r(t)\)</span> with <span class="math inline">\(r(t)\)</span> as in Example 1 for various <span class="math inline">\(c\)</span> and <span class="math inline">\(k\)</span> with emphasis on the maximum <span class="math inline">\(C_n\)</span> and its ratio to the second largest <span class="math inline">\(|C_n|\)</span>.</li>
+<p>Find the steady-state current <span class="math inline">\(I(t)\)</span> in the RLC-circuit in <a href="#fig-11-275" class="quarto-xref">Figure&nbsp;<span>12.17</span></a>, where <span class="math inline">\(R = 10\ \Omega\)</span>, <span class="math inline">\(L = 1\)</span> H, <span class="math inline">\(C = 10^{-1}\)</span> F and with <span class="math inline">\(E(t)\)</span> V as follows and periodic with period <span class="math inline">\(2\pi\)</span>. Graph or sketch the first four partial sums. Note that the coefficients of the solution decrease rapidly. <em>Hint.</em> Remember that the ODE contains <span class="math inline">\(E'(t)\)</span>, not <span class="math inline">\(E(t)\)</span>, cf. <a href="ch2.html#sec-electric-circuits" class="quarto-xref"><span>Section 3.17</span></a>.</p>
+<ol start="17" type="1">
+<li><p><span class="math inline">\(E(t) = \begin{cases} -50t^2 &amp; \text{if } -\pi &lt; t &lt; 0 \\ 50t^2 &amp; \text{if } 0 &lt; t &lt; \pi \end{cases}\)</span></p></li>
+<li><p><span class="math inline">\(E(t) = \begin{cases} 100(t - t^2) &amp; \text{if } -\pi &lt; t &lt; 0 \\ 100(t + t^2) &amp; \text{if } 0 &lt; t &lt; \pi \end{cases}\)</span></p></li>
+<li><p><span class="math inline">\(E(t) = 200t(\pi^2 - t^2) \quad (-\pi &lt; t &lt; \pi)\)</span></p></li>
+<li><p><strong>CAS EXPERIMENT. Maximum Output Term.</strong> Graph and discuss outputs of <span class="math inline">\(y'' + c y' + k y = r(t)\)</span> with <span class="math inline">\(r(t)\)</span> as in Example 1 for various <span class="math inline">\(c\)</span> and <span class="math inline">\(k\)</span> with emphasis on the maximum <span class="math inline">\(C_n\)</span> and its ratio to the second largest <span class="math inline">\(|C_n|\)</span>.</p></li>
 </ol>
 </section>
 </section>
@@ -1247,22 +1315,35 @@ Fig. 279: <span class="math inline">\(F\)</span> with <span class="math inline">
 <h2 data-number="12.8" class="anchored" data-anchor-id="sec-problem-set-11-4"><span class="header-section-number">12.8</span> Problem Set 11.4</h2>
 <ol type="1">
 <li><strong>CAS Problem.</strong> Do the numeric and graphic work in Example 1 in the text.</li>
-<li><strong>factors on which the decrease of <span class="math inline">\(E^*\)</span> with <span class="math inline">\(N\)</span> depends.</strong> For each function considered find the smallest <span class="math inline">\(N\)</span> such that <span class="math inline">\(E^* &lt; 0.1\)</span>.</li>
 </ol>
 <section id="minimum-square-error" class="level3" data-number="12.8.1">
 <h3 data-number="12.8.1" class="anchored" data-anchor-id="minimum-square-error"><span class="header-section-number">12.8.1</span> 2–5 MINIMUM SQUARE ERROR</h3>
-<p>Find the trigonometric polynomial <span class="math inline">\(F(x)\)</span> of the form (<a href="#eq-11-4-2" class="quarto-xref">Equation&nbsp;<span>12.50</span></a>) for which the square error with respect to the given <span class="math inline">\(f(x)\)</span> on the interval <span class="math inline">\(-\pi &lt; x &lt; \pi\)</span> is minimum. Compute the minimum value for <span class="math inline">\(N = 1, 2, \dots, 5\)</span> (or also for larger values if you have a CAS). 2. <span class="math inline">\(f(x) = x \quad (-\pi &lt; x &lt; \pi)\)</span> 3. <span class="math inline">\(f(x) = |x| \quad (-\pi &lt; x &lt; \pi)\)</span> 4. <span class="math inline">\(f(x) = x^2 \quad (-\pi &lt; x &lt; \pi)\)</span> 5. <span class="math inline">\(f(x) = \begin{cases} -1 &amp; \text{if } -\pi &lt; x &lt; 0 \\ 1 &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span></p>
-<ol start="6" type="1">
-<li><strong>Why are the square errors in Prob. 5 substantially larger than in Prob. 3?</strong></li>
-<li><span class="math inline">\(f(x) = x^3 \quad (-\pi &lt; x &lt; \pi)\)</span></li>
-<li><span class="math inline">\(f(x) = |\sin x| \quad (-\pi &lt; x &lt; \pi)\)</span>, full-wave rectifier.</li>
-<li><strong>Monotonicity.</strong> Show that the minimum square error (<a href="#eq-11-4-6" class="quarto-xref">Equation&nbsp;<span>12.54</span></a>) is a monotone decreasing function of <span class="math inline">\(N\)</span>. How can you use this in practice?</li>
-<li><strong>CAS EXPERIMENT. Size and Decrease of <span class="math inline">\(E^*\)</span>.</strong> Compare the size of the minimum square error <span class="math inline">\(E^*\)</span> for functions of your choice. Find experimentally the factors on which the decrease of <span class="math inline">\(E^*\)</span> with <span class="math inline">\(N\)</span> depends.</li>
+<p>Find the trigonometric polynomial <span class="math inline">\(F(x)\)</span> of the form (<a href="#eq-11-4-2" class="quarto-xref">Equation&nbsp;<span>12.50</span></a>) for which the square error with respect to the given <span class="math inline">\(f(x)\)</span> on the interval <span class="math inline">\(-\pi &lt; x &lt; \pi\)</span> is minimum. Compute the minimum value for <span class="math inline">\(N = 1, 2, \dots, 5\)</span> (or also for larger values if you have a CAS).</p>
+<ol start="2" type="1">
+<li><p><span class="math inline">\(f(x) = x \quad (-\pi &lt; x &lt; \pi)\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = |x| \quad (-\pi &lt; x &lt; \pi)\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = x^2 \quad (-\pi &lt; x &lt; \pi)\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = \begin{cases} -1 &amp; \text{if } -\pi &lt; x &lt; 0 \\ 1 &amp; \text{if } 0 &lt; x &lt; \pi \end{cases}\)</span></p></li>
+<li><p>Why are the square errors in Prob. 5 substantially larger than in Prob. 3?</p></li>
+<li><p><span class="math inline">\(f(x) = x^3 \quad (-\pi &lt; x &lt; \pi)\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = |\sin x| \quad (-\pi &lt; x &lt; \pi)\)</span>, full-wave rectifier</p></li>
+<li><p><strong>Monotonicity.</strong> Show that the minimum square error (<a href="#eq-11-4-6" class="quarto-xref">Equation&nbsp;<span>12.54</span></a>) is a monotone decreasing function of <span class="math inline">\(N\)</span>. How can you use this in practice?</p></li>
+<li><p><strong>CAS EXPERIMENT. Size and Decrease of <span class="math inline">\(E^*\)</span>.</strong> Compare the size of the minimum square error <span class="math inline">\(E^*\)</span> for functions of your choice. Find experimentally the factors on which the decrease of <span class="math inline">\(E^*\)</span> with <span class="math inline">\(N\)</span> depends. For each function considered find the smallest <span class="math inline">\(N\)</span> such that <span class="math inline">\(E^* &lt; 0.1\)</span>.</p></li>
 </ol>
 </section>
 <section id="parsevals-identity" class="level3" data-number="12.8.2">
 <h3 data-number="12.8.2" class="anchored" data-anchor-id="parsevals-identity"><span class="header-section-number">12.8.2</span> 11–15 PARSEVAL’S IDENTITY</h3>
-<p>Using (<a href="#eq-11-4-8" class="quarto-xref">Equation&nbsp;<span>12.56</span></a>), prove that the series has the indicated sum. Compute the first few partial sums to see that the convergence is rapid. 11. <span class="math inline">\(1 + \frac{1}{3^2} + \frac{1}{5^2} + \dots = \frac{\pi^2}{8} \approx 1.233700550\)</span>. (Use Example 1 in <a href="#sec-fourier-series" class="quarto-xref"><span>Section 12.1</span></a>). 12. <span class="math inline">\(1 + \frac{1}{2^4} + \frac{1}{3^4} + \dots = \frac{\pi^4}{90} \approx 1.082323234\)</span>. (Use Prob. 14 in <a href="#sec-fourier-series" class="quarto-xref"><span>Section 12.1</span></a>). 13. <span class="math inline">\(1 + \frac{1}{3^4} + \frac{1}{5^4} + \frac{1}{7^4} + \dots = \frac{\pi^4}{96} \approx 1.014678032\)</span>. (Use Prob. 17 in <a href="#sec-fourier-series" class="quarto-xref"><span>Section 12.1</span></a>). 14. <span class="math inline">\(\int_{-\pi}^{\pi} \cos^4 x \, dx = \frac{3\pi}{4}\)</span>. 15. <span class="math inline">\(\int_{-\pi}^{\pi} \cos^6 x \, dx = \frac{5\pi}{8}\)</span>.</p>
+<p>Using (<a href="#eq-11-4-8" class="quarto-xref">Equation&nbsp;<span>12.56</span></a>), prove that the series has the indicated sum. Compute the first few partial sums to see that the convergence is rapid.</p>
+<ol start="11" type="1">
+<li><p><span class="math inline">\(1 + \dfrac{1}{3^2} + \dfrac{1}{5^2} + \dots = \dfrac{\pi^2}{8} = 1.233700550\)</span></p>
+<p>Use Example 1 in <a href="#sec-fourier-series" class="quarto-xref"><span>Section 12.1</span></a>.</p></li>
+<li><p><span class="math inline">\(1 + \dfrac{1}{2^4} + \dfrac{1}{3^4} + \dots = \dfrac{\pi^4}{90} = 1.082323234\)</span></p>
+<p>Use Prob. 14 in <a href="#sec-problem-set-11-1" class="quarto-xref"><span>Section 12.2</span></a>.</p></li>
+<li><p><span class="math inline">\(1 + \dfrac{1}{3^4} + \dfrac{1}{5^4} + \dfrac{1}{7^4} + \dots = \dfrac{\pi^4}{96} = 1.014678032\)</span></p>
+<p>Use Prob. 17 in <a href="#sec-problem-set-11-1" class="quarto-xref"><span>Section 12.2</span></a>.</p></li>
+<li><p><span class="math inline">\(\displaystyle \int_{-\pi}^{\pi} \cos^4 x \, dx = \frac{3\pi}{4}\)</span></p></li>
+<li><p><span class="math inline">\(\displaystyle \int_{-\pi}^{\pi} \cos^6 x \, dx = \frac{5\pi}{8}\)</span></p></li>
+</ol>
 </section>
 </section>
 <section id="sec-sturm-liouville-problems" class="level2" data-number="12.9">
@@ -1337,7 +1418,7 @@ y_n(x) = \sin n x \quad (n = 1, 2, \dots)
 <h3 data-number="12.9.5" class="anchored" data-anchor-id="thm-11-5-2"><span class="header-section-number">12.9.5</span> THEOREM 2 Orthogonality of Eigenfunctions of Sturm–Liouville Problems</h3>
 <p>Suppose that the functions <span class="math inline">\(p, q, r\)</span>, and <span class="math inline">\(p'\)</span> in the Sturm–Liouville equation (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>) are real-valued and continuous and <span class="math inline">\(r(x) &gt; 0\)</span> on the interval <span class="math inline">\(a \le x \le b\)</span>. Let <span class="math inline">\(y_m(x)\)</span> and <span class="math inline">\(y_n(x)\)</span> be eigenfunctions of the Sturm–Liouville problem (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>), (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) that correspond to different eigenvalues <span class="math inline">\(\lambda_m\)</span> and <span class="math inline">\(\lambda_n\)</span>, respectively. Then <span class="math inline">\(y_m, y_n\)</span> are orthogonal on that interval with respect to the weight function <span class="math inline">\(r\)</span>, that is, <span id="eq-11-5-6"><span class="math display">\[
 (y_m, y_n) = \int_a^b r(x) y_m(x) y_n(x) \, dx = 0 \quad (m \neq n)
-\tag{12.62}\]</span></span> If <span class="math inline">\(p(a) = 0\)</span>, then ((<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>)) can be dropped from the problem. If <span class="math inline">\(p(b) = 0\)</span>, then ((<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>)) can be dropped. <a href="#eq-11-5-2" class="quarto-xref">It is then required that <span class="math inline">\(y\)</span> and <span class="math inline">\(y'\)</span> remain bounded at such a point, and the problem is called <strong>singular</strong>, as opposed to a regular problem in which (&nbsp;<span>12.58</span></a></p>
+\tag{12.62}\]</span></span> If <span class="math inline">\(p(a) = 0\)</span>, then (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) can be dropped from the problem. If <span class="math inline">\(p(b) = 0\)</span>, then (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) can be dropped. [It is then required that <span class="math inline">\(y\)</span> and <span class="math inline">\(y'\)</span> remain bounded at such a point, and the problem is called <strong>singular</strong>, as opposed to a regular problem in which (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) is used.]</p>
 <p>If <span class="math inline">\(p(a) = p(b)\)</span>, then (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) can be replaced by the “periodic boundary conditions” <span id="eq-11-5-7"><span class="math display">\[
 y(a) = y(b), \quad y'(a) = y'(b)
 \tag{12.63}\]</span></span> The boundary value problem consisting of the Sturm–Liouville equation (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>) and the periodic boundary conditions (<a href="#eq-11-5-7" class="quarto-xref">Equation&nbsp;<span>12.63</span></a>) is called a <strong>periodic Sturm–Liouville problem</strong>.</p>
@@ -1390,35 +1471,50 @@ p(b) \left[ y_m'(b) y_n(b) - y_m(b) y_n'(b) - y_m'(a) y_n(a) + y_m(a) y_n'(a) \r
 <h2 data-number="12.10" class="anchored" data-anchor-id="sec-problem-set-11-5"><span class="header-section-number">12.10</span> Problem Set 11.5</h2>
 <ol type="1">
 <li><strong>Proof of Theorem 2.</strong> Carry out the details in Cases 3 and 4.</li>
-<li><strong>Normalization of eigenfunctions.</strong> Normalization of eigenfunctions <span class="math inline">\(y_m\)</span> of (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>), (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) means that we multiply <span class="math inline">\(y_m\)</span> by a nonzero constant <span class="math inline">\(c_m\)</span> such that <span class="math inline">\(c_m y_m\)</span> has norm 1. Show that <span class="math inline">\(z_m = c_m y_m\)</span> with any <span class="math inline">\(c_m \neq 0\)</span> is an eigenfunction for the eigenvalue corresponding to <span class="math inline">\(y_m\)</span>.</li>
-<li><strong>Change of <span class="math inline">\(x\)</span>.</strong> Show that if the functions <span class="math inline">\(y_0(x), y_1(x), \dots\)</span> form an orthogonal set on an interval <span class="math inline">\(a \le x \le b\)</span> (with <span class="math inline">\(r(x) = 1\)</span>), then the functions <span class="math inline">\(y_0(ct + k), y_1(ct + k), \dots\)</span>, <span class="math inline">\(c &gt; 0\)</span>, form an orthogonal set on the interval <span class="math inline">\((a - k)/c \le t \le (b - k)/c\)</span>.</li>
-<li><strong>Change of <span class="math inline">\(x\)</span>.</strong> Using Prob. 3, derive the orthogonality of <span class="math inline">\(1, \cos \pi x, \sin \pi x, \cos 2\pi x, \sin 2\pi x, \dots\)</span> on <span class="math inline">\(-1 \le x \le 1\)</span> (<span class="math inline">\(r(x) = 1\)</span>) from that of <span class="math inline">\(1, \cos x, \sin x, \cos 2x, \sin 2x, \dots\)</span> on <span class="math inline">\(-\pi \le x \le \pi\)</span>.</li>
-<li><strong>Legendre polynomials.</strong> Show that the functions <span class="math inline">\(P_n(\cos u)\)</span>, <span class="math inline">\(n = 0, 1, \dots\)</span>, form an orthogonal set on the interval <span class="math inline">\(0 \le u \le \pi\)</span> with respect to the weight function <span class="math inline">\(\sin u\)</span>.</li>
-<li><strong>Transformation to Sturm–Liouville form.</strong> Show that <span class="math inline">\(y'' + f(x) y' + (g(x) + \lambda h(x)) y = 0\)</span> takes the form (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>) if you set <span class="math inline">\(p = \exp(\int f \, dx)\)</span>, <span class="math inline">\(q = pg\)</span>, <span class="math inline">\(r = hp\)</span>. Why would you do such a transformation?</li>
 </ol>
-<section id="sturmliouville-problems" class="level3" data-number="12.10.1">
-<h3 data-number="12.10.1" class="anchored" data-anchor-id="sturmliouville-problems"><span class="header-section-number">12.10.1</span> 7–13 STURM–LIOUVILLE PROBLEMS</h3>
-<p>Find the eigenvalues and eigenfunctions. Verify orthogonality. Start by writing the ODE in the form (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>), using Prob. 6. Show details of your work. 7. <span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = 0, \quad y(10) = 0\)</span> 8. <span class="math inline">\(y'' + \lambda y = 0, \quad y'(0) = 0, \quad y'(L) = 0\)</span> 9. <span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = 0, \quad y'(L) = 0\)</span> 10. <span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = y(1), \quad y'(0) = y'(1)\)</span> 11. <span class="math inline">\((x y')' + \frac{\lambda + 1}{x} y = 0, \quad y(1) = 0, \quad y(e^\pi) = 0\)</span>. (Set <span class="math inline">\(x = e^t\)</span>). 12. <span class="math inline">\(y'' - 2y' + (\lambda + 1) y = 0, \quad y(0) = 0, \quad y(1) = 0\)</span> 13. <span class="math inline">\(y'' + 8y' + (\lambda + 16) y = 0, \quad y(0) = 0, \quad y(\pi) = 0\)</span></p>
+<section id="orthogonality" class="level3" data-number="12.10.1">
+<h3 data-number="12.10.1" class="anchored" data-anchor-id="orthogonality"><span class="header-section-number">12.10.1</span> 2–6 ORTHOGONALITY</h3>
+<ol start="2" type="1">
+<li><p><strong>Normalization of eigenfunctions</strong> <span class="math inline">\(y_m\)</span> of (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>), (<a href="#eq-11-5-2" class="quarto-xref">Equation&nbsp;<span>12.58</span></a>) means that we multiply <span class="math inline">\(y_m\)</span> by a nonzero constant <span class="math inline">\(c_m\)</span> such that <span class="math inline">\(c_m y_m\)</span> has norm 1. Show that <span class="math inline">\(z_m = c y_m\)</span> with <em>any</em> <span class="math inline">\(c \neq 0\)</span> is an eigenfunction for the eigenvalue corresponding to <span class="math inline">\(y_m\)</span>.</p></li>
+<li><p><strong>Change of <span class="math inline">\(x\)</span>.</strong> Show that if the functions <span class="math inline">\(y_0(x), y_1(x), \dots\)</span> form an orthogonal set on an interval <span class="math inline">\(a \le x \le b\)</span> (with <span class="math inline">\(r(x) = 1\)</span>), then the functions <span class="math inline">\(y_0(ct + k), y_1(ct + k), \dots\)</span>, <span class="math inline">\(c &gt; 0\)</span>, form an orthogonal set on the interval <span class="math inline">\((a - k)/c \le t \le (b - k)/c\)</span>.</p></li>
+<li><p><strong>Change of <span class="math inline">\(x\)</span>.</strong> Using Prob. 3, derive the orthogonality of <span class="math inline">\(1, \cos \pi x, \sin \pi x, \cos 2\pi x, \sin 2\pi x, \dots\)</span> on <span class="math inline">\(-1 \le x \le 1\)</span> (<span class="math inline">\(r(x) = 1\)</span>) from that of <span class="math inline">\(1, \cos x, \sin x, \cos 2x, \sin 2x, \dots\)</span> on <span class="math inline">\(-\pi \le x \le \pi\)</span>.</p></li>
+<li><p><strong>Legendre polynomials.</strong> Show that the functions <span class="math inline">\(P_n(\cos \theta)\)</span>, <span class="math inline">\(n = 0, 1, \dots\)</span>, form an orthogonal set on the interval <span class="math inline">\(0 \le \theta \le \pi\)</span> with respect to the weight function <span class="math inline">\(\sin \theta\)</span>.</p></li>
+<li><p><strong>Transformation to Sturm–Liouville form.</strong> Show that <span class="math inline">\(y'' + f y' + (g + \lambda h) y = 0\)</span> takes the form (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>) if you set <span class="math inline">\(p = \exp(\int f \, dx)\)</span>, <span class="math inline">\(q = pg\)</span>, <span class="math inline">\(r = hp\)</span>. Why would you do such a transformation?</p></li>
+</ol>
 </section>
-<section id="team-11-5-14" class="level3" data-number="12.10.2">
-<h3 data-number="12.10.2" class="anchored" data-anchor-id="team-11-5-14"><span class="header-section-number">12.10.2</span> 14 TEAM PROJECT. Special Functions. Orthogonal Polynomials</h3>
-<p>Orthogonal polynomials play a great role in applications. For this reason, Legendre polynomials and various other orthogonal polynomials have been studied extensively; see Refs. [GenRef1], [GenRef10] in App. 1. Consider some of the most important ones as follows. (a) <strong>Chebyshev polynomials</strong><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> of the first and second kind are defined by <span class="math display">\[
+<section id="sturmliouville-problems" class="level3" data-number="12.10.2">
+<h3 data-number="12.10.2" class="anchored" data-anchor-id="sturmliouville-problems"><span class="header-section-number">12.10.2</span> 7–15 STURM–LIOUVILLE PROBLEMS</h3>
+<p>Find the eigenvalues and eigenfunctions. Verify orthogonality. Start by writing the ODE in the form (<a href="#eq-11-5-1" class="quarto-xref">Equation&nbsp;<span>12.57</span></a>), using Prob. 6. Show details of your work.</p>
+<ol start="7" type="1">
+<li><p><span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = 0, \quad y(10) = 0\)</span></p></li>
+<li><p><span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = 0, \quad y(L) = 0\)</span></p></li>
+<li><p><span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = 0, \quad y'(L) = 0\)</span></p></li>
+<li><p><span class="math inline">\(y'' + \lambda y = 0, \quad y(0) = y(1), \quad y'(0) = y'(1)\)</span></p></li>
+<li><p><span class="math inline">\((y'/x)' + (\lambda + 1) y / x^3 = 0, \quad y(1) = 0, \quad y(e^\pi) = 0\)</span>. (Set <span class="math inline">\(x = e^t\)</span>.)</p></li>
+<li><p><span class="math inline">\(y'' - 2y' + (\lambda + 1) y = 0, \quad y(0) = 0, \quad y(1) = 0\)</span></p></li>
+<li><p><span class="math inline">\(y'' + 8y' + (\lambda + 16) y = 0, \quad y(0) = 0, \quad y(\pi) = 0\)</span></p></li>
+</ol>
+</section>
+<section id="team-11-5-14" class="level3" data-number="12.10.3">
+<h3 data-number="12.10.3" class="anchored" data-anchor-id="team-11-5-14"><span class="header-section-number">12.10.3</span> 14 TEAM PROJECT. Special Functions. Orthogonal Polynomials</h3>
+<p>Orthogonal polynomials play a great role in applications. For this reason, Legendre polynomials and various other orthogonal polynomials have been studied extensively; see Refs. [GenRef1], [GenRef10] in App. 1. Consider some of the most important ones as follows.</p>
+<ol type="a">
+<li><p><strong>Chebyshev polynomials</strong><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> of the first and second kind are defined by <span class="math display">\[
 T_n(x) = \cos (n \arccos x)
 \]</span> <span class="math display">\[
 U_n(x) = \frac{\sin [(n + 1) \arccos x]}{\sqrt{1 - x^2}}
 \]</span> respectively, where <span class="math inline">\(n = 0, 1, \dots\)</span>. Show that <span class="math display">\[
-T_0 = 1, \quad T_1(x) = x, \quad T_2(x) = 2x^2 - 1, \quad T_3(x) = 4x^3 - 3x
+T_0 = 1, \quad T_1(x) = x, \quad T_2(x) = 2x^2 - 1, \quad T_3(x) = 4x^3 - 3x,
 \]</span> <span class="math display">\[
-U_0 = 1, \quad U_1(x) = 2x, \quad U_2(x) = 4x^2 - 1, \quad U_3(x) = 8x^3 - 4x
-\]</span> Show that the Chebyshev polynomials <span class="math inline">\(T_n(x)\)</span> are orthogonal on the interval <span class="math inline">\(-1 \le x \le 1\)</span> with respect to the weight function <span class="math inline">\(r(x) = \frac{1}{\sqrt{1 - x^2}}\)</span>. (Hint. To evaluate the integral, set <span class="math inline">\(\arccos x = u\)</span>.) Verify that <span class="math inline">\(T_n(x)\)</span>, <span class="math inline">\(n = 0, 1, 2, 3\)</span>, satisfy the Chebyshev equation: <span class="math display">\[
-(1 - x^2) y'' - x y' + n^2 y = 0
-\]</span></p>
-<ol start="2" type="a">
-<li><strong>Orthogonality on an infinite interval: Laguerre polynomials</strong><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> are defined by <span class="math inline">\(L_0 = 1\)</span>, and <span class="math display">\[
-L_n(x) = \frac{e^x}{n!} \frac{d^n}{dx^n} \left( x^n e^{-x} \right), \quad n = 1, 2, \dots
+U_0 = 1, \quad U_1(x) = 2x, \quad U_2(x) = 4x^2 - 1, \quad U_3(x) = 8x^3 - 4x.
+\]</span> Show that the Chebyshev polynomials <span class="math inline">\(T_n(x)\)</span> are orthogonal on the interval <span class="math inline">\(-1 \le x \le 1\)</span> with respect to the weight function <span class="math inline">\(r(x) = 1/\sqrt{1 - x^2}\)</span>. (<em>Hint.</em> To evaluate the integral, set <span class="math inline">\(\arccos x = \theta\)</span>.) Verify that <span class="math inline">\(T_n(x)\)</span>, <span class="math inline">\(n = 0, 1, 2, 3\)</span>, satisfy the <strong>Chebyshev equation</strong> <span class="math display">\[
+(1 - x^2) y'' - x y' + n^2 y = 0.
+\]</span></p></li>
+<li><p><strong>Orthogonality on an infinite interval: Laguerre polynomials</strong><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> are defined by <span class="math inline">\(L_0 = 1\)</span>, and <span class="math display">\[
+L_n(x) = \frac{e^x}{n!} \frac{d^n(x^n e^{-x})}{dx^n}, \quad n = 1, 2, \dots.
 \]</span> Show that <span class="math display">\[
-L_1(x) = 1 - x, \quad L_2(x) = 1 - 2x + \frac{1}{2} x^2, \quad L_3(x) = 1 - 3x + 3x^2 - \frac{1}{6} x^3
-\]</span> Prove that the Laguerre polynomials are orthogonal on the positive axis <span class="math inline">\(0 \le x &lt; \infty\)</span> with respect to the weight function <span class="math inline">\(r(x) = e^{-x}\)</span>. (Hint. Since the highest power in <span class="math inline">\(L_n\)</span> is <span class="math inline">\(x^n\)</span>, it suffices to show that <span class="math inline">\(\int_0^\infty e^{-x} x^k L_n(x) \, dx = 0\)</span> for <span class="math inline">\(k &lt; n\)</span>. Do this by <span class="math inline">\(k\)</span> integrations by parts.)</li>
+L_1(x) = 1 - x, \quad L_2(x) = 1 - 2x + x^2/2, \quad L_3(x) = 1 - 3x + 3x^2/2 - x^3/6.
+\]</span> Prove that the Laguerre polynomials are orthogonal on the positive axis <span class="math inline">\(0 \le x &lt; \infty\)</span> with respect to the weight function <span class="math inline">\(r(x) = e^{-x}\)</span>. (<em>Hint.</em> Since the highest power in <span class="math inline">\(L_m\)</span> is <span class="math inline">\(x^m\)</span>, it suffices to show that <span class="math inline">\(\int_0^\infty e^{-x} x^k L_n(x) \, dx = 0\)</span> for <span class="math inline">\(k &lt; n\)</span>. Do this by <span class="math inline">\(k\)</span> integrations by parts.)</p></li>
 </ol>
 </section>
 </section>
@@ -1470,7 +1566,7 @@ J_n(kR) = 0 \quad (n \text{ fixed})
 \tag{12.72}\]</span></span> Note that <span class="math inline">\(q(x) = -n^2/x\)</span> is discontinuous at 0, but this does not affect the proof of Theorem 2.</p>
 <p><strong>Step 2. Orthogonality.</strong> It can be shown (see Ref. [A13]) that <span class="math inline">\(J_n(x)\)</span> has infinitely many positive zeros, say, <span class="math display">\[
 x = \alpha_{n,1} &lt; \alpha_{n,2} &lt; \dots &lt; \alpha_{n,m} &lt; \dots
-\]</span> (see Fig. 110 in <a href="ch5.html#sec-bessels-equation" class="quarto-xref"><span>Section 6.7</span></a> for <span class="math inline">\(n = 0\)</span> and <span class="math inline">\(1\)</span>). Hence we must have <span id="eq-11-6-7"><span class="math display">\[
+\]</span> (see <a href="ch5.html#fig-5-7" class="quarto-xref">Figure&nbsp;<span>6.7</span></a> in <a href="ch5.html#sec-bessels-equation" class="quarto-xref"><span>Section 6.7</span></a> for <span class="math inline">\(n = 0\)</span> and <span class="math inline">\(1\)</span>). Hence we must have <span id="eq-11-6-7"><span class="math display">\[
 k_m R = \alpha_{n,m} \quad \text{thus} \quad k_m = \frac{\alpha_{n,m}}{R} \quad (m = 1, 2, \dots)
 \tag{12.73}\]</span></span> This proves the following orthogonality property.</p>
 </section>
@@ -1548,42 +1644,69 @@ s_k(x) = \sum_{m=0}^k a_m y_m(x)
 <h2 data-number="12.12" class="anchored" data-anchor-id="sec-problem-set-11-6"><span class="header-section-number">12.12</span> Problem Set 11.6</h2>
 <section id="fourierlegendre-series" class="level3" data-number="12.12.1">
 <h3 data-number="12.12.1" class="anchored" data-anchor-id="fourierlegendre-series"><span class="header-section-number">12.12.1</span> 1–7 FOURIER–LEGENDRE SERIES</h3>
-<p>Showing the details, develop: 1. <span class="math inline">\(63x^5 - 90x^3 + 35x\)</span> 2. <span class="math inline">\((x + 1)^2\)</span> 3. <span class="math inline">\(1 - x^4\)</span> 4. <span class="math inline">\(1, x, x^2, x^3, x^4\)</span> 5. <strong>Even and odd expansions.</strong> Prove that if <span class="math inline">\(f(x)\)</span> is even (is odd, respectively), its Fourier–Legendre series contains only <span class="math inline">\(P_m(x)\)</span> with even <span class="math inline">\(m\)</span> (only <span class="math inline">\(P_m(x)\)</span> with odd <span class="math inline">\(m\)</span>, respectively). Give examples. 6. What can you say about the coefficients of the Fourier–Legendre series of <span class="math inline">\(f(x)\)</span> if the Maclaurin series of <span class="math inline">\(f(x)\)</span> contains only powers <span class="math inline">\(x^{4m}\)</span> (<span class="math inline">\(m = 0, 1, 2, \dots\)</span>)? 7. What happens to the Fourier–Legendre series of a polynomial <span class="math inline">\(f(x)\)</span> if you change a coefficient of <span class="math inline">\(f(x)\)</span>? Experiment. Try to prove your answer.</p>
+<p>Showing the details, develop</p>
+<ol type="1">
+<li><p><span class="math inline">\(63x^5 - 90x^3 + 35x\)</span></p></li>
+<li><p><span class="math inline">\((x + 1)^2\)</span></p></li>
+<li><p><span class="math inline">\(1 - x^4\)</span></p></li>
+<li><p><span class="math inline">\(1, \quad x, \quad x^2, \quad x^3, \quad x^4\)</span></p></li>
+<li><p>Prove that if <span class="math inline">\(f(x)\)</span> is even (is odd, respectively), its Fourier–Legendre series contains only <span class="math inline">\(P_m(x)\)</span> with even <span class="math inline">\(m\)</span> (only <span class="math inline">\(P_m(x)\)</span> with odd <span class="math inline">\(m\)</span>, respectively). Give examples.</p></li>
+<li><p>What can you say about the coefficients of the Fourier–Legendre series of <span class="math inline">\(f(x)\)</span> if the Maclaurin series of <span class="math inline">\(f(x)\)</span> contains only powers <span class="math inline">\(x^{4m}\)</span> (<span class="math inline">\(m = 0, 1, 2, \dots\)</span>)?</p></li>
+<li><p>What happens to the Fourier–Legendre series of a polynomial <span class="math inline">\(f(x)\)</span> if you change a coefficient of <span class="math inline">\(f(x)\)</span>? Experiment. Try to prove your answer.</p></li>
+</ol>
 </section>
 <section id="cas-experiment" class="level3" data-number="12.12.2">
 <h3 data-number="12.12.2" class="anchored" data-anchor-id="cas-experiment"><span class="header-section-number">12.12.2</span> 8–13 CAS EXPERIMENT</h3>
-<p><strong>FOURIER–LEGENDRE SERIES.</strong> Find and graph (on common axes) the partial sums up to <span class="math inline">\(S_{m_0}\)</span> whose graph practically coincides with that of <span class="math inline">\(f(x)\)</span> within graphical accuracy. State <span class="math inline">\(m_0\)</span>. On what does the size of <span class="math inline">\(m_0\)</span> seem to depend? 8. <span class="math inline">\(f(x) = \sin \pi x\)</span> 9. <span class="math inline">\(f(x) = \sin 2\pi x\)</span> 10. <span class="math inline">\(f(x) = e^{-x^2}\)</span> 11. <span class="math inline">\(f(x) = (1 + x^2)^{-1}\)</span> 12. <span class="math inline">\(f(x) = J_0(\alpha_{0,1} x)\)</span>, <span class="math inline">\(\alpha_{0,1}\)</span> = the first positive zero of <span class="math inline">\(J_0(x)\)</span> 13. <span class="math inline">\(f(x) = J_0(\alpha_{0,2} x)\)</span>, <span class="math inline">\(\alpha_{0,2}\)</span> = the second positive zero of <span class="math inline">\(J_0(x)\)</span></p>
+<p><strong>FOURIER–LEGENDRE SERIES.</strong> Find and graph (on common axes) the partial sums up to <span class="math inline">\(S_{m_0}\)</span> whose graph practically coincides with that of <span class="math inline">\(f(x)\)</span> within graphical accuracy. State <span class="math inline">\(m_0\)</span>. On what does the size of <span class="math inline">\(m_0\)</span> seem to depend?</p>
+<ol start="8" type="1">
+<li><p><span class="math inline">\(f(x) = \sin \pi x\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = \sin 2\pi x\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = e^{-x^2}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = (1 + x^2)^{-1}\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = J_0(\alpha_{0,1} x), \quad \alpha_{0,1} =\)</span> the first positive zero of <span class="math inline">\(J_0(x)\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = J_0(\alpha_{0,2} x), \quad \alpha_{0,2} =\)</span> the second positive zero of <span class="math inline">\(J_0(x)\)</span></p></li>
+</ol>
 </section>
 <section id="team-11-6-14" class="level3" data-number="12.12.3">
 <h3 data-number="12.12.3" class="anchored" data-anchor-id="team-11-6-14"><span class="header-section-number">12.12.3</span> 14 TEAM PROJECT. Orthogonality on the Entire Real Axis. Hermite Polynomials</h3>
-<p>These orthogonal polynomials are defined by <span class="math inline">\(He_0 = 1\)</span> and <span id="eq-11-6-19"><span class="math display">\[
-He_n(x) = (-1)^n e^{x^2/2} \frac{d^n}{dx^n} \left( e^{-x^2/2} \right), \quad n = 1, 2, \dots
+<p>These orthogonal polynomials are defined by <span class="math inline">\(He_0(x) = 1\)</span> and <span id="eq-11-6-19"><span class="math display">\[
+He_n(x) = (-1)^n e^{x^2/2} \frac{d^n}{dx^n} \left( e^{-x^2/2} \right), \quad n = 1, 2, \dots.
 \tag{12.85}\]</span></span></p>
+<p><strong>REMARK.</strong> As is true for many special functions, the literature contains more than one notation, and one sometimes defines as Hermite polynomials the functions <span class="math display">\[
+H_0^* = 1, \qquad H_n^*(x) = (-1)^n e^{x^2} \frac{d^n e^{-x^2}}{dx^n}.
+\]</span> This differs from our definition, which is preferred in applications.</p>
 <ol type="a">
 <li><p><strong>Small Values of <span class="math inline">\(n\)</span>.</strong> Show that <span class="math display">\[
-He_1(x) = x, \quad He_2(x) = x^2 - 1, \quad He_3(x) = x^3 - 3x, \quad He_4(x) = x^4 - 6x^2 + 3
+He_1(x) = x, \qquad He_2(x) = x^2 - 1,
+\]</span> <span class="math display">\[
+He_3(x) = x^3 - 3x, \qquad He_4(x) = x^4 - 6x^2 + 3.
 \]</span></p></li>
 <li><p><strong>Generating Function.</strong> A generating function of the Hermite polynomials is <span id="eq-11-6-20"><span class="math display">\[
-e^{tx - t^2/2} = \sum_{n=0}^{\infty} \frac{He_n(x)}{n!} t^n
-\tag{12.86}\]</span></span> Prove this. (Hint. Use the formula for the coefficients of a Maclaurin series and note that <span class="math inline">\(tx - t^2/2 = x^2/2 - (x - t)^2/2\)</span>.)</p></li>
+e^{tx - t^2/2} = \sum_{n=0}^{\infty} a_n(x) t^n
+\tag{12.86}\]</span></span> because <span class="math inline">\(He_n(x) = n! \, a_n(x)\)</span>. Prove this. (<em>Hint.</em> Use the formula for the coefficients of a Maclaurin series and note that <span class="math inline">\(tx - \frac{1}{2} t^2 = \frac{1}{2} x^2 - \frac{1}{2}(x - t)^2\)</span>.)</p></li>
 <li><p><strong>Derivative.</strong> Differentiating the generating function with respect to <span class="math inline">\(x\)</span>, show that <span id="eq-11-6-21"><span class="math display">\[
-He_n'(x) = n He_{n-1}(x)
+He_n'(x) = n He_{n-1}(x).
 \tag{12.87}\]</span></span></p></li>
-<li><p><strong>Orthogonality on the <span class="math inline">\(x\)</span>-Axis.</strong> Orthogonality on the <span class="math inline">\(x\)</span>-axis needs a weight function that goes to zero sufficiently fast as <span class="math inline">\(x \to \pm\infty\)</span>. Show that the Hermite polynomials are orthogonal on <span class="math inline">\(-\infty &lt; x &lt; \infty\)</span> with respect to the weight function <span class="math inline">\(r(x) = e^{-x^2/2}\)</span>. (Hint. Use integration by parts and (<a href="#eq-11-6-21" class="quarto-xref">Equation&nbsp;<span>12.87</span></a>).)</p></li>
+<li><p><strong>Orthogonality on the <span class="math inline">\(x\)</span>-Axis</strong> needs a weight function that goes to zero sufficiently fast as <span class="math inline">\(x \to \pm\infty\)</span>, (Why?) Show that the Hermite polynomials are orthogonal on <span class="math inline">\(-\infty &lt; x &lt; \infty\)</span> with respect to the weight function <span class="math inline">\(r(x) = e^{-x^2/2}\)</span>. (<em>Hint.</em> Use integration by parts and (<a href="#eq-11-6-21" class="quarto-xref">Equation&nbsp;<span>12.87</span></a>).)</p></li>
 <li><p><strong>ODEs.</strong> Show that <span id="eq-11-6-22"><span class="math display">\[
-He_{n+1}(x) = x He_n(x) - He_n'(x)
-\tag{12.88}\]</span></span> Using this with <span class="math inline">\(n-1\)</span> instead of <span class="math inline">\(n\)</span> and (<a href="#eq-11-6-21" class="quarto-xref">Equation&nbsp;<span>12.87</span></a>), show that <span class="math inline">\(y = He_n(x)\)</span> satisfies the ODE <span id="eq-11-6-23"><span class="math display">\[
-y'' - x y' + n y = 0
-\tag{12.89}\]</span></span> Show that <span class="math inline">\(w = e^{-x^2/4} y\)</span> is a solution of Weber’s equation <span id="eq-11-6-24"><span class="math display">\[
-w'' + \left( n + \frac{1}{2} - \frac{1}{4} x^2 \right) w = 0 \quad (n = 0, 1, \dots )
+He_n'(x) = x He_n(x) - He_{n+1}(x).
+\tag{12.88}\]</span></span> Using this with <span class="math inline">\(n - 1\)</span> instead of <span class="math inline">\(n\)</span> and (<a href="#eq-11-6-21" class="quarto-xref">Equation&nbsp;<span>12.87</span></a>), show that <span class="math inline">\(y = He_n(x)\)</span> satisfies the ODE <span id="eq-11-6-23"><span class="math display">\[
+y'' - xy' + ny = 0.
+\tag{12.89}\]</span></span> Show that <span class="math inline">\(w = e^{-x^2/4} y\)</span> is a solution of <strong>Weber’s equation</strong> <span id="eq-11-6-24"><span class="math display">\[
+w'' + \left( n + \frac{1}{2} - \frac{1}{4} x^2 \right) w = 0 \qquad (n = 0, 1, \dots).
 \tag{12.90}\]</span></span></p></li>
 </ol>
 </section>
 <section id="cas-11-6-15" class="level3" data-number="12.12.4">
 <h3 data-number="12.12.4" class="anchored" data-anchor-id="cas-11-6-15"><span class="header-section-number">12.12.4</span> 15 CAS EXPERIMENT. Fourier–Bessel Series</h3>
 <p>Use Example 2 and <span class="math inline">\(R = 1\)</span>, so that you get the series <span id="eq-11-6-25"><span class="math display">\[
-f(x) = \sum_{m=1}^{\infty} a_m J_0(\lambda_{0,m} x) = a_1 J_0(\lambda_1 x) + a_2 J_0(\lambda_2 x) + a_3 J_0(\lambda_3 x) + \dots
-\tag{12.91}\]</span></span> with the zeros <span class="math inline">\(\lambda_m = \alpha_{0,m}\)</span> from your CAS (see also Table A1 in App. 5). (a) Graph the terms <span class="math inline">\(J_0(\lambda_1 x), \dots, J_0(\lambda_{10} x)\)</span> for <span class="math inline">\(0 \le x \le 1\)</span> on common axes. (b) Write a program for calculating partial sums of (<a href="#eq-11-6-25" class="quarto-xref">Equation&nbsp;<span>12.91</span></a>). Find out for what <span class="math inline">\(f(x)\)</span> your CAS can evaluate the integrals. Take two such <span class="math inline">\(f(x)\)</span> and comment empirically on the speed of convergence by observing the decrease of the coefficients. (c) Take <span class="math inline">\(f(x) = 1\)</span> in (<a href="#eq-11-6-25" class="quarto-xref">Equation&nbsp;<span>12.91</span></a>) and evaluate the integrals for the coefficients analytically by (21a), Sec. 5.4, with <span class="math inline">\(\nu = 1\)</span>. Graph the first few partial sums on common axes.</p>
+f(x) = a_1 J_0(\alpha_{0,1} x) + a_2 J_0(\alpha_{0,2} x) + a_3 J_0(\alpha_{0,3} x) + \dots
+\tag{12.91}\]</span></span> With the zeros <span class="math inline">\(\alpha_{0,1}, \alpha_{0,2}, \dots\)</span> from your CAS (see also Table A1 in App. 5).</p>
+<ol type="a">
+<li><p>Graph the terms <span class="math inline">\(J_0(\alpha_{0,1} x), \dots, J_0(\alpha_{0,10} x)\)</span> for <span class="math inline">\(0 \le x \le 1\)</span> on common axes.</p></li>
+<li><p>Write a program for calculating partial sums of (<a href="#eq-11-6-25" class="quarto-xref">Equation&nbsp;<span>12.91</span></a>). Find out for what <span class="math inline">\(f(x)\)</span> your CAS can evaluate the integrals. Take two such <span class="math inline">\(f(x)\)</span> and comment empirically on the speed of convergence by observing the decrease of the coefficients.</p></li>
+<li><p>Take <span class="math inline">\(f(x) = 1\)</span> in (<a href="#eq-11-6-25" class="quarto-xref">Equation&nbsp;<span>12.91</span></a>) and evaluate the integrals for the coefficients analytically by (<a href="ch5.html#eq-sec54-21ab" class="quarto-xref">Equation&nbsp;<span>6.73</span></a>)(a), <a href="ch5.html#sec-bessels-equation" class="quarto-xref"><span>Section 6.7</span></a>, with <span class="math inline">\(\nu = 1\)</span>. Graph the first few partial sums on common axes.</p></li>
+</ol>
 </section>
 </section>
 <section id="sec-fourier-integral" class="level2" data-number="12.13">
@@ -1651,9 +1774,19 @@ f(x) = \int_0^{\infty} \left[ A(w) \cos wx + B(w) \sin wx \right] dw
 </section>
 <section id="ex-11-7-2" class="level3" data-number="12.13.5">
 <h3 data-number="12.13.5" class="anchored" data-anchor-id="ex-11-7-2"><span class="header-section-number">12.13.5</span> EXAMPLE 2 Single Pulse. Sine Integral. Dirichlet’s Discontinuous Factor. Gibbs Phenomenon</h3>
-<p>Find the Fourier integral representation of the function <span class="math display">\[
+<p>Find the Fourier integral representation of the function (see <a href="#fig-11-281" class="quarto-xref">Figure&nbsp;<span>12.23</span></a>) <span class="math display">\[
 f(x) = \begin{cases} 1 &amp; \text{if } |x| &lt; 1 \\ 0 &amp; \text{if } |x| &gt; 1 \end{cases}
 \]</span></p>
+<div id="fig-11-281" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-11-281-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/chapter11/fig-11-281.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-11-281-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Fig. 281: Example 2
+</figcaption>
+</figure>
+</div>
 <p><strong>Solution.</strong> From (<a href="#eq-11-7-4" class="quarto-xref">Equation&nbsp;<span>12.95</span></a>) we obtain <span class="math display">\[
 A(w) = \frac{1}{\pi} \int_{-1}^{1} 1 \cdot \cos wv \, dv = \left. \frac{\sin wv}{\pi w} \right|_{-1}^{1} = \frac{2 \sin w}{\pi w}
 \]</span> <span class="math display">\[
@@ -1668,7 +1801,7 @@ f(x) = \frac{2}{\pi} \int_0^{\infty} \frac{\cos wx \sin w}{w} \, dw
 \int_0^{\infty} \frac{\sin w}{w} \, dw = \frac{\pi}{2}
 \tag{12.99}\]</span></span> We see that this integral is the limit of the so-called <strong>sine integral</strong> <span id="eq-11-7-8"><span class="math display">\[
 Si(u) = \int_0^u \frac{\sin w}{w} \, dw
-\tag{12.100}\]</span></span> as <span class="math inline">\(u \to \infty\)</span>. The graphs of <span class="math inline">\(Si(u)\)</span> and of the integrand are shown in <a href="#fig-11-282" class="quarto-xref">Figure&nbsp;<span>12.23</span></a>.</p>
+\tag{12.100}\]</span></span> as <span class="math inline">\(u \to \infty\)</span>. The graphs of <span class="math inline">\(Si(u)\)</span> and of the integrand are shown in <a href="#fig-11-282" class="quarto-xref">Figure&nbsp;<span>12.24</span></a>.</p>
 <p>In the case of a Fourier series the graphs of the partial sums are approximation curves of the curve of the periodic function represented by the series. Similarly, in the case of the Fourier integral (<a href="#eq-11-7-5" class="quarto-xref">Equation&nbsp;<span>12.96</span></a>), approximations are obtained by replacing <span class="math inline">\(\infty\)</span> by a finite limit <span class="math inline">\(a\)</span>. Hence the integral <span id="eq-11-7-9"><span class="math display">\[
 \frac{2}{\pi} \int_0^a \frac{\cos wx \sin w}{w} \, dw
 \tag{12.101}\]</span></span> approximates the right side in (<a href="#eq-11-7-6" class="quarto-xref">Equation&nbsp;<span>12.97</span></a>) and therefore <span class="math inline">\(f(x)\)</span>.</p>
@@ -1692,13 +1825,13 @@ Fig. 283: The integral (<a href="#eq-11-7-9" class="quarto-xref">Equation&nbsp;<
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-11-283" class="quarto-xref">Figure&nbsp;<span>12.24</span></a> shows oscillations near the points of discontinuity of <span class="math inline">\(f(x)\)</span>. We might expect that these oscillations disappear as <span class="math inline">\(a \to \infty\)</span>. But this is not true; with increasing <span class="math inline">\(a\)</span>, they are shifted closer to the points <span class="math inline">\(x = \pm 1\)</span>. This unexpected behavior, which also occurs in connection with Fourier series (see <a href="#sec-arbitrary-period-even-odd-functions" class="quarto-xref"><span>Section 12.3</span></a>), is known as the <strong>Gibbs phenomenon</strong>. We can explain it by representing (<a href="#eq-11-7-9" class="quarto-xref">Equation&nbsp;<span>12.101</span></a>) in terms of sine integrals as follows. Using formula (11) in App. A3.1, we have <span class="math display">\[
+<p><a href="#fig-11-283" class="quarto-xref">Figure&nbsp;<span>12.25</span></a> shows oscillations near the points of discontinuity of <span class="math inline">\(f(x)\)</span>. We might expect that these oscillations disappear as <span class="math inline">\(a \to \infty\)</span>. But this is not true; with increasing <span class="math inline">\(a\)</span>, they are shifted closer to the points <span class="math inline">\(x = \pm 1\)</span>. This unexpected behavior, which also occurs in connection with Fourier series (see <a href="#sec-arbitrary-period-even-odd-functions" class="quarto-xref"><span>Section 12.3</span></a>), is known as the <strong>Gibbs phenomenon</strong>. We can explain it by representing (<a href="#eq-11-7-9" class="quarto-xref">Equation&nbsp;<span>12.101</span></a>) in terms of sine integrals as follows. Using formula (11) in App. A3.1, we have <span class="math display">\[
 \frac{2}{\pi} \int_0^a \frac{\cos wx \sin w}{w} \, dw = \frac{1}{\pi} \int_0^a \frac{\sin (w+wx)}{w} \, dw + \frac{1}{\pi} \int_0^a \frac{\sin (w-wx)}{w} \, dw
 \]</span> In the first integral on the right we set <span class="math inline">\(w + wx = t\)</span>. Then <span class="math inline">\(dw/w = dt/t\)</span>, and <span class="math inline">\(0 \le w \le a\)</span> corresponds to <span class="math inline">\(0 \le t \le a(x+1)\)</span>. In the last integral we set <span class="math inline">\(w - wx = -t\)</span> if <span class="math inline">\(x &gt; 1\)</span> or <span class="math inline">\(w(1-x) = t\)</span>. In both cases, this leads to: <span class="math display">\[
 \frac{2}{\pi} \int_0^a \frac{\cos wx \sin w}{w} \, dw = \frac{1}{\pi} \int_0^{a(x+1)} \frac{\sin t}{t} \, dt - \frac{1}{\pi} \int_0^{a(x-1)} \frac{\sin t}{t} \, dt
 \]</span> From this and (<a href="#eq-11-7-8" class="quarto-xref">Equation&nbsp;<span>12.100</span></a>) we see that our integral (<a href="#eq-11-7-9" class="quarto-xref">Equation&nbsp;<span>12.101</span></a>) equals <span class="math display">\[
 \frac{1}{\pi} Si(a[x+1]) - \frac{1}{\pi} Si(a[x-1])
-\]</span> and the oscillations in <a href="#fig-11-283" class="quarto-xref">Figure&nbsp;<span>12.24</span></a> result from those in <a href="#fig-11-282" class="quarto-xref">Figure&nbsp;<span>12.23</span></a>. The increase of <span class="math inline">\(a\)</span> amounts to a transformation of the scale on the axis and causes the shift of the oscillations (the waves) toward the points of discontinuity <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+\]</span> and the oscillations in <a href="#fig-11-283" class="quarto-xref">Figure&nbsp;<span>12.25</span></a> result from those in <a href="#fig-11-282" class="quarto-xref">Figure&nbsp;<span>12.24</span></a>. The increase of <span class="math inline">\(a\)</span> amounts to a transformation of the scale on the axis and causes the shift of the oscillations (the waves) toward the points of discontinuity <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
 </section>
 <section id="fourier-cosine-integral-and-fourier-sine-integral" class="level3" data-number="12.13.6">
 <h3 data-number="12.13.6" class="anchored" data-anchor-id="fourier-cosine-integral-and-fourier-sine-integral"><span class="header-section-number">12.13.6</span> Fourier Cosine Integral and Fourier Sine Integral</h3>
@@ -1712,7 +1845,7 @@ f(x) = \int_0^{\infty} B(w) \sin wx \, dw \quad \text{where} \quad B(w) = \frac{
 </section>
 <section id="ex-11-7-3" class="level3" data-number="12.13.7">
 <h3 data-number="12.13.7" class="anchored" data-anchor-id="ex-11-7-3"><span class="header-section-number">12.13.7</span> EXAMPLE 3 Laplace Integrals</h3>
-<p>We shall derive the Fourier cosine and Fourier sine integrals of <span class="math inline">\(f(x) = e^{-kx}\)</span>, where <span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(k &gt; 0\)</span> (<a href="#fig-11-284" class="quarto-xref">Figure&nbsp;<span>12.25</span></a>). The result will be used to evaluate the so-called Laplace integrals.</p>
+<p>We shall derive the Fourier cosine and Fourier sine integrals of <span class="math inline">\(f(x) = e^{-kx}\)</span>, where <span class="math inline">\(x &gt; 0\)</span> and <span class="math inline">\(k &gt; 0\)</span> (<a href="#fig-11-284" class="quarto-xref">Figure&nbsp;<span>12.26</span></a>). The result will be used to evaluate the so-called Laplace integrals.</p>
 <p><strong>Solution.</strong> (a) From (<a href="#eq-11-7-10" class="quarto-xref">Equation&nbsp;<span>12.102</span></a>) we have <span class="math inline">\(A(w) = \frac{2}{\pi} \int_0^{\infty} e^{-kv} \cos wv \, dv\)</span>. Now, by integration by parts, <span class="math display">\[
 \int e^{-kv} \cos wv \, dv = \frac{e^{-kv}}{k^2 + w^2} \left( -k \cos wv + w \sin wv \right)
 \]</span> If <span class="math inline">\(v = 0\)</span>, the expression on the right equals <span class="math inline">\(-k / (k^2 + w^2)\)</span>. If <span class="math inline">\(v\)</span> approaches infinity, that expression approaches zero because of the exponential factor. Thus: <span id="eq-11-7-12"><span class="math display">\[
@@ -1815,7 +1948,7 @@ f(x) = \sqrt{\frac{2}{\pi}} \int_0^{\infty} \hat{f}_s(w) \sin wx \, dw
 <h3 data-number="12.15.3" class="anchored" data-anchor-id="ex-11-8-1"><span class="header-section-number">12.15.3</span> EXAMPLE 1 Fourier Cosine and Fourier Sine Transforms</h3>
 <p>Find the Fourier cosine and Fourier sine transforms of the function <span class="math display">\[
 f(x) = \begin{cases} k &amp; \text{if } 0 &lt; x &lt; a \\ 0 &amp; \text{if } x &gt; a \end{cases}
-\]</span> (see <a href="#fig-11-285" class="quarto-xref">Figure&nbsp;<span>12.26</span></a>).</p>
+\]</span> (see <a href="#fig-11-285" class="quarto-xref">Figure&nbsp;<span>12.27</span></a>).</p>
 <p><strong>Solution.</strong> From the definitions (<a href="#eq-11-8-1a" class="quarto-xref">Equation&nbsp;<span>12.108</span></a>) and (<a href="#eq-11-8-2a" class="quarto-xref">Equation&nbsp;<span>12.110</span></a>) we obtain by integration: <span class="math display">\[
 \hat{f}_c(w) = \sqrt{\frac{2}{\pi}} \int_0^a k \cos wx \, dx = \sqrt{\frac{2}{\pi}} k \frac{\sin aw}{w}
 \]</span> <span class="math display">\[
