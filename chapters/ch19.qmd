@@ -513,87 +513,153 @@ Geometrically, we intersect the $x$-axis with the secant of $y = f(x)$ passing t
 
 ## Interpolation {#sec-interpolation}
 
-**Interpolation** concerns the problem of finding function values at points that lie between given data points. The given data may come from measurements or from a table, and we want an approximation formula which gives values at other points.
+We are given the values of a function $f(x)$ at different points $x_0, x_1, \cdots, x_n$. We want to find approximate values of the function $f(x)$ for "new" $x$'s that lie between these points for which the function values are given. This process is called **interpolation**. The student should pay close attention to this section as interpolation forms the underlying foundation for both @sec-spline-interpolation and @sec-numeric-integration. Indeed, interpolation allows us to develop formulas for numeric integration and differentiation as shown in @sec-numeric-integration.
 
-**Problem of Polynomial Interpolation.** Given $n + 1$ points $(x_0, f_0), (x_1, f_1), \ldots, (x_n, f_n)$ with distinct $x_j$, find a polynomial $p_n(x)$ of degree at most $n$ such that
+Continuing our discussion, we write these given values of a function $f$ in the form
 
-$$p_n(x_j) = f_j \quad (j = 0, 1, \ldots, n).$$ {#eq-sec193-1}
+$$f_0 = f(x_0), \qquad f_1 = f(x_1), \qquad \cdots, \qquad f_n = f(x_n)$$
 
-**Uniqueness.** The interpolation polynomial satisfying (@eq-sec193-1) is **unique**. For proof, suppose there are two polynomials $p_n$ and $q_n$ satisfying (@eq-sec193-1). Then $d(x) = p_n(x) - q_n(x)$ is a polynomial of degree at most $n$ with $n + 1$ zeros, hence $d \equiv 0$.
+or as ordered pairs
 
-### Linear Interpolation
+$$(x_0, f_0), \qquad (x_1, f_1), \qquad \cdots, \qquad (x_n, f_n).$$
 
-The simplest case is $n = 1$, which gives the linear interpolation polynomial
+Where do these given function values come from? They may come from a "mathematical" function, such as a logarithm or a Bessel function. More frequently, they may be measured or automatically recorded values of an "empirical" function, such as air resistance of a car or an airplane at different speeds. Other examples of functions that are "empirical" are the yield of a chemical process at different temperatures or the size of the U.S. population as it appears from censuses taken at 10-year intervals.
 
-$$p_1(x) = f_0 + (x - x_0)\frac{f_1 - f_0}{x_1 - x_0}.$$
+A standard idea in interpolation now is to find a polynomial $p_n(x)$ of degree $n$ (or less) that assumes the given values; thus
+
+$$p_n(x_0) = f_0, \qquad p_n(x_1) = f_1, \qquad \cdots, \qquad p_n(x_n) = f_n.$$ {#eq-sec193-1}
+
+We call this $p_n$ an **interpolation polynomial** and $x_0, \cdots, x_n$ the **nodes**. And if $f(x)$ is a mathematical function, we call $p_n$ an **approximation** of $f$ (or a **polynomial approximation**, because there are other kinds of approximations, as we shall see later). We use $p_n$ to get (approximate) values of $f$ for $x$'s between $x_0$ and $x_n$ (**"interpolation"**) or sometimes outside this interval $x_0 \le x \le x_n$ (**"extrapolation"**).
+
+**Motivation.** Polynomials are convenient to work with because we can readily differentiate and integrate them, again obtaining polynomials. Moreover, they approximate *continuous* functions with any desired accuracy. That is, for any continuous $f(x)$ on an interval $J$: $a \le x \le b$ and error bound $\beta > 0$, there is a polynomial $p_n(x)$ (of sufficiently high degree $n$) such that
+
+$$|f(x) - p_n(x)| < \beta \quad \text{for all } x \text{ on } J.$$
+
+This is the famous **Weierstrass approximation theorem** (for a proof see Ref. [GenRef7], App. 1).
+
+**Existence and Uniqueness.** Note that the interpolation polynomial $p_n$ satisfying (@eq-sec193-1) for given data exists and we shall give formulas for it below. Furthermore, $p_n$ is unique: Indeed, if another polynomial $q_n$ also satisfies $q_n(x_0) = f_0, \cdots, q_n(x_n) = f_n$, then $p_n(x) - q_n(x) = 0$ at $x_0, \cdots, x_n$, but a polynomial $p_n - q_n$ of degree $n$ (or less) with $n + 1$ roots must be identically zero, as we know from algebra; thus $p_n(x) = q_n(x)$ for all $x$, which means uniqueness. $\blacksquare$
+
+**How Do We Find $p_n$?** We shall explain several standard methods that give us $p_n$. By the uniqueness proof above, we know that, for given data, the different methods *must* give us the same polynomial. However, the polynomials may be expressed in different forms suitable for different purposes.
+
+### Lagrange Interpolation
+
+Given $(x_0, f_0), (x_1, f_1), \cdots, (x_n, f_n)$ with arbitrarily spaced $x_j$, Lagrange had the idea of multiplying each $f_j$ by a polynomial that is $1$ at $x_j$ and $0$ at the other $n$ nodes and then taking the sum of these $n + 1$ polynomials. Clearly, this gives the unique interpolation polynomial of degree $n$ or less. Beginning with the simplest case, let us see how this works.
+
+**Linear interpolation** is interpolation by the straight line through $(x_0, f_0), (x_1, f_1)$; see @fig-19-431. Thus the linear Lagrange polynomial $p_1$ is a sum $p_1 = L_0 f_0 + L_1 f_1$ with $L_0$ the linear polynomial that is $1$ at $x_0$ and $0$ at $x_1$; similarly, $L_1$ is $0$ at $x_0$ and $1$ at $x_1$. Obviously,
+
+$$L_0(x) = \frac{x - x_1}{x_0 - x_1}, \qquad L_1(x) = \frac{x - x_0}{x_1 - x_0}.$$
+
+This gives the linear Lagrange polynomial
+
+$$p_1(x) = L_0(x)f_0 + L_1(x)f_1 = \frac{x - x_1}{x_0 - x_1} \cdot f_0 + \frac{x - x_0}{x_1 - x_0} \cdot f_1.$$ {#eq-sec193-2}
 
 ![Fig. 431. Linear Interpolation](../images/chapter19/fig-19-431.png){#fig-19-431 width=35%}
 
-### EXAMPLE 1 Linear Interpolation {#exm-linear-interp}
+### EXAMPLE 1 Linear Lagrange Interpolation {#exm-linear-interp}
 
-From the table $\ln 9.0 = 2.1972$ and $\ln 9.5 = 2.2513$, find $\ln 9.2$ by linear interpolation.
+Compute a 4D-value of $\ln 9.2$ from $\ln 9.0 = 2.1972$, $\ln 9.5 = 2.2513$ by linear Lagrange interpolation and determine the error, using $\ln 9.2 = 2.2192$ (4D).
 
-**Solution.**
+**Solution.** $x_0 = 9.0, x_1 = 9.5, f_0 = \ln 9.0, f_1 = \ln 9.5$. In (@eq-sec193-2) we need
 
-$$p_1(9.2) = 2.1972 + (9.2 - 9.0)\frac{2.2513 - 2.1972}{9.5 - 9.0} = 2.1972 + 0.2 \cdot 0.1082 = 2.2189.$$
+$$L_0(x) = \frac{x - 9.5}{-0.5} = -2.0(x - 9.5), \qquad L_0(9.2) = -2.0(-0.3) = 0.6$$
 
-The true value is $\ln 9.2 = 2.2192$ (4D), so the error is $\approx 0.0003$. $\blacksquare$
+$$L_1(x) = \frac{x - 9.0}{0.5} = 2.0(x - 9.0), \qquad L_1(9.2) = 2 \cdot 0.2 = 0.4$$
+
+(see @fig-19-432) and obtain the answer
+
+$$\ln 9.2 \approx p_1(9.2) = L_0(9.2)f_0 + L_1(9.2)f_1 = 0.6 \cdot 2.1972 + 0.4 \cdot 2.2513 = 2.2188.$$
+
+The error is $\epsilon = a - \tilde{a} = 2.2192 - 2.2188 = 0.0004$. Hence linear interpolation is not sufficient here to get 4D accuracy; it would suffice for 3D accuracy. $\blacksquare$
 
 ![Fig. 432. $L_0$ and $L_1$ in Example 1](../images/chapter19/fig-19-432.png){#fig-19-432 width=35%}
 
-### Lagrange Interpolation Polynomial
+**Quadratic interpolation** is interpolation of given $(x_0, f_0), (x_1, f_1), (x_2, f_2)$ by a second-degree polynomial $p_2(x)$, which by Lagrange's idea is
 
-The Lagrange form of the interpolation polynomial is
+$$p_2(x) = L_0(x)f_0 + L_1(x)f_1 + L_2(x)f_2$$ {#eq-sec193-3a}
 
-$$p_n(x) = \sum_{k=0}^{n} L_k(x) f_k,$$ {#eq-sec193-3a}
+with $L_0(x_0) = 1, L_1(x_1) = 1, L_2(x_2) = 1$, and $L_0(x_1) = L_0(x_2) = 0$, etc. We claim that
 
-where the **Lagrange basis polynomials** $L_k(x) = l_k(x)/l_k(x_k)$ satisfy $L_k(x_k) = 1$ and $L_k(x_j) = 0$ for $j \ne k$, and are given by
+$$\begin{aligned} L_0(x) &= \frac{l_0(x)}{l_0(x_0)} = \frac{(x - x_1)(x - x_2)}{(x_0 - x_1)(x_0 - x_2)} \\ L_1(x) &= \frac{l_1(x)}{l_1(x_1)} = \frac{(x - x_0)(x - x_2)}{(x_1 - x_0)(x_1 - x_2)} \\ L_2(x) &= \frac{l_2(x)}{l_2(x_2)} = \frac{(x - x_0)(x - x_1)}{(x_2 - x_0)(x_2 - x_1)}. \end{aligned}$$ {#eq-sec193-3b}
 
-$$l_k(x) = (x - x_0)\cdots(x - x_{k-1})(x - x_{k+1})\cdots(x - x_n), \quad k = 0, 1, \ldots, n.$$ {#eq-sec193-4b}
+How did we get this? Well, the numerator makes $L_k(x_j) = 0$ if $j \ne k$. And the denominator makes $L_k(x_k) = 1$ because it equals the numerator at $x = x_k$.
 
-### EXAMPLE 2 Quadratic Interpolation {#exm-quadratic-interp}
+### EXAMPLE 2 Quadratic Lagrange Interpolation {#exm-quadratic-interp}
 
-Compute $\ln 9.2$ from $\ln 9.0 = 2.1972$, $\ln 9.5 = 2.2513$, $\ln 11.0 = 2.3979$ by Lagrange quadratic interpolation.
+Compute $\ln 9.2$ by (@eq-sec193-3a)–(@eq-sec193-3b) from the data in Example 1 and the additional third value $\ln 11.0 = 2.3979$.
 
-**Solution.** We use the three Lagrange basis polynomials $L_0, L_1, L_2$ for $x_0 = 9.0$, $x_1 = 9.5$, $x_2 = 11.0$:
+**Solution.** In (@eq-sec193-3a)–(@eq-sec193-3b),
 
-$$L_0(9.2) = \frac{(9.2 - 9.5)(9.2 - 11.0)}{(9.0 - 9.5)(9.0 - 11.0)} = \frac{(-0.3)(-1.8)}{(-0.5)(-2.0)} = 0.5400$$
+$$\begin{aligned} L_0(x) &= \frac{(x - 9.5)(x - 11.0)}{(9.0 - 9.5)(9.0 - 11.0)} = x^2 - 20.5x + 104.5, \qquad L_0(9.2) = 0.5400, \\ L_1(x) &= \frac{(x - 9.0)(x - 11.0)}{(9.5 - 9.0)(9.5 - 11.0)} = -\frac{1}{0.75}(x^2 - 20x + 99), \qquad L_1(9.2) = 0.4800, \\ L_2(x) &= \frac{(x - 9.0)(x - 9.5)}{(11.0 - 9.0)(11.0 - 9.5)} = \frac{1}{3}(x^2 - 18.5x + 85.5), \qquad L_2(9.2) = -0.0200 \end{aligned}$$
 
-$$L_1(9.2) = \frac{(9.2 - 9.0)(9.2 - 11.0)}{(9.5 - 9.0)(9.5 - 11.0)} = \frac{(0.2)(-1.8)}{(0.5)(-1.5)} = 0.4800$$
+(see @fig-19-433), so that (@eq-sec193-3a) gives, exact to 4D,
 
-$$L_2(9.2) = \frac{(9.2 - 9.0)(9.2 - 9.5)}{(11.0 - 9.0)(11.0 - 9.5)} = \frac{(0.2)(-0.3)}{(2.0)(1.5)} = -0.0200$$
-
-So $\ln 9.2 \approx 0.5400 \times 2.1972 + 0.4800 \times 2.2513 + (-0.0200) \times 2.3979 = 2.2192$. $\blacksquare$
+$$\ln 9.2 \approx p_2(9.2) = 0.5400 \cdot 2.1972 + 0.4800 \cdot 2.2513 - 0.0200 \cdot 2.3979 = 2.2192. \qquad \blacksquare$$
 
 ![Fig. 433. $L_0$, $L_1$, $L_2$ in Example 2](../images/chapter19/fig-19-433.png){#fig-19-433 width=35%}
 
-### Error Estimate
+**General Lagrange Interpolation Polynomial.** For general $n$ we obtain
 
-It can be shown that if $f^{(n+1)}$ exists and is continuous, then for a suitable $t$ between $x_0$ and $x_n$ (or between $\min(x_0, \ldots, x_n, x)$ and $\max(x_0, \ldots, x_n, x)$ if we extrapolate),
+$$f(x) \approx p_n(x) = \sum_{k=0}^{n} L_k(x)f_k = \sum_{k=0}^{n} \frac{l_k(x)}{l_k(x_k)} f_k$$ {#eq-sec193-4a}
 
-$$P_n(x) = f(x) - p_n(x) = (x - x_0)(x - x_1)\cdots(x - x_n)\frac{f^{(n+1)}(t)}{(n+1)!}.$$ {#eq-sec193-5}
+where $L_k(x_k) = 1$ and $L_k$ is $0$ at the other nodes, and the $L_k$ are independent of the function $f$ to be interpolated. We get (@eq-sec193-4a) if we take
+
+$$\begin{aligned} l_0(x) &= (x - x_1)(x - x_2)\cdots(x - x_n), \\ l_k(x) &= (x - x_0)\cdots(x - x_{k-1})(x - x_{k+1})\cdots(x - x_n), \qquad 0 < k < n, \\ l_n(x) &= (x - x_0)(x - x_1)\cdots(x - x_{n-1}). \end{aligned}$$ {#eq-sec193-4b}
+
+We can easily see that $p_n(x_k) = f_k$. Indeed, inspection of (@eq-sec193-4b) shows that $l_k(x_j) = 0$ if $j \ne k$, so that for $x = x_k$, the sum in (@eq-sec193-4a) reduces to the single term $(l_k(x_k)/l_k(x_k))f_k = f_k$.
+
+**Error Estimate.** If $f$ is itself a polynomial of degree $n$ (or less), it must coincide with $p_n$ because the $n + 1$ data $(x_0, f_0), \cdots, (x_n, f_n)$ determine a polynomial uniquely, so the error is zero. Now the special $f$ has its $(n+1)$st derivative identically zero. This makes it plausible that for a *general* $f$ its $(n+1)$st derivative $f^{(n+1)}$ should measure the error
+
+$$\epsilon_n(x) = f(x) - p_n(x).$$
+
+It can be shown that this is true if $f^{(n+1)}$ exists and is continuous. Then, with a suitable $t$ between $x_0$ and $x_n$ (or between $x_0, x_n$, and $x$ if we extrapolate),
+
+$$\epsilon_n(x) = f(x) - p_n(x) = (x - x_0)(x - x_1)\cdots(x - x_n)\frac{f^{(n+1)}(t)}{(n+1)!}.$$ {#eq-sec193-5}
+
+Thus $|\epsilon_n(x)|$ is $0$ at the nodes and small near them, because of continuity. The product $(x - x_0)\cdots(x - x_n)$ is large for $x$ away from the nodes. This makes extrapolation risky. And interpolation at an $x$ will be best if we choose nodes on both sides of that $x$. Also, we get error bounds by taking the smallest and the largest value of $f^{(n+1)}(t)$ in (@eq-sec193-5) on the interval $x_0 \le t \le x_n$ (or on the interval also containing $x$ if we *extrapolate*).
+
+Most importantly, since $p_n$ is unique, as we have shown, we have
 
 ::: {#thm-interpolation-error}
 ## Theorem 1: Error of Interpolation
 
-Formula (@eq-sec193-5) gives the error for any polynomial interpolation method if $f$ has a continuous $(n+1)$st derivative.
+Formula (@eq-sec193-5) gives the error for *any* polynomial interpolation method if $f(x)$ has a continuous $(n+1)$st derivative.
 :::
 
-### EXAMPLE 3 Error Estimate (5) of Linear Interpolation {#exm-error-linear}
+**Practical error estimate.** If the derivative in (@eq-sec193-5) is difficult or impossible to obtain, apply the Error Principle (@sec-introduction), that is, take another node and the Lagrange polynomial $p_{n+1}(x)$ and regard $p_{n+1}(x) - p_n(x)$ as a (crude) error estimate for $p_n(x)$.
+
+### EXAMPLE 3 Error Estimate (@eq-sec193-5) of Linear Interpolation. Damage by Roundoff. Error Principle {#exm-error-linear}
 
 Estimate the error in Example 1 first by (@eq-sec193-5) directly and then by the Error Principle (@sec-introduction).
 
-**Solution.** (A) **Estimation by (@eq-sec193-5).** We have $n = 1$, $f(t) = \ln t$, $f''(t) = -1/t^2$. Hence
+**Solution.** *(A) Estimation by (@eq-sec193-5).* We have $n = 1$, $f(t) = \ln t, f'(t) = 1/t, f''(t) = -1/t^2$. Hence
 
-$$P_1(9.2) = (9.2 - 9.0)(9.2 - 9.5)\frac{(-1)}{2t^2} = \frac{0.03}{2t^2}.$$
+$$\epsilon_1(x) = (x - 9.0)(x - 9.5)\frac{(-1)}{2t^2}, \qquad \text{thus} \qquad \epsilon_1(9.2) = \frac{0.03}{t^2}.$$
 
-$t = 9.5$ gives the maximum and $t = 9$ gives the minimum, so $0.00033 \le P_1(9.2) \le 0.00037$.
+$t = 9.0$ gives the maximum $0.03/9^2 = 0.00037$ and $t = 9.5$ gives the minimum $0.03/9.5^2 = 0.00033$, so that we get $0.00033 \le \epsilon_1(9.2) \le 0.00037$, or better, $0.00038$ because $0.3/81 = 0.003703\cdots$.
 
-(B) **Estimation by the Error Principle.** We calculate $p_1(9.2) = 2.21885$ as before and then $p_2(9.2) = 2.21916$ (from Example 2 with 5D). The difference $p_2(9.2) - p_1(9.2) = 0.00031$ is the approximate error of $p_1$. $\blacksquare$
+But the error $0.0004$ in Example 1 disagrees, and we can learn something! Repetition of the computation there with 5D instead of 4D gives
+
+$$\ln 9.2 \approx p_1(9.2) = 0.6 \cdot 2.19722 + 0.4 \cdot 2.25129 = 2.21885$$
+
+with an actual error $\epsilon = 2.21920 - 2.21885 = 0.00035$, which lies nicely near the middle between our two error bounds.
+
+This shows that the discrepancy ($0.0004$ vs. $0.00035$) was caused by rounding, which is not taken into account in (@eq-sec193-5).
+
+*(B) Estimation by the Error Principle.* We calculate $p_1(9.2) = 2.21885$ as before and then $p_2(9.2)$ as in Example 2 but with 5D, obtaining
+
+$$p_2(9.2) = 0.54 \cdot 2.19722 + 0.48 \cdot 2.25129 - 0.02 \cdot 2.39790 = 2.21916.$$
+
+The difference $p_2(9.2) - p_1(9.2) = 0.00031$ is the approximate error of $p_1(9.2)$ that we wanted to obtain; this is an approximation of the actual error $0.00035$ given above. $\blacksquare$
 
 ### Newton's Divided Difference Interpolation
 
-For given data the interpolation polynomial satisfying (@eq-sec193-1) is unique. But for different purposes we may use $p_n$ in different forms. Newton's forms are practically more important because they involve fewer arithmetic operations than Lagrange's form. Moreover, it often happens that we have to increase the degree $n$ to reach a required accuracy. Then in Newton's forms we can use all the previous work and just add another term.
+For given data $(x_0, f_0), \cdots, (x_n, f_n)$ the interpolation polynomial $p_n(x)$ satisfying (@eq-sec193-1) is unique, as we have shown. But for different purposes we may use $p_n(x)$ in different forms. **Lagrange's form** just discussed is useful for deriving formulas in numeric differentiation (approximation formulas for derivatives) and integration (@sec-numeric-integration).
+
+Practically more important are Newton's forms of $p_n(x)$, which we shall also use for solving ODEs (in @sec-multistep-methods). They involve fewer arithmetic operations than Lagrange's form. Moreover, it often happens that we have to increase the degree $n$ to reach a required accuracy. Then in Newton's forms we can use all the previous work and just add another term, a possibility without counterpart for Lagrange's form. This also simplifies the application of the Error Principle (used in Example 3 for Lagrange). The details of these ideas are as follows.
+
+Let $p_{n-1}(x)$ be the $(n - 1)$st Newton polynomial (whose form we shall determine); thus $p_{n-1}(x_0) = f_0, p_{n-1}(x_1) = f_1, \cdots, p_{n-1}(x_{n-1}) = f_{n-1}$. Furthermore, let us write the $n$th Newton polynomial as
+
+$$p_n(x) = p_{n-1}(x) + g_n(x);$$ {#eq-sec193-6}
 
 The **divided differences** are defined recursively:
 
