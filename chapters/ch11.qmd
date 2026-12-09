@@ -1643,42 +1643,66 @@ The integrals (@eq-11-7-13) and (@eq-11-7-15) are called the **Laplace integrals
 ## Problem Set 11.7 {#sec-problem-set-11-7}
 
 ### 1–6 EVALUATION OF INTEGRALS
-Show that the integral represents the indicated function. Hint. Use (@eq-11-7-5), (@eq-11-7-10), or (@eq-11-7-11); the integral tells you which one, and its value tells you what function to consider. Show your work in detail.
-1. $\int_0^{\infty} \frac{\cos xw + w \sin xw}{1 + w^2} \, dw = \begin{cases} \pi/2 & \text{if } x = 0 \\ \pi e^{-x} & \text{if } x > 0 \end{cases}$
-2. $\int_0^{\infty} \frac{\sin \pi w \sin xw}{1 - w^2} \, dw = \begin{cases} \frac{\pi}{2} \sin x & \text{if } 0 \le x \le \pi \\ 0 & \text{if } x > \pi \end{cases}$
-3. $\int_0^{\infty} \frac{1 - \cos \pi w}{w} \sin xw \, dw = \begin{cases} \pi/2 & \text{if } 0 < x < \pi \\ 0 & \text{if } x > \pi \end{cases}$
-4. $\int_0^{\infty} \frac{\cos (\pi w / 2) \cos xw}{1 - w^2} \, dw = \begin{cases} \frac{\pi}{2} \cos x & \text{if } 0 < |x| < \pi/2 \\ 0 & \text{if } |x| \ge \pi/2 \end{cases}$
-5. $\int_0^{\infty} \frac{\sin w - w \cos w}{w^2} \sin xw \, dw = \begin{cases} \pi x / 2 & \text{if } 0 < x < 1 \\ \pi/4 & \text{if } x = 1 \\ 0 & \text{if } x > 1 \end{cases}$
-6. $\int_0^{\infty} \frac{w^3 \sin xw}{w^4 + 4} \, dw = \frac{\pi}{2} e^{-x} \cos x \quad (x > 0)$
+Show that the integral represents the indicated function. *Hint.* Use (@eq-11-7-5), (@eq-11-7-10), or (@eq-11-7-11); the integral tells you which one, and its value tells you what function to consider. Show your work in detail.
+
+1. $\displaystyle \int_0^{\infty} \frac{\cos xw + w \sin xw}{1 + w^2} \, dw = \begin{cases} 0 & \text{if } x < 0 \\ \pi/2 & \text{if } x = 0 \\ \pi e^{-x} & \text{if } x > 0 \end{cases}$
+
+2. $\displaystyle \int_0^{\infty} \frac{\sin \pi w \sin xw}{1 - w^2} \, dw = \begin{cases} \frac{\pi}{2} \sin x & \text{if } 0 \le x \le \pi \\ 0 & \text{if } x > \pi \end{cases}$
+
+3. $\displaystyle \int_0^{\infty} \frac{1 - \cos \pi w}{w} \sin xw \, dw = \begin{cases} \frac{1}{2}\pi & \text{if } 0 < x < \pi \\ 0 & \text{if } x > \pi \end{cases}$
+
+4. $\displaystyle \int_0^{\infty} \frac{\cos \frac{1}{2}\pi w}{1 - w^2} \cos xw \, dw = \begin{cases} \frac{1}{2}\pi \cos x & \text{if } 0 < |x| < \frac{1}{2}\pi \\ 0 & \text{if } |x| \ge \frac{1}{2}\pi \end{cases}$
+
+5. $\displaystyle \int_0^{\infty} \frac{\sin w - w \cos w}{w^2} \sin xw \, dw = \begin{cases} \frac{1}{2}\pi x & \text{if } 0 < x < 1 \\ \frac{1}{4}\pi & \text{if } x = 1 \\ 0 & \text{if } x > 1 \end{cases}$
+
+6. $\displaystyle \int_0^{\infty} \frac{w^3 \sin xw}{w^4 + 4} \, dw = \frac{1}{2}\pi e^{-x} \cos x \quad \text{if } x > 0$
 
 ### 7–12 FOURIER COSINE INTEGRAL REPRESENTATIONS
 Represent $f(x)$ as an integral (@eq-11-7-10).
-7. $f(x) = \begin{cases} 1 & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
-8. $f(x) = \begin{cases} x^2 & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
-9. $f(x) = \frac{1}{1 + x^2} \quad (x > 0)$. (Hint. See (@eq-11-7-13).)
-10. $f(x) = \begin{cases} a^2 - x^2 & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}$
-11. $f(x) = \begin{cases} \cos x & \text{if } 0 < x < \pi \\ 0 & \text{if } x > \pi \end{cases}$
-12. $f(x) = \begin{cases} e^{-x} & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
 
-13. **CAS EXPERIMENT. Approximate Fourier Cosine Integrals.** Graph the integrals in Probs. 7, 9, and 11 as functions of $x$. Graph approximations obtained by replacing $\infty$ with finite upper limits of your choice. Compare the quality of the approximations. Write a short report on your empirical results and observations.
+7. $f(x) = \begin{cases} 1 & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
+
+8. $f(x) = \begin{cases} x^2 & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
+
+9. $f(x) = 1/(1 + x^2)$ \[$x > 0$. *Hint.* See (@eq-11-7-13).\]
+
+10. $f(x) = \begin{cases} a^2 - x^2 & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}$
+
+11. $f(x) = \begin{cases} \sin x & \text{if } 0 < x < \pi \\ 0 & \text{if } x > \pi \end{cases}$
+
+12. $f(x) = \begin{cases} e^{-x} & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}$
+
+13. **CAS EXPERIMENT. Approximate Fourier Cosine Integrals.** Graph the integrals in Prob. 7, 9, and 11 as functions of $x$. Graph approximations obtained by replacing $\infty$ with finite upper limits of your choice. Compare the quality of the approximations. Write a short report on your empirical results and observations.
 
 ### 14 PROJECT. Properties of Fourier Integrals {#proj-11-7-14}
-(a) **Fourier cosine integral.** Show that (@eq-11-7-10) implies:
-- (a1) $f(ax) = \int_0^{\infty} A^*(w) \cos xw \, dw$, where $A^*(w) = \frac{1}{a} A\left(\frac{w}{a}\right)$ ($a > 0$, Scale change).
-- (a2) $x f(x) = \int_0^{\infty} B^*(w) \sin xw \, dw$, where $B^*(w) = - \frac{dA}{dw}$, with $A(w)$ as in (@eq-11-7-10).
-- (a3) $x^2 f(x) = \int_0^{\infty} A^*(w) \cos xw \, dw$, where $A^*(w) = - \frac{d^2A}{dw^2}$.
+(a) **Fourier cosine integral.** Show that (@eq-11-7-10) implies
+$$
+\text{(a1)} \qquad f(ax) = \frac{1}{a} \int_0^{\infty} A\left(\frac{w}{a}\right) \cos xw \, dw \qquad (a > 0) \qquad (\text{Scale change})
+$$
+$$
+\text{(a2)} \qquad x f(x) = \int_0^{\infty} B^*(w) \sin xw \, dw, \qquad B^* = -\frac{dA}{dw}
+$$
+where $A$ is as in (@eq-11-7-10), and
+$$
+\text{(a3)} \qquad x^2 f(x) = \int_0^{\infty} A^*(w) \cos xw \, dw, \qquad A^* = -\frac{d^2 A}{dw^2}.
+$$
 (b) Solve Prob. 8 by applying (a3) to the result of Prob. 7.
-(c) Verify (a2) for $f(x) = 1$ if $0 < x < a$ and $f(x) = 0$ if $x > a$.
+(c) Verify (a2) for $f(x) = 1 \text{ if } 0 < x < a$ and $f(x) = 0 \text{ if } x > a$.
 (d) **Fourier sine integral.** Find formulas for the Fourier sine integral similar to those in (a).
 
 15. **CAS EXPERIMENT. Sine Integral.** Plot $Si(u)$ for positive $u$. Does the sequence of the maximum and minimum values give the impression that it converges and has the limit $\pi/2$? Investigate the Gibbs phenomenon graphically.
 
 ### 16–20 FOURIER SINE INTEGRAL REPRESENTATIONS
 Represent $f(x)$ as an integral (@eq-11-7-11).
+
 16. $f(x) = \begin{cases} x & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}$
+
 17. $f(x) = \begin{cases} 1 & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
-18. $f(x) = \begin{cases} \sin x & \text{if } 0 < x < \pi \\ 0 & \text{if } x > \pi \end{cases}$
-19. $f(x) = \begin{cases} e^{-x} & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}$
+
+18. $f(x) = \begin{cases} \cos x & \text{if } 0 < x < \pi \\ 0 & \text{if } x > \pi \end{cases}$
+
+19. $f(x) = \begin{cases} e^x & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
+
 20. $f(x) = \begin{cases} e^{-x} & \text{if } 0 < x < 1 \\ 0 & \text{if } x > 1 \end{cases}$
 
 
@@ -2249,44 +2273,67 @@ This gives the minus in ((@eq-11-9-22)) and completes the proof. $\blacksquare$
 
 ## Problem Set 11.9 {#sec-problem-set-11-9}
 
-1. **Review in complex.** Show that $1/i = -i$, $e^{-ix} + e^{ix} = 2 \cos x$, $e^{ix} - e^{-ix} = 2i \sin x$, $e^{ikx} = \cos kx + i \sin kx$.
+1. **Review in complex.** Show that $1/i = -i, \quad e^{-ix} = \cos x - i \sin x, \quad e^{ix} + e^{-ix} = 2 \cos x, \quad e^{ix} - e^{-ix} = 2i \sin x, \quad e^{ikx} = \cos kx + i \sin kx$.
 
 ### 2–11 FOURIER TRANSFORMS BY INTEGRATION
 Find the Fourier transform of $f(x)$ (without using Table III in @sec-tables-transforms). Show details.
+
 2. $f(x) = \begin{cases} e^{2ix} & \text{if } -1 < x < 1 \\ 0 & \text{otherwise} \end{cases}$
+
 3. $f(x) = \begin{cases} 1 & \text{if } a < x < b \\ 0 & \text{otherwise} \end{cases}$
+
 4. $f(x) = \begin{cases} e^{kx} & \text{if } x < 0 \ (k > 0) \\ 0 & \text{if } x > 0 \end{cases}$
+
 5. $f(x) = \begin{cases} e^x & \text{if } -a < x < a \\ 0 & \text{otherwise} \end{cases}$
+
 6. $f(x) = e^{-|x|} \quad (-\infty < x < \infty)$
+
 7. $f(x) = \begin{cases} x & \text{if } 0 < x < a \\ 0 & \text{otherwise} \end{cases}$
-8. $f(x) = \begin{cases} x e^{-x} & \text{if } x > 0 \\ 0 & \text{otherwise} \end{cases}$
+
+8. $f(x) = \begin{cases} x e^{-x} & \text{if } -1 < x < 0 \\ 0 & \text{otherwise} \end{cases}$
+
 9. $f(x) = \begin{cases} |x| & \text{if } -1 < x < 1 \\ 0 & \text{otherwise} \end{cases}$
+
 10. $f(x) = \begin{cases} x & \text{if } -1 < x < 1 \\ 0 & \text{otherwise} \end{cases}$
+
 11. $f(x) = \begin{cases} -1 & \text{if } -1 < x < 0 \\ 1 & \text{if } 0 < x < 1 \\ 0 & \text{otherwise} \end{cases}$
 
-### 12–17 USE OF TABLE III IN SEC. 11.10. OTHER METHODS
-12. Find $\mathcal{F}(x e^{-x})$ for $x > 0$ and $f(x) = 0$ for $x < 0$, by (@eq-11-9-9) and formula 5 in Table III (with $a = 1$). (Hint. Consider $x e^{-x}$ and $e^{-x}$.)
-13. Obtain $\mathcal{F}(x e^{-x^2/2})$ from Table III.
+### 12–17 USE OF TABLE III IN @sec-tables-transforms. OTHER METHODS
+
+12. Find $\mathcal{F}(f(x))$ for $f(x) = x e^{-x}$ if $x > 0$, $f(x) = 0$ if $x < 0$, by (@eq-11-9-9) in the text and formula 5 in Table III (with $a = 1$). *Hint.* Consider $x e^{-x}$ and $e^{-x}$.
+
+13. Obtain $\mathcal{F}(e^{-x^2/2})$ from Table III.
+
 14. In Table III obtain formula 7 from formula 8.
+
 15. In Table III obtain formula 1 from formula 2.
-16. **TEAM PROJECT. Shifting.**
-    - (a) Show that if $f(x)$ has a Fourier transform, so does $f(x - a)$, and
-      $$
-      \mathcal{F}\{f(x - a)\} = e^{-iwa} \mathcal{F}\{f(x)\}
-      $$
-    - (b) Using (a), obtain formula 1 in Table III of @sec-tables-transforms from formula 2.
-    - (c) **Shifting on the $w$-axis.** Show that if $\hat{f}(w)$ is the Fourier transform of $f(x)$, then $\hat{f}(w - a)$ is the Fourier transform of $e^{iax} f(x)$.
-    - (d) Using (c), obtain formula 7 in Table III from formula 1, and formula 8 from formula 2.
-17. What could give you the idea to solve Prob. 11 by using the solution of Prob. 9 and formula (@eq-11-9-9)? Would this work?
+
+16. **TEAM PROJECT. Shifting** **(a)** Show that if $f(x)$ has a Fourier transform, so does $f(x - a)$, and $\mathcal{F}\{f(x - a)\} = e^{-iwa} \mathcal{F}\{f(x)\}$.
+
+    **(b)** Using (a), obtain formula 1 in Table III, @sec-tables-transforms, from formula 2.
+
+    **(c) Shifting on the $w$-Axis.** Show that if $\hat{f}(w)$ is the Fourier transform of $f(x)$, then $\hat{f}(w - a)$ is the Fourier transform of $e^{iax} f(x)$.
+
+    **(d)** Using (c), obtain formula 7 in Table III from 1 and formula 8 from 2.
+
+17. What could give you the idea to solve Prob. 11 by using the solution of Prob. 9 and formula (@eq-11-9-9) in the text? Would this work?
 
 ### 18–25 DISCRETE FOURIER TRANSFORM
+
 18. Verify the calculations in Example 4 of the text.
-19. Find the transform of a general signal $\mathbf{f} = [f_0 \ f_1 \ f_2 \ f_3]^T$ of four values.
-20. Find the inverse matrix $\mathbf{F}_4^{-1}$ in Example 4 of the text and use it to recover the given signal.
-21. Find the transform (the frequency spectrum) of a general signal of two values $[f_0 \ f_1]^T$.
+
+19. Find the transform of a general signal $f = [f_1 \ f_2 \ f_3 \ f_4]^T$ of four values.
+
+20. Find the inverse matrix in Example 4 of the text and use it to recover the given signal.
+
+21. Find the transform (the frequency spectrum) of a general signal of two values $[f_1 \ f_2]^T$.
+
 22. Recreate the given signal in Prob. 21 from the frequency spectrum obtained.
-23. Show that for a signal of eight sample values, $w_8 = e^{-i\pi/4} = \frac{1 - i}{\sqrt{2}}$. Check by squaring.
-24. Write the Fourier matrix $\mathbf{F}_8$ for a sample of eight values explicitly.
+
+23. Show that for a signal of eight sample values, $w = e^{-i\pi/4} = (1 - i)/\sqrt{2}$. Check by squaring.
+
+24. Write the Fourier matrix $\mathbf{F}$ for a sample of eight values explicitly.
+
 25. **CAS Problem.** Calculate the inverse of the $8 \times 8$ Fourier matrix. Transform a general sample of eight values and transform it back to the given data.
 
 
@@ -2372,34 +2419,54 @@ $$
 10. What are Sturm–Liouville problems? By what idea are they related to Fourier series?
 
 ### 11–20 FOURIER SERIES
-In Probs. 11, 13, 16, 20 find the Fourier series of $f(x)$ as given over one period and sketch $f(x)$ and partial sums. In Probs. 12, 14, 15, 17–19 give answers, with reasons. Show details of your work.
-11. $f(x) = \begin{cases} 0 & \text{if } -2 < x < 0 \\ 2 & \text{if } 0 < x < 2 \end{cases} \quad (p = 4)$
+In Probs. 11, 13, 16, 20 find the Fourier series of $f(x)$ as given over one period and sketch $f(x)$ and partial sums. In Probs. 12, 14, 15, 17–19 give answers, with reasons. Show your work detail.
+
+11. $f(x) = \begin{cases} 0 & \text{if } -2 < x < 0 \\ 2 & \text{if } 0 < x < 2 \end{cases}$
+
 12. Why does the series in Prob. 11 have no cosine terms?
-13. $f(x) = \begin{cases} 0 & \text{if } -1 < x < 0 \\ e^x & \text{if } 0 < x < 1 \end{cases} \quad (p = 2)$
+
+13. $f(x) = \begin{cases} 0 & \text{if } -1 < x < 0 \\ x & \text{if } 0 < x < 1 \end{cases}$
+
 14. What function does the series of the cosine terms in Prob. 13 represent? The series of the sine terms?
+
 15. What function do the series of the cosine terms and the series of the sine terms in the Fourier series of $e^x$ ($-5 < x < 5$) represent?
+
 16. $f(x) = |x| \quad (-\pi < x < \pi)$
-17. Find a Fourier series from which you can conclude that $1 - 1/3 + 1/5 - 1/7 + \dots = \pi/4$.
+
+17. Find a Fourier series from which you can conclude that $1 - 1/3 + 1/5 - 1/7 + - \dots = \pi/4$.
+
 18. What function and series do you obtain in Prob. 16 by (termwise) differentiation?
+
 19. Find the half-range expansions of $f(x) = x \quad (0 < x < 1)$.
+
 20. $f(x) = 3x^2 \quad (-\pi < x < \pi)$
 
 ### 21–22 GENERAL SOLUTION
-Solve $y'' + \omega^2 y = r(t)$, where $\omega \neq 0, 1, 2, \dots$, and $r(t)$ is $2\pi$-periodic.
+Solve $y'' + \omega^2 y = r(t)$, where $|\omega| \neq 0, 1, 2, \dots$, $r(t)$ is $2\pi$-periodic and
+
 21. $r(t) = 3t^2 \quad (-\pi < t < \pi)$
+
 22. $r(t) = |t| \quad (-\pi < t < \pi)$
 
 ### 23–25 MINIMUM SQUARE ERROR
-23. Compute the minimum square error for $f(x) = x \quad (-\pi < x < \pi)$ and trigonometric polynomials of degree $N = 1, \dots, 5$.
+
+23. Compute the minimum square error for $f(x) = x/\pi \quad (-\pi < x < \pi)$ and trigonometric polynomials of degree $N = 1, \dots, 5$.
+
 24. How does the minimum square error change if you multiply $f(x)$ by a constant $k$?
-25. Same task as in Prob. 23, for $f(x) = |x| \quad (-\pi < x < \pi)$. Why is $E^*$ now much smaller (by a factor of 100, approximately)?
+
+25. Same task as in Prob. 23, for $f(x) = |x|/\pi \quad (-\pi < x < \pi)$. Why is $E^*$ now much smaller (by a factor 100, approximately!)?
 
 ### 26–30 FOURIER INTEGRALS AND TRANSFORMS
 Sketch the given function and represent it as indicated. If you have a CAS, graph approximate curves obtained by replacing $\infty$ with finite limits; also look for Gibbs phenomena.
-26. $f(x) = 1 - x$ if $0 < x < 1$ and $0$ otherwise; by the Fourier sine transform
+
+26. $f(x) = x + 1$ if $0 < x < 1$ and $0$ otherwise; by the Fourier sine transform
+
 27. $f(x) = x$ if $0 < x < 1$ and $0$ otherwise; by the Fourier integral
-28. $f(x) = k$ if $a < x < b$ and $0$ otherwise; by the Fourier transform
+
+28. $f(x) = kx$ if $a < x < b$ and $0$ otherwise; by the Fourier transform
+
 29. $f(x) = x$ if $1 < x < a$ and $0$ otherwise; by the Fourier cosine transform
+
 30. $f(x) = e^{-2x}$ if $x > 0$ and $0$ otherwise; by the Fourier transform
 
 
