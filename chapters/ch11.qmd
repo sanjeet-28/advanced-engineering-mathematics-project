@@ -1,7 +1,3 @@
----
-title: "Fourier Analysis"
----
-
 # Fourier Analysis {#sec-fourier-analysis}
 
 This chapter on Fourier analysis covers three broad areas: Fourier series in @sec-fourier-series to @sec-approximation-trigonometric-polynomials, more general orthonormal series called Sturm–Liouville expansions in @sec-sturm-liouville-problems and @sec-orthogonal-series, and Fourier integrals and transforms in @sec-fourier-integral to @sec-fourier-transform.
@@ -33,7 +29,7 @@ for all $x$.
 
 The graph of a periodic function has the characteristic that it can be obtained by periodic repetition of its graph in any interval of length $p$ (@fig-11-258).
 
-![Fig. 258: Periodic function of period $p$](../images/chapter11/fig-11-258.png){#fig-11-258}
+![Periodic function of period $p$](../images/chapter11/fig-11-258.png){#fig-11-258}
 
 The smallest positive period is often called the **fundamental period**. (See Probs. 2–4.)
 
@@ -53,7 +49,7 @@ $$
 $$ {#eq-11-3}
 All these functions have the period $2\pi$. They form the so-called **trigonometric system**. @fig-11-259 shows the first few of them (except for the constant 1, which is periodic with any period).
 
-![Fig. 259: Cosine and sine functions having the period $2\pi$ (the first few members of the trigonometric system (3), except for the constant 1)](../images/chapter11/fig-11-259.png){#fig-11-259}
+![Cosine and sine functions having the period $2\pi$ (the first few members of the trigonometric system (3), except for the constant 1)](../images/chapter11/fig-11-259.png){#fig-11-259}
 
 The series to be obtained will be a **trigonometric series**, that is, a series of the form
 $$
@@ -83,25 +79,31 @@ The name "Fourier series" is sometimes also used in the exceptional case that (@
 ### A Basic Example
 Before we derive the Euler formulas (@eq-11-6-0)–(@eq-11-6-b), let us consider how (@eq-11-5) and (@eq-11-6-0)–(@eq-11-6-b) are applied in this important basic example. Be fully alert, as the way we approach and solve this example will be the technique you will use for other functions. Note that the integration is a little bit different from what you are familiar with in calculus because of the $n$. Do not just routinely use your software but try to get a good understanding and make observations: How are continuous functions (cosines and sines) able to represent a given discontinuous function? How does the quality of the approximation increase if you take more and more terms of the series? Why are the approximating functions, called the partial sums of the series, in this example always zero at $0$ and $\pi$? Why is the factor $1/n$ (obtained in the integration) important?
 
-### EXAMPLE 1 Periodic Rectangular Wave (Fig. 260) {#ex-11-1}
+### EXAMPLE Periodic Rectangular Wave (Fig. 260) {#ex-11-1}
 Find the Fourier coefficients of the periodic function $f(x)$ in @fig-11-260. The formula is
 $$
 f(x) = \begin{cases} -k & \text{if } -\pi < x < 0 \\ k & \text{if } 0 < x < \pi \end{cases} \quad \text{and} \quad f(x + 2\pi) = f(x)
 $$ {#eq-11-7}
 Functions of this kind occur as external forces acting on mechanical systems, electromotive forces in electric circuits, etc. (The value of $f(x)$ at a single point does not affect the integral; hence we can leave $f(x)$ undefined at $x = -\pi, 0$, and $\pi$.)
 
-![Fig. 260: Given function $f(x)$ (Periodic rectangular wave)](../images/chapter11/fig-11-260.png){#fig-11-260}
+![Given function $f(x)$ (Periodic rectangular wave)](../images/chapter11/fig-11-260.png){#fig-11-260}
 
 **Solution.**
 From (@eq-11-6-0) we obtain $a_0 = 0$. This can also be seen without integration, since the area under the curve of $f(x)$ between $-\pi$ and $\pi$ (taken with a minus sign where $f(x)$ is negative) is zero.
 
 From (@eq-11-6-a) we obtain the coefficients $a_1, a_2, \dots$ of the cosine terms. Since $f(x)$ is given by two expressions, the integrals from $-\pi$ to $\pi$ split into two integrals:
 $$
-a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx \, dx = \frac{1}{\pi} \left[ \int_{-\pi}^{0} (-k) \cos nx \, dx + \int_{0}^{\pi} k \cos nx \, dx \right] = \frac{1}{\pi} \left[ \left. -k \frac{\sin nx}{n} \right|_{-\pi}^{0} + \left. k \frac{\sin nx}{n} \right|_{0}^{\pi} \right] = 0
+\begin{aligned}
+a_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx \, dx \\
+&= \frac{1}{\pi} \left[ \int_{-\pi}^{0} (-k) \cos nx \, dx + \int_{0}^{\pi} k \cos nx \, dx \right] = \frac{1}{\pi} \left[ \left. -k \frac{\sin nx}{n} \right|_{-\pi}^{0} + \left. k \frac{\sin nx}{n} \right|_{0}^{\pi} \right] = 0
+\end{aligned}
 $$
 because $\sin nx = 0$ at $x = -\pi, 0$, and $\pi$ for all $n = 1, 2, \dots$. We see that all these cosine coefficients are zero. That is, the Fourier series of (@eq-11-7) has no cosine terms, just sine terms, it is a Fourier sine series with coefficients obtained from (@eq-11-6-b);
 $$
-b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx \, dx = \frac{1}{\pi} \left[ \int_{-\pi}^{0} (-k) \sin nx \, dx + \int_{0}^{\pi} k \sin nx \, dx \right] = \frac{1}{\pi} \left[ \left. k \frac{\cos nx}{n} \right|_{-\pi}^{0} - \left. k \frac{\cos nx}{n} \right|_{0}^{\pi} \right]
+\begin{aligned}
+b_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx \, dx \\
+&= \frac{1}{\pi} \left[ \int_{-\pi}^{0} (-k) \sin nx \, dx + \int_{0}^{\pi} k \sin nx \, dx \right] = \frac{1}{\pi} \left[ \left. k \frac{\cos nx}{n} \right|_{-\pi}^{0} - \left. k \frac{\cos nx}{n} \right|_{0}^{\pi} \right]
+\end{aligned}
 $$
 Since $\cos(-\alpha) = \cos \alpha$ and $\cos 0 = 1$, this yields
 $$
@@ -126,11 +128,14 @@ $$ {#eq-11-8}
 
 The partial sums are
 $$
-S_1 = \frac{4k}{\pi} \sin x, \quad S_2 = \frac{4k}{\pi} \left( \sin x + \frac{1}{3} \sin 3x \right), \quad S_3 = \frac{4k}{\pi} \left( \sin x + \frac{1}{3} \sin 3x + \frac{1}{5} \sin 5x \right), \quad \dots
+\begin{aligned}
+S_1 &= \frac{4k}{\pi} \sin x, \quad S_2 \\
+&= \frac{4k}{\pi} \left( \sin x + \frac{1}{3} \sin 3x \right), \quad S_3 = \frac{4k}{\pi} \left( \sin x + \frac{1}{3} \sin 3x + \frac{1}{5} \sin 5x \right), \quad \dots
+\end{aligned}
 $$
 Their graphs in @fig-11-261 seem to indicate that the series is convergent and has the sum $f(x)$, the given function.
 
-![Fig. 261: First three partial sums of the corresponding Fourier series](../images/chapter11/fig-11-261.png){#fig-11-261}
+![First three partial sums of the corresponding Fourier series](../images/chapter11/fig-11-261.png){#fig-11-261}
 
 We notice that at $x = 0$ and $x = \pi$, the points of discontinuity of $f(x)$, all partial sums have the value zero, the arithmetic mean of the limits $-k$ and $k$ of our function, at these points. This is typical.
 
@@ -216,7 +221,7 @@ Let $f(x)$ be periodic with period $2\pi$ and piecewise continuous (see Sec. 6.1
 > $$
 > respectively, as $h \to 0$ through positive values. Of course if $f(x)$ is continuous at $x_0$, the last term in both numerators is simply $f(x_0)$.
 
-![Fig. 262: Left- and right-hand limits $f(1 - 0) = 1$, $f(1 + 0) = 1/2$ of the function $f(x) = x^2$ if $x < 1$ and $x/2$ if $x \ge 1$](../images/chapter11/fig-11-262.png){#fig-11-262}
+![Left- and right-hand limits $f(1 - 0) = 1$, $f(1 + 0) = 1/2$ of the function $f(x) = x^2$ if $x < 1$ and $x/2$ if $x \ge 1$](../images/chapter11/fig-11-262.png){#fig-11-262}
 
 **PROOF**
 We prove convergence, but only for a continuous function $f(x)$ having continuous first and second derivatives. And we do not prove that the sum of the series is $f(x)$ because these proofs are much more advanced; see, for instance, Ref. [C12] listed in App. 1.
@@ -241,12 +246,12 @@ which is convergent. Hence that Fourier series converges and the proof is comple
 
 (Readers already familiar with uniform convergence will see that, by the Weierstrass test in @sec-uniform-convergence, under our present assumptions the Fourier series converges uniformly, and our derivation of (6) by integrating term by term is then justified by Theorem 3 of @sec-uniform-convergence.)
 
-### EXAMPLE 2 Convergence at a Jump as Indicated in Theorem 2 {#ex-11-2}
+### EXAMPLE Convergence at a Jump as Indicated in Theorem 2 {#ex-11-2}
 The rectangular wave in Example 1 has a jump at $x = 0$. Its left-hand limit there is $-k$ and its right-hand limit is $k$ (@fig-11-261). Hence the average of these limits is 0. The Fourier series (@eq-11-8) of the wave does indeed converge to this value when $x = 0$ because then all its terms are 0. Similarly for the other jumps. This is in agreement with Theorem 2. $\blacksquare$
 
 **Summary.** A Fourier series of a given function $f(x)$ of period $2\pi$ is a series of the form (@eq-11-5) with coefficients given by the Euler formulas (@eq-11-6-0)–(@eq-11-6-b). Theorem 2 gives conditions that are sufficient for this series to converge and at each $x$ to have the value $f(x)$, except at discontinuities of $f(x)$, where the series equals the arithmetic mean of the left-hand and right-hand limits of $f(x)$ at that point.
 
-## Problem Set 11.1 {#sec-problem-set-11-1}
+## Problem Set 11.1 {#sec-problem-set-11-1 .unnumbered}
 
 ### 1–5 PERIOD, FUNDAMENTAL PERIOD
 
@@ -318,7 +323,10 @@ f(x) = f\left(\frac{L}{\pi} v\right) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos
 $$ {#eq-11-2-2}
 with coefficients obtained from (6) in the last section:
 $$
-a_0 = \frac{1}{2\pi} \int_{-\pi}^{\pi} f\left(\frac{L}{\pi} v\right) \, dv, \quad a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f\left(\frac{L}{\pi} v\right) \cos nv \, dv, \quad b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f\left(\frac{L}{\pi} v\right) \sin nv \, dv
+\begin{aligned}
+a_0 &= \frac{1}{2\pi} \int_{-\pi}^{\pi} f\left(\frac{L}{\pi} v\right) \, dv, \quad a_n \\
+&= \frac{1}{\pi} \int_{-\pi}^{\pi} f\left(\frac{L}{\pi} v\right) \cos nv \, dv, \quad b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f\left(\frac{L}{\pi} v\right) \sin nv \, dv
+\end{aligned}
 $$
 
 We could write these integrals in terms of the original variable $x$. We have $v = \frac{\pi}{L} x$, so $dv = \frac{\pi}{L} dx$, and the limits of integration $v = -\pi$ and $v = \pi$ correspond to $x = -L$ and $x = L$. This yields the following formulas for the Fourier coefficients of a function $f(x)$ of period $2L$:
@@ -339,13 +347,13 @@ $$ {#eq-11-2-4}
 
 Just as in @sec-fourier-series, we continue to call (@eq-11-2-4) with any coefficients a trigonometric series. And we can integrate from $0$ to $2L$ or over any other interval of length $p = 2L$ because of periodicity.
 
-### EXAMPLE 1 Periodic Rectangular Wave {#ex-11-2-1}
+### EXAMPLE Periodic Rectangular Wave {#ex-11-2-1}
 Find the Fourier series of the function (@fig-11-263):
 $$
 f(x) = \begin{cases} 0 & \text{if } -2 < x < -1 \\ k & \text{if } -1 < x < 1 \\ 0 & \text{if } 1 < x < 2 \end{cases} \quad \text{and} \quad f(x+4) = f(x), \quad p = 2L = 4, \quad L = 2
 $$ {#eq-11-2-5}
 
-![Fig. 263: Example 1](../images/chapter11/fig-11-263.png){#fig-11-263}
+![Example 1](../images/chapter11/fig-11-263.png){#fig-11-263}
 
 **Solution.** From (@eq-11-2-3-0) we obtain $a_0 = k/2$ (verify!). From (@eq-11-2-3-a) we obtain:
 $$
@@ -364,13 +372,13 @@ f(x) = \frac{k}{2} + \frac{2k}{\pi} \left( \cos \frac{\pi x}{2} - \frac{1}{3} \c
 $$ {#eq-11-2-6}
 $\blacksquare$
 
-### EXAMPLE 2 Periodic Rectangular Wave. Change of Scale {#ex-11-2-2}
+### EXAMPLE Periodic Rectangular Wave. Change of Scale {#ex-11-2-2}
 Find the Fourier series of the function (@fig-11-264):
 $$
 f(x) = \begin{cases} -k & \text{if } -2 < x < 0 \\ k & \text{if } 0 < x < 2 \end{cases} \quad \text{and} \quad f(x+4) = f(x), \quad p = 2L = 4, \quad L = 2
 $$ {#eq-11-2-7}
 
-![Fig. 264: Example 2](../images/chapter11/fig-11-264.png){#fig-11-264}
+![Example 2](../images/chapter11/fig-11-264.png){#fig-11-264}
 
 **Solution.** Since $L = 2$, we have in (1) $v = \frac{\pi x}{2}$ and obtain from (8) in @sec-fourier-series with $v$ instead of $x$:
 $$
@@ -382,13 +390,13 @@ f(x) = \frac{4k}{\pi} \left( \sin \frac{\pi x}{2} + \frac{1}{3} \sin \frac{3\pi 
 $$ {#eq-11-2-8}
 Confirm this by using (@eq-11-2-3-b) and integrating. $\blacksquare$
 
-### EXAMPLE 3 Half-Wave Rectifier {#ex-11-2-3}
+### EXAMPLE Half-Wave Rectifier {#ex-11-2-3}
 A sinusoidal voltage $E \sin \omega t$, where $t$ is time, is passed through a half-wave rectifier that clips the negative portion of the wave (@fig-11-265). Find the Fourier series of the resulting periodic function:
 $$
 u(t) = \begin{cases} 0 & \text{if } -L < t < 0 \\ E \sin \omega t & \text{if } 0 < t < L \end{cases} \quad \text{and} \quad p = 2L = \frac{2\pi}{\omega}, \quad L = \frac{\pi}{\omega}
 $$ {#eq-11-2-9}
 
-![Fig. 265: Half-wave rectifier](../images/chapter11/fig-11-265.png){#fig-11-265}
+![Half-wave rectifier](../images/chapter11/fig-11-265.png){#fig-11-265}
 
 **Solution.** Since $u = 0$ when $-L < t < 0$, we obtain from (@eq-11-2-3-0), with $t$ instead of $x$:
 $$
@@ -396,7 +404,10 @@ a_0 = \frac{\omega}{2\pi} \int_{0}^{\pi/\omega} E \sin \omega t \, dt = \frac{E}
 $$
 and from (@eq-11-2-3-a), by using formula (11) in App. A3.1 with $x = \omega t$ and $y = n\omega t$:
 $$
-a_n = \frac{\omega}{\pi} \int_{0}^{\pi/\omega} E \sin \omega t \cos n\omega t \, dt = \frac{\omega E}{\pi} \int_{0}^{\pi/\omega} \frac{1}{2} \left[ \sin(1+n)\omega t + \sin(1-n)\omega t \right] \, dt
+\begin{aligned}
+a_n &= \frac{\omega}{\pi} \int_{0}^{\pi/\omega} E \sin \omega t \cos n\omega t \, dt \\
+&= \frac{\omega E}{\pi} \int_{0}^{\pi/\omega} \frac{1}{2} \left[ \sin(1+n)\omega t + \sin(1-n)\omega t \right] \, dt
+\end{aligned}
 $$
 If $n = 1$, the integral on the right is zero, and if $n = 2, 3, \dots$, we obtain:
 $$
@@ -418,7 +429,7 @@ $$
 f(x) = a_0 + \sum_{n=1}^{\infty} a_n \cos \frac{n\pi x}{L} \quad (f \text{ even})
 $$ {#eq-11-2-5-star}
 
-![Fig. 266: Even function](../images/chapter11/fig-11-266.png){#fig-11-266}
+![Even function](../images/chapter11/fig-11-266.png){#fig-11-266}
 
 with coefficients (note: integration from $0$ to $L$ only!):
 $$
@@ -430,7 +441,7 @@ $$
 f(x) = \sum_{n=1}^{\infty} b_n \sin \frac{n\pi x}{L} \quad (f \text{ odd})
 $$ {#eq-11-2-5-double-star}
 
-![Fig. 267: Odd function](../images/chapter11/fig-11-267.png){#fig-11-267}
+![Odd function](../images/chapter11/fig-11-267.png){#fig-11-267}
 
 with coefficients:
 $$
@@ -466,7 +477,7 @@ $$
 b_n = \frac{2}{\pi} \int_{0}^{\pi} f(x) \sin nx \, dx, \quad n=1, 2, \dots
 $$
 
-### EXAMPLE 4 Fourier Cosine and Sine Series {#ex-11-2-4}
+### EXAMPLE Fourier Cosine and Sine Series {#ex-11-2-4}
 The rectangular wave in Example 1 of @sec-fourier-series is odd, hence its Fourier series has only sine terms. The wave in Example 1 above is even, hence it has only cosine terms. In Example 3 you can see that the Fourier cosine series represents $u(t) - \frac{E}{2} \sin \omega t - \frac{E}{\pi}$. Can you prove that this is an even function? $\blacksquare$
 
 Further simplifications result from the following property:
@@ -475,13 +486,13 @@ Further simplifications result from the following property:
 - The Fourier coefficients of a sum $f_1 + f_2$ are the sums of the corresponding Fourier coefficients of $f_1$ and $f_2$.
 - The Fourier coefficients of $cf$ are $c$ times the corresponding Fourier coefficients of $f$.
 
-### EXAMPLE 5 Sawtooth Wave {#ex-11-2-5}
+### EXAMPLE Sawtooth Wave {#ex-11-2-5}
 Find the Fourier series of the function (@fig-11-268):
 $$
 f(x) = x + \pi \quad \text{if } -\pi < x < \pi \quad \text{and} \quad f(x+2\pi) = f(x)
 $$ {#eq-11-2-11}
 
-![Fig. 268: The function $f(x)$. Sawtooth wave](../images/chapter11/fig-11-268.png){#fig-11-268}
+![The function $f(x)$. Sawtooth wave](../images/chapter11/fig-11-268.png){#fig-11-268}
 
 **Solution.** We have $f = f_1 + f_2$, where $f_1 = x$ and $f_2 = \pi$. The Fourier coefficients of $f_2$ are zero, except for the first one (the constant term), which is $\pi$. Hence, by Theorem 1, the Fourier coefficients $a_n, b_n$ are those of $f_1$, except for $a_0$, which is $\pi$. Since $f_1$ is odd, $a_n = 0$ for $n=1, 2, \dots$, and
 $$
@@ -497,26 +508,27 @@ f(x) = \pi + 2 \left( \sin x - \frac{1}{2} \sin 2x + \frac{1}{3} \sin 3x - + \do
 $$ {#eq-11-2-12}
 (See @fig-11-269 for the partial sums $S_1, S_2, S_3, S_{20}$.) $\blacksquare$
 
-![Fig. 269: Partial sums $S_1, S_2, S_3, S_{20}$ in Example 5](../images/chapter11/fig-11-269.png){#fig-11-269}
+![Partial sums $S_1, S_2, S_3, S_{20}$ in Example 5](../images/chapter11/fig-11-269.png){#fig-11-269}
 
 ### 3. Half-Range Expansions
 Half-range expansions are Fourier series of functions $f(x)$ defined on an interval $0 \le x \le L$. Figure 270 explains the idea. We want to represent $f(x)$ in @fig-11-270(0) by a Fourier series. $f(x)$ may represent the shape of a distorted violin string or the temperature in a metal bar of length $L$.
 
 We can extend $f(x)$ to the interval $-L \le x \le 0$ in two different ways:
+
 1. As an **even function** $f_1(x)$ of period $2L$ (@fig-11-270(a)). Its Fourier series will contain only cosine terms (and the constant $a_0$).
 2. As an **odd function** $f_2(x)$ of period $2L$ (@fig-11-270(b)). Its Fourier series will contain only sine terms.
 
 This explains the name **half-range expansions**: $f(x)$ is given only on half the interval of periodicity of length $2L$.
 
-![Fig. 270: Even and odd extensions of period $2L$](../images/chapter11/fig-11-270.png){#fig-11-270}
+![Even and odd extensions of period $2L$](../images/chapter11/fig-11-270.png){#fig-11-270}
 
-### EXAMPLE 6 "Triangle" and Its Half-Range Expansions {#ex-11-2-6}
+### EXAMPLE "Triangle" and Its Half-Range Expansions {#ex-11-2-6}
 Find the two half-range expansions of the function (@fig-11-271):
 $$
 f(x) = \begin{cases} \frac{2k}{L} x & \text{if } 0 < x < L/2 \\ \frac{2k}{L}(L - x) & \text{if } L/2 < x < L \end{cases}
 $$ {#eq-11-2-13}
 
-![Fig. 271: The given function in Example 6](../images/chapter11/fig-11-271.png){#fig-11-271}
+![The given function in Example 6](../images/chapter11/fig-11-271.png){#fig-11-271}
 
 **Solution.**  
 **(a) Even periodic extension.** From (@eq-11-2-6-star) we obtain:
@@ -528,11 +540,17 @@ a_n = \frac{2}{L} \left[ \int_{0}^{L/2} \frac{2k}{L} x \cos \frac{n\pi x}{L} \, 
 $$
 For the first integral we obtain by integration by parts:
 $$
-\int_{0}^{L/2} x \cos \frac{n\pi x}{L} \, dx = \left. \frac{Lx}{n\pi} \sin \frac{n\pi x}{L} \right|_{0}^{L/2} - \int_{0}^{L/2} \frac{L}{n\pi} \sin \frac{n\pi x}{L} \, dx = \frac{L^2}{2n\pi} \sin \frac{n\pi}{2} + \frac{L^2}{n^2\pi^2} \left( \cos \frac{n\pi}{2} - 1 \right)
+\begin{aligned}
+\int_{0}^{L/2} x \cos \frac{n\pi x}{L} \, dx & \\
+&= \left. \frac{Lx}{n\pi} \sin \frac{n\pi x}{L} \right|_{0}^{L/2} - \int_{0}^{L/2} \frac{L}{n\pi} \sin \frac{n\pi x}{L} \, dx = \frac{L^2}{2n\pi} \sin \frac{n\pi}{2} + \frac{L^2}{n^2\pi^2} \left( \cos \frac{n\pi}{2} - 1 \right)
+\end{aligned}
 $$
 Similarly, for the second integral we obtain:
 $$
-\int_{L/2}^{L} (L - x) \cos \frac{n\pi x}{L} \, dx = \left. \frac{L(L - x)}{n\pi} \sin \frac{n\pi x}{L} \right|_{L/2}^{L} + \int_{L/2}^{L} \frac{L}{n\pi} \sin \frac{n\pi x}{L} \, dx = -\frac{L^2}{2n\pi} \sin \frac{n\pi}{2} + \frac{L^2}{n^2\pi^2} \left( \cos n\pi - \cos \frac{n\pi}{2} \right)
+\begin{aligned}
+\int_{L/2}^{L} (L - x) \cos \frac{n\pi x}{L} \, dx & \\
+&= \left. \frac{L(L - x)}{n\pi} \sin \frac{n\pi x}{L} \right|_{L/2}^{L} + \int_{L/2}^{L} \frac{L}{n\pi} \sin \frac{n\pi x}{L} \, dx = -\frac{L^2}{2n\pi} \sin \frac{n\pi}{2} + \frac{L^2}{n^2\pi^2} \left( \cos n\pi - \cos \frac{n\pi}{2} \right)
+\end{aligned}
 $$
 Inserting these results into the formula for $a_n$, the sine terms cancel and we get:
 $$
@@ -557,9 +575,9 @@ f(x) = \frac{8k}{\pi^2} \left( \sin \frac{\pi x}{L} - \frac{1}{9} \sin \frac{3\p
 $$ {#eq-11-2-15}
 $\blacksquare$
 
-![Fig. 272: Periodic extensions of $f(x)$ in Example 6](../images/chapter11/fig-11-272.png){#fig-11-272}
+![Periodic extensions of $f(x)$ in Example 6](../images/chapter11/fig-11-272.png){#fig-11-272}
 
-## Problem Set 11.2 {#sec-problem-set-11-2}
+## Problem Set 11.2 {#sec-problem-set-11-2 .unnumbered}
 
 ### 1–7 EVEN AND ODD FUNCTIONS
 
@@ -629,11 +647,11 @@ $$ {#eq-11-3-1-star}
 
 We consider (@eq-11-3-1). If $r(t)$ is a sine or cosine function and if there is damping ($c > 0$), then the steady-state solution is a harmonic oscillation with frequency equal to that of $r(t)$. However, if $r(t)$ is not a pure sine or cosine function but is any other periodic function, then the steady-state solution will be a superposition of harmonic oscillations with frequencies equal to that of $r(t)$ and integer multiples of these frequencies. And if one of these frequencies is close to the (practical) resonant frequency of the vibrating system (see @sec-forced-oscillations), then the corresponding oscillation may be the dominant part of the response of the system to the external force. This is what the use of Fourier series will show us. Of course, this is quite surprising to an observer unfamiliar with Fourier series, which are highly important in the study of vibrating systems and resonance. Let us discuss the entire situation in terms of a typical example.
 
-![Fig. 274: Vibrating system under consideration](../images/chapter11/fig-11-274.png){#fig-11-274}
+![Vibrating system under consideration](../images/chapter11/fig-11-274.png){#fig-11-274}
 
-![Fig. 275: Electrical analog of the system in Fig. 274 (RLC-circuit)](../images/chapter11/fig-11-275.png){#fig-11-275}
+![Electrical analog of the system in Fig. 274 (RLC-circuit)](../images/chapter11/fig-11-275.png){#fig-11-275}
 
-### EXAMPLE 1 Forced Oscillations under a Nonsinusoidal Periodic Driving Force {#ex-11-3-1}
+### EXAMPLE Forced Oscillations under a Nonsinusoidal Periodic Driving Force {#ex-11-3-1}
 In (@eq-11-3-1), let $m = 1$ g, $c = 0.05$ g/sec, and $k = 25$ g/sec$^2$, so that (@eq-11-3-1) becomes:
 $$
 y'' + 0.05 y' + 25 y = r(t)
@@ -644,7 +662,7 @@ r(t) = \begin{cases} t + \pi/2 & \text{if } -\pi < t < 0 \\ -t + \pi/2 & \text{i
 $$ {#eq-11-3-3}
 Find the steady-state solution $y(t)$.
 
-![Fig. 276: Force in Example 1](../images/chapter11/fig-11-276.png){#fig-11-276}
+![Force in Example 1](../images/chapter11/fig-11-276.png){#fig-11-276}
 
 **Solution.** We represent $r(t)$ by a Fourier series, finding:
 $$
@@ -682,9 +700,9 @@ C_1 = 0.0531, \quad C_3 = 0.0088, \quad C_5 = 0.2037, \quad C_7 = 0.0011, \quad 
 $$
 @fig-11-277 shows the input (multiplied by 0.1) and the output. For $n = 5$ the quantity $D_n$ is very small, the denominator of $C_5$ is small, and $C_5$ is so large that $y_5$ is the dominating term in (@eq-11-3-9). Hence the output is almost a harmonic oscillation of five times the frequency of the driving force, a little distorted due to the term $y_1$, whose amplitude is about 25% of that of $y_5$. You could make the situation still more extreme by decreasing the damping constant $c$. Try it. $\blacksquare$
 
-![Fig. 277: Input and steady-state output in Example 1](../images/chapter11/fig-11-277.png){#fig-11-277}
+![Input and steady-state output in Example 1](../images/chapter11/fig-11-277.png){#fig-11-277}
 
-## Problem Set 11.3 {#sec-problem-set-11-3}
+## Problem Set 11.3 {#sec-problem-set-11-3 .unnumbered}
 
 1. **Coefficients $C_n$.** Derive the formula for $C_n$ from $A_n$ and $B_n$.
 2. **Change of spring and damping.** In Example 1, what happens to the amplitudes $C_n$ if we take a stiffer spring, say, of $k=49$? If we increase the damping?
@@ -743,7 +761,7 @@ $$
 E = \int_{-\pi}^{\pi} (f - F)^2 \, dx
 $$ {#eq-11-4-3}
 
-![Fig. 278: Error of approximation](../images/chapter11/fig-11-278.png){#fig-11-278}
+![Error of approximation](../images/chapter11/fig-11-278.png){#fig-11-278}
 
 This is called the **square error** of $F$ relative to the function $f$ on the interval $-\pi \le x \le \pi$. Clearly, $E \ge 0$.
 
@@ -802,7 +820,7 @@ $$
 2a_0^2 + \sum_{n=1}^{\infty} \left( a_n^2 + b_n^2 \right) = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x)^2 \, dx
 $$ {#eq-11-4-8}
 
-### EXAMPLE 1 Minimum Square Error for the Sawtooth Wave {#ex-11-4-1}
+### EXAMPLE Minimum Square Error for the Sawtooth Wave {#ex-11-4-1}
 Compute the minimum square error $E^*$ of $F(x)$ with $N = 1, 2, \dots, 10, 20, \dots, 100$ and $1000$ relative to
 $$
 f(x) = x + \pi \quad (-\pi < x < \pi)
@@ -832,11 +850,11 @@ $F = S_1, S_2, S_3$ are shown in @fig-11-269 in @sec-arbitrary-period-even-odd-f
 
 Can you think of functions $f$ for which $E^*$ decreases more quickly with increasing $N$? $\blacksquare$
 
-![Fig. 279: $F$ with $N=20$ in Example 1](../images/chapter11/fig-11-279.png){#fig-11-279}
+![$F$ with $N=20$ in Example 1](../images/chapter11/fig-11-279.png){#fig-11-279}
 
 ---
 
-## Problem Set 11.4 {#sec-problem-set-11-4}
+## Problem Set 11.4 {#sec-problem-set-11-4 .unnumbered}
 
 1. **CAS Problem.** Do the numeric and graphic work in Example 1 in the text.
 
@@ -870,11 +888,11 @@ Using (@eq-11-4-8), prove that the series has the indicated sum. Compute the fir
 
 12. $1 + \dfrac{1}{2^4} + \dfrac{1}{3^4} + \dots = \dfrac{\pi^4}{90} = 1.082323234$
 
-    Use Prob. 14 in @sec-problem-set-11-1.
+    Use Prob. 14 in [Problem Set 11.1](#sec-problem-set-11-1).
 
 13. $1 + \dfrac{1}{3^4} + \dfrac{1}{5^4} + \dfrac{1}{7^4} + \dots = \dfrac{\pi^4}{96} = 1.014678032$
 
-    Use Prob. 17 in @sec-problem-set-11-1.
+    Use Prob. 17 in [Problem Set 11.1](#sec-problem-set-11-1).
 
 14. $\displaystyle \int_{-\pi}^{\pi} \cos^4 x \, dx = \frac{3\pi}{4}$
 
@@ -909,7 +927,7 @@ Clearly, $y \equiv 0$ is a solution—the "trivial solution"—of the problem (@
 
 Many important ODEs in engineering can be written as Sturm–Liouville equations. The following example serves as a case in point.
 
-### EXAMPLE 1 Trigonometric Functions as Eigenfunctions. Vibrating String {#ex-11-5-1}
+### EXAMPLE Trigonometric Functions as Eigenfunctions. Vibrating String {#ex-11-5-1}
 Find the eigenvalues and eigenfunctions of the Sturm–Liouville problem
 $$
 y'' + \lambda y = 0, \quad y(0) = 0, \quad y(\pi) = 0
@@ -973,10 +991,13 @@ $$
 
 The next example serves as an illustration of the material on orthogonal functions just discussed.
 
-### EXAMPLE 2 Orthogonal Functions. Orthonormal Functions. Notation {#ex-11-5-2}
+### EXAMPLE Orthogonal Functions. Orthonormal Functions. Notation {#ex-11-5-2}
 The functions $y_m(x) = \sin mx$, $m = 1, 2, \dots$ form an orthogonal set on the interval $-\pi \le x \le \pi$, because for $m \neq n$ we obtain by integration (see formula (11) in App. A3.1):
 $$
-(y_m, y_n) = \int_{-\pi}^{\pi} \sin mx \sin nx \, dx = \frac{1}{2} \int_{-\pi}^{\pi} \cos (m - n)x \, dx - \frac{1}{2} \int_{-\pi}^{\pi} \cos (m + n)x \, dx = 0 \quad (m \neq n)
+\begin{aligned}
+(y_m, y_n) &= \int_{-\pi}^{\pi} \sin mx \sin nx \, dx \\
+&= \frac{1}{2} \int_{-\pi}^{\pi} \cos (m - n)x \, dx - \frac{1}{2} \int_{-\pi}^{\pi} \cos (m + n)x \, dx = 0 \quad (m \neq n)
+\end{aligned}
 $$
 The norm $\|y_m\| = \sqrt{(y_m, y_m)}$ equals $\sqrt{\pi}$ because
 $$
@@ -1052,12 +1073,12 @@ p(b) \left[ y_m'(b) y_n(b) - y_m(b) y_n'(b) - y_m'(a) y_n(a) + y_m(a) y_n'(a) \r
 $$
 The expression in brackets $[ \dots ]$ is zero, either by (@eq-11-5-2) used as before, or more directly by (@eq-11-5-7). Hence in this case, (@eq-11-5-7) can be used instead of (@eq-11-5-2), as claimed. This completes the proof of Theorem 2. $\blacksquare$
 
-### EXAMPLE 3 Application of Theorem 2. Vibrating String {#ex-11-5-3}
+### EXAMPLE Application of Theorem 2. Vibrating String {#ex-11-5-3}
 The ODE in Example 1 is a Sturm–Liouville equation with $p = 1, q = 0$, and $r = 1$. From Theorem 2 it follows that the eigenfunctions $y_m = \sin mx$ ($m = 1, 2, \dots$) are orthogonal on the interval $0 \le x \le \pi$. $\blacksquare$
 
 Example 3 confirms, from this new perspective, that the trigonometric system underlying the Fourier series is orthogonal, as we knew from @sec-fourier-series.
 
-### EXAMPLE 4 Application of Theorem 2. Orthogonality of the Legendre Polynomials {#ex-11-5-4}
+### EXAMPLE Application of Theorem 2. Orthogonality of the Legendre Polynomials {#ex-11-5-4}
 Legendre’s equation $(1 - x^2) y'' - 2x y' + n(n + 1) y = 0$ may be written:
 $$
 \left[ (1 - x^2) y' \right]' + \lambda y = 0, \quad \lambda = n(n + 1)
@@ -1075,7 +1096,7 @@ What we have seen is that the trigonometric system, underlying the Fourier serie
 
 ---
 
-## Problem Set 11.5 {#sec-problem-set-11-5}
+## Problem Set 11.5 {#sec-problem-set-11-5 .unnumbered}
 
 1. **Proof of Theorem 2.** Carry out the details in Cases 3 and 4.
 
@@ -1156,7 +1177,10 @@ This is called an **orthogonal series**, **orthogonal expansion**, or **generali
 
 Given $f(x)$, we have to determine the coefficients in (@eq-11-6-1), called the **Fourier constants** of $f(x)$ with respect to $y_0, y_1, \dots$. Because of the orthogonality, this is simple. Similarly to @sec-fourier-series, we multiply both sides of (@eq-11-6-1) by $r(x)y_n(x)$ ($n$ fixed) and then integrate on both sides from $a$ to $b$. We assume that term-by-term integration is permissible. (This is justified, for instance, in the case of "uniform convergence," as is shown in @sec-uniform-convergence.) Then we obtain:
 $$
-(f, y_n) = \int_a^b r f y_n \, dx = \int_a^b r \left( \sum_{m=0}^{\infty} a_m y_m \right) y_n \, dx = \sum_{m=0}^{\infty} a_m \int_a^b r y_m y_n \, dx = \sum_{m=0}^{\infty} a_m (y_m, y_n)
+\begin{aligned}
+(f, y_n) &= \int_a^b r f y_n \, dx \\
+&= \int_a^b r \left( \sum_{m=0}^{\infty} a_m y_m \right) y_n \, dx = \sum_{m=0}^{\infty} a_m \int_a^b r y_m y_n \, dx = \sum_{m=0}^{\infty} a_m (y_m, y_n)
+\end{aligned}
 $$
 Because of the orthogonality, all the integrals on the right are zero, except when $m = n$. Hence the whole infinite series reduces to the single term
 $$
@@ -1172,7 +1196,7 @@ a_m = \frac{(f, y_m)}{\|y_m\|^2} = \frac{1}{\|y_m\|^2} \int_a^b r(x) f(x) y_m(x)
 $$ {#eq-11-6-2}
 This formula generalizes the Euler formulas (6) in @sec-fourier-series as well as the principle of their derivation, namely, by orthogonality.
 
-### EXAMPLE 1 Fourier–Legendre Series {#ex-11-6-1}
+### EXAMPLE Fourier–Legendre Series {#ex-11-6-1}
 A **Fourier–Legendre series** is an eigenfunction expansion
 $$
 f(x) = \sum_{m=0}^{\infty} a_m P_m(x) = a_0 P_0 + a_1 P_1(x) + a_2 P_2(x) + \dots = a_0 \cdot 1 + a_1 x + a_2 \cdot \frac{1}{2} (3x^2 - 1) + \dots
@@ -1185,7 +1209,7 @@ because the norm is
 $$
 \|P_m\|^2 = \int_{-1}^{1} P_m(x)^2 \, dx = \frac{2}{2m + 1} \quad (m = 0, 1, \dots)
 $$ {#eq-11-6-4}
-as we state without proof. The proof of (@eq-11-6-4) is tricky; it uses Rodrigues’s formula in @sec-ps-5-2 and a reduction of the resulting integral to a quotient of gamma functions.
+as we state without proof. The proof of (@eq-11-6-4) is tricky; it uses Rodrigues’s formula in [Problem Set 5.2](ch5.qmd#sec-ps-5-2) and a reduction of the resulting integral to a quotient of gamma functions.
 
 For instance, let $f(x) = \sin \pi x$. Then we obtain the coefficients:
 $$
@@ -1205,7 +1229,7 @@ $$
 $$
 The coefficient of $P_{13}$ is about $3 \times 10^{-7}$. The sum of the first three nonzero terms gives a curve that practically coincides with the sine curve. Can you see why the even-numbered coefficients are zero? Why $a_3$ is the absolutely biggest coefficient? $\blacksquare$
 
-### EXAMPLE 2 Fourier–Bessel Series {#ex-11-6-2}
+### EXAMPLE Fourier–Bessel Series {#ex-11-6-2}
 These series model vibrating membranes (@sec-rectangular-membrane-double-fourier-series) and other physical systems of circular symmetry. We derive these series in three steps.
 
 **Step 1. Bessel’s equation as a Sturm–Liouville equation.** The Bessel function $J_n(x)$ with fixed integer $n \ge 0$ satisfies Bessel's equation (@sec-bessel-functions-y-nu):
@@ -1258,7 +1282,7 @@ $$
 $$ {#eq-11-6-11}
 as we state without proof (which is tricky; see the discussion beginning on p. 576 of [A13]). $\blacksquare$
 
-### EXAMPLE 3 Special Fourier–Bessel Series {#ex-11-6-3}
+### EXAMPLE Special Fourier–Bessel Series {#ex-11-6-3}
 For instance, let us consider $f(x) = 1 - x^2$ and take $R = 1$ and $n = 0$ in the series (@eq-11-6-9), simply writing $\lambda_m$ for $\alpha_{0,m}$. Then $k_m = \lambda_m$, where the first few values are $\lambda_1 = 2.405, \lambda_2 = 5.520, \lambda_3 = 8.654, \lambda_4 = 11.792$, etc. (use a CAS or Table A1 in App. 5). Next we calculate the coefficients $a_m$ by (@eq-11-6-10):
 $$
 a_m = \frac{2}{J_1^2(\lambda_m)} \int_0^1 x(1-x^2) J_0(\lambda_m x) \, dx
@@ -1346,7 +1370,7 @@ Let $y_0, y_1, \dots$ be a complete orthonormal set on $a \le x \le b$ in a set 
 
 ---
 
-## Problem Set 11.6 {#sec-problem-set-11-6}
+## Problem Set 11.6 {#sec-problem-set-11-6 .unnumbered}
 
 ### 1–7 FOURIER–LEGENDRE SERIES
 Showing the details, develop
@@ -1446,7 +1470,7 @@ Fourier series are powerful tools for problems involving functions that are peri
 
 In Example 1 we start from a special function $f_L$ of period $2L$ and see what happens to its Fourier series if we let $L \to \infty$. Then we do the same for an arbitrary function $f$ of period $2L$. This will motivate and suggest the main result of this section, which is an integral representation given in Theorem 5 below.
 
-### EXAMPLE 1 Rectangular Wave {#ex-11-7-1}
+### EXAMPLE Rectangular Wave {#ex-11-7-1}
 Consider the periodic rectangular wave $f_L(x)$ of period $2L > 2$ given by
 $$
 f_L(x) = \begin{cases} 0 & \text{if } -L < x < -1 \\ 1 & \text{if } -1 < x < 1 \\ 0 & \text{if } 1 < x < L \end{cases}
@@ -1461,14 +1485,17 @@ $$
 a_0 = \frac{1}{2L} \int_{-1}^{1} \, dx = \frac{1}{L}
 $$
 $$
-a_n = \frac{1}{L} \int_{-1}^{1} \cos \frac{n\pi x}{L} \, dx = \frac{2 \sin (n\pi/L)}{n\pi} = \frac{2 \sin w_n}{L w_n} \quad \text{where} \quad w_n = \frac{n\pi}{L}
+\begin{aligned}
+a_n &= \frac{1}{L} \int_{-1}^{1} \cos \frac{n\pi x}{L} \, dx \\
+&= \frac{2 \sin (n\pi/L)}{n\pi} = \frac{2 \sin w_n}{L w_n} \quad \text{where} \quad w_n = \frac{n\pi}{L}
+\end{aligned}
 $$
 
 This sequence of Fourier coefficients is called the **amplitude spectrum** of $f_L$ because $|a_n|$ is the maximum amplitude of the wave $a_n \cos (n\pi x / L)$. @fig-11-280 shows this spectrum for the periods $2L = 4, 8, 16$. We see that for increasing $L$ these amplitudes become more and more dense on the positive $w$-axis, where $w_n = n\pi/L$. Indeed, for $2L = 4, 8, 16$ we have $1, 3, 7$ amplitudes per "half-wave" of the function $(2 \sin w)/(Lw)$ (dashed in the figure). Hence for $2L = 2^k$ we have $2^{k-1}-1$ amplitudes $w_n$ per half-wave, so that these amplitudes will eventually be everywhere dense on the positive $w$-axis (and will decrease to zero).
 
 The outcome of this example gives an intuitive impression of what to expect if we turn from our special function to an arbitrary one, as we shall do next. $\blacksquare$
 
-![Fig. 280: Waveforms and amplitude spectra in Example 1](../images/chapter11/fig-11-280.png){#fig-11-280}
+![Waveforms and amplitude spectra in Example 1](../images/chapter11/fig-11-280.png){#fig-11-280}
 
 ### From Fourier Series to Fourier Integral
 We now consider any periodic function $f_L(x)$ of period $2L$ that can be represented by a Fourier series
@@ -1522,13 +1549,13 @@ If $f(x)$ is piecewise continuous (see @sec-laplace-transform-linearity) in ever
 ### Applications of Fourier Integrals
 The main application of Fourier integrals is in solving ODEs and PDEs, as we shall see for PDEs in @sec-heat-equation-solution-fourier-series. However, we can also use Fourier integrals in integration and in discussing functions defined by integrals, as in the next example.
 
-### EXAMPLE 2 Single Pulse. Sine Integral. Dirichlet’s Discontinuous Factor. Gibbs Phenomenon {#ex-11-7-2}
+### EXAMPLE Single Pulse. Sine Integral. Dirichlet’s Discontinuous Factor. Gibbs Phenomenon {#ex-11-7-2}
 Find the Fourier integral representation of the function (see @fig-11-281)
 $$
 f(x) = \begin{cases} 1 & \text{if } |x| < 1 \\ 0 & \text{if } |x| > 1 \end{cases}
 $$
 
-![Fig. 281: Example 2](../images/chapter11/fig-11-281.png){#fig-11-281}
+![Example 2](../images/chapter11/fig-11-281.png){#fig-11-281}
 
 **Solution.** From (@eq-11-7-4) we obtain
 $$
@@ -1564,9 +1591,9 @@ $$
 $$ {#eq-11-7-9}
 approximates the right side in (@eq-11-7-6) and therefore $f(x)$.
 
-![Fig. 282: Sine integral $Si(u)$ and integrand](../images/chapter11/fig-11-282.png){#fig-11-282}
+![Sine integral $Si(u)$ and integrand](../images/chapter11/fig-11-282.png){#fig-11-282}
 
-![Fig. 283: The integral (@eq-11-7-9) for $a=8, 16$, and $32$, illustrating the development of the Gibbs phenomenon](../images/chapter11/fig-11-283.png){#fig-11-283}
+![The integral (@eq-11-7-9) for $a=8, 16$, and $32$, illustrating the development of the Gibbs phenomenon](../images/chapter11/fig-11-283.png){#fig-11-283}
 
 @fig-11-283 shows oscillations near the points of discontinuity of $f(x)$. We might expect that these oscillations disappear as $a \to \infty$. But this is not true; with increasing $a$, they are shifted closer to the points $x = \pm 1$. This unexpected behavior, which also occurs in connection with Fourier series (see @sec-arbitrary-period-even-odd-functions), is known as the **Gibbs phenomenon**. We can explain it by representing (@eq-11-7-9) in terms of sine integrals as follows. Using formula (11) in App. A3.1, we have
 $$
@@ -1597,7 +1624,7 @@ Note the change of $B(w)$ to an integral from $0$ to $\infty$ because the integr
 
 Earlier in this section we pointed out that the main application of the Fourier integral representation is in differential equations. However, these representations also help in evaluating integrals, as the following example shows for integrals from $0$ to $\infty$.
 
-### EXAMPLE 3 Laplace Integrals {#ex-11-7-3}
+### EXAMPLE Laplace Integrals {#ex-11-7-3}
 We shall derive the Fourier cosine and Fourier sine integrals of $f(x) = e^{-kx}$, where $x > 0$ and $k > 0$ (@fig-11-284). The result will be used to evaluate the so-called Laplace integrals.
 
 **Solution.**
@@ -1636,11 +1663,11 @@ $$
 $$ {#eq-11-7-15}
 The integrals (@eq-11-7-13) and (@eq-11-7-15) are called the **Laplace integrals**. $\blacksquare$
 
-![Fig. 284: $f(x) = e^{-kx}$ in Example 3](../images/chapter11/fig-11-284.png){#fig-11-284}
+![$f(x) = e^{-kx}$ in Example 3](../images/chapter11/fig-11-284.png){#fig-11-284}
 
 ---
 
-## Problem Set 11.7 {#sec-problem-set-11-7}
+## Problem Set 11.7 {#sec-problem-set-11-7 .unnumbered}
 
 ### 1–6 EVALUATION OF INTEGRALS
 Show that the integral represents the indicated function. *Hint.* Use (@eq-11-7-5), (@eq-11-7-10), or (@eq-11-7-11); the integral tells you which one, and its value tells you what function to consider. Show your work in detail.
@@ -1748,7 +1775,7 @@ $$
 $$
 and $\mathcal{F}_c^{-1}$ and $\mathcal{F}_s^{-1}$ for the inverses of $\hat{f}_c$ and $\hat{f}_s$, respectively.
 
-### EXAMPLE 1 Fourier Cosine and Fourier Sine Transforms {#ex-11-8-1}
+### EXAMPLE Fourier Cosine and Fourier Sine Transforms {#ex-11-8-1}
 Find the Fourier cosine and Fourier sine transforms of the function
 $$
 f(x) = \begin{cases} k & \text{if } 0 < x < a \\ 0 & \text{if } x > a \end{cases}
@@ -1764,14 +1791,17 @@ $$
 $$
 This agrees with formulas 1 in the first two tables in @sec-tables-transforms (where $k = 1$). Note that for $f(x) = k = \text{const}$ ($0 < x < \infty$), these transforms do not exist. (Why?) $\blacksquare$
 
-![Fig. 285: $f(x)$ in Example 1](../images/chapter11/fig-11-285.png){#fig-11-285}
+![$f(x)$ in Example 1](../images/chapter11/fig-11-285.png){#fig-11-285}
 
-### EXAMPLE 2 Fourier Cosine Transform of the Exponential Function {#ex-11-8-2}
+### EXAMPLE Fourier Cosine Transform of the Exponential Function {#ex-11-8-2}
 Find $\mathcal{F}_c(e^{-x})$.
 
 **Solution.** By integration by parts,
 $$
-\hat{f}_c(w) = \sqrt{\frac{2}{\pi}} \int_0^{\infty} e^{-x} \cos wx \, dx = \left. \sqrt{\frac{2}{\pi}} \frac{e^{-x}}{1 + w^2} (-\cos wx + w \sin wx) \right|_0^{\infty} = \sqrt{\frac{2}{\pi}} \frac{1}{1 + w^2}
+\begin{aligned}
+\hat{f}_c(w) &= \sqrt{\frac{2}{\pi}} \int_0^{\infty} e^{-x} \cos wx \, dx \\
+&= \left. \sqrt{\frac{2}{\pi}} \frac{e^{-x}}{1 + w^2} (-\cos wx + w \sin wx) \right|_0^{\infty} = \sqrt{\frac{2}{\pi}} \frac{1}{1 + w^2}
+\end{aligned}
 $$
 This agrees with formula 3 in Table I, @sec-tables-transforms, with $a = 1$. $\blacksquare$
 
@@ -1801,14 +1831,20 @@ $$ {#eq-11-8-4}
 
 **PROOF** This follows from the definitions and by using integration by parts, namely,
 $$
-\mathcal{F}_c\left\{ f'(x) \right\} = \sqrt{\frac{2}{\pi}} \int_0^{\infty} f'(x) \cos wx \, dx = \left. \sqrt{\frac{2}{\pi}} f(x) \cos wx \right|_0^{\infty} + w \sqrt{\frac{2}{\pi}} \int_0^{\infty} f(x) \sin wx \, dx
+\begin{aligned}
+\mathcal{F}_c\left\{ f'(x) \right\} &= \sqrt{\frac{2}{\pi}} \int_0^{\infty} f'(x) \cos wx \, dx \\
+&= \left. \sqrt{\frac{2}{\pi}} f(x) \cos wx \right|_0^{\infty} + w \sqrt{\frac{2}{\pi}} \int_0^{\infty} f(x) \sin wx \, dx
+\end{aligned}
 $$
 $$
 = -\sqrt{\frac{2}{\pi}} f(0) + w \mathcal{F}_s\left\{ f(x) \right\}
 $$
 and similarly,
 $$
-\mathcal{F}_s\left\{ f'(x) \right\} = \sqrt{\frac{2}{\pi}} \int_0^{\infty} f'(x) \sin wx \, dx = \left. \sqrt{\frac{2}{\pi}} f(x) \sin wx \right|_0^{\infty} - w \sqrt{\frac{2}{\pi}} \int_0^{\infty} f(x) \cos wx \, dx
+\begin{aligned}
+\mathcal{F}_s\left\{ f'(x) \right\} &= \sqrt{\frac{2}{\pi}} \int_0^{\infty} f'(x) \sin wx \, dx \\
+&= \left. \sqrt{\frac{2}{\pi}} f(x) \sin wx \right|_0^{\infty} - w \sqrt{\frac{2}{\pi}} \int_0^{\infty} f(x) \cos wx \, dx
+\end{aligned}
 $$
 $$
 = -w \mathcal{F}_c\left\{ f(x) \right\} \quad \blacksquare
@@ -1829,7 +1865,7 @@ $$ {#eq-11-8-5b}
 
 A basic application of (@eq-11-8-5a) and (@eq-11-8-5b) to PDEs will be given in @sec-heat-equation-modeling-very-long-bars. For the time being we show how (@eq-11-8-5a) can be used for deriving transforms.
 
-### EXAMPLE 3 An Application of the Operational Formula (5a) {#ex-11-8-3}
+### EXAMPLE An Application of the Operational Formula (5a) {#ex-11-8-3}
 Find the Fourier cosine transform $\mathcal{F}_c(e^{-ax})$ of $f(x) = e^{-ax}$, where $a > 0$.
 
 **Solution.** By differentiation, $(e^{-ax})'' = a^2 e^{-ax}$; thus
@@ -1853,7 +1889,7 @@ Tables of Fourier cosine and sine transforms are included in @sec-tables-transfo
 
 ---
 
-## Problem Set 11.8 {#sec-problem-set-11-8}
+## Problem Set 11.8 {#sec-problem-set-11-8 .unnumbered}
 
 ### 1–8 FOURIER COSINE TRANSFORM
 1. Find the cosine transform $\hat{f}_c(w)$ of $f(x) = 1$ if $0 < x < 1$, $f(x) = -1$ if $1 < x < 2$, and $f(x) = 0$ if $x > 2$.
@@ -1943,12 +1979,15 @@ Using concepts defined in @sec-laplace-transform-linearity and @sec-fourier-inte
 ### THEOREM 8 Existence of the Fourier Transform {#thm-11-9-8}
 If $f(x)$ is absolutely integrable on the $x$-axis and piecewise continuous on every finite interval, then the Fourier transform $\hat{f}(w)$ of $f(x)$ given by (@eq-11-9-6) exists.
 
-### EXAMPLE 1 Fourier Transform of a Rectangular Pulse {#ex-11-9-1}
+### EXAMPLE Fourier Transform of a Rectangular Pulse {#ex-11-9-1}
 Find the Fourier transform of $f(x) = 1$ if $|x| < 1$ and $f(x) = 0$ otherwise.
 
 **Solution.** Using (@eq-11-9-6) and integrating, we obtain:
 $$
-\hat{f}(w) = \frac{1}{\sqrt{2\pi}} \int_{-1}^{1} e^{-iwx} \, dx = \left. \frac{1}{\sqrt{2\pi}} \frac{e^{-iwx}}{-iw} \right|_{-1}^{1} = \frac{1}{-iw\sqrt{2\pi}} \left( e^{-iw} - e^{iw} \right)
+\begin{aligned}
+\hat{f}(w) &= \frac{1}{\sqrt{2\pi}} \int_{-1}^{1} e^{-iwx} \, dx \\
+&= \left. \frac{1}{\sqrt{2\pi}} \frac{e^{-iwx}}{-iw} \right|_{-1}^{1} = \frac{1}{-iw\sqrt{2\pi}} \left( e^{-iw} - e^{iw} \right)
+\end{aligned}
 $$
 As in (@eq-11-9-3) we have $e^{iw} = \cos w + i \sin w$, $e^{-iw} = \cos w - i \sin w$, and by subtraction:
 $$
@@ -1959,7 +1998,7 @@ $$
 \hat{f}(w) = \sqrt{\frac{2}{\pi}} \frac{\sin w}{w} \quad \blacksquare
 $$
 
-### EXAMPLE 2 Fourier Transform of a One-Sided Exponential {#ex-11-9-2}
+### EXAMPLE Fourier Transform of a One-Sided Exponential {#ex-11-9-2}
 Find the Fourier transform $\mathcal{F}(e^{-ax})$ of $f(x) = e^{-ax}$ if $x > 0$ and $f(x) = 0$ if $x < 0$, where $a > 0$.
 
 **Solution.** From the definition (@eq-11-9-6) we obtain by integration:
@@ -2048,7 +2087,7 @@ $$
 $$ {#eq-11-9-10}
 Similarly for higher derivatives. An application of (@eq-11-9-10) to differential equations will be given in @sec-heat-equation-solution-fourier-series. For the time being we show how (@eq-11-9-9) can be used to derive transforms.
 
-### EXAMPLE 3 Application of the Operational Formula (9) {#ex-11-9-3}
+### EXAMPLE Application of the Operational Formula (9) {#ex-11-9-3}
 Find the Fourier transform of $x e^{-x^2}$ from Table III, @sec-tables-transforms.
 
 **Solution.** We use (@eq-11-9-9). By differentiation:
@@ -2057,7 +2096,10 @@ x e^{-x^2} = -\frac{1}{2} (e^{-x^2})'
 $$
 Thus,
 $$
-\mathcal{F}\left\{ x e^{-x^2} \right\} = \mathcal{F}\left\{ -\frac{1}{2} (e^{-x^2})' \right\} = -\frac{1}{2} \mathcal{F}\left\{ (e^{-x^2})' \right\} = -\frac{1}{2} iw \mathcal{F}\left( e^{-x^2} \right)
+\begin{aligned}
+\mathcal{F}\left\{ x e^{-x^2} \right\} &= \mathcal{F}\left\{ -\frac{1}{2} (e^{-x^2})' \right\} \\
+&= -\frac{1}{2} \mathcal{F}\left\{ (e^{-x^2})' \right\} = -\frac{1}{2} iw \mathcal{F}\left( e^{-x^2} \right)
+\end{aligned}
 $$
 Using formula 9 in Table III of @sec-tables-transforms, $\mathcal{F}(e^{-x^2}) = \frac{1}{\sqrt{2}} e^{-w^2/4}$. This gives:
 $$
@@ -2091,7 +2133,10 @@ $$
 $$
 This double integral can be written as a product of two integrals and gives the desired result:
 $$
-\mathcal{F}(f * g) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(p) e^{-iwp} \, dp \int_{-\infty}^{\infty} g(q) e^{-iwq} \, dq = \sqrt{2\pi} \mathcal{F}(f) \mathcal{F}(g) \quad \blacksquare
+\begin{aligned}
+\mathcal{F}(f * g) &= \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(p) e^{-iwp} \, dp \int_{-\infty}^{\infty} g(q) e^{-iwq} \, dq \\
+&= \sqrt{2\pi} \mathcal{F}(f) \mathcal{F}(g) \quad \blacksquare
+\end{aligned}
 $$
 
 By taking the inverse Fourier transform on both sides of (@eq-11-9-12), writing $\hat{f} = \mathcal{F}(f)$ and $\hat{g} = \mathcal{F}(g)$ as before, we obtain:
@@ -2151,7 +2196,7 @@ w_N^{nk} = e^{-inx_k} = e^{-in(2\pi k/N)} = w_N^{nk}, \quad w_N = e^{-i 2\pi/N}
 $$ {#eq-11-9-19}
 where $n, k = 0, \dots, N-1$.
 
-### EXAMPLE 4 Discrete Fourier Transform (DFT). Sample of $N = 4$ Values {#ex-11-9-4}
+### EXAMPLE Discrete Fourier Transform (DFT). Sample of $N = 4$ Values {#ex-11-9-4}
 Let $N = 4$ measurements (sample values) be given. Then $w_4 = e^{-i 2\pi / 4} = e^{-i\pi/2} = -i$, and thus $w_4^{nk} = (-i)^{nk}$. Let the sample values be, say $\mathbf{f} = [0 \ 1 \ 4 \ 9]^T$. Then by (@eq-11-9-18) and (@eq-11-9-19):
 $$
 \hat{\mathbf{f}} = \mathbf{F}_4 \mathbf{f} = \begin{bmatrix}
@@ -2225,7 +2270,7 @@ For $N = 2^p$ this breakdown can be repeated $p-1$ times in order to finally arr
 
 We show the reduction from $N = 4$ to $M = N/2 = 2$ and then prove (@eq-11-9-22).
 
-### EXAMPLE 5 Fast Fourier Transform (FFT). Sample of $N = 4$ Values {#ex-11-9-5}
+### EXAMPLE Fast Fourier Transform (FFT). Sample of $N = 4$ Values {#ex-11-9-5}
 When $N = 4$, then $w_4 = -i$ as in Example 4 and $M = N/2 = 2$, hence $w_2 = e^{-i 2\pi / 2} = e^{-i\pi} = -1$. Consequently,
 $$
 \hat{\mathbf{f}}_{ev} = \mathbf{F}_2 \mathbf{f}_{ev} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} f_0 \\ f_2 \end{bmatrix} = \begin{bmatrix} f_0 + f_2 \\ f_0 - f_2 \end{bmatrix}
@@ -2271,7 +2316,7 @@ This gives the minus in ((@eq-11-9-22)) and completes the proof. $\blacksquare$
 
 ---
 
-## Problem Set 11.9 {#sec-problem-set-11-9}
+## Problem Set 11.9 {#sec-problem-set-11-9 .unnumbered}
 
 1. **Review in complex.** Show that $1/i = -i, \quad e^{-ix} = \cos x - i \sin x, \quad e^{ix} + e^{-ix} = 2 \cos x, \quad e^{ix} - e^{-ix} = 2i \sin x, \quad e^{ikx} = \cos kx + i \sin kx$.
 
@@ -2405,7 +2450,7 @@ $$
 | 10 | $\frac{\sin ax}{x}$ | $\begin{cases} \sqrt{\frac{\pi}{2}} & \text{if } \|w\| < a \\ 0 & \text{if } \|w\| > a \end{cases}$ |
 
 
-## Review Questions and Problems {#sec-review-questions-problems-chapter-11}
+## Review Questions and Problems {#sec-review-questions-problems-chapter-11 .unnumbered}
 
 1. What is a Fourier series? A Fourier cosine series? A half-range expansion? Answer from memory.
 2. What are the Euler formulas? By what very important idea did we obtain them?
@@ -2470,7 +2515,7 @@ Sketch the given function and represent it as indicated. If you have a CAS, grap
 30. $f(x) = e^{-2x}$ if $x > 0$ and $0$ otherwise; by the Fourier transform
 
 
-## Summary {#sec-summary-chapter-11}
+## Summary {#sec-summary-chapter-11 .unnumbered}
 
 **Fourier series** concern periodic functions $f(x)$ of period $p = 2L$, that is, by definition $f(x + p) = f(x)$ for all $x$ and some fixed $p \neq 0$; thus, $f(x + np) = f(x)$ for any integer $n$. These series are of the form (@sec-arbitrary-period-even-odd-functions)
 
@@ -2479,7 +2524,10 @@ f(x) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos \frac{n\pi x}{L} + b_n \sin \fr
 $$ {#eq-11-sum-1}
 with coefficients, called the **Fourier coefficients** of $f(x)$, given by the **Euler formulas** (@sec-arbitrary-period-even-odd-functions):
 $$
-a_0 = \frac{1}{2L} \int_{-L}^{L} f(x) \, dx, \quad a_n = \frac{1}{L} \int_{-L}^{L} f(x) \cos \frac{n\pi x}{L} \, dx, \quad b_n = \frac{1}{L} \int_{-L}^{L} f(x) \sin \frac{n\pi x}{L} \, dx
+\begin{aligned}
+a_0 &= \frac{1}{2L} \int_{-L}^{L} f(x) \, dx, \quad a_n \\
+&= \frac{1}{L} \int_{-L}^{L} f(x) \cos \frac{n\pi x}{L} \, dx, \quad b_n = \frac{1}{L} \int_{-L}^{L} f(x) \sin \frac{n\pi x}{L} \, dx
+\end{aligned}
 $$ {#eq-11-sum-2}
 where $n = 1, 2, \dots$. For period $2\pi$ we simply have (@sec-fourier-series)
 
@@ -2488,7 +2536,10 @@ f(x) = a_0 + \sum_{n=1}^{\infty} \left( a_n \cos nx + b_n \sin nx \right)
 $$ {#eq-11-sum-1-star}
 with the Fourier coefficients of $f(x)$ (@sec-fourier-series):
 $$
-a_0 = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(x) \, dx, \quad a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx \, dx, \quad b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx \, dx
+\begin{aligned}
+a_0 &= \frac{1}{2\pi} \int_{-\pi}^{\pi} f(x) \, dx, \quad a_n \\
+&= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx \, dx, \quad b_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx \, dx
+\end{aligned}
 $$
 
 Fourier series are fundamental in connection with periodic phenomena, particularly in models involving differential equations (@sec-ch11-forced-oscillations, @sec-partial-differential-equations). If $f(x)$ is even [$f(-x) = f(x)$] or odd [$f(-x) = -f(x)$], they reduce to Fourier cosine or Fourier sine series, respectively (@sec-arbitrary-period-even-odd-functions). If $f(x)$ is given for $0 < x < L$ only, it has two **half-range expansions** of period $2L$, namely, a cosine and a sine series (@sec-arbitrary-period-even-odd-functions).

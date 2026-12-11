@@ -1,7 +1,3 @@
----
-title: "Linear Algebra: Matrix Eigenvalue Problems"
----
-
 # Linear Algebra: Matrix Eigenvalue Problems {#sec-matrix-eigenvalue-problems}
 
 A matrix eigenvalue problem considers the vector equation
@@ -72,7 +68,7 @@ Since, from the viewpoint of engineering applications, eigenvalue problems are t
 
 Example 1 demonstrates how to systematically solve a simple eigenvalue problem.
 
-### EXAMPLE 1 Determination of Eigenvalues and Eigenvectors
+### EXAMPLE Determination of Eigenvalues and Eigenvectors
 
 We illustrate all the steps in terms of the matrix
 
@@ -223,7 +219,7 @@ In particular, an eigenvector $\mathbf{x}$ is determined only up to a constant f
 
 Examples 2 and 3 will illustrate that an $n \times n$ matrix may have $n$ linearly independent eigenvectors, or it may have fewer than $n$. In Example 4 we shall see that a real matrix may have complex eigenvalues and eigenvectors.
 
-### EXAMPLE 2 Multiple Eigenvalues
+### EXAMPLE Multiple Eigenvalues
 
 Find the eigenvalues and eigenvectors of
 
@@ -269,7 +265,7 @@ The order $M_\lambda$ of an eigenvalue $\lambda$ as a root of the characteristic
 
 Since the characteristic polynomial has degree $n$, the sum of all the algebraic multiplicities must equal $n$. In Example 2 for $\lambda = -3$ we have $m_\lambda = M_\lambda = 2$. In general, $m_\lambda \le M_\lambda$, as can be shown. The difference $\Delta_\lambda = M_\lambda - m_\lambda$ is called the **defect** of $\lambda$. Thus $\Delta_\lambda = 0$ in Example 2, but positive defects $\Delta_\lambda$ can easily occur:
 
-### EXAMPLE 3 Algebraic Multiplicity, Geometric Multiplicity. Positive Defect
+### EXAMPLE Algebraic Multiplicity, Geometric Multiplicity. Positive Defect
 
 The characteristic equation of the matrix
 
@@ -291,7 +287,7 @@ $$
 
 Hence $\lambda = 3$ is an eigenvalue of algebraic multiplicity $M_3 = 2$, but its geometric multiplicity is only $m_3 = 1$, since eigenvectors result from $0x_1 + 2x_2 = 0$, hence $x_2 = 0$, in the form $[x_1 \quad 0]^T$. Thus the defect is $\Delta_3 = 1$. $\square$
 
-### EXAMPLE 4 Real Matrices with Complex Eigenvalues and Eigenvectors
+### EXAMPLE Real Matrices with Complex Eigenvalues and Eigenvectors
 
 Since real polynomials may have complex roots (which then occur in conjugate pairs), a real matrix may have complex eigenvalues and eigenvectors. For instance, the characteristic equation of the skew-symmetric matrix
 
@@ -367,7 +363,7 @@ Find the matrix $\mathbf{A}$ in the linear transformation $\mathbf{y} = \mathbf{
 
 We have selected some typical examples from the wide range of applications of matrix eigenvalue problems. The last example, that is, Example 4, shows an application involving vibrating springs and ODEs. It falls into the domain of @sec-systems-of-odes-phase-plane-qualitative-methods, which covers matrix eigenvalue problems related to ODE’s modeling mechanical systems and electrical networks. Example 4 is included to keep our discussion independent of @sec-systems-of-odes-phase-plane-qualitative-methods. (However, the reader not interested in ODEs may want to skip Example 4 without loss of continuity.)
 
-### EXAMPLE 1 Stretching of an Elastic Membrane
+### EXAMPLE Stretching of an Elastic Membrane
 
 An elastic membrane in the $x_1x_2$-plane with boundary circle $x_1^2 + x_2^2 = 1$ (@fig-8-160) is stretched so that a point $P: (x_1, x_2)$ goes over into the point $Q: (y_1, y_2)$ given by
 
@@ -382,7 +378,7 @@ $$ {#eq-8-2-1}
 
 Find the principal directions, that is, the directions of the position vector $\mathbf{x}$ of $P$ for which the direction of the position vector $\mathbf{y}$ of $Q$ is the same or exactly opposite. What shape does the boundary circle take under this deformation?
 
-![Fig. 160. Undeformed and deformed membrane in Example 1](../images/chapter8/fig-8-160.png){#fig-8-160}
+![Undeformed and deformed membrane in Example 1](../images/chapter8/fig-8-160.png){#fig-8-160}
 
 **Solution.** We are looking for vectors $\mathbf{x}$ such that $\mathbf{y} = \lambda\mathbf{x}$. Since $\mathbf{y} = \mathbf{Ax}$, this gives $\mathbf{Ax} = \lambda\mathbf{x}$, the equation of an eigenvalue problem. In components, $\mathbf{Ax} = \lambda\mathbf{x}$ is
 
@@ -438,7 +434,7 @@ $$
 \frac{z_1^2}{8^2} + \frac{z_2^2}{2^2} = 1. \quad \square
 $$ {#eq-8-2-4}
 
-### EXAMPLE 2 Eigenvalue Problems Arising from Markov Processes
+### EXAMPLE Eigenvalue Problems Arising from Markov Processes
 
 Markov processes as considered in Example 13 of @sec-matrix-multiplication lead to eigenvalue problems if we ask for the limit state of the process in which the state vector $\mathbf{x}$ is reproduced under the multiplication by the stochastic matrix $\mathbf{A}$ governing the process, that is, $\mathbf{Ax} = \mathbf{x}$. Hence $\mathbf{A}$ should have the eigenvalue $1$, and $\mathbf{x}$ should be a corresponding eigenvector. This is of practical interest because it shows the long-term tendency of the development modeled by the process.
 
@@ -467,7 +463,7 @@ $$
 Taking $x_3 = 1$, we get $x_1 = 2$, and $x_2 = 6$ (from $-x_2 + 6x_3 = 0$ with row-scaling, or by solving the linear equations).
 This gives $\mathbf{x} = [2 \quad 6 \quad 1]^T$. It means that in the long run, the ratio Commercial:Industrial:Residential will approach 2:6:1, provided that the probabilities given by $\mathbf{A}$ remain (about) the same. (We switched to ordinary fractions to avoid rounding errors.) $\square$
 
-### EXAMPLE 3 Eigenvalue Problems Arising from Population Models. Leslie Model
+### EXAMPLE Eigenvalue Problems Arising from Population Models. Leslie Model
 
 The Leslie model describes age-specified population growth, as follows. Let the oldest age attained by the females in some animal population be 9 years. Divide the population into three age classes of 3 years each. Let the “Leslie matrix” be
 
@@ -512,7 +508,7 @@ To get an initial population of 1200 as before, we multiply $\mathbf{x}$ by $120
 
 **Answer:** Proportional growth of the numbers of females in the three classes will occur if the initial values are 738, 369, 92 in classes 1, 2, 3, respectively. The growth rate will be 1.2 per 3 years. $\square$
 
-### EXAMPLE 4 Vibrating System of Two Masses on Two Springs (@fig-8-161)
+### EXAMPLE Vibrating System of Two Masses on Two Springs (@fig-8-161)
 
 Mass–spring systems involving several masses and springs can be treated as eigenvalue problems. For instance, the mechanical system in @fig-8-161 is governed by the system of ODEs
 
@@ -529,7 +525,7 @@ $$
 \mathbf{y}'' = \begin{bmatrix} y_1'' \\ y_2'' \end{bmatrix} = \mathbf{A}\mathbf{y} = \begin{bmatrix} -5 & 2 \\ 2 & -2 \end{bmatrix} \begin{bmatrix} y_1 \\ y_2 \end{bmatrix}.
 $$ {#eq-8-2-7}
 
-![Fig. 161. Masses on springs in Example 4](../images/chapter8/fig-8-161.png){#fig-8-161}
+![Masses on springs in Example 4](../images/chapter8/fig-8-161.png){#fig-8-161}
 
 We try a vector solution of the form
 
@@ -631,6 +627,7 @@ $$
 \mathbf{A} = \begin{bmatrix} 0.1 & 0.5 & 0 \\ 0.8 & 0 & 0.4 \\ 0.1 & 0.5 & 0.6 \end{bmatrix}
 $$
 where $a_{jk}$ is the fraction of the output of industry $k$ consumed by industry $j$ (purchased by industry $j$ for its total output). Let $p_j$ be the price charged by industry $j$ for its total output. Find prices so that for each industry, total expenditures equal total income. Show that this leads to $\mathbf{Ap} = \mathbf{p}$, where $\mathbf{p} = [p_1 \quad p_2 \quad p_3]^T$, and find a solution $\mathbf{p}$ with nonnegative $p_1, p_2, p_3$.
+
 14. Show that a consumption matrix as considered in Prob. 13 must have column sums $1$ and always has the eigenvalue $1$.
 15. **Open Leontief input–output model.** If not the whole output but only a portion of it is consumed by the industries themselves, then instead of $\mathbf{Ax} = \mathbf{x}$ (as in Prob. 13), we have $\mathbf{x} - \mathbf{Ax} = \mathbf{y}$, where $\mathbf{x} = [x_1 \quad x_2 \quad x_3]^T$ is produced, $\mathbf{Ax}$ is consumed by the industries, and, thus, $\mathbf{y}$ is the net production available for other consumers. Find for what production $\mathbf{x}$ a given demand vector $\mathbf{y} = [0.1 \quad 0.3 \quad 0.1]^T$ can be achieved if the consumption matrix is
 $$
@@ -653,6 +650,7 @@ $$
 p(\lambda_j) = k_m \lambda_j^m + k_{m-1} \lambda_j^{m-1} + \cdots + k_1 \lambda_j + k_0
 $$
 where $j = 1, \ldots, n$, and the same eigenvectors as $\mathbf{A}$.
+
 20. **Perron’s theorem.** A Leslie matrix $\mathbf{L}$ with positive $l_{12}, l_{13}, l_{21}, l_{32}$ has a positive eigenvalue. (This is a special case of the Perron–Frobenius theorem in @sec-eigen-inclusion, which is difficult to prove in its general form.)
 
 ---
@@ -678,7 +676,7 @@ $$
 \mathbf{A}^T = \mathbf{A}^{-1}.
 $$ {#eq-8-3-3}
 
-### EXAMPLE 1 Symmetric, Skew-Symmetric, and Orthogonal Matrices
+### EXAMPLE Symmetric, Skew-Symmetric, and Orthogonal Matrices
 
 The matrices
 
@@ -698,7 +696,7 @@ $$
 \mathbf{R} = \frac{1}{2}(\mathbf{A} + \mathbf{A}^T) \quad \text{and} \quad \mathbf{S} = \frac{1}{2}(\mathbf{A} - \mathbf{A}^T).
 $$ {#eq-8-3-4}
 
-### EXAMPLE 2 Illustration of Formula (@eq-8-3-4)
+### EXAMPLE Illustration of Formula (@eq-8-3-4)
 
 $$
 \mathbf{A} = \begin{bmatrix} 9 & 5 & 2 \\ 2 & 3 & -8 \\ 5 & 4 & 3 \end{bmatrix}
@@ -714,7 +712,7 @@ $$
 
 This basic theorem (and an extension of it) will be proved in @sec-complex-matrices-forms.
 
-### EXAMPLE 3 Eigenvalues of Symmetric and Skew-Symmetric Matrices
+### EXAMPLE Eigenvalues of Symmetric and Skew-Symmetric Matrices
 
 The matrices in (@eq-8-2-1) and (@eq-8-2-7) of @sec-some-applications-eigenvalue-problems are symmetric and have real eigenvalues. The skew-symmetric matrix $\mathbf{B}$ in Example 1 has the eigenvalues $0$, $-25i$, and $25i$. (Verify this.) The following matrix has the real eigenvalues $1$ and $5$ but is not symmetric. Does this contradict Theorem 1?
 
@@ -759,7 +757,10 @@ $$ {#eq-8-3-8}
 **PROOF** Let $\mathbf{A}$ be orthogonal. Let $\mathbf{u} = \mathbf{Aa}$ and $\mathbf{v} = \mathbf{Ab}$. We must show that $\mathbf{u} \bullet \mathbf{v} = \mathbf{a} \bullet \mathbf{b}$. Now $(\mathbf{Aa})^T = \mathbf{a}^T\mathbf{A}^T$ by (10d) in @sec-matrix-multiplication and $\mathbf{A}^T\mathbf{A} = \mathbf{A}^{-1}\mathbf{A} = \mathbf{I}$ by (@eq-8-3-3). Hence
 
 $$
-\mathbf{u} \bullet \mathbf{v} = \mathbf{u}^T\mathbf{v} = (\mathbf{Aa})^T\mathbf{Ab} = \mathbf{a}^T\mathbf{A}^T\mathbf{Ab} = \mathbf{a}^T\mathbf{Ib} = \mathbf{a}^T\mathbf{b} = \mathbf{a} \bullet \mathbf{b}.
+\begin{aligned}
+\mathbf{u} \bullet \mathbf{v} &= \mathbf{u}^T\mathbf{v} \\
+&= (\mathbf{Aa})^T\mathbf{Ab} = \mathbf{a}^T\mathbf{A}^T\mathbf{Ab} = \mathbf{a}^T\mathbf{Ib} = \mathbf{a}^T\mathbf{b} = \mathbf{a} \bullet \mathbf{b}.
+\end{aligned}
 $$ {#eq-8-3-9}
 
 From this the invariance of $\|\mathbf{a}\|$ follows if we set $\mathbf{b} = \mathbf{a}$. $\square$
@@ -801,7 +802,7 @@ $$
 1 = \det\mathbf{I} = \det(\mathbf{A}\mathbf{A}^{-1}) = \det(\mathbf{A}\mathbf{A}^T) = \det\mathbf{A} \det\mathbf{A}^T = (\det\mathbf{A})^2. \quad \square
 $$
 
-### EXAMPLE 4 Illustration of Theorems 3 and 4
+### EXAMPLE Illustration of Theorems 3 and 4
 
 The last matrix in Example 1 and the matrix in (@eq-8-3-6) illustrate Theorems 3 and 4 because their determinants are $-1$ and $+1$, as you should verify. $\square$
 
@@ -811,7 +812,7 @@ The eigenvalues of an orthogonal matrix $\mathbf{A}$ are real or complex conjuga
 
 **PROOF** The first part of the statement holds for any real matrix $\mathbf{A}$ because its characteristic polynomial has real coefficients, so that its zeros (the eigenvalues of $\mathbf{A}$) must be as indicated. The claim that $|\lambda| = 1$ will be proved in @sec-complex-matrices-forms. $\square$
 
-### EXAMPLE 5 Eigenvalues of an Orthogonal Matrix
+### EXAMPLE Eigenvalues of an Orthogonal Matrix
 
 The orthogonal matrix $\mathbf{C}$ in Example 1 has the characteristic equation
 
@@ -900,7 +901,10 @@ $$ {#eq-8-4-2}
 (see Sec. 7.4). Multiplying both sides by $\mathbf{A}$ and using $\mathbf{Ax}_j = \lambda_j\mathbf{x}_j$, we obtain
 
 $$
-\mathbf{A}(c_1\mathbf{x}_1 + \cdots + c_{r+1}\mathbf{x}_{r+1}) = c_1\lambda_1\mathbf{x}_1 + \cdots + c_{r+1}\lambda_{r+1}\mathbf{x}_{r+1} = \mathbf{A}\mathbf{0} = \mathbf{0}.
+\begin{aligned}
+\mathbf{A}(c_1\mathbf{x}_1 + \cdots + c_{r+1}\mathbf{x}_{r+1}) & \\
+&= c_1\lambda_1\mathbf{x}_1 + \cdots + c_{r+1}\lambda_{r+1}\mathbf{x}_{r+1} = \mathbf{A}\mathbf{0} = \mathbf{0}.
+\end{aligned}
 $$ {#eq-8-4-3}
 
 To get rid of the last term, we subtract $\lambda_{r+1}$ times (@eq-8-4-2) from this, obtaining
@@ -911,7 +915,7 @@ $$
 
 Here $c_1(\lambda_1 - \lambda_{r+1}) = 0, \ldots, c_r(\lambda_r - \lambda_{r+1}) = 0$ since $\{\mathbf{x}_1, \ldots, \mathbf{x}_r\}$ is linearly independent. Hence $c_1 = \cdots = c_r = 0$, since all the eigenvalues are distinct ($\lambda_j - \lambda_{r+1} \neq 0$ for $j \le r$). But with this, (@eq-8-4-2) reduces to $c_{r+1}\mathbf{x}_{r+1} = \mathbf{0}$, hence $c_{r+1} = 0$, since $\mathbf{x}_{r+1} \neq \mathbf{0}$ (an eigenvector!). This contradicts the fact that not all scalars in (@eq-8-4-2) are zero. Hence the conclusion of the theorem must hold. $\square$
 
-### EXAMPLE 1 Eigenbasis. Nondistinct Eigenvalues. Nonexistence
+### EXAMPLE Eigenbasis. Nondistinct Eigenvalues. Nonexistence
 
 The matrix $\mathbf{A} = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}$ has a basis of eigenvectors $\begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ -1 \end{bmatrix}$ corresponding to the eigenvalues $\lambda_1 = 8$, $\lambda_2 = 2$. (See Example 1 in @sec-some-applications-eigenvalue-problems.)
 
@@ -933,7 +937,7 @@ A symmetric matrix has an orthonormal basis of eigenvectors for $\mathbb{R}^n$.
 
 For a proof (which is involved) see Ref. [B3], vol. 1, pp. 270–272.
 
-### EXAMPLE 2 Orthonormal Basis of Eigenvectors
+### EXAMPLE Orthonormal Basis of Eigenvectors
 
 The first matrix in Example 1 is symmetric, and an orthonormal basis of eigenvectors is $[1/\sqrt{2} \quad 1/\sqrt{2}]^T, [1/\sqrt{2} \quad -1/\sqrt{2}]^T$. $\square$
 
@@ -962,12 +966,15 @@ Furthermore, if $\mathbf{x}$ is an eigenvector of $\mathbf{A}$, then $\mathbf{y}
 **PROOF** From $\mathbf{Ax} = \lambda\mathbf{x}$ ($\lambda$ an eigenvalue, $\mathbf{x} \neq \mathbf{0}$) we get $\mathbf{P}^{-1}\mathbf{Ax} = \lambda\mathbf{P}^{-1}\mathbf{x}$. Now $\mathbf{I} = \mathbf{P}\mathbf{P}^{-1}$. By this identity trick the equation $\mathbf{P}^{-1}\mathbf{Ax} = \lambda\mathbf{P}^{-1}\mathbf{x}$ gives
 
 $$
-\mathbf{P}^{-1}\mathbf{Ax} = \mathbf{P}^{-1}\mathbf{A}\mathbf{I}\mathbf{x} = \mathbf{P}^{-1}\mathbf{A}\mathbf{P}\mathbf{P}^{-1}\mathbf{x} = (\mathbf{P}^{-1}\mathbf{A}\mathbf{P})\mathbf{P}^{-1}\mathbf{x} = \hat{\mathbf{A}}(\mathbf{P}^{-1}\mathbf{x}) = \lambda\mathbf{P}^{-1}\mathbf{x}.
+\begin{aligned}
+\mathbf{P}^{-1}\mathbf{Ax} &= \mathbf{P}^{-1}\mathbf{A}\mathbf{I}\mathbf{x} \\
+&= \mathbf{P}^{-1}\mathbf{A}\mathbf{P}\mathbf{P}^{-1}\mathbf{x} = (\mathbf{P}^{-1}\mathbf{A}\mathbf{P})\mathbf{P}^{-1}\mathbf{x} = \hat{\mathbf{A}}(\mathbf{P}^{-1}\mathbf{x}) = \lambda\mathbf{P}^{-1}\mathbf{x}.
+\end{aligned}
 $$
 
 Hence $\lambda$ is an eigenvalue of $\hat{\mathbf{A}}$ and $\mathbf{P}^{-1}\mathbf{x}$ a corresponding eigenvector. Indeed, $\mathbf{P}^{-1}\mathbf{x} \neq \mathbf{0}$ because $\mathbf{P}^{-1}\mathbf{x} = \mathbf{0}$ would give $\mathbf{x} = \mathbf{I}\mathbf{x} = \mathbf{P}\mathbf{P}^{-1}\mathbf{x} = \mathbf{P}\mathbf{0} = \mathbf{0}$, contradicting $\mathbf{x} \neq \mathbf{0}$. $\square$
 
-### EXAMPLE 3 Eigenvalues and Vectors of Similar Matrices
+### EXAMPLE Eigenvalues and Vectors of Similar Matrices
 
 Let
 
@@ -1014,7 +1021,10 @@ $$ {#eq-8-4-5-star}
 **PROOF** Let $\mathbf{x}_1, \ldots, \mathbf{x}_n$ be a basis of eigenvectors of $\mathbf{A}$ for $\mathbb{R}^n$. Let the corresponding eigenvalues of $\mathbf{A}$ be $\lambda_1, \ldots, \lambda_n$, respectively, so that $\mathbf{Ax}_1 = \lambda_1\mathbf{x}_1, \ldots, \mathbf{Ax}_n = \lambda_n\mathbf{x}_n$. Then $\mathbf{X} = [\mathbf{x}_1 \quad \cdots \quad \mathbf{x}_n]$ has rank $n$, by Theorem 3 in @sec-linear-independence-rank-matrix-vector-space. Hence $\mathbf{X}^{-1}$ exists by Theorem 1 in @sec-inverse-matrix-gauss-jordan-elimination. We claim that
 
 $$
-\mathbf{AX} = \mathbf{A}[\mathbf{x}_1 \quad \cdots \quad \mathbf{x}_n] = [\mathbf{Ax}_1 \quad \cdots \quad \mathbf{Ax}_n] = [\lambda_1\mathbf{x}_1 \quad \cdots \quad \lambda_n\mathbf{x}_n] = \mathbf{XD}
+\begin{aligned}
+\mathbf{AX} &= \mathbf{A}[\mathbf{x}_1 \quad \cdots \quad \mathbf{x}_n] \\
+&= [\mathbf{Ax}_1 \quad \cdots \quad \mathbf{Ax}_n] = [\lambda_1\mathbf{x}_1 \quad \cdots \quad \lambda_n\mathbf{x}_n] = \mathbf{XD}
+\end{aligned}
 $$ {#eq-8-4-6}
 
 where $\mathbf{D}$ is the diagonal matrix as in (@eq-8-4-5). The fourth equality in (@eq-8-4-6) follows by direct calculation. (Try it for $n = 2$ and then for general $n$.) The third equality uses $\mathbf{Ax}_k = \lambda_k\mathbf{x}_k$. The second equality results if we note that the first column of $\mathbf{AX}$ is $\mathbf{A}$ times the first column of $\mathbf{X}$, which is $\mathbf{x}_1$, and so on. For instance, when $n = 2$ and we write $\mathbf{x}_1 = [x_{11} \quad x_{21}]^T, \mathbf{x}_2 = [x_{12} \quad x_{22}]^T$, we have
@@ -1026,10 +1036,13 @@ $$
 If we multiply (@eq-8-4-6) by $\mathbf{X}^{-1}$ from the left, we obtain (@eq-8-4-5). Since (@eq-8-4-5) is a similarity transformation, Theorem 3 implies that $\mathbf{D}$ has the same eigenvalues as $\mathbf{A}$. Equation (@eq-8-4-5-star) follows if we note that
 
 $$
-\mathbf{D}^2 = \mathbf{DD} = (\mathbf{X}^{-1}\mathbf{AX})(\mathbf{X}^{-1}\mathbf{AX}) = \mathbf{X}^{-1}\mathbf{A}(\mathbf{X}\mathbf{X}^{-1})\mathbf{AX} = \mathbf{X}^{-1}\mathbf{AAX} = \mathbf{X}^{-1}\mathbf{A}^2\mathbf{X}, \quad \text{etc.} \quad \square
+\begin{aligned}
+\mathbf{D}^2 &= \mathbf{DD} \\
+&= (\mathbf{X}^{-1}\mathbf{AX})(\mathbf{X}^{-1}\mathbf{AX}) = \mathbf{X}^{-1}\mathbf{A}(\mathbf{X}\mathbf{X}^{-1})\mathbf{AX} = \mathbf{X}^{-1}\mathbf{AAX} = \mathbf{X}^{-1}\mathbf{A}^2\mathbf{X}, \quad \text{etc.} \quad \square
+\end{aligned}
 $$
 
-### EXAMPLE 4 Diagonalization
+### EXAMPLE Diagonalization
 
 Diagonalize
 
@@ -1072,7 +1085,7 @@ $$ {#eq-8-4-7}
 
 $\mathbf{A} = [a_{jk}]$ is called the **coefficient matrix** of the form. We may assume that $\mathbf{A}$ is symmetric, because we can take off-diagonal terms together in pairs and write the result as a sum of two equal terms; see the following example.
 
-### EXAMPLE 5 Quadratic Form. Symmetric Coefficient Matrix
+### EXAMPLE Quadratic Form. Symmetric Coefficient Matrix
 
 Let
 
@@ -1118,7 +1131,7 @@ $$
 
 to the principal axes form or canonical form (@eq-8-4-10), where $\lambda_1, \ldots, \lambda_n$ are the (not necessarily distinct) eigenvalues of the (symmetric!) matrix $\mathbf{A}$, and $\mathbf{X}$ is an orthogonal matrix with corresponding eigenvectors $\mathbf{x}_1, \ldots, \mathbf{x}_n$, respectively, as column vectors.
 
-### EXAMPLE 6 Transformation to Principal Axes. Conic Sections
+### EXAMPLE Transformation to Principal Axes. Conic Sections
 
 Find out what type of conic section the following quadratic form represents and transform it to principal axes:
 
@@ -1222,7 +1235,7 @@ What kind of conic section (or pair of straight lines) is given by the quadratic
 
 *Hint.* Use Theorem 5.
 
-![Fig. 162. Quadratic forms in two variables (Problem 24)](../images/chapter8/fig-8-162.png){#fig-8-162}
+![Quadratic forms in two variables (Problem 24)](../images/chapter8/fig-8-162.png){#fig-8-162}
 
 **25. Definiteness.** A necessary and sufficient condition for positive definiteness of a quadratic form $Q(\mathbf{x}) = \mathbf{x}^T\mathbf{Ax}$ with symmetric matrix $\mathbf{A}$ is that all the principal minors are positive (see Ref. [B3], vol. 1, p. 306), that is,
 
@@ -1244,7 +1257,7 @@ The three classes of matrices in @sec-symmetric-skew-symmetric-orthogonal-matric
 
 $\bar{\mathbf{A}} = [\bar{a}_{jk}]$ is obtained from $\mathbf{A} = [a_{jk}]$ by replacing each entry $a_{jk} = a + ib$ ($a, b$ real) with its complex conjugate $\bar{a}_{jk} = a - ib$. Also, $\bar{\mathbf{A}}^T = [\bar{a}_{kj}]$ is the transpose of $\bar{\mathbf{A}}$, hence the conjugate transpose of $\mathbf{A}$, which is often denoted by $\mathbf{A}^*$ or $\mathbf{A}^H$. We will use $\mathbf{A}^* = \bar{\mathbf{A}}^T$.
 
-### EXAMPLE 1 Notations
+### EXAMPLE Notations
 
 If
 
@@ -1277,7 +1290,7 @@ The first two classes are named after Hermite (see footnote 13 in Problem Set 5.
 
 From the definitions we see the following. If $\mathbf{A}$ is Hermitian, the entries on the main diagonal must satisfy $\bar{a}_{jj} = a_{jj}$; that is, they are real. Similarly, if $\mathbf{A}$ is skew-Hermitian, then $\bar{a}_{jj} = -a_{jj}$. If we set $a_{jj} = a + ib$, this becomes $a - ib = -(a + ib)$. Hence $a = 0$, so that $a_{jj}$ must be pure imaginary or $0$.
 
-### EXAMPLE 2 Hermitian, Skew-Hermitian, and Unitary Matrices
+### EXAMPLE Hermitian, Skew-Hermitian, and Unitary Matrices
 
 The matrices
 
@@ -1297,7 +1310,7 @@ If a Hermitian matrix is real, then $\mathbf{A}^* = \mathbf{A}^T = \mathbf{A}$. 
 
 It is quite remarkable that the matrices under consideration have spectra (sets of eigenvalues; see @sec-matrix-eigenvalue-problem-determining-eigenvalues-eigenvectors) that can be characterized in a general way as follows (see @fig-8-163).
 
-![Fig. 163. Location of the eigenvalues of Hermitian, skew-Hermitian, and unitary matrices in the complex $\lambda$-plane](../images/chapter8/fig-8-163.png){#fig-8-163}
+![Location of the eigenvalues of Hermitian, skew-Hermitian, and unitary matrices in the complex $\lambda$-plane](../images/chapter8/fig-8-163.png){#fig-8-163}
 
 **THEOREM 1: Eigenvalues**
 
@@ -1305,7 +1318,7 @@ It is quite remarkable that the matrices under consideration have spectra (sets 
 (b) The eigenvalues of a skew-Hermitian matrix (and thus of a skew-symmetric matrix) are pure imaginary or zero.
 (c) The eigenvalues of a unitary matrix (and thus of an orthogonal matrix) have absolute value 1.
 
-### EXAMPLE 3 Illustration of Theorem 1
+### EXAMPLE Illustration of Theorem 1
 
 For the matrices in Example 2 we find by direct calculation:
 
@@ -1380,7 +1393,10 @@ A unitary transformation, that is, $\mathbf{y} = \mathbf{Ax}$ with a unitary mat
 **PROOF** The proof is the same as that of Theorem 2 in @sec-symmetric-skew-symmetric-orthogonal-matrices, which the theorem generalizes. In the analog of (@eq-8-3-9) in @sec-symmetric-skew-symmetric-orthogonal-matrices, we now have bars,
 
 $$
-\mathbf{u} \bullet \mathbf{v} = \mathbf{u}^T\bar{\mathbf{v}} = (\mathbf{Aa})^T\bar{\mathbf{Ab}} = \mathbf{a}^T\mathbf{A}^T\bar{\mathbf{A}}\bar{\mathbf{b}} = \mathbf{a}^T\mathbf{I}\bar{\mathbf{b}} = \mathbf{a}^T\bar{\mathbf{b}} = \mathbf{a} \bullet \mathbf{b}. \quad \square
+\begin{aligned}
+\mathbf{u} \bullet \mathbf{v} &= \mathbf{u}^T\bar{\mathbf{v}} \\
+&= (\mathbf{Aa})^T\bar{\mathbf{Ab}} = \mathbf{a}^T\mathbf{A}^T\bar{\mathbf{A}}\bar{\mathbf{b}} = \mathbf{a}^T\mathbf{I}\bar{\mathbf{b}} = \mathbf{a}^T\bar{\mathbf{b}} = \mathbf{a} \bullet \mathbf{b}. \quad \square
+\end{aligned}
 $$
 
 The complex analog of an orthonormal system of real vectors (see @sec-symmetric-skew-symmetric-orthogonal-matrices) is defined as follows.
@@ -1412,12 +1428,15 @@ $$
 **PROOF** Similarly, as in @sec-symmetric-skew-symmetric-orthogonal-matrices, we obtain
 
 $$
-1 = \det(\mathbf{A}\mathbf{A}^{-1}) = \det(\mathbf{A}\mathbf{A}^*) = \det\mathbf{A} \det\bar{\mathbf{A}}^T = \det\mathbf{A} \det\bar{\mathbf{A}} = \det\mathbf{A} \overline{\det\mathbf{A}} = |\det\mathbf{A}|^2.
+\begin{aligned}
+1 &= \det(\mathbf{A}\mathbf{A}^{-1}) \\
+&= \det(\mathbf{A}\mathbf{A}^*) = \det\mathbf{A} \det\bar{\mathbf{A}}^T = \det\mathbf{A} \det\bar{\mathbf{A}} = \det\mathbf{A} \overline{\det\mathbf{A}} = |\det\mathbf{A}|^2.
+\end{aligned}
 $$
 
 Hence $|\det\mathbf{A}| = 1$ (where $\det\mathbf{A}$ may now be complex). $\square$
 
-### EXAMPLE 4 Unitary Matrix Illustrating Theorems 1c and 2–4
+### EXAMPLE Unitary Matrix Illustrating Theorems 1c and 2–4
 
 For the vectors $\mathbf{a} = [2 \quad -i]^T$ and $\mathbf{b} = [1+i \quad 4i]^T$ we get $\mathbf{a}^T = [2 \quad -i]$ and $\mathbf{a}^T\bar{\mathbf{b}} = 2(1-i) - i(-4i) = 2 - 2i - 4 = -2 - 2i$. With
 
@@ -1453,7 +1472,7 @@ A Hermitian, skew-Hermitian, or unitary matrix has a basis of eigenvectors for $
 
 For a proof see Ref. [B3], vol. 1, pp. 270–272 and p. 244 (Definition 2).
 
-### EXAMPLE 5 Unitary Eigenbases
+### EXAMPLE Unitary Eigenbases
 
 The matrices $\mathbf{A}, \mathbf{B}, \mathbf{C}$ in Example 2 have the following unitary systems of eigenvectors, as you should verify.
 
@@ -1484,7 +1503,7 @@ $$ {#eq-8-5-10}
 
 $\mathbf{A}$ is called its coefficient matrix. The form is called a **Hermitian** or **skew-Hermitian form** if $\mathbf{A}$ is Hermitian or skew-Hermitian, respectively. The value of a Hermitian form is real, and that of a skew-Hermitian form is pure imaginary or zero. This can be seen directly from (@eq-8-5-5) and (@eq-8-5-6) and accounts for the importance of these forms in physics. Note that (@eq-8-5-5) and (@eq-8-5-6) are valid for any vectors because, in the proof of (@eq-8-5-5) and (@eq-8-5-6), we did not use that $\mathbf{x}$ is an eigenvector but only that $\mathbf{x}^*\mathbf{x}$ is real and not $0$.
 
-### EXAMPLE 6 Hermitian Form
+### EXAMPLE Hermitian Form
 
 For $\mathbf{A}$ in Example 2 and, say, $\mathbf{x} = [1+i \quad 5i]^T$ we get
 
@@ -1541,7 +1560,7 @@ Is the matrix $\mathbf{A}$ Hermitian or skew-Hermitian? Find $\mathbf{x}^*\mathb
 
 ---
 
-## Review Questions and Problems {#sec-review-questions-problems-chapter-8}
+## Review Questions and Problems {#sec-review-questions-problems-chapter-8 .unnumbered}
 
 1. In solving an eigenvalue problem, what is given and what is sought?
 2. Give a few typical applications of eigenvalue problems.
@@ -1591,7 +1610,7 @@ Transform to canonical form (to principal axes). Express $\mathbf{x}^T = [x_1 \q
 
 ---
 
-## Summary {#sec-summary-chapter-8}
+## Summary {#sec-summary-chapter-8 .unnumbered}
 
 The practical importance of matrix eigenvalue problems can hardly be overrated. The problems are defined by the vector equation
 

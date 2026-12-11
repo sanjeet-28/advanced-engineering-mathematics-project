@@ -1,7 +1,3 @@
----
-title: "Vector Integral Calculus. Integral Theorems"
----
-
 # Vector Integral Calculus. Integral Theorems {#sec-vector-integral-calculus}
 
 Vector integral calculus can be seen as a generalization of regular integral calculus. You may wish to review integration. (To refresh your memory, there is an optional review section on double integrals; see @sec-calculus-review-double-integrals.)
@@ -38,7 +34,7 @@ The curve $C$ is called the **path of integration**. Look at @fig-10-219. The pa
 
 $C$ is called a **smooth curve** if it has at each point a unique tangent whose direction varies continuously as we move along $C$. We note that $\mathbf{r}(t)$ in (@eq-10-1-2) is differentiable. Its derivative $\mathbf{r}'(t) = d\mathbf{r}/dt$ is continuous and different from the zero vector at every point of $C$.
 
-![Fig. 219. Oriented curve](../images/chapter10/fig-10-219.png){#fig-10-219 width=50%}
+![Oriented curve](../images/chapter10/fig-10-219.png){#fig-10-219 width=50%}
 
 ### General Assumption
 In this book, every path of integration of a line integral is assumed to be piecewise smooth, that is, it consists of finitely many smooth curves.
@@ -66,7 +62,7 @@ We see that the integral in (@eq-10-1-3) on the right is a definite integral of 
 
 Line integrals (@eq-10-1-3) arise naturally in mechanics, where they give the work done by a force $\mathbf{F}$ in a displacement along $C$. This will be explained in detail below. We may thus call the line integral (@eq-10-1-3) the **work integral**. Other forms of the line integral will be discussed later in this section.
 
-### EXAMPLE 1 Evaluation of a Line Integral in the Plane
+### EXAMPLE Evaluation of a Line Integral in the Plane
 Find the value of the line integral (@eq-10-1-3) when $\mathbf{F}(\mathbf{r}) = [-y, -xy] = -y\mathbf{i} - xy\mathbf{j}$ and $C$ is the circular arc in @fig-10-220 from $A$ to $B$.
 
 **Solution.** We may represent $C$ by $\mathbf{r}(t) = [\cos t, \sin t] = \cos t \mathbf{i} + \sin t \mathbf{j}$, where $0 \le t \le \pi/2$. Then $x(t) = \cos t$, $y(t) = \sin t$, and
@@ -75,15 +71,18 @@ $$
 $$
 By differentiation, $\mathbf{r}'(t) = [-\sin t, \cos t] = -\sin t \mathbf{i} + \cos t \mathbf{j}$, so that by (@eq-10-1-3) [use (10) in App. 3.1; set $\cos t = u$ in the second term]
 $$
-\int_C \mathbf{F}(\mathbf{r}) \cdot d\mathbf{r} = \int_{0}^{\pi/2} [-\sin t, -\cos t \sin t] \cdot [-\sin t, \cos t] \, dt = \int_{0}^{\pi/2} (\sin^2 t - \cos^2 t \sin t) \, dt
+\begin{aligned}
+\int_C \mathbf{F}(\mathbf{r}) \cdot d\mathbf{r} & \\
+&= \int_{0}^{\pi/2} [-\sin t, -\cos t \sin t] \cdot [-\sin t, \cos t] \, dt = \int_{0}^{\pi/2} (\sin^2 t - \cos^2 t \sin t) \, dt
+\end{aligned}
 $$
 $$
 = \int_{0}^{\pi/2} \frac{1}{2}(1 - \cos 2t) \, dt - \int_{1}^{0} u^2 (-du) = \frac{\pi}{4} - 0 - \frac{1}{3} \approx 0.4521. \quad \square
 $$
 
-![Fig. 220. Example 1](../images/chapter10/fig-10-220.png){#fig-10-220 width=30%}
+![Example 1](../images/chapter10/fig-10-220.png){#fig-10-220 width=30%}
 
-### EXAMPLE 2 Line Integral in Space
+### EXAMPLE Line Integral in Space
 The evaluation of line integrals in space is practically the same as it is in the plane. To see this, find the value of (@eq-10-1-3) when $\mathbf{F}(\mathbf{r}) = [z, x, y] = z\mathbf{i} + x\mathbf{j} + y\mathbf{k}$ and $C$ is the helix (@fig-10-221)
 
 $$
@@ -99,7 +98,7 @@ $$
 \int_C \mathbf{F}(\mathbf{r}) \cdot d\mathbf{r} = \int_{0}^{2\pi} (-3t\sin t + \cos^2 t + 3\sin t) \, dt = 6\pi + \pi + 0 = 7\pi \approx 21.99. \quad \square
 $$
 
-![Fig. 221. Example 2](../images/chapter10/fig-10-221.png){#fig-10-221 width=30%}
+![Example 2](../images/chapter10/fig-10-221.png){#fig-10-221 width=30%}
 
 Simple general properties of the line integral (@eq-10-1-3) follow directly from corresponding properties of the definite integral in calculus, namely,
 $$
@@ -115,7 +114,7 @@ where in (@eq-10-1-5c) the path $C$ is subdivided into two arcs $C_1$ and $C_2$ 
 
 If the sense of integration along $C$ is reversed, the value of the integral is multiplied by $-1$. However, we note the following independence if the sense is preserved.
 
-![Fig. 222. Formula (5c)](../images/chapter10/fig-10-222.png){#fig-10-222 width=30%}
+![Formula (5c)](../images/chapter10/fig-10-222.png){#fig-10-222 width=30%}
 
 ### THEOREM 1 Direction-Preserving Parametric Transformations
 Any representations of $C$ that give the same positive direction on $C$ also yield the same value of the line integral (@eq-10-1-3).
@@ -137,10 +136,10 @@ $$
 $$
 The sum of these $n$ works is $W_n = \Delta W_1 + \dots + \Delta W_n$. If we choose points and consider $W_n$ for every $n$ arbitrarily but so that the greatest $\Delta t_m$ approaches zero as $n \to \infty$, then the limit of $W_n$ as $n \to \infty$ is the line integral (@eq-10-1-3). This integral exists because of our general assumption that $\mathbf{F}$ is continuous and $C$ is piecewise smooth; this makes $\mathbf{r}'(t)$ continuous, except at finitely many points where $C$ may have corners or cusps. $\square$
 
-### EXAMPLE 3 Work Done by a Variable Force
+### EXAMPLE Work Done by a Variable Force
 If $\mathbf{F}$ in Example 1 is a force, the work done by $\mathbf{F}$ in the displacement along the quarter-circle is $0.4521$, measured in suitable units, say, newton-meters ($\text{N} \cdot \text{m}$, also called joules, abbreviation J; see also inside front cover). Similarly in Example 2. $\square$
 
-### EXAMPLE 4 Work Done Equals the Gain in Kinetic Energy
+### EXAMPLE Work Done Equals the Gain in Kinetic Energy
 Let $\mathbf{F}$ be a force, so that (@eq-10-1-3) is work. Let $t$ be time, so that $d\mathbf{r}/dt = \mathbf{v}$, velocity. Then we can write (@eq-10-1-3) as
 $$
 W = \int_C \mathbf{F} \cdot d\mathbf{r} = \int_{a}^{b} \mathbf{F}(\mathbf{r}(t)) \cdot \mathbf{v}(t) \, dt.
@@ -152,7 +151,10 @@ $$
 $$
 where $m$ is the mass of the body displaced. Substitution into (@eq-10-1-6) gives [see (11), @sec-vector-scalar-functions-fields-derivatives]
 $$
-W = \int_{a}^{b} m\mathbf{v}' \cdot \mathbf{v} \, dt = \int_{a}^{b} \frac{m}{2} \frac{d}{dt} (\mathbf{v} \cdot \mathbf{v}) \, dt = \left. \frac{m}{2} |\mathbf{v}|^2 \right|_{t=a}^{t=b}.
+\begin{aligned}
+W &= \int_{a}^{b} m\mathbf{v}' \cdot \mathbf{v} \, dt \\
+&= \int_{a}^{b} \frac{m}{2} \frac{d}{dt} (\mathbf{v} \cdot \mathbf{v}) \, dt = \left. \frac{m}{2} |\mathbf{v}|^2 \right|_{t=a}^{t=b}.
+\end{aligned}
 $$
 On the right, $m|\mathbf{v}|^2 / 2$ is the kinetic energy. Hence the work done equals the gain in kinetic energy. This is a basic law in mechanics. $\square$
 
@@ -165,7 +167,10 @@ are special cases of (@eq-10-1-3) when $\mathbf{F} = F_1\mathbf{i}$ or $F_2\math
 
 Furthermore, without taking a dot product as in (@eq-10-1-3) we can obtain a line integral whose value is a vector rather than a scalar, namely,
 $$
-\int_C \mathbf{F}(\mathbf{r}) \, dt = \int_{a}^{b} \mathbf{F}(\mathbf{r}(t)) \, dt = \left[ \int_{a}^{b} F_1(\mathbf{r}(t)) \, dt, \, \int_{a}^{b} F_2(\mathbf{r}(t)) \, dt, \, \int_{a}^{b} F_3(\mathbf{r}(t)) \, dt \right].
+\begin{aligned}
+\int_C \mathbf{F}(\mathbf{r}) \, dt &= \int_{a}^{b} \mathbf{F}(\mathbf{r}(t)) \, dt \\
+&= \left[ \int_{a}^{b} F_1(\mathbf{r}(t)) \, dt, \, \int_{a}^{b} F_2(\mathbf{r}(t)) \, dt, \, \int_{a}^{b} F_3(\mathbf{r}(t)) \, dt \right].
+\end{aligned}
 $$ {#eq-10-1-8}
 
 Obviously, a special case of (@eq-10-1-7) is obtained by taking $F_1 = f$, $F_2 = F_3 = 0$. Then
@@ -174,12 +179,15 @@ $$
 $$ {#eq-10-1-8a}
 with $C$ as in (@eq-10-1-2). The evaluation is similar to that before.
 
-### EXAMPLE 5 A Line Integral of the Form (8)
+### EXAMPLE A Line Integral of the Form (8)
 Integrate $\mathbf{F}(\mathbf{r}) = [xy, yz, z]$ along the helix in Example 2.
 
 **Solution.** $\mathbf{F}(\mathbf{r}(t)) = [\cos t \sin t, 3t \sin t, 3t]$ integrated with respect to $t$ from $0$ to $2\pi$ gives
 $$
-\int_{0}^{2\pi} \mathbf{F}(\mathbf{r}(t)) \, dt = \left. \left[ -\frac{1}{2} \cos^2 t, \, 3\sin t - 3t\cos t, \, \frac{3}{2} t^2 \right] \right|_{0}^{2\pi} = [0, -6\pi, 6\pi^2]. \quad \square
+\begin{aligned}
+\int_{0}^{2\pi} \mathbf{F}(\mathbf{r}(t)) \, dt & \\
+&= \left. \left[ -\frac{1}{2} \cos^2 t, \, 3\sin t - 3t\cos t, \, \frac{3}{2} t^2 \right] \right|_{0}^{2\pi} = [0, -6\pi, 6\pi^2]. \quad \square
+\end{aligned}
 $$
 
 ### Path Dependence
@@ -190,7 +198,7 @@ The line integral (@eq-10-1-3) generally depends not only on $\mathbf{F}$ and on
 
 **Proof.** Almost any example will show this. Take, for instance, the straight segment $C_1: \mathbf{r}_1(t) = [t, t, 0]$ and the parabola $C_2: \mathbf{r}_2(t) = [t, t^2, 0]$ with $0 \le t \le 1$ (@fig-10-223) and integrate $\mathbf{F} = [0, xy, 0]$. Then $\mathbf{F}(\mathbf{r}_1(t)) \cdot \mathbf{r}_1'(t) = t^2$, $\mathbf{F}(\mathbf{r}_2(t)) \cdot \mathbf{r}_2'(t) = 2t^4$, so that integration gives $1/3$ and $2/5$, respectively. $\blacksquare$
 
-![Fig. 223. Proof of Theorem 2](../images/chapter10/fig-10-223.png){#fig-10-223 width=30%}
+![Proof of Theorem 2](../images/chapter10/fig-10-223.png){#fig-10-223 width=30%}
 
 ***
 
@@ -261,7 +269,7 @@ $$ {#eq-10-2-1}
 
 The line integral (@eq-10-2-1) is said to be **path independent** in a domain $D$ in space if for every pair of endpoints $A, B$ in domain $D$, (@eq-10-2-1) has the same value for all paths in $D$ that begin at $A$ and end at $B$. This is illustrated in @fig-10-224. (See @sec-calculus-review-functions-several-variables for "domain.")
 
-![Fig. 224. Path independence](../images/chapter10/fig-10-224.png){#fig-10-224 width=30%}
+![Path independence](../images/chapter10/fig-10-224.png){#fig-10-224 width=30%}
 
 Path independence is important. For instance, in mechanics it may mean that we have to do the same amount of work regardless of the path to the mountaintop, be it short and steep or long and gentle. Or it may mean that in releasing an elastic spring we get back the work done in expanding it. Not all forces are of this type—think of swimming in a big round pool in which the water is rotating as in a whirlpool.
 
@@ -278,7 +286,10 @@ Let us begin our discussion with the following very practical criterion for path
 ### THEOREM 1 Path Independence
 A line integral (@eq-10-2-1) with continuous $F_1, F_2, F_3$ in a domain $D$ in space is path independent in $D$ if and only if $\mathbf{F} = [F_1, F_2, F_3]$ is the gradient of some function $f$ in $D$,
 $$
-\mathbf{F} = \operatorname{grad} f, \quad \text{thus} \quad F_1 = \frac{\partial f}{\partial x}, \quad F_2 = \frac{\partial f}{\partial y}, \quad F_3 = \frac{\partial f}{\partial z}.
+\begin{aligned}
+\mathbf{F} &= \operatorname{grad} f, \quad \text{thus} \quad F_1 \\
+&= \frac{\partial f}{\partial x}, \quad F_2 = \frac{\partial f}{\partial y}, \quad F_3 = \frac{\partial f}{\partial z}.
+\end{aligned}
 $$ {#eq-10-2-2}
 
 **Proof.**  
@@ -307,7 +318,7 @@ Formula (@eq-10-2-3) should be applied whenever a line integral is independent o
 
 Potential theory relates to our present discussion if we remember from @sec-gradient-scalar-field-directional-derivative that when $\mathbf{F} = \operatorname{grad} f$, then $f$ is called a **potential** of $\mathbf{F}$. Thus the integral (@eq-10-2-1) is independent of path in $D$ if and only if $\mathbf{F}$ is the gradient of a potential in $D$.
 
-### EXAMPLE 1 Path Independence
+### EXAMPLE Path Independence
 Show that the integral $\int_C \mathbf{F} \cdot d\mathbf{r} = \int_C (2x \, dx + 2y \, dy + 4z \, dz)$ is path independent in any domain in space and find its value in the integration from $A: (0, 0, 0)$ to $B: (2, 2, 2)$.
 
 **Solution.** $\mathbf{F} = [2x, 2y, 4z] = \operatorname{grad} f$, where $f = x^2 + y^2 + 2z^2$ because $\partial f / \partial x = 2x = F_1$, $\partial f / \partial y = 2y = F_2$, $\partial f / \partial z = 4z = F_3$. Hence the integral is independent of path according to Theorem 1, and (@eq-10-2-3) gives
@@ -318,7 +329,7 @@ If you want to check this, use the most convenient path $C: \mathbf{r}(t) = [t, 
 
 If you did not see the potential by inspection, use the method in the next example.
 
-### EXAMPLE 2 Path Independence. Determination of a Potential
+### EXAMPLE Path Independence. Determination of a Potential
 Evaluate the integral $I = \int_C (3x^2 \, dx + 2yz \, dy + y^2 \, dz)$ from $A: (0, 1, 2)$ to $B: (1, -1, 7)$ by showing that $\mathbf{F}$ has a potential and applying (@eq-10-2-3).
 
 **Solution.** If $\mathbf{F}$ has a potential $f$, we should have
@@ -347,7 +358,7 @@ The integral (@eq-10-2-1) is path independent in a domain $D$ if and only if its
 
 Conversely, assume that the integral around any closed path $C$ in $D$ is zero. Given any points $A$ and $B$ and any two curves $C_1$ and $C_2$ from $A$ to $B$ in $D$, we see that $C_1$ with the orientation reversed and $C_2$ together form a closed path $C$. By assumption, the integral over $C$ is zero. Hence the integrals over $C_1$ and $C_2$, both taken from $A$ to $B$, must be equal. This proves the theorem. $\blacksquare$
 
-![Fig. 225. Proof of Theorem 2](../images/chapter10/fig-10-225.png){#fig-10-225 width=30%}
+![Proof of Theorem 2](../images/chapter10/fig-10-225.png){#fig-10-225 width=30%}
 
 ### Work. Conservative and Nonconservative (Dissipative) Physical Systems
 Recall from the last section that in mechanics, the integral (@eq-10-2-1) gives the work done by a force $\mathbf{F}$ in the displacement of a body along the curve $C$. Then Theorem 2 states that work is path independent in $D$ if and only if its value is zero for displacement around every closed path in $D$. Furthermore, Theorem 1 tells us that this happens if and only if $\mathbf{F}$ is the gradient of a potential in $D$. In this case, $\mathbf{F}$ and the vector field defined by $\mathbf{F}$ are called **conservative** in $D$ because in this case mechanical energy is conserved; that is, no work is done in the displacement from a point $A$ and back to $A$. Similarly for the displacement of an electrical charge (an electron, for instance) in a conservative electrostatic field.
@@ -372,7 +383,10 @@ $$
 
 Comparing these two formulas, we see that the form (@eq-10-2-4) is exact if and only if there is a differentiable function $f(x, y, z)$ in $D$ such that everywhere in $D$,
 $$
-\mathbf{F} = \operatorname{grad} f, \quad \text{thus} \quad F_1 = \frac{\partial f}{\partial x}, \quad F_2 = \frac{\partial f}{\partial y}, \quad F_3 = \frac{\partial f}{\partial z}.
+\begin{aligned}
+\mathbf{F} &= \operatorname{grad} f, \quad \text{thus} \quad F_1 \\
+&= \frac{\partial f}{\partial x}, \quad F_2 = \frac{\partial f}{\partial y}, \quad F_3 = \frac{\partial f}{\partial z}.
+\end{aligned}
 $$ {#eq-10-2-5}
 
 Hence Theorem 1 implies:
@@ -401,7 +415,10 @@ $$
 $$ {#eq-10-2-6}
 in components (see @sec-curl-vector-field)
 $$
-\frac{\partial F_3}{\partial y} = \frac{\partial F_2}{\partial z}, \quad \frac{\partial F_1}{\partial z} = \frac{\partial F_3}{\partial x}, \quad \frac{\partial F_2}{\partial x} = \frac{\partial F_1}{\partial y}.
+\begin{aligned}
+\frac{\partial F_3}{\partial y} &= \frac{\partial F_2}{\partial z}, \quad \frac{\partial F_1}{\partial z} \\
+&= \frac{\partial F_3}{\partial x}, \quad \frac{\partial F_2}{\partial x} = \frac{\partial F_1}{\partial y}.
+\end{aligned}
 $$ {#eq-10-2-6a}
 
 **(b)** If (@eq-10-2-6) holds in $D$ and $D$ is simply connected, then (@eq-10-2-4) is exact in $D$—and thus (@eq-10-2-1) is path independent by Theorem 3*.
@@ -417,7 +434,7 @@ $$
 $$ {#eq-10-2-6b}
 (which also occurs in (5) of Sec. 1.4 on exact ODEs).
 
-### EXAMPLE 3 Exactness and Independence of Path. Determination of a Potential
+### EXAMPLE Exactness and Independence of Path. Determination of a Potential
 Using (@eq-10-2-6a), show that the differential form under the integral sign of
 $$
 I = \int_C [2xyz^2 \, dx + (x^2 z^2 + z \cos yz) \, dy + (2x^2 yz + y \cos yz) \, dz]
@@ -451,7 +468,7 @@ $$
 
 The assumption in Theorem 3 that $D$ is simply connected is essential and cannot be omitted. Perhaps the simplest example to see this is the following.
 
-### EXAMPLE 4 On the Assumption of Simple Connectedness in Theorem 3
+### EXAMPLE On the Assumption of Simple Connectedness in Theorem 3
 Let
 $$
 F_1 = -\frac{y}{x^2 + y^2}, \quad F_2 = \frac{x}{x^2 + y^2}, \quad F_3 = 0.
@@ -481,7 +498,7 @@ Since $D$ is not simply connected, we cannot apply Theorem 3 and cannot conclude
 
 Although $\mathbf{F} = \operatorname{grad} f$, where $f = \arctan(y/x)$ (verify!), we cannot apply Theorem 1 either because the polar angle $f = \theta = \arctan(y/x)$ is not single-valued, as it is required for a function in calculus. $\square$
 
-![Fig. 226. Example 4](../images/chapter10/fig-10-226.png){#fig-10-226 width=30%}
+![Example 4](../images/chapter10/fig-10-226.png){#fig-10-226 width=30%}
 
 ***
 
@@ -551,7 +568,7 @@ $$
 J_n = \sum_{k=1}^n f(x_k, y_k) \Delta A_k.
 $$
 
-![Fig. 227. Subdivision of a region $R$](../images/chapter10/fig-10-227.png){#fig-10-227 width=30%}
+![Subdivision of a region $R$](../images/chapter10/fig-10-227.png){#fig-10-227 width=30%}
 
 [^2]: A region $R$ is a domain (@sec-calculus-review-functions-several-variables) plus, perhaps, some or all of its boundary points. $R$ is **closed** if its boundary (all its boundary points) are regarded as belonging to $R$; and $R$ is **bounded** if it can be enclosed in a circle of sufficiently large radius. A boundary point $P$ of $R$ is a point (of $R$ or not) such that every disk with center $P$ contains points of $R$ and also points not of $R$.
 
@@ -580,7 +597,7 @@ $$
 $$ {#eq-10-3-2}
 where $A$ is the area of $R$. This is called the **mean value theorem for double integrals**.
 
-![Fig. 228. Formula (1)](../images/chapter10/fig-10-228.png){#fig-10-228 width=30%}
+![Formula (1)](../images/chapter10/fig-10-228.png){#fig-10-228 width=30%}
 
 ### Evaluation of Double Integrals by Two Successive Integrations
 Double integrals over a region $R$ may be evaluated by two successive integrations. We may integrate first over $y$ and then over $x$. Then the formula is
@@ -597,9 +614,9 @@ $$
 
 (see @fig-10-230).
 
-![Fig. 229. Evaluation of a double integral](../images/chapter10/fig-10-229.png){#fig-10-229 width=30%}
+![Evaluation of a double integral](../images/chapter10/fig-10-229.png){#fig-10-229 width=30%}
 
-![Fig. 230. Evaluation of a double integral](../images/chapter10/fig-10-230.png){#fig-10-230 width=30%}
+![Evaluation of a double integral](../images/chapter10/fig-10-230.png){#fig-10-230 width=30%}
 
 The boundary curve of $R$ is now represented by $x = p(y)$ and $x = q(y)$. Treating $y$ as a constant, we first integrate $f(x, y)$ over $x$ from $p(y)$ to $q(y)$ (see @fig-10-230) and then the resulting function of $y$ from $y = c$ to $y = d$.
 
@@ -618,7 +635,7 @@ V = \iint_R f(x, y) \, dx \, dy
 $$
 because the term $f(x_k, y_k) \Delta A_k$ in $J_n$ at the beginning of this section represents the volume of a rectangular box with base of area $\Delta A_k$ and altitude $f(x_k, y_k)$.
 
-![Fig. 231. Double integral as volume](../images/chapter10/fig-10-231.png){#fig-10-231 width=30%}
+![Double integral as volume](../images/chapter10/fig-10-231.png){#fig-10-231 width=30%}
 
 As another application, let $f(x, y)$ be the density (= mass per unit area) of a distribution of mass in the $xy$-plane. Then the total mass $M$ in $R$ is
 $$
@@ -660,7 +677,7 @@ $$ {#eq-10-3-7}
 
 Here we assume the following. The functions $x = x(u, v)$, $y = y(u, v)$ effecting the change are continuous and have continuous partial derivatives in some region $R^*$ in the $uv$-plane such that for every $(u, v)$ in $R^*$ the corresponding point $(x, y)$ lies in $R$ and, conversely, to every $(x, y)$ in $R$ there corresponds one and only one $(u, v)$ in $R^*$; furthermore, the Jacobian $J$ is either positive throughout $R^*$ or negative throughout $R^*$.
 
-### EXAMPLE 1 Change of Variables in a Double Integral
+### EXAMPLE Change of Variables in a Double Integral
 Evaluate the following double integral over the square $R$ in @fig-10-232:
 $$
 \iint_R (x^2 + y^2) \, dx \, dy
@@ -675,7 +692,7 @@ $$
 \iint_R (x^2 + y^2) \, dx \, dy = \int_{0}^{2} \int_{0}^{2} \frac{1}{2}(u^2 + v^2) \left| -\frac{1}{2} \right| \, du \, dv = \frac{8}{3}. \quad \square
 $$
 
-![Fig. 232. Region $R$ in Example 1](../images/chapter10/fig-10-232.png){#fig-10-232 width=30%}
+![Region $R$ in Example 1](../images/chapter10/fig-10-232.png){#fig-10-232 width=30%}
 
 Of particular practical interest are polar coordinates $r$ and $\theta$, which can be introduced by setting $x = r \cos \theta, y = r \sin \theta$. Then
 $$
@@ -687,7 +704,7 @@ $$
 $$ {#eq-10-3-8}
 where $R^*$ is the region in the $r\theta$-plane corresponding to $R$ in the $xy$-plane.
 
-### EXAMPLE 2 Double Integrals in Polar Coordinates. Center of Gravity. Moments of Inertia
+### EXAMPLE Double Integrals in Polar Coordinates. Center of Gravity. Moments of Inertia
 Let $f(x, y) = 1$ be the mass density in the region in @fig-10-233. Find the total mass, the center of gravity, and the moments of inertia $I_x, I_y, I_0$.
 
 **Solution.** We use the polar coordinates just defined and formula (@eq-10-3-8). This gives the total mass
@@ -697,7 +714,10 @@ $$
 
 The center of gravity has the coordinates
 $$
-\bar{x} = \frac{4}{\pi} \int_{0}^{\pi/2} \int_{0}^{1} r \cos \theta \, r \, dr \, d\theta = \frac{4}{\pi} \int_{0}^{\pi/2} \frac{1}{3} \cos \theta \, d\theta = \frac{4}{3\pi} \approx 0.4244,
+\begin{aligned}
+\bar{x} &= \frac{4}{\pi} \int_{0}^{\pi/2} \int_{0}^{1} r \cos \theta \, r \, dr \, d\theta \\
+&= \frac{4}{\pi} \int_{0}^{\pi/2} \frac{1}{3} \cos \theta \, d\theta = \frac{4}{3\pi} \approx 0.4244,
+\end{aligned}
 $$
 $$
 \bar{y} = \frac{4}{3\pi} \quad \text{for reasons of symmetry.}
@@ -715,7 +735,7 @@ I_y = \frac{\pi}{16} \quad \text{for reasons of symmetry,} \quad I_0 = I_x + I_y
 $$
 Why are $\bar{x}$ and $\bar{y}$ less than 1? $\square$
 
-![Fig. 233. Example 2](../images/chapter10/fig-10-233.png){#fig-10-233 width=30%}
+![Example 2](../images/chapter10/fig-10-233.png){#fig-10-233 width=30%}
 
 This is the end of our review on double integrals. These integrals will be needed in this chapter, beginning in the next section.
 
@@ -804,7 +824,7 @@ $$ {#eq-10-4-1}
 
 Here we integrate along the entire boundary $C$ of $R$ in such a sense that $R$ is on the left as we advance in the direction of integration (see @fig-10-234).
 
-![Fig. 234. Region $R$ whose boundary $C$ consists of two parts: $C_1$ is traversed counterclockwise, while $C_2$ is traversed clockwise in such a way that $R$ is on the left for both curves](../images/chapter10/fig-10-234.png){#fig-10-234 width=40%}
+![Region $R$ whose boundary $C$ consists of two parts: $C_1$ is traversed counterclockwise, while $C_2$ is traversed clockwise in such a way that $R$ is on the left for both curves](../images/chapter10/fig-10-234.png){#fig-10-234 width=40%}
 
 [^4]: GEORGE GREEN (1793–1841), English mathematician who was self-educated, started out as a baker, and at his death was fellow of Caius College, Cambridge. His work concerned potential theory in connection with electricity and magnetism, vibrations, waves, and elasticity theory. It remained almost unknown, even in England, until after his death.
 
@@ -817,12 +837,15 @@ $$ {#eq-10-4-1a}
 
 The proof follows after the first example. For $\oint$ see @sec-line-integrals.
 
-### EXAMPLE 1 Verification of Green's Theorem in the Plane
+### EXAMPLE Verification of Green's Theorem in the Plane
 Green's theorem in the plane will be quite important in our further work. Before proving it, let us get used to it by verifying it for $F_1 = y^2 - 7y$, $F_2 = 2xy + 2x$ and $C$ the circle $x^2 + y^2 = 1$.
 
 **Solution.** In (@eq-10-4-1) on the left we get
 $$
-\iint_R \left( \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) \, dx \, dy = \iint_R [(2y + 2) - (2y - 7)] \, dx \, dy = 9 \iint_R dx \, dy = 9\pi
+\begin{aligned}
+\iint_R \left( \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) \, dx \, dy & \\
+&= \iint_R [(2y + 2) - (2y - 7)] \, dx \, dy = 9 \iint_R dx \, dy = 9\pi
+\end{aligned}
 $$
 since the circular disk $R$ has area $\pi$.
 
@@ -849,9 +872,9 @@ c \le y \le d, \quad p(y) \le x \le q(y) $$
 
 (see @fig-10-236).
 
-![Fig. 235. Example of a special region](../images/chapter10/fig-10-235.png){#fig-10-235 width=30%}
+![Example of a special region](../images/chapter10/fig-10-235.png){#fig-10-235 width=30%}
 
-![Fig. 236. Example of a special region](../images/chapter10/fig-10-236.png){#fig-10-236 width=30%}
+![Example of a special region](../images/chapter10/fig-10-236.png){#fig-10-236 width=30%}
 
 Using (@eq-10-3-3) in the last section, we obtain for the second term on the left side of (@eq-10-4-1) taken without the minus sign:
 $$
@@ -878,9 +901,9 @@ This proves (@eq-10-4-1) in Green's theorem if $F_2 = 0$.
 
 The result remains valid if $C$ has portions parallel to the $y$-axis (such as $C_1$ and $C_2$ in @fig-10-237). Indeed, the integrals over these portions are zero because in (@eq-10-4-3) on the right we integrate with respect to $x$. Hence we may add these integrals to the integrals over $C^*$ and $C^{**}$ to obtain the integral over the whole boundary $C$ in (@eq-10-4-3).
 
-![Fig. 237. Proof of Green's theorem](../images/chapter10/fig-10-237.png){#fig-10-237 width=30%}
+![Proof of Green's theorem](../images/chapter10/fig-10-237.png){#fig-10-237 width=30%}
 
-![Fig. 238. Proof of Green's theorem](../images/chapter10/fig-10-238.png){#fig-10-238 width=30%}
+![Proof of Green's theorem](../images/chapter10/fig-10-238.png){#fig-10-238 width=30%}
 
 We now treat the first term in (@eq-10-4-1) on the left in the same way. Instead of (@eq-10-3-3) in the last section we use (@eq-10-3-4), and the second representation of the special region (see @fig-10-236). Then (again changing a direction of integration)
 $$
@@ -898,7 +921,7 @@ The proof thus far covers all regions that are of interest in practical problems
 
 ### Some Applications of Green's Theorem
 
-### EXAMPLE 2 Area of a Plane Region as a Line Integral Over the Boundary
+### EXAMPLE Area of a Plane Region as a Line Integral Over the Boundary
 In (@eq-10-4-1) we first choose $F_1 = 0$, $F_2 = x$ and then $F_1 = -y$, $F_2 = 0$. This gives
 $$
 \iint_R dx \, dy = \oint_C x \, dy \quad \text{and} \quad \iint_R dx \, dy = -\oint_C y \, dx
@@ -914,7 +937,7 @@ $$
 A = \frac{1}{2} \int_{0}^{2\pi} (xy' - yx') \, dt = \frac{1}{2} \int_{0}^{2\pi} [ab \cos^2 t - (-ab \sin^2 t)] \, dt = \pi ab. \quad \square
 $$
 
-### EXAMPLE 3 Area of a Plane Region in Polar Coordinates
+### EXAMPLE Area of a Plane Region in Polar Coordinates
 Let $r$ and $\theta$ be polar coordinates defined by $x = r \cos \theta, y = r \sin \theta$. Then
 $$
 dx = \cos \theta \, dr - r \sin \theta \, d\theta, \quad dy = \sin \theta \, dr + r \cos \theta \, d\theta,
@@ -929,9 +952,9 @@ $$
 A = \frac{1}{2} \int_{0}^{2\pi} a^2 (1 - \cos \theta)^2 \, d\theta = \frac{3\pi}{2} a^2. \quad \square
 $$
 
-![Fig. 239. Cardioid](../images/chapter10/fig-10-239.png){#fig-10-239 width=30%}
+![Cardioid](../images/chapter10/fig-10-239.png){#fig-10-239 width=30%}
 
-### EXAMPLE 4 Transformation of a Double Integral of the Laplacian of a Function into a Line Integral of Its Normal Derivative
+### EXAMPLE Transformation of a Double Integral of the Laplacian of a Function into a Line Integral of Its Normal Derivative
 The Laplacian plays an important role in physics and engineering. A first impression of this was obtained in @sec-gradient-scalar-field-directional-derivative, and we shall discuss this further in @sec-partial-differential-equations. At present, let us use Green's theorem for deriving a basic integral formula involving the Laplacian.
 
 We take a function $w(x, y)$ that is continuous and has continuous first and second partial derivatives in a domain of the $xy$-plane containing a region $R$ of the type indicated in Green's theorem. We set $F_1 = -\partial w / \partial y$ and $F_2 = \partial w / \partial x$. Then $\partial F_1 / \partial y$ and $\partial F_2 / \partial x$ are continuous in $R$, and in (@eq-10-4-1) on the left we obtain
@@ -940,7 +963,10 @@ $$
 $$ {#eq-10-4-6}
 the Laplacian of $w$ (see @sec-gradient-scalar-field-directional-derivative). Furthermore, using those expressions for $F_1$ and $F_2$, we get in (@eq-10-4-1) on the right
 $$
-\oint_C (F_1 \, dx + F_2 \, dy) = \oint_C \left( F_1 \frac{dx}{ds} + F_2 \frac{dy}{ds} \right) ds = \oint_C \left( -\frac{\partial w}{\partial y} \frac{dx}{ds} + \frac{\partial w}{\partial x} \frac{dy}{ds} \right) ds
+\begin{aligned}
+\oint_C (F_1 \, dx + F_2 \, dy) &= \oint_C \left( F_1 \frac{dx}{ds} + F_2 \frac{dy}{ds} \right) ds \\
+&= \oint_C \left( -\frac{\partial w}{\partial y} \frac{dx}{ds} + \frac{\partial w}{\partial x} \frac{dy}{ds} \right) ds
+\end{aligned}
 $$ {#eq-10-4-7}
 where $s$ is the arc length of $C$, and $C$ is oriented as shown in @fig-10-240. The integrand of the last integral may be written as the dot product
 $$
@@ -956,7 +982,7 @@ $$ {#eq-10-4-9}
 
 For instance, $w = x^2 - y^2$ satisfies Laplace's equation $\nabla^2 w = 0$. Hence its normal derivative integrated over a closed curve must give 0. Can you verify this directly by integration, say, for the square $0 \le x \le 1, 0 \le y \le 1$? $\square$
 
-![Fig. 240. Example 4](../images/chapter10/fig-10-240.png){#fig-10-240 width=30%}
+![Example 4](../images/chapter10/fig-10-240.png){#fig-10-240 width=30%}
 
 Green's theorem in the plane can be used in both directions, and thus may aid in the evaluation of a given integral by transforming the given integral into another integral that is easier to solve. This is illustrated further in the problem set. Moreover, and perhaps more fundamentally, Green's theorem will be the essential tool in the proof of a very important integral theorem, namely, Stokes's theorem in @sec-stokes-theorem.
 
@@ -1044,9 +1070,9 @@ $$
 $$ {#eq-10-5-2}
 where $(u, v)$ varies in some region $R$ of the $uv$-plane. This mapping (@eq-10-5-2) maps every point $(u, v)$ in $R$ onto the point of $S$ with position vector $\mathbf{r}(u, v)$. See @fig-10-241(b).
 
-![Fig. 241. Parametric representations of a curve (A) and a surface (B)](../images/chapter10/fig-10-241.png){#fig-10-241 width=60%}
+![Parametric representations of a curve (A) and a surface (B)](../images/chapter10/fig-10-241.png){#fig-10-241 width=60%}
 
-### EXAMPLE 1 Parametric Representation of a Cylinder
+### EXAMPLE Parametric Representation of a Cylinder
 The circular cylinder $x^2 + y^2 = a^2$, $-1 \le z \le 1$, has radius $a$, height 2, and the $z$-axis as axis. A parametric representation is
 $$
 \mathbf{r}(u, v) = [a \cos u, \, a \sin u, \, v] = a \cos u \mathbf{i} + a \sin u \mathbf{j} + v\mathbf{k} $$
@@ -1054,11 +1080,11 @@ $$
 (see @fig-10-242).
 The components of $\mathbf{r}$ are $x = a \cos u$, $y = a \sin u$, $z = v$. The parameters $u, v$ vary in the rectangle $R: 0 \le u \le 2\pi$, $-1 \le v \le 1$ in the $uv$-plane. The curves $u = \text{const}$ are vertical straight lines. The curves $v = \text{const}$ are parallel circles. The point $P$ in @fig-10-242 corresponds to $u = \pi/3 = 60^\circ$, $v = 0.7$. $\square$
 
-![Fig. 242. Parametric representation of a cylinder](../images/chapter10/fig-10-242.png){#fig-10-242 width=25%}
+![Parametric representation of a cylinder](../images/chapter10/fig-10-242.png){#fig-10-242 width=25%}
 
-![Fig. 243. Parametric representation of a sphere](../images/chapter10/fig-10-243.png){#fig-10-243 width=25%}
+![Parametric representation of a sphere](../images/chapter10/fig-10-243.png){#fig-10-243 width=25%}
 
-### EXAMPLE 2 Parametric Representation of a Sphere
+### EXAMPLE Parametric Representation of a Sphere
 A sphere $x^2 + y^2 + z^2 = a^2$ can be represented in the form
 $$
 \mathbf{r}(u, v) = a \cos v \cos u \mathbf{i} + a \cos v \sin u \mathbf{j} + a \sin v \mathbf{k}
@@ -1075,7 +1101,7 @@ $$
 $$ {#eq-10-5-3a}
 where $0 \le u \le 2\pi$, $0 \le v \le \pi$. $\square$
 
-### EXAMPLE 3 Parametric Representation of a Cone
+### EXAMPLE Parametric Representation of a Cone
 A circular cone $z = \sqrt{x^2 + y^2}$, $0 \le z \le H$ can be represented by
 $$
 \mathbf{r}(u, v) = [u \cos v, \, u \sin v, \, u] = u \cos v \mathbf{i} + u \sin v \mathbf{j} + u\mathbf{k},
@@ -1105,7 +1131,7 @@ $$
 \mathbf{n} = \frac{1}{|\mathbf{N}|} \mathbf{N} = \frac{1}{|\mathbf{r}_u \times \mathbf{r}_v|} (\mathbf{r}_u \times \mathbf{r}_v).
 $$ {#eq-10-5-5}
 
-![Fig. 244. Tangent plane and normal vector](../images/chapter10/fig-10-244.png){#fig-10-244 width=30%}
+![Tangent plane and normal vector](../images/chapter10/fig-10-244.png){#fig-10-244 width=30%}
 
 Also, if $S$ is represented by $g(x, y, z) = 0$, then, by Theorem 2 in @sec-gradient-scalar-field-directional-derivative,
 $$
@@ -1117,17 +1143,20 @@ A surface $S$ is called a **smooth surface** if its surface normal depends conti
 ### THEOREM 1 Tangent Plane and Surface Normal
 If a surface $S$ is given by (@eq-10-5-2) with continuous $\mathbf{r}_u = \partial\mathbf{r}/\partial u$ and $\mathbf{r}_v = \partial\mathbf{r}/\partial v$ satisfying (@eq-10-5-4) at every point of $S$, then $S$ has, at every point $P$, a unique tangent plane passing through $P$ and spanned by $\mathbf{r}_u$ and $\mathbf{r}_v$, and a unique normal whose direction depends continuously on the points of $S$. A normal vector is given by (@eq-10-5-4) and the corresponding unit normal vector by (@eq-10-5-5). (See @fig-10-244.)
 
-### EXAMPLE 4 Unit Normal Vector of a Sphere
+### EXAMPLE Unit Normal Vector of a Sphere
 From (@eq-10-5-5a) we find that the sphere $g(x, y, z) = x^2 + y^2 + z^2 - a^2 = 0$ has the unit normal vector
 $$
 \mathbf{n}(x, y, z) = \left[ \frac{x}{a}, \, \frac{y}{a}, \, \frac{z}{a} \right] = \frac{x}{a}\mathbf{i} + \frac{y}{a}\mathbf{j} + \frac{z}{a}\mathbf{k}.
 $$
 We see that $\mathbf{n}$ has the direction of the position vector $[x, y, z]$ of the corresponding point. Is it obvious that this must be the case? $\square$
 
-### EXAMPLE 5 Unit Normal Vector of a Cone
+### EXAMPLE Unit Normal Vector of a Cone
 At the apex of the cone $g(x, y, z) = -z + \sqrt{x^2 + y^2} = 0$ in Example 3, the unit normal vector $\mathbf{n}$ becomes undetermined because from (@eq-10-5-5a) we get
 $$
-\mathbf{n} = \left[ \frac{x}{\sqrt{2(x^2 + y^2)}}, \, \frac{y}{\sqrt{2(x^2 + y^2)}}, \, -\frac{1}{\sqrt{2}} \right] = \frac{1}{\sqrt{2}} \left( \frac{x}{\sqrt{x^2 + y^2}}\mathbf{i} + \frac{y}{\sqrt{x^2 + y^2}}\mathbf{j} - \mathbf{k} \right). \quad \square
+\begin{aligned}
+\mathbf{n} &= \left[ \frac{x}{\sqrt{2(x^2 + y^2)}}, \, \frac{y}{\sqrt{2(x^2 + y^2)}}, \, -\frac{1}{\sqrt{2}} \right] \\
+&= \frac{1}{\sqrt{2}} \left( \frac{x}{\sqrt{x^2 + y^2}}\mathbf{i} + \frac{y}{\sqrt{x^2 + y^2}}\mathbf{j} - \mathbf{k} \right). \quad \square
+\end{aligned}
 $$
 
 We are now ready to discuss surface integrals and their applications, beginning in the next section.
@@ -1241,10 +1270,10 @@ But if $\cos \gamma < 0$, the integral on the right of (@eq-10-6-5b) gets a minu
 
 Other forms of surface integrals will be discussed later in this section.
 
-### EXAMPLE 1 Flux Through a Surface
+### EXAMPLE Flux Through a Surface
 Compute the flux of water through the parabolic cylinder $S: y = x^2$, $0 \le x \le 2$, $0 \le z \le 3$ (@fig-10-245) if the velocity vector is $\mathbf{v} = \mathbf{F} = [3z^2, 6, 6xz]$, speed being measured in meters/sec. (Generally, $\mathbf{F} = \rho \mathbf{v}$, but water has the density $\rho = 1\text{ g/cm}^3 = 1\text{ ton/m}^3$.)
 
-![Fig. 245. Surface $S$ in Example 1](../images/chapter10/fig-10-245.png){#fig-10-245 width=30%}
+![Surface $S$ in Example 1](../images/chapter10/fig-10-245.png){#fig-10-245 width=30%}
 
 **Solution.** Writing $x = u$ and $z = v$, we have $y = x^2 = u^2$. Hence a representation of $S$ is
 $$
@@ -1269,10 +1298,13 @@ $$
 $$
 we see that $\cos \alpha \ge 0, \cos \beta < 0$, and $\cos \gamma = 0$. Hence the second term of (@eq-10-6-5) on the right gets a minus sign, and the last term is absent. This gives, in agreement with the previous result,
 $$
-\iint_S \mathbf{F} \cdot \mathbf{n} \, dA = \int_{0}^{3} \int_{0}^{4} 3z^2 \, dy \, dz - \int_{0}^{2} \int_{0}^{3} 6 \, dz \, dx = \int_{0}^{3} 12z^2 \, dz - \int_{0}^{2} 18 \, dx = 4 \cdot 3^3 - 18 \cdot 2 = 72. \quad \square
+\begin{aligned}
+\iint_S \mathbf{F} \cdot \mathbf{n} \, dA &= \int_{0}^{3} \int_{0}^{4} 3z^2 \, dy \, dz - \int_{0}^{2} \int_{0}^{3} 6 \, dz \, dx \\
+&= \int_{0}^{3} 12z^2 \, dz - \int_{0}^{2} 18 \, dx = 4 \cdot 3^3 - 18 \cdot 2 = 72. \quad \square
+\end{aligned}
 $$
 
-### EXAMPLE 2 Surface Integral
+### EXAMPLE Surface Integral
 Evaluate (@eq-10-6-3) when $\mathbf{F} = [x^2, 0, 3y^2]$ and $S$ is the portion of the plane $x + y + z = 1$ in the first octant (@fig-10-246).
 
 **Solution.** Writing $x = u$ and $y = v$, we have $z = 1 - x - y = 1 - u - v$. Hence we can represent the plane $x + y + z = 1$ in the form $\mathbf{r}(u, v) = [u, v, 1 - u - v]$. We obtain the first-octant portion $S$ of this plane by restricting $x = u$ and $y = v$ to the projection $R$ of $S$ in the $xy$-plane. $R$ is the triangle bounded by the two coordinate axes and the straight line $x + y = 1$, obtained from $x + y + z = 1$ by setting $z = 0$. Thus
@@ -1280,7 +1312,7 @@ $$
 0 \le x \le 1 - y, \quad 0 \le y \le 1.
 $$
 
-![Fig. 246. Portion of a plane in Example 2](../images/chapter10/fig-10-246.png){#fig-10-246 width=30%}
+![Portion of a plane in Example 2](../images/chapter10/fig-10-246.png){#fig-10-246 width=30%}
 
 By inspection or by differentiation,
 $$
@@ -1304,20 +1336,23 @@ The replacement of $\mathbf{n}$ by $-\mathbf{n}$ (hence of $\mathbf{N}$ by $-\ma
 
 In practice, how do we make such a change of $\mathbf{N}$ happen, if $S$ is given in the form (@eq-10-6-1)? The easiest way is to interchange $u$ and $v$, because then $\mathbf{r}_u$ becomes $\mathbf{r}_v$ and conversely, so that $\mathbf{N} = \mathbf{r}_u \times \mathbf{r}_v$ becomes $\mathbf{r}_v \times \mathbf{r}_u = -(\mathbf{r}_u \times \mathbf{r}_v) = -\mathbf{N}$, as wanted. Let us illustrate this.
 
-### EXAMPLE 3 Change of Orientation in a Surface Integral
+### EXAMPLE Change of Orientation in a Surface Integral
 In Example 1 we now represent $S$ by $\tilde{\mathbf{r}} = [v, v^2, u]$, $0 \le v \le 2$, $0 \le u \le 3$. Then
 $$
 \tilde{\mathbf{N}} = \tilde{\mathbf{r}}_u \times \tilde{\mathbf{r}}_v = [0, 0, 1] \times [1, 2v, 0] = [-2v, 1, 0].
 $$
 For $\mathbf{F} = [3z^2, 6, 6xz]$ we now get $\tilde{\mathbf{F}}(S) = [3u^2, 6, 6uv]$. Hence $\tilde{\mathbf{F}}(S) \cdot \tilde{\mathbf{N}} = -6u^2v + 6$ and integration gives the old result times $-1$,
 $$
-\iint_{R^*} \tilde{\mathbf{F}}(S) \cdot \tilde{\mathbf{N}} \, dv \, du = \int_{0}^{3} \int_{0}^{2} (-6u^2 v + 6) \, dv \, du = \int_{0}^{3} (-12u^2 + 12) \, du = -72. \quad \square
+\begin{aligned}
+\iint_{R^*} \tilde{\mathbf{F}}(S) \cdot \tilde{\mathbf{N}} \, dv \, du & \\
+&= \int_{0}^{3} \int_{0}^{2} (-6u^2 v + 6) \, dv \, du = \int_{0}^{3} (-12u^2 + 12) \, du = -72. \quad \square
+\end{aligned}
 $$
 
 ### Orientation of Smooth Surfaces
 A smooth surface $S$ (see @sec-surfaces-surface-integrals) is called **orientable** if the positive normal direction, when given at an arbitrary point $P_0$ of $S$, can be continued in a unique and continuous way to the entire surface. In many practical applications, the surfaces are smooth and thus orientable.
 
-![Fig. 247. Orientation of a surface: (a) Smooth surface, (b) Piecewise smooth surface](../images/chapter10/fig-10-247.png){#fig-10-247 width=50%}
+![Orientation of a surface: (a) Smooth surface, (b) Piecewise smooth surface](../images/chapter10/fig-10-247.png){#fig-10-247 width=50%}
 
 ### Orientation of Piecewise Smooth Surfaces
 Here the following idea will do it. For a smooth orientable surface $S$ with boundary curve $C$ we may associate with each of the two possible orientations of $S$ an orientation of $C$, as shown in @fig-10-247(a). Then a piecewise smooth surface is called orientable if we can orient each smooth piece of $S$ so that along each curve $C^*$ which is a common boundary of two pieces $S_1$ and $S_2$ the positive direction of $C^*$ relative to $S_1$ is opposite to the direction of $C^*$ relative to $S_2$. See @fig-10-247(b) for two adjacent pieces; note the arrows along $C^*$.
@@ -1325,7 +1360,7 @@ Here the following idea will do it. For a smooth orientable surface $S$ with bou
 ### Theory: Nonorientable Surfaces
 A sufficiently small piece of a smooth surface is always orientable. This may not hold for entire surfaces. A well-known example is the Möbius strip,[^5_mobius] shown in @fig-10-248. To make a model, take the rectangular paper in @fig-10-248, make a half-twist, and join the short sides together so that $A$ goes onto $A$, and $B$ onto $B$. At $P_0$ take a normal vector pointing, say, to the left. Displace it along $C$ to the right (in the lower part of the figure) around the strip until you return to $P_0$ and see that you get a normal vector pointing to the right, opposite to the given one. See also Prob. 17.
 
-![Fig. 248. Möbius strip](../images/chapter10/fig-10-248.png){#fig-10-248 width=40%}
+![Möbius strip](../images/chapter10/fig-10-248.png){#fig-10-248 width=40%}
 
 [^5_mobius]: AUGUST FERDINAND MÖBIUS (1790–1868), German mathematician, student of Gauss, known for his work in surface theory, geometry, and complex analysis (see Sec. 17.2).
 
@@ -1349,7 +1384,7 @@ $$ {#eq-10-6-8}
 
 Examples 4 and 5 show how to apply (@eq-10-6-8) to a sphere and a torus. The final example, Example 6, explains how to calculate moments of inertia for a surface.
 
-### EXAMPLE 4 Area of a Sphere
+### EXAMPLE Area of a Sphere
 For a sphere $\mathbf{r}(u, v) = [a \cos v \cos u, a \cos v \sin u, a \sin v]$, $0 \le u \le 2\pi$, $-\pi/2 \le v \le \pi/2$ [see (3) in @sec-surfaces-surface-integrals], we obtain by direct calculation (verify!):
 $$
 \mathbf{r}_u \times \mathbf{r}_v = [a^2 \cos^2 v \cos u, \, a^2 \cos^2 v \sin u, \, a^2 \cos v \sin v].
@@ -1363,7 +1398,7 @@ $$
 A(S) = a^2 \int_{-\pi/2}^{\pi/2} \int_{0}^{2\pi} |\cos v| \, du \, dv = 2\pi a^2 \int_{-\pi/2}^{\pi/2} \cos v \, dv = 4\pi a^2. \quad \square
 $$
 
-### EXAMPLE 5 Torus Surface (Doughnut Surface): Representation and Area
+### EXAMPLE Torus Surface (Doughnut Surface): Representation and Area
 A torus surface $S$ is obtained by rotating a circle $C$ about a straight line $L$ in space so that $C$ does not intersect or touch $L$ but its plane always passes through $L$. If $L$ is the $z$-axis and $C$ has radius $b$ and its center has distance $a$ ($> b$) from $L$, as in @fig-10-249, then $S$ can be represented by
 $$
 \mathbf{r}(u, v) = (a + b \cos v) \cos u \mathbf{i} + (a + b \cos v) \sin u \mathbf{j} + b \sin v \mathbf{k}
@@ -1383,9 +1418,9 @@ $$
 A(S) = \int_{0}^{2\pi} \int_{0}^{2\pi} b(a + b \cos v) \, du \, dv = 4\pi^2 ab. \quad \square
 $$ {#eq-10-6-9}
 
-![Fig. 249. Torus in Example 5](../images/chapter10/fig-10-249.png){#fig-10-249 width=30%}
+![Torus in Example 5](../images/chapter10/fig-10-249.png){#fig-10-249 width=30%}
 
-### EXAMPLE 6 Moment of Inertia of a Surface
+### EXAMPLE Moment of Inertia of a Surface
 Find the moment of inertia $I$ of a spherical lamina $S: x^2 + y^2 + z^2 = a^2$ of constant mass density and total mass $M$ about the $z$-axis.
 
 **Solution.** If a mass is distributed over a surface $S$ and $\sigma(x, y, z)$ is the density of the mass (= mass per unit area), then the moment of inertia $I$ of the mass with respect to a given axis $L$ is defined by the surface integral
@@ -1396,7 +1431,10 @@ where $D(x, y, z)$ is the distance of the point $(x, y, z)$ from $L$. Since, in 
 
 For $S$ we use the same representation as in Example 4. Then $D^2 = x^2 + y^2 = a^2 \cos^2 v$. Also, as in that example, $dA = a^2 \cos v \, du \, dv$. This gives the following result. [In the integration, use $\cos^3 v = \cos v (1 - \sin^2 v)$.]
 $$
-I = \iint_S \sigma D^2 \, dA = \frac{M}{4\pi a^2} \int_{-\pi/2}^{\pi/2} \int_{0}^{2\pi} a^4 \cos^3 v \, du \, dv = M a^2 \int_{-\pi/2}^{\pi/2} \cos^3 v \, dv = \frac{2}{3} Ma^2. \quad \square
+\begin{aligned}
+I &= \iint_S \sigma D^2 \, dA \\
+&= \frac{M}{4\pi a^2} \int_{-\pi/2}^{\pi/2} \int_{0}^{2\pi} a^4 \cos^3 v \, du \, dv = M a^2 \int_{-\pi/2}^{\pi/2} \cos^3 v \, dv = \frac{2}{3} Ma^2. \quad \square
+\end{aligned}
 $$
 
 ### Representations $z = f(x, y)$
@@ -1409,7 +1447,7 @@ $$
 \iint_S G(\mathbf{r}) \, dA = \iint_{R^*} G(x, y, f(x, y)) \sqrt{1 + \left( \frac{\partial f}{\partial x} \right)^2 + \left( \frac{\partial f}{\partial y} \right)^2} \, dx \, dy.
 $$ {#eq-10-6-11}
 
-![Fig. 250. Formula (11)](../images/chapter10/fig-10-250.png){#fig-10-250 width=30%}
+![Formula (11)](../images/chapter10/fig-10-250.png){#fig-10-250 width=30%}
 
 Here $R^*$ is the projection of $S$ into the $xy$-plane (@fig-10-250) and the normal vector $\mathbf{N}$ on $S$ points up. If it points down, the integral on the right is preceded by a minus sign.
 
@@ -1469,7 +1507,7 @@ Evaluate $\iint_S G(\mathbf{r}) \, dA$ for the following data. Indicate the kind
 
 **18. Gauss "Double Ring"** (See Möbius, Works 2, 518–559). Make a paper cross (@fig-10-251) into a "double ring" by joining opposite arms along their outer edges (without twist), one ring below the plane of the cross and the other above. Show experimentally that one can choose any four boundary points $A, B, C, D$ and join $A$ and $C$ as well as $B$ and $D$ by two nonintersecting curves. What happens if you cut along the two curves? If you make a half-twist in each of the two rings and then cut?[^6]
 
-![Fig. 251. Problem 18. Gauss "Double Ring"](../images/chapter10/fig-10-251.png){#fig-10-251 width=40%}
+![Problem 18. Gauss "Double Ring"](../images/chapter10/fig-10-251.png){#fig-10-251 width=40%}
 
 [^6]: JACOB STEINER (1796–1863), Swiss geometer, born in a small village, learned to write only at age 14, became a pupil of Pestalozzi at 18, later studied at Heidelberg and Berlin and, finally, because of his outstanding research, was appointed professor at Berlin University.
 
@@ -1477,7 +1515,10 @@ Evaluate $\iint_S G(\mathbf{r}) \, dA$ for the following data. Indicate the kind
 
 **19. Center of gravity.** Justify the following formulas for the mass $M$ and the center of gravity $(\bar{x}, \bar{y}, \bar{z})$ of a lamina $S$ of density (mass per unit area) $\sigma(x, y, z)$ in space:
 $$
-M = \iint_S \sigma \, dA, \quad \bar{x} = \frac{1}{M} \iint_S x \sigma \, dA, \quad \bar{y} = \frac{1}{M} \iint_S y \sigma \, dA, \quad \bar{z} = \frac{1}{M} \iint_S z \sigma \, dA.
+\begin{aligned}
+M &= \iint_S \sigma \, dA, \quad \bar{x} \\
+&= \frac{1}{M} \iint_S x \sigma \, dA, \quad \bar{y} = \frac{1}{M} \iint_S y \sigma \, dA, \quad \bar{z} = \frac{1}{M} \iint_S z \sigma \, dA.
+\end{aligned}
 $$
 
 **20. Moments of inertia.** Justify the following formulas for the moments of inertia of the lamina in Prob. 19 about the $x$-, $y$-, and $z$-axes, respectively:
@@ -1593,7 +1634,7 @@ $$
 
 Before we prove the theorem, let us show a standard application.
 
-### EXAMPLE 1 Evaluation of a Surface Integral by the Divergence Theorem
+### EXAMPLE Evaluation of a Surface Integral by the Divergence Theorem
 Evaluate
 $$
 I = \iint_S (x^3 \, dy \, dz + x^2 y \, dz \, dx + x^2 z \, dx \, dy)
@@ -1608,7 +1649,7 @@ $$
 = 5 \int_{0}^{b} \int_{0}^{2\pi} \frac{a^4}{4} \cos^2 \theta \, d\theta \, dz = 5 \int_{0}^{b} \frac{a^4 \pi}{4} \, dz = \frac{5\pi}{4} a^4 b. \quad \square
 $$
 
-![Fig. 252. Surface $S$ in Example 1](../images/chapter10/fig-10-252.png){#fig-10-252 width=30%}
+![Surface $S$ in Example 1](../images/chapter10/fig-10-252.png){#fig-10-252 width=30%}
 
 **Proof.** We prove the divergence theorem, beginning with the first equation in (@eq-10-7-2a). This equation is true if and only if the integrals of each component on both sides are equal; that is,
 $$
@@ -1627,7 +1668,7 @@ g(x, y) \le z \le h(x, y)
 $$ {#eq-10-7-6}
 where $(x, y)$ varies in the orthogonal projection $R$ of $T$ in the $xy$-plane. Clearly, $z = g(x, y)$ represents the "bottom" $S_2$ of $S$ (@fig-10-253), whereas $z = h(x, y)$ represents the "top" $S_1$ of $S$, and there may be a remaining vertical portion $S_3$ of $S$. (The portion $S_3$ may degenerate into a curve, as for a sphere.)
 
-![Fig. 253. Example of a special region](../images/chapter10/fig-10-253.png){#fig-10-253 width=30%}
+![Example of a special region](../images/chapter10/fig-10-253.png){#fig-10-253 width=30%}
 
 To prove (@eq-10-7-5), we use (@eq-10-7-6). Since $\mathbf{F}$ is continuously differentiable in some domain containing $T$, we have:
 $$
@@ -1659,7 +1700,7 @@ For any region $T$ that can be subdivided into finitely many special regions by 
 
 The divergence theorem is now proved for any bounded region that is of interest in practical problems. The extension to a most general region $T$ of the type indicated in the theorem would require a certain limit process; this is similar to the situation in the case of Green's theorem in @sec-greens-theorem-plane. $\blacksquare$
 
-### EXAMPLE 2 Verification of the Divergence Theorem
+### EXAMPLE Verification of the Divergence Theorem
 Evaluate $\iint_S (7x\mathbf{i} - z\mathbf{k}) \cdot \mathbf{n} \, dA$ over the sphere $S: x^2 + y^2 + z^2 = 4$  
 **(a)** by (@eq-10-7-2),  
 **(b)** directly.
@@ -1694,7 +1735,10 @@ $$
 $$
 The integral of $\cos v \sin^2 v$ equals $(\sin^3 v)/3$, and that of $\cos^3 v = \cos v (1 - \sin^2 v)$ equals $\sin v - (\sin^3 v)/3$. On $S$ we have $-\pi/2 \le v \le \pi/2$, so that by substituting these limits we get:
 $$
-56\pi \left( 2 - \frac{2}{3} \right) - 16\pi \left( \frac{2}{3} \right) = 56\pi \left( \frac{4}{3} \right) - \frac{32\pi}{3} = \frac{192\pi}{3} = 64\pi. \quad \square
+\begin{aligned}
+56\pi \left( 2 - \frac{2}{3} \right) - 16\pi \left( \frac{2}{3} \right) & \\
+&= 56\pi \left( \frac{4}{3} \right) - \frac{32\pi}{3} = \frac{192\pi}{3} = 64\pi. \quad \square
+\end{aligned}
 $$
 To see the point of Gauss's theorem, compare the amounts of work.
 
@@ -1708,7 +1752,10 @@ $$ {#eq-10-7-9}
 
 In this formula we interchange the two sides, divide by $V(T)$, and set $f = \operatorname{div} \mathbf{F}$. Then by the divergence theorem we obtain for the divergence an integral over the boundary surface $S(T)$ of $T$:
 $$
-\operatorname{div} \mathbf{F}(x_0, y_0, z_0) = \frac{1}{V(T)} \iiint_T \operatorname{div} \mathbf{F} \, dV = \frac{1}{V(T)} \iint_{S(T)} \mathbf{F} \cdot \mathbf{n} \, dA.
+\begin{aligned}
+\operatorname{div} \mathbf{F}(x_0, y_0, z_0) & \\
+&= \frac{1}{V(T)} \iiint_T \operatorname{div} \mathbf{F} \, dV = \frac{1}{V(T)} \iint_{S(T)} \mathbf{F} \cdot \mathbf{n} \, dA.
+\end{aligned}
 $$ {#eq-10-7-10}
 
 We now choose a point $P:(x_1, y_1, z_1)$ in $T$ and let $T$ shrink down onto $P$ so that the maximum distance $d(T)$ of the points of $T$ from $P$ goes to zero. Then $Q:(x_0, y_0, z_0)$ must approach $P$. Hence (@eq-10-7-10) becomes
@@ -1795,7 +1842,7 @@ $$
 
 The divergence theorem has many important applications: In fluid flow, it helps characterize sources and sinks of fluids. In heat flow, it leads to the heat equation. In potential theory, it gives properties of the solutions of Laplace's equation. In this section, we assume that the region $T$ and its boundary surface $S$ are such that the divergence theorem applies.
 
-### EXAMPLE 1 Fluid Flow. Physical Interpretation of the Divergence
+### EXAMPLE Fluid Flow. Physical Interpretation of the Divergence
 From the divergence theorem we may obtain an intuitive interpretation of the divergence of a vector. For this purpose we consider the flow of an incompressible fluid (see @sec-divergence-vector-field) of constant density $\rho = 1$ which is steady, that is, does not vary with time. Such a flow is determined by the field of its velocity vector $\mathbf{v}(P)$ at any point $P$.
 
 Let $S$ be the boundary surface of a region $T$ in space, and let $\mathbf{n}$ be the outer unit normal vector of $S$. Then $\mathbf{v} \cdot \mathbf{n}$ is the normal component of $\mathbf{v}$ in the direction of $\mathbf{n}$, and $|\mathbf{v} \cdot \mathbf{n}| \, dA$ is the mass of fluid leaving $T$ (if $\mathbf{v} \cdot \mathbf{n} \ge 0$ at some $P$) or entering $T$ (if $\mathbf{v} \cdot \mathbf{n} < 0$ at $P$) per unit time through a small portion $\Delta S$ of $S$ of area $\Delta A$. Hence the total mass of fluid that flows across $S$ from $T$ to the outside per unit time is given by the surface integral:
@@ -1822,7 +1869,7 @@ $$
 \iint_S \mathbf{v} \cdot \mathbf{n} \, dA = 0. \quad \square
 $$
 
-### EXAMPLE 2 Modeling of Heat Flow. Heat or Diffusion Equation
+### EXAMPLE Modeling of Heat Flow. Heat or Diffusion Equation
 Physical experiments show that in a body, heat flows in the direction of decreasing temperature, and the rate of flow is proportional to the gradient of the temperature. This means that the velocity $\mathbf{v}$ of the heat flow in a body is of the form:
 $$
 \mathbf{v} = -K \operatorname{grad} U
@@ -1877,7 +1924,7 @@ $$
 $$ {#eq-10-8-6}
 is called **potential theory**. A solution of (@eq-10-8-6) with continuous second-order partial derivatives is called a **harmonic function**. That continuity is needed for application of the divergence theorem in potential theory, where the theorem plays a key role that we want to explore. Further details of potential theory follow in @sec-partial-differential-equations and @sec-complex-analysis-potential-theory.
 
-### EXAMPLE 3 A Basic Property of Solutions of Laplace's Equation
+### EXAMPLE A Basic Property of Solutions of Laplace's Equation
 The integrands in the divergence theorem are $\operatorname{div} \mathbf{F}$ and $\mathbf{F} \cdot \mathbf{n}$ (@sec-triple-integrals-divergence-theorem-gauss). If $\mathbf{F}$ is the gradient of a scalar function, say, $\mathbf{F} = \operatorname{grad} f$, then $\operatorname{div} \mathbf{F} = \operatorname{div}(\operatorname{grad} f) = \nabla^2 f$; see (3), @sec-divergence-vector-field. Also, $\mathbf{F} \cdot \mathbf{n} = \mathbf{n} \cdot \mathbf{F} = \mathbf{n} \cdot \operatorname{grad} f$. This is the directional derivative of $f$ in the outer normal direction of $S$, the boundary surface of the region $T$ in the theorem. This derivative is called the (outer) **normal derivative** of $f$ and is denoted by $\partial f / \partial n$. Thus the formula in the divergence theorem becomes:
 $$
 \iiint_T \nabla^2 f \, dV = \iint_S \frac{\partial f}{\partial n} \, dA.
@@ -1888,10 +1935,13 @@ This is the three-dimensional analog of (9) in @sec-greens-theorem-plane. Becaus
 ### THEOREM 1 A Basic Property of Harmonic Functions
 Let $f(x, y, z)$ be a harmonic function in some domain $D$ in space. Let $S$ be any piecewise smooth closed orientable surface in $D$ whose entire region $T$ it encloses belongs to $D$. Then the integral of the normal derivative of $f$ taken over $S$ is zero. (For "piecewise smooth" see @sec-surfaces-surface-integrals.) $\square$
 
-### EXAMPLE 4 Green's Theorems
+### EXAMPLE Green's Theorems
 Let $f$ and $g$ be scalar functions such that $\mathbf{F} = f \operatorname{grad} g$ satisfies the assumptions of the divergence theorem in some region $T$. Then
 $$
-\operatorname{div} \mathbf{F} = \operatorname{div}(f \operatorname{grad} g) = \operatorname{div} \left[ f \frac{\partial g}{\partial x}, \, f \frac{\partial g}{\partial y}, \, f \frac{\partial g}{\partial z} \right]
+\begin{aligned}
+\operatorname{div} \mathbf{F} &= \operatorname{div}(f \operatorname{grad} g) \\
+&= \operatorname{div} \left[ f \frac{\partial g}{\partial x}, \, f \frac{\partial g}{\partial y}, \, f \frac{\partial g}{\partial z} \right]
+\end{aligned}
 $$
 $$
 = \frac{\partial f}{\partial x} \frac{\partial g}{\partial x} + f \frac{\partial^2 g}{\partial x^2} + \frac{\partial f}{\partial y} \frac{\partial g}{\partial y} + f \frac{\partial^2 g}{\partial y^2} + \frac{\partial f}{\partial z} \frac{\partial g}{\partial z} + f \frac{\partial^2 g}{\partial z^2} = f \nabla^2 g + \operatorname{grad} f \cdot \operatorname{grad} g.
@@ -1915,7 +1965,7 @@ $$ {#eq-10-8-9}
 
 This formula is called **Green's second formula** or (together with the assumptions) the **second form of Green's theorem**. $\square$
 
-### EXAMPLE 5 Uniqueness of Solutions of Laplace's Equation
+### EXAMPLE Uniqueness of Solutions of Laplace's Equation
 Let $f$ be harmonic in a domain $D$ and let $f$ be zero everywhere on a piecewise smooth closed orientable surface $S$ in $D$ whose entire region $T$ it encloses belongs to $D$. Then $\nabla^2 f$ is zero in $T$, and the surface integral in (@eq-10-8-8) is zero, so that (@eq-10-8-8) with $g = f$ gives:
 $$
 \iiint_T \operatorname{grad} f \cdot \operatorname{grad} f \, dV = \iiint_T |\operatorname{grad} f|^2 \, dV = 0.
@@ -2024,11 +2074,11 @@ Here, $\mathbf{F} = [F_1, F_2, F_3]$, $\mathbf{N} = [N_1, N_2, N_3]$, $\mathbf{n
 
 The proof follows after Example 1.
 
-![Fig. 254. Stokes's theorem](../images/chapter10/fig-10-254.png){#fig-10-254 width=30%}
+![Stokes's theorem](../images/chapter10/fig-10-254.png){#fig-10-254 width=30%}
 
-![Fig. 255. Surface $S$ in Example 1](../images/chapter10/fig-10-255.png){#fig-10-255 width=30%}
+![Surface $S$ in Example 1](../images/chapter10/fig-10-255.png){#fig-10-255 width=30%}
 
-### EXAMPLE 1 Verification of Stokes's Theorem
+### EXAMPLE Verification of Stokes's Theorem
 Before we prove Stokes's theorem, let us first get used to it by verifying it for $\mathbf{F} = [y, z, x]$ and $S$ the paraboloid (@fig-10-255):
 $$
 z = f(x, y) = 1 - (x^2 + y^2), \quad z \ge 0.
@@ -2036,7 +2086,10 @@ $$
 
 **Solution.** The curve $C$, oriented as in @fig-10-255, is the circle $\mathbf{r}(s) = [\cos s, \sin s, 0]$. Its unit tangent vector is $\mathbf{r}'(s) = [-\sin s, \cos s, 0]$. The function $\mathbf{F} = [y, z, x]$ on $C$ is $\mathbf{F}(\mathbf{r}(s)) = [\sin s, 0, \cos s]$. Hence:
 $$
-\oint_C \mathbf{F} \cdot d\mathbf{r} = \int_{0}^{2\pi} \mathbf{F}(\mathbf{r}(s)) \cdot \mathbf{r}'(s) \, ds = \int_{0}^{2\pi} [(\sin s)(-\sin s) + 0 + 0] \, ds = -\pi.
+\begin{aligned}
+\oint_C \mathbf{F} \cdot d\mathbf{r} &= \int_{0}^{2\pi} \mathbf{F}(\mathbf{r}(s)) \cdot \mathbf{r}'(s) \, ds \\
+&= \int_{0}^{2\pi} [(\sin s)(-\sin s) + 0 + 0] \, ds = -\pi.
+\end{aligned}
 $$
 
 We now consider the surface integral. We have $F_1 = y, F_2 = z, F_3 = x$, so that in (@eq-10-9-1) we obtain:
@@ -2045,7 +2098,10 @@ $$
 $$
 A normal vector of $S$ is $\mathbf{N} = \operatorname{grad}(z - f(x, y)) = [2x, 2y, 1]$. Hence $(\operatorname{curl} \mathbf{F}) \cdot \mathbf{N} = -2x - 2y - 1$. Now $\mathbf{n} \, dA = \mathbf{N} \, dx \, dy$. Using polar coordinates $r, \theta$ defined by $x = r \cos \theta, y = r \sin \theta$ and denoting the projection of $S$ into the $xy$-plane by $R$, we thus obtain:
 $$
-\iint_S (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} \, dA = \iint_R (\operatorname{curl} \mathbf{F}) \cdot \mathbf{N} \, dx \, dy = \iint_R (-2x - 2y - 1) \, dx \, dy
+\begin{aligned}
+\iint_S (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} \, dA & \\
+&= \iint_R (\operatorname{curl} \mathbf{F}) \cdot \mathbf{N} \, dx \, dy = \iint_R (-2x - 2y - 1) \, dx \, dy
+\end{aligned}
 $$
 $$
 = \int_{0}^{2\pi} \int_{0}^{1} [-2r(\cos \theta + \sin \theta) - 1] \, r \, dr \, d\theta
@@ -2091,19 +2147,25 @@ $$
 
 Here, $F_1 = F_1(x, y, f(x, y))$. Hence by the chain rule (see also @sec-calculus-review-functions-several-variables),
 $$
-\frac{\partial F_1(x, y, f(x, y))}{\partial y} = \frac{\partial F_1(x, y, z)}{\partial y} + \frac{\partial F_1(x, y, z)}{\partial z} \frac{\partial f}{\partial y} \quad [z = f(x, y)].
+\begin{aligned}
+\frac{\partial F_1(x, y, f(x, y))}{\partial y} & \\
+&= \frac{\partial F_1(x, y, z)}{\partial y} + \frac{\partial F_1(x, y, z)}{\partial z} \frac{\partial f}{\partial y} \quad [z = f(x, y)].
+\end{aligned}
 $$
 
 We see that the negative of this derivative equals the integrand in (@eq-10-9-7). This proves (@eq-10-9-3). Relations (@eq-10-9-4) and (@eq-10-9-5) follow in the same way if we use (@eq-10-9-6)(b) and (@eq-10-9-6)(c), respectively. By addition we obtain (@eq-10-9-2a). This proves Stokes's theorem for a surface $S$ that can be represented simultaneously in the forms (@eq-10-9-6).
 
 As in the proof of the divergence theorem, our result may be immediately extended to a surface $S$ that can be decomposed into finitely many pieces, each of which is of the kind just considered. This covers most of the cases of practical interest. The proof in the case of a most general surface $S$ satisfying the assumptions of the theorem would require a limit process; this is similar to the situation in the case of Green's theorem in @sec-greens-theorem-plane. $\blacksquare$
 
-![Fig. 256. Proof of Stokes's theorem](../images/chapter10/fig-10-256.png){#fig-10-256 width=30%}
+![Proof of Stokes's theorem](../images/chapter10/fig-10-256.png){#fig-10-256 width=30%}
 
-### EXAMPLE 2 Green's Theorem in the Plane as a Special Case of Stokes's Theorem
+### EXAMPLE Green's Theorem in the Plane as a Special Case of Stokes's Theorem
 Let $\mathbf{F} = [F_1, F_2] = F_1\mathbf{i} + F_2\mathbf{j}$ be a vector function that is continuously differentiable in a domain in the $xy$-plane containing a simply connected bounded closed region $S$ whose boundary $C$ is a piecewise smooth simple closed curve. Then, according to (@eq-10-9-1),
 $$
-(\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} = (\operatorname{curl} \mathbf{F}) \cdot \mathbf{k} = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}.
+\begin{aligned}
+(\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} & \\
+&= (\operatorname{curl} \mathbf{F}) \cdot \mathbf{k} = \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y}.
+\end{aligned}
 $$
 Hence the formula in Stokes's theorem now takes the form:
 $$
@@ -2111,7 +2173,7 @@ $$
 $$
 This shows that Green's theorem in the plane (@sec-greens-theorem-plane) is a special case of Stokes's theorem. $\square$
 
-### EXAMPLE 3 Evaluation of a Line Integral by Stokes's Theorem
+### EXAMPLE Evaluation of a Line Integral by Stokes's Theorem
 Evaluate $\oint_C \mathbf{F} \cdot d\mathbf{r}$, where $C$ is the circle $x^2 + y^2 = 4, z = -3$, oriented counterclockwise as seen by a person standing at the origin, and, with respect to right-handed Cartesian coordinates,
 $$
 \mathbf{F} = [y, \, xz^3, \, -zy^3] = y\mathbf{i} + xz^3\mathbf{j} - zy^3\mathbf{k}.
@@ -2126,10 +2188,13 @@ $$
 -28 \times 4\pi = -112\pi \approx -352. \quad \square
 $$
 
-### EXAMPLE 4 Physical Meaning of the Curl in Fluid Motion. Circulation
+### EXAMPLE Physical Meaning of the Curl in Fluid Motion. Circulation
 Let $S_{r_0}$ be a circular disk of radius $r_0$ and center $P$ bounded by the circle $C_{r_0}$ (@fig-10-257), and let $\mathbf{F}(Q) = \mathbf{F}(x, y, z)$ be a continuously differentiable vector function in a domain containing $S_{r_0}$. Then by Stokes's theorem and the mean value theorem for surface integrals (see @sec-surface-integrals),
 $$
-\oint_{C_{r_0}} \mathbf{F} \cdot d\mathbf{r} = \iint_{S_{r_0}} (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} \, dA = (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n}(P^*) A_{r_0}
+\begin{aligned}
+\oint_{C_{r_0}} \mathbf{F} \cdot d\mathbf{r} & \\
+&= \iint_{S_{r_0}} (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} \, dA = (\operatorname{curl} \mathbf{F}) \cdot \mathbf{n}(P^*) A_{r_0}
+\end{aligned}
 $$
 where $A_{r_0}$ is the area of $S_{r_0}$ and $P^*$ is a suitable point of $S_{r_0}$. This may be written in the form:
 $$
@@ -2146,9 +2211,9 @@ $$
 $$ {#eq-10-9-8}
 that is, the component of the curl in the positive normal direction can be regarded as the specific circulation (circulation per unit area) of the flow in the surface at the corresponding point. $\square$
 
-![Fig. 257. Example 4](../images/chapter10/fig-10-257.png){#fig-10-257 width=25%}
+![Example 4](../images/chapter10/fig-10-257.png){#fig-10-257 width=25%}
 
-### EXAMPLE 5 Work Done in the Displacement around a Closed Curve
+### EXAMPLE Work Done in the Displacement around a Closed Curve
 Find the work done by the force $\mathbf{F} = 2xy^3 \sin z \mathbf{i} + 3x^2 y^2 \sin z \mathbf{j} + x^2 y^3 \cos z \mathbf{k}$ in the displacement around the curve of intersection of the paraboloid $z = x^2 + y^2$ and the cylinder $(x - 1)^2 + y^2 = 1$.
 
 **Solution.** This work is given by the line integral in Stokes's theorem. Now $\mathbf{F} = \operatorname{grad} f$, where $f = x^2 y^3 \sin z$ and $\operatorname{curl}(\operatorname{grad} f) = \mathbf{0}$ (see (2) in @sec-curl-vector-field), so that $(\operatorname{curl} \mathbf{F}) \cdot \mathbf{n} = 0$ and the work is 0 by Stokes's theorem. This agrees with the fact that the present field is conservative (definition in @sec-gradient-scalar-field-directional-derivative). $\square$
@@ -2218,7 +2283,7 @@ Calculate this line integral by Stokes's theorem for the given $\mathbf{F}$ and 
 
 ***
 
-## Review Questions and Problems {#sec-review-questions-problems-chapter-10}
+## Review Questions and Problems {#sec-review-questions-problems-chapter-10 .unnumbered}
 
 **1.** State from memory how to evaluate a line integral. A surface integral.
 
@@ -2301,7 +2366,7 @@ Evaluate the integral directly or, if possible, by the divergence theorem. Show 
 
 ***
 
-## Summary {#sec-summary-chapter-10}
+## Summary {#sec-summary-chapter-10 .unnumbered}
 
 ### Vector Integral Calculus. Integral Theorems
 
@@ -2309,7 +2374,10 @@ Evaluate the integral directly or, if possible, by the divergence theorem. Show 
 
 The analog of the definite integral of calculus is the line integral (@sec-line-integrals):
 $$
-\int_C \mathbf{F}(\mathbf{r}) \cdot d\mathbf{r} = \int_C (F_1 \, dx + F_2 \, dy + F_3 \, dz) = \int_{a}^{b} \mathbf{F}(\mathbf{r}(t)) \cdot \frac{d\mathbf{r}}{dt} \, dt
+\begin{aligned}
+\int_C \mathbf{F}(\mathbf{r}) \cdot d\mathbf{r} & \\
+&= \int_C (F_1 \, dx + F_2 \, dy + F_3 \, dz) = \int_{a}^{b} \mathbf{F}(\mathbf{r}(t)) \cdot \frac{d\mathbf{r}}{dt} \, dt
+\end{aligned}
 $$ {#eq-10-summary-1}
 where $C: \mathbf{r}(t) = [x(t), y(t), z(t)] = x(t)\mathbf{i} + y(t)\mathbf{j} + z(t)\mathbf{k}$ ($a \le t \le b$) is a curve in space (or in the plane). Physically, (@eq-10-summary-1) may represent the work done by a (variable) force in a displacement. Other kinds of line integrals and their applications are also discussed in @sec-line-integrals.
 

@@ -1,7 +1,3 @@
----
-title: "Partial Differential Equations (PDEs)"
----
-
 # Partial Differential Equations (PDEs) {#sec-partial-differential-equations}
 
 A PDE is an equation that contains one or more partial derivatives of an unknown function that depends on at least two variables. Usually one of these deals with time $t$ and the remaining with space (spatial variable(s)). The most important PDEs are the wave equations that can model the vibrating string (@sec-modeling-vibrating-string-wave-equation, @sec-solution-by-separating-variables, @sec-dalemberts-solution-wave-equation, @sec-laplaces-equation-cylindrical-spherical-coordinates) and the vibrating membrane (@sec-modeling-membrane-two-dimensional-wave-equation, @sec-rectangular-membrane-double-fourier-series, @sec-laplacian-polar-coordinates-circular-membrane), the heat equation for temperature in a bar or wire (@sec-modeling-heat-flow-heat-equation, @sec-heat-equation-solution-fourier-series), and the Laplace equation for electrostatic potentials (@sec-heat-equation-solution-fourier-series, @sec-laplacian-polar-coordinates-circular-membrane, @sec-laplaces-equation-cylindrical-spherical-coordinates). PDEs are very important in dynamics, elasticity, heat transfer, electromagnetic theory, and quantum mechanics. They have a much wider range of applications than ODEs, which can model only the simplest physical systems. Thus PDEs are subjects of many ongoing research and development projects.
@@ -98,7 +94,7 @@ $$
 here, $f(x)$ and $g(y)$ are arbitrary. <span class="math inline">\square</span>
 
 
-## PROBLEM SET 12.1 {#sec-problem-set-12-1}
+## PROBLEM SET 12.1 {#sec-problem-set-12-1 .unnumbered}
 
 **1. Fundamental theorem.** Prove it for second-order PDEs in two and three independent variables. *Hint.* Prove it by substitution.
 
@@ -196,7 +192,7 @@ $u(x, t)$ will be the solution of a PDE that is the model of our physical system
 
 Under these assumptions we may expect solutions $u(x, t)$ that describe the physical reality sufficiently well.
 
-![Fig. 286. Deflected string at fixed time t. Explanation on p. 544](../images/chapter12/fig-12-286.png){#fig-12-286}
+![Deflected string at fixed time t. Explanation on p. 544](../images/chapter12/fig-12-286.png){#fig-12-286}
 
 ### Derivation of the PDE of the Model ("Wave Equation") from Forces
 The model of the vibrating string will consist of a PDE ("wave equation") and additional conditions. To obtain the PDE, we consider the forces acting on a small portion of the string (@fig-12-286). This method is typical of modeling in mechanics and elsewhere.
@@ -213,7 +209,10 @@ $$
 
 Using (@eq-12-2-1), we can divide this by $T$, obtaining
 $$
-\frac{T_2 \sin \beta}{T_2 \cos \beta} - \frac{T_1 \sin \alpha}{T_1 \cos \alpha} = \tan \beta - \tan \alpha = \frac{\rho \Delta x}{T} \frac{\partial^2 u}{\partial t^2}.
+\begin{aligned}
+\frac{T_2 \sin \beta}{T_2 \cos \beta} - \frac{T_1 \sin \alpha}{T_1 \cos \alpha} & \\
+&= \tan \beta - \tan \alpha = \frac{\rho \Delta x}{T} \frac{\partial^2 u}{\partial t^2}.
+\end{aligned}
 $$ {#eq-12-2-2}
 
 Now $\tan \alpha$ and $\tan \beta$ are the slopes of the string at $x$ and $x + \Delta x$:
@@ -350,13 +349,13 @@ $$
 $$
 the $n$th normal mode has $n-1$ nodes, that is, points of the string that do not move (in addition to the fixed endpoints); see @fig-12-287.
 
-![Fig. 287. Normal modes of the vibrating string](../images/chapter12/fig-12-287.png){#fig-12-287}
+![Normal modes of the vibrating string](../images/chapter12/fig-12-287.png){#fig-12-287}
 
 @fig-12-288 shows the second normal mode for various values of $t$. At any instant the string has the form of a sine wave. When the left part of the string is moving down, the other half is moving up, and conversely. For the other modes the situation is similar.
 
 Tuning is done by changing the tension $T$. Our formula for the frequency $\lambda_n / 2\pi = cn / 2L$ of $u_n$ with $c = \sqrt{T/\rho}$ [see (3), @sec-modeling-vibrating-string-wave-equation] confirms that effect because it shows that the frequency is proportional to the tension. $T$ cannot be increased indefinitely, but can you see what to do to get a string with a high fundamental mode? (Think of both $L$ and $\rho$.) Why is a violin smaller than a double-bass?
 
-![Fig. 288. Second normal mode for various values of t](../images/chapter12/fig-12-288.png){#fig-12-288}
+![Second normal mode for various values of t](../images/chapter12/fig-12-288.png){#fig-12-288}
 
 ### Step 3. Solution of the Entire Problem. Fourier Series
 The eigenfunctions (@eq-12-3-11) satisfy the wave equation (@eq-12-3-1) and the boundary conditions (@eq-12-3-2) (string fixed at the ends). A single $u_n$ will generally not satisfy the initial conditions (@eq-12-3-3). But since the wave equation (@eq-12-3-1) is linear and homogeneous, it follows from Fundamental Theorem 1 in @sec-basic-concepts-pdes that the sum of finitely many solutions $u_n$ is a solution of (@eq-12-3-1). To obtain a solution that also satisfies the initial conditions (@eq-12-3-3), we consider the infinite series (with $\lambda_n = cn\pi / L$ as before)
@@ -377,7 +376,10 @@ $$ {#eq-12-3-14}
 ### Satisfying Initial Condition (@eq-12-3-3) (Given Initial Velocity)
 Similarly, by differentiating (@eq-12-3-12) with respect to $t$ and using the second condition in (@eq-12-3-3), we obtain
 $$
-\left. \frac{\partial u}{\partial t} \right|_{t=0} = \sum_{n=1}^{\infty} \left. \left( -B_n \lambda_n \sin \lambda_n t + B_n^* \lambda_n \cos \lambda_n t \right) \sin \frac{n\pi}{L} x \right|_{t=0} = \sum_{n=1}^{\infty} B_n^* \lambda_n \sin \frac{n\pi}{L} x = g(x).
+\begin{aligned}
+\left. \frac{\partial u}{\partial t} \right|_{t=0} & \\
+&= \sum_{n=1}^{\infty} \left. \left( -B_n \lambda_n \sin \lambda_n t + B_n^* \lambda_n \cos \lambda_n t \right) \sin \frac{n\pi}{L} x \right|_{t=0} = \sum_{n=1}^{\infty} B_n^* \lambda_n \sin \frac{n\pi}{L} x = g(x).
+\end{aligned}
 $$
 Hence we must choose the $B_n^*$'s so that for $t=0$ the derivative $\partial u / \partial t$ becomes the Fourier sine series of $g(x)$. Thus, again by (4) in @sec-ch11-forced-oscillations,
 $$
@@ -411,7 +413,7 @@ u(x, t) = \frac{1}{2} \left[ f^*(x - ct) + f^*(x + ct) \right]
 $$ {#eq-12-3-17}
 where $f^*$ is the odd periodic extension of $f$ with the period $2L$ (@fig-12-289). Since the initial deflection $f(x)$ is continuous on the interval $0 \le x \le L$ and zero at the endpoints, it follows from (@eq-12-3-17) that $u(x, t)$ is a continuous function of both variables $x$ and $t$ for all values of the variables. By differentiating (@eq-12-3-17) we see that $u(x, t)$ is a solution of (@eq-12-3-1), provided $f(x)$ is twice differentiable on the interval $0 < x < L$, and has one-sided second derivatives at $x = 0$ and $x = L$, which are zero. Under these conditions $u(x, t)$ is established as a solution of (@eq-12-3-1), satisfying (@eq-12-3-2) and (@eq-12-3-3) with $g(x) = 0$.
 
-![Fig. 289. Odd periodic extension of f(x)](../images/chapter12/fig-12-289.png){#fig-12-289}
+![Odd periodic extension of f(x)](../images/chapter12/fig-12-289.png){#fig-12-289}
 
 ### Generalized Solution
 If $f'(x)$ and $f''(x)$ are merely piecewise continuous (see @sec-laplace-transform-linearity), or if those one-sided derivatives are not zero, then for each $t$ there will be finitely many values of $x$ at which the second derivatives of $u$ appearing in (@eq-12-3-1) do not exist. Except at these points the wave equation will still be satisfied. We may then regard $u(x, t)$ as a **"generalized solution"**, as it is called, that is, as a solution in a broader sense. For instance, a triangular initial deflection as in Example 1 (below) leads to a generalized solution.
@@ -419,14 +421,14 @@ If $f'(x)$ and $f''(x)$ are merely piecewise continuous (see @sec-laplace-transf
 ### Physical Interpretation of the Solution (@eq-12-3-17)
 The graph of $f^*(x - ct)$ is obtained from the graph of $f^*(x)$ by shifting the latter $ct$ units to the right (@fig-12-290). This means that $f^*(x - ct)$ ($c > 0$) represents a wave that is traveling to the right as $t$ increases. Similarly, $f^*(x + ct)$ represents a wave that is traveling to the left, and $u(x, t)$ is the superposition of these two waves.
 
-![Fig. 290. Interpretation of (17)](../images/chapter12/fig-12-290.png){#fig-12-290}
+![Interpretation of (17)](../images/chapter12/fig-12-290.png){#fig-12-290}
 
 ### Vibrating String if the Initial Deflection Is Triangular {#sec-vibrating-string-initial-deflection-triangular}
 
 Find the solution of the wave equation (@eq-12-3-1) satisfying (@eq-12-3-2) and corresponding to the triangular initial deflection
 $$
 f(x) = \begin{cases}
-\frac{2k}{L} x & \text{if } 0 \le x \le \frac{L}{2} \
+\frac{2k}{L} x & \text{if } 0 \le x \le \frac{L}{2} \\
 \frac{2k}{L} (L - x) & \text{if } \frac{L}{2} \le x \le L
 \end{cases}
 $$
@@ -439,10 +441,10 @@ $$
 
 For graphing the solution we may use $u(x, 0) = f(x)$ and the above interpretation of the two functions in the representation (@eq-12-3-17). This leads to the graph shown in @fig-12-291. <span class="math inline">\square</span>
 
-![Fig. 291. Solution u(x, t) in Example 1 for various values of t (right part of the figure) obtained as the superposition of a wave traveling to the right (dashed) and a wave traveling to the left (left part of the figure)](../images/chapter12/fig-12-291.png){#fig-12-291}
+![Solution u(x, t) in Example 1 for various values of t (right part of the figure) obtained as the superposition of a wave traveling to the right (dashed) and a wave traveling to the left (left part of the figure)](../images/chapter12/fig-12-291.png){#fig-12-291}
 
 
-## PROBLEM SET 12.3 {#sec-problem-set-12-3}
+## PROBLEM SET 12.3 {#sec-problem-set-12-3 .unnumbered}
 
 **1. Frequency.** How does the frequency of the fundamental mode of the vibrating string depend on the length of the string? On the mass per unit length? What happens if we double the tension? Why is a contrabass larger than a violin?
 
@@ -480,7 +482,7 @@ $$
 $$ {#eq-12-3-21}
 where $c^2 = EI / \rho A$ ($E = \text{Young's modulus of elasticity}$, $I = \text{moment of inertia of the cross section with respect to the } y\text{-axis}$, $\rho = \text{density}$, $A = \text{cross-sectional area}$).
 
-![Fig. 292. Elastic beam](../images/chapter12/fig-12-292.png){#fig-12-292}
+![Elastic beam](../images/chapter12/fig-12-292.png){#fig-12-292}
 
 **15.** Substituting $u = F(x)G(t)$ into (@eq-12-3-21), show that
 $$
@@ -493,7 +495,7 @@ $$
 G(t) = a \cos c \beta^2 t + b \sin c \beta^2 t.
 $$
 
-![Fig. 293. Supports of a beam](../images/chapter12/fig-12-293.png){#fig-12-293}
+![Supports of a beam](../images/chapter12/fig-12-293.png){#fig-12-293}
 
 **16. Simply supported beam in @fig-12-293(A).** Find solutions $u_n = F_n(x)G_n(t)$ of (@eq-12-3-21) corresponding to zero initial velocity and satisfying the boundary conditions
 $$
@@ -649,7 +651,7 @@ Here, $\Phi = \Phi(x, y)$, $\Psi = \Psi(x, y)$, $F_1 = F_1(v, w, u, u_v, u_w)$, 
 The theory of characteristics gives d’Alembert’s solution in a systematic fashion. To see this, we write the wave equation $u_{tt} - c^2 u_{xx} = 0$ in the form (@eq-12-4-14) by setting $y = ct$. By the chain rule, $u_t = u_y y_t = c u_y$ and $u_{tt} = c^2 u_{yy}$. Division by $c^2$ gives $u_{yy} - u_{xx} = 0$, as stated before. Hence the characteristic equation is $(y')^2 - 1 = (y' + 1)(y' - 1) = 0$. The two families of solutions (characteristics) are $\Phi(x, y) = y + x = \text{const}$ and $\Psi(x, y) = y - x = \text{const}$. This gives the new variables $v = \Phi = y + x = ct + x$ and $w = \Psi = y - x = ct - x$ and d’Alembert’s solution $u = \phi(x + ct) + \psi(x - ct)$. <span class="math inline">\square</span>
 
 
-## PROBLEM SET 12.4 {#sec-problem-set-12-4}
+## PROBLEM SET 12.4 {#sec-problem-set-12-4 .unnumbered}
 
 **1.** Show that $c$ is the speed of each of the two waves given by (@eq-12-4-4).
 
@@ -718,6 +720,7 @@ $$
 \mathbf{v} = -K \operatorname{grad} u
 $$ {#eq-12-5-1}
 where $u(x, y, z, t)$ is the temperature at a point $(x, y, z)$ and time $t$.
+
 3. The thermal conductivity $K$ is constant, as is the case for homogeneous material and nonextreme temperatures.
 
 Under these assumptions we can model heat flow as follows.
@@ -733,7 +736,10 @@ $$
 
 Note that, so far, this parallels the derivation on fluid flow in Example 1 of @sec-further-applications-divergence-theorem. Using Gauss's theorem (@sec-triple-integrals-divergence-theorem-gauss), we now convert our surface integral into a volume integral over the region $T$. Because of (@eq-12-5-1) this gives [use (3) in @sec-divergence-vector-field]
 $$
-\iint_S \mathbf{v} \cdot \mathbf{n} \, dA = -K \iint_S (\operatorname{grad} u) \cdot \mathbf{n} \, dA = -K \iiint_T \operatorname{div} (\operatorname{grad} u) \, dx \, dy \, dz
+\begin{aligned}
+\iint_S \mathbf{v} \cdot \mathbf{n} \, dA &= -K \iint_S (\operatorname{grad} u) \cdot \mathbf{n} \, dA \\
+&= -K \iiint_T \operatorname{div} (\operatorname{grad} u) \, dx \, dy \, dz
+\end{aligned}
 $$
 $$
 = -K \iiint_T \nabla^2 u \, dx \, dy \, dz.
@@ -801,7 +807,7 @@ Here we must have $f(0) = 0$ and $f(L) = 0$ because of (@eq-12-6-2).
 
 We shall determine a solution $u(x, t)$ of (@eq-12-6-1) satisfying (@eq-12-6-2) and (@eq-12-6-3)—one initial condition will be enough, as opposed to two initial conditions for the wave equation. Technically, our method will parallel that for the wave equation in @sec-solution-by-separating-variables: a separation of variables, followed by the use of Fourier series. You may find a step-by-step comparison worthwhile.
 
-![Fig. 294. Bar under consideration](../images/chapter12/fig-12-294.png){#fig-12-294}
+![Bar under consideration](../images/chapter12/fig-12-294.png){#fig-12-294}
 
 ### Step 1. Two ODEs from the Heat Equation (@eq-12-6-1)
 Substitution of a product $u(x, t) = F(x)G(t)$ into (@eq-12-6-1) gives $F \dot{G} = c^2 F'' G$ with $\dot{G} = dG/dt$ and $F'' = d^2F/dx^2$. To separate the variables, we divide by $c^2FG$, obtaining
@@ -878,7 +884,7 @@ $$
 B_n = \frac{2}{L} \int_0^L f(x) \sin \frac{n\pi x}{L} \, dx \quad (n = 1, 2, \dots).
 $$ {#eq-12-6-10}
 
-The solution of our problem can be established, assuming that $f(x)$ is piecewise continuous on the interval $0 \le x \le L$ and has one-sided derivatives at all interior points of that interval; that is, under these assumptions the series (@eq-12-6-9) with coefficients (@eq-12-6-10) is the solution of our physical problem. A proof requires knowledge of uniform convergence and will be given at a later occasion (@sec-problem-set-15-5).
+The solution of our problem can be established, assuming that $f(x)$ is piecewise continuous on the interval $0 \le x \le L$ and has one-sided derivatives at all interior points of that interval; that is, under these assumptions the series (@eq-12-6-9) with coefficients (@eq-12-6-10) is the solution of our physical problem. A proof requires knowledge of uniform convergence and will be given at a later occasion ([Problem Set 15.5](ch15.qmd#sec-problem-set-15-5)).
 
 Because of the exponential factor, all the terms in (@eq-12-6-9) approach zero as $t$ approaches infinity. The rate of decay increases with $n$.
 
@@ -918,13 +924,13 @@ Hence the maximum temperature drops to $50^\circ\text{C}$ in $t = (\ln 0.5) / (-
 
 Had we chosen a bigger $n$, the decay would have been still faster, and in a sum or series of such terms, each term has its own rate of decay, and terms with large $n$ are practically 0 after a very short time. Our next example is of this type, and the curve in @fig-12-295 corresponding to $t = 0.5$ looks almost like a sine curve; that is, it is practically the graph of the first term of the solution.
 
-![Fig. 295. Example 3. Decrease of temperature with time t for L = \pi and c = 1](../images/chapter12/fig-12-295.png){#fig-12-295}
+![Example 3. Decrease of temperature with time t for L = \pi and c = 1](../images/chapter12/fig-12-295.png){#fig-12-295}
 
 ### "Triangular" Initial Temperature in a Bar {#sec-triangular-initial-temperature-in-a-bar}
 Find the temperature in a laterally insulated bar of length $L$ whose ends are kept at temperature 0, assuming that the initial temperature is
 $$
 f(x) = \begin{cases}
-x & \text{if } 0 \le x \le L/2 \
+x & \text{if } 0 \le x \le L/2 \\
 L - x & \text{if } L/2 \le x \le L
 \end{cases}
 $$
@@ -984,7 +990,10 @@ Find the temperature in the bar in Example 3, assuming that the ends are insulat
 
 **Solution.** For the triangular initial temperature, (@eq-12-6-13) gives $A_0 = L/4$ and (see also Example 4 in @sec-ch11-forced-oscillations with $k = L/2$)
 $$
-A_n = \frac{2}{L} \left[ \int_0^{L/2} x \cos \frac{n\pi x}{L} \, dx + \int_{L/2}^L (L-x) \cos \frac{n\pi x}{L} \, dx \right] = \frac{2L}{n^2\pi^2} \left( 2 \cos \frac{n\pi}{2} - \cos n\pi - 1 \right).
+\begin{aligned}
+A_n &= \frac{2}{L} \left[ \int_0^{L/2} x \cos \frac{n\pi x}{L} \, dx + \int_{L/2}^L (L-x) \cos \frac{n\pi x}{L} \, dx \right] \\
+&= \frac{2L}{n^2\pi^2} \left( 2 \cos \frac{n\pi}{2} - \cos n\pi - 1 \right).
+\end{aligned}
 $$
 
 Hence the solution (@eq-12-6-12) is
@@ -1009,7 +1018,7 @@ $$ {#eq-12-6-14}
 * **Second BVP or Neumann Problem** if the normal derivative $u_n = \partial u / \partial n$ is prescribed on $C$ ("Neumann boundary condition")
 * **Third BVP, Mixed BVP, or Robin Problem** if $u$ is prescribed on a portion of $C$ and $u_n$ on the rest of $C$ ("Mixed boundary condition").
 
-![Fig. 296. Rectangle R and given boundary values](../images/chapter12/fig-12-296.png){#fig-12-296}
+![Rectangle R and given boundary values](../images/chapter12/fig-12-296.png){#fig-12-296}
 
 #### Dirichlet Problem in a Rectangle R (@fig-12-296)
 We consider a Dirichlet problem for Laplace's equation (@eq-12-6-14) in a rectangle $R$, assuming that the temperature $u(x, y)$ equals a given function $f(x)$ on the upper side and 0 on the other three sides of the rectangle.
@@ -1092,7 +1101,7 @@ Actually, in the steady-state case, the two-dimensional wave equation (to be con
 This is another impressive demonstration of the unifying power of mathematics. It illustrates that entirely different physical systems may have the same mathematical model and can thus be treated by the same mathematical methods.
 
 
-## PROBLEM SET 12.6 {#sec-problem-set-12-6}
+## PROBLEM SET 12.6 {#sec-problem-set-12-6 .unnumbered}
 
 **1. Decay.** How does the rate of decay of (@eq-12-6-8) with fixed $n$ depend on the specific heat, the density, and the thermal conductivity of the material?
 
@@ -1155,7 +1164,7 @@ $$
 
 (c) Boundary conditions of your choice (such that the solution is not identically zero).
 
-![Fig. 297. Square plate](../images/chapter12/fig-12-297.png){#fig-12-297}
+![Square plate](../images/chapter12/fig-12-297.png){#fig-12-297}
 
 **21. Heat flow in a plate.** The faces of the thin square plate in @fig-12-297 with side $a = 24$ are perfectly insulated. The upper side is kept at $25^\circ\text{C}$ and the other sides are kept at $0^\circ\text{C}$. Find the steady-state temperature $u(x, y)$ in the plate.
 
@@ -1267,12 +1276,12 @@ Find the temperature in the infinite bar if the initial temperature is (@fig-12-
 
 $$
 f(x) = \begin{cases}
-U_0 & \text{if } |x| < 1 \
+U_0 & \text{if } |x| < 1 \\
 0 & \text{if } |x| > 1
 \end{cases} \quad (U_0 = \text{const}).
 $$
 
-![Fig. 298. Initial temperature in Example 1](../images/chapter12/fig-12-298.png){#fig-12-298}
+![Initial temperature in Example 1](../images/chapter12/fig-12-298.png){#fig-12-298}
 
 **Solution.** From (@eq-12-7-11) we have
 $$
@@ -1284,9 +1293,9 @@ $$
 u(x, t) = \frac{U_0}{\sqrt{\pi}} \int_{-(1+x)/(2c\sqrt{t})}^{(1-x)/(2c\sqrt{t})} e^{-z^2} \, dz \quad (t > 0).
 $$ {#eq-12-7-13}
 
-We mention that this integral is not an elementary function, but can be expressed in terms of the error function, whose values have been tabulated (see CAS Project 9, @sec-problem-set-12-7). @fig-12-299 shows $u(x, t)$ for $U_0 = 100^\circ\text{C}$, $c^2 = 1\text{ cm}^2/\text{sec}$, and several values of $t$. <span class="math inline">\square</span>
+We mention that this integral is not an elementary function, but can be expressed in terms of the error function, whose values have been tabulated (see CAS Project 9, [Problem Set 12.7](#sec-problem-set-12-7)). @fig-12-299 shows $u(x, t)$ for $U_0 = 100^\circ\text{C}$, $c^2 = 1\text{ cm}^2/\text{sec}$, and several values of $t$. <span class="math inline">\square</span>
 
-![Fig. 299. Solution u(x, t) in Example 1 for U_0 = 100^\circ\text{C}, c^2 = 1\text{ cm}^2\text{/sec}, and several values of t](../images/chapter12/fig-12-299.png){#fig-12-299}
+![Solution u(x, t) in Example 1 for U_0 = 100^\circ\text{C}, c^2 = 1\text{ cm}^2\text{/sec}, and several values of t](../images/chapter12/fig-12-299.png){#fig-12-299}
 
 ### Use of Fourier Transforms
 The Fourier transform is closely related to the Fourier integral, from which we obtained the transform in @sec-fourier-transform. And the transition to the Fourier cosine and sine transform in @sec-fourier-cosine-sine-transforms was even simpler. Hence it should not surprise you that we can use these transforms for solving our present or similar problems. The Fourier transform applies to problems concerning the entire axis, and the Fourier cosine and sine transforms to problems involving the positive half-axis. Let us explain these transform methods by typical applications that fit our present discussion.
@@ -1397,7 +1406,10 @@ This solution formula of our problem agrees with (@eq-12-7-11). We wrote $(f * g
 ### Fourier Sine Transform Applied to the Heat Equation {#sec-fourier-sine-transform-applied-to-the-heat-equation}
 If a laterally insulated bar extends from $x = 0$ to infinity, we can use the Fourier sine transform. We let the initial temperature be $u(x, 0) = f(x)$ and impose the boundary condition $u(0, t) = 0$. Then from the heat equation and (9b) in @sec-fourier-cosine-sine-transforms, since $f(0) = u(0, 0) = 0$, we obtain
 $$
-\mathcal{F}_s(u_t) = \frac{\partial \hat{u}_s}{\partial t} = c^2 \mathcal{F}_s(u_{xx}) = c^2 \left( -w^2 \hat{u}_s(w, t) + \sqrt{\frac{2}{\pi}} w u(0, t) \right) = -c^2 w^2 \hat{u}_s(w, t).
+\begin{aligned}
+\mathcal{F}_s(u_t) &= \frac{\partial \hat{u}_s}{\partial t} \\
+&= c^2 \mathcal{F}_s(u_{xx}) = c^2 \left( -w^2 \hat{u}_s(w, t) + \sqrt{\frac{2}{\pi}} w u(0, t) \right) = -c^2 w^2 \hat{u}_s(w, t).
+\end{aligned}
 $$
 
 This is a first-order ODE $\partial \hat{u}_s / \partial t + c^2 w^2 \hat{u}_s = 0$. Its solution is
@@ -1421,10 +1433,10 @@ $$ {#eq-12-7-20}
 
 @fig-12-300 shows (@eq-12-7-20) with $c=1$ for $f(x) = 1$ if $0 \le x \le 1$ and 0 otherwise, graphed over the $xt$-plane for $0 \le x \le 2$, $0.01 \le t \le 1.5$. Note that the curves of $u(x, t)$ for constant $t$ resemble those in @fig-12-299. <span class="math inline">\square</span>
 
-![Fig. 300. Solution (20) in Example 4](../images/chapter12/fig-12-300.png){#fig-12-300}
+![Solution (20) in Example 4](../images/chapter12/fig-12-300.png){#fig-12-300}
 
 
-## PROBLEM SET 12.7 {#sec-problem-set-12-7}
+## PROBLEM SET 12.7 {#sec-problem-set-12-7 .unnumbered}
 
 **1. CAS PROJECT. Heat Flow.**
 (a) Graph the basic @fig-12-299.
@@ -1472,7 +1484,10 @@ $$
 
 **13.** Let $f(x) = 1$ when $x > 0$ and $0$ when $x < 0$. Using $\text{erf}(\infty) = 1$, show that (@eq-12-7-12) then gives
 $$
-u(x, t) = \frac{1}{\sqrt{\pi}} \int_{-x/(2c\sqrt{t})}^{\infty} e^{-z^2} \, dz = \frac{1}{2} + \frac{1}{2} \text{erf}\left( \frac{x}{2c\sqrt{t}} \right) \quad (t > 0).
+\begin{aligned}
+u(x, t) &= \frac{1}{\sqrt{\pi}} \int_{-x/(2c\sqrt{t})}^{\infty} e^{-z^2} \, dz \\
+&= \frac{1}{2} + \frac{1}{2} \text{erf}\left( \frac{x}{2c\sqrt{t}} \right) \quad (t > 0).
+\end{aligned}
 $$
 
 **14.** Express the temperature (@eq-12-7-13) in terms of the error function.
@@ -1517,7 +1532,7 @@ T\Delta x [u_y(x_1, y + \Delta y) - u_y(x_2, y)]
 $$ {#eq-12-8-2}
 where $x_1$ and $x_2$ are values between $x$ and $x + \Delta x$.
 
-![Fig. 301. Vibrating membrane](../images/chapter12/fig-12-301.png){#fig-12-301}
+![Vibrating membrane](../images/chapter12/fig-12-301.png){#fig-12-301}
 
 ### Newton's Second Law Gives the PDE of the Model
 By Newton's second law (see @sec-free-oscillations) the sum of the forces given by (@eq-12-8-1) and (@eq-12-8-2) is equal to the mass $\rho \Delta A$ of that small portion times the acceleration $\partial^2 u / \partial t^2$; here $\rho$ is the mass of the undeflected membrane per unit area, and $\Delta A = \Delta x \Delta y$ is the area of that portion when it is undeflected. Thus
@@ -1568,7 +1583,7 @@ Let us consider the rectangular membrane $R$ in @fig-12-302. This is our first i
 * **Step 2.** From the solutions of those ODEs we determine solutions (@eq-12-9-10) of (@eq-12-9-1) ("eigenfunctions" $u_{mn}$) that satisfy the boundary condition (@eq-12-9-2).
 * **Step 3.** We compose the $u_{mn}$ into a double series (@eq-12-9-14) solving the whole model (@eq-12-9-1), (@eq-12-9-2), (@eq-12-9-3a), (@eq-12-9-3b).
 
-![Fig. 302. Rectangular membrane](../images/chapter12/fig-12-302.png){#fig-12-302}
+![Rectangular membrane](../images/chapter12/fig-12-302.png){#fig-12-302}
 
 ### Step 1. Three ODEs From the Wave Equation (@eq-12-9-1)
 To obtain ODEs from (@eq-12-9-1), we apply two successive separations of variables. In the first separation we set $u(x, y, t) = F(x, y)G(t)$. Substitution into (@eq-12-9-1) gives
@@ -1724,14 +1739,17 @@ because $1^2 + 8^2 = 4^2 + 7^2 = 65$.
 
 This happens because 65 can be expressed as the sum of two squares of positive integers in several ways. According to a theorem by Gauss, this is the case for every sum of two squares among whose prime factors there are at least two different ones of the form $4n+1$ where $n$ is a positive integer. In our case we have $65 = 5 \times 13 = (4 \times 1 + 1)(4 \times 3 + 1)$. <span class="math inline">\square</span>
 
-![Fig. 303. Nodal lines of the solutions u_11, u_12, u_21, u_22, u_13, u_31 in the case of the square membrane](../images/chapter12/fig-12-303.png){#fig-12-303}
+![Nodal lines of the solutions u_11, u_12, u_21, u_22, u_13, u_31 in the case of the square membrane](../images/chapter12/fig-12-303.png){#fig-12-303}
 
-![Fig. 304. Nodal lines of the solution (12) for some values of B_21](../images/chapter12/fig-12-304.png){#fig-12-304}
+![Nodal lines of the solution (12) for some values of B_21](../images/chapter12/fig-12-304.png){#fig-12-304}
 
 ### Step 3. Solution of the Model (@eq-12-9-1), (@eq-12-9-2), (@eq-12-9-3a), (@eq-12-9-3b). Double Fourier Series
 So far we have solutions (@eq-12-9-10) satisfying (@eq-12-9-1) and (@eq-12-9-2) only. To obtain the solutions that also satisfy (@eq-12-9-3a), (@eq-12-9-3b), we proceed as in @sec-solution-by-separating-variables. We consider the double series
 $$
-u(x, y, t) = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} u_{mn}(x, y, t) = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} \left( B_{mn} \cos \lambda_{mn} t + B_{mn}^* \sin \lambda_{mn} t \right) \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b}.
+\begin{aligned}
+u(x, y, t) &= \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} u_{mn}(x, y, t) \\
+&= \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} \left( B_{mn} \cos \lambda_{mn} t + B_{mn}^* \sin \lambda_{mn} t \right) \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b}.
+\end{aligned}
 $$ {#eq-12-9-14}
 
 From (@eq-12-9-14) and (@eq-12-9-3a), setting $t=0$, we have
@@ -1766,12 +1784,18 @@ for the Fourier coefficients of $f(x, y)$ in the double Fourier series (@eq-12-9
 
 The $B_{mn}$ in (@eq-12-9-14) are now determined in terms of $f(x, y)$. To determine the $B_{mn}^*$, we differentiate (@eq-12-9-14) termwise with respect to $t$; using (@eq-12-9-3b), we obtain
 $$
-\left. \frac{\partial u}{\partial t} \right|_{t=0} = \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} B_{mn}^* \lambda_{mn} \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b} = g(x, y).
+\begin{aligned}
+\left. \frac{\partial u}{\partial t} \right|_{t=0} & \\
+&= \sum_{m=1}^{\infty} \sum_{n=1}^{\infty} B_{mn}^* \lambda_{mn} \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b} = g(x, y).
+\end{aligned}
 $$
 
 Suppose that $g(x, y)$ can be developed in this double Fourier series. Then, proceeding as before, we find that the coefficients are
 $$
-B_{mn}^* = \frac{4}{ab \lambda_{mn}} \int_0^b \int_0^a g(x, y) \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b} \, dx \, dy \quad (m = 1, 2, \dots; \ n = 1, 2, \dots).
+\begin{aligned}
+B_{mn}^* &= \frac{4}{ab \lambda_{mn}} \int_0^b \int_0^a g(x, y) \sin \frac{m\pi x}{a} \sin \frac{n\pi y}{b} \, dx \, dy \quad (m \\
+&= 1, 2, \dots; \ n = 1, 2, \dots).
+\end{aligned}
 $$ {#eq-12-9-19}
 
 #### Result
@@ -1802,7 +1826,10 @@ $$
 
 For even $m$ or $n$ we get 0. Together with the factor $1/20$ we thus have $B_{mn} = 0$ if $m$ or $n$ is even, and
 $$
-B_{mn} = \frac{256 \times 32 \times 0.1}{20 m^3 n^3 \pi^6} = \frac{256 \times 1.6}{\pi^6 m^3 n^3} \approx \frac{0.426050}{m^3 n^3} \quad (m, n \text{ both odd}).
+\begin{aligned}
+B_{mn} &= \frac{256 \times 32 \times 0.1}{20 m^3 n^3 \pi^6} \\
+&= \frac{256 \times 1.6}{\pi^6 m^3 n^3} \approx \frac{0.426050}{m^3 n^3} \quad (m, n \text{ both odd}).
+\end{aligned}
 $$
 
 From this, (@eq-12-9-9), and (@eq-12-9-14) we obtain the answer
@@ -1818,10 +1845,10 @@ $$
 
 To discuss this solution, we note that the first term is very similar to the initial shape of the membrane, has no nodal lines, and is by far the dominating term because the coefficients of the next terms are much smaller. The second term has two horizontal nodal lines ($y = 2/3, 4/3$), the third term two vertical ones ($x = 4/3, 8/3$), the fourth term two horizontal and two vertical ones, and so on. <span class="math inline">\square</span>
 
-![Fig. 305. Example 2](../images/chapter12/fig-12-305.png){#fig-12-305}
+![Example 2](../images/chapter12/fig-12-305.png){#fig-12-305}
 
 
-## PROBLEM SET 12.9 {#sec-problem-set-12-9}
+## PROBLEM SET 12.9 {#sec-problem-set-12-9 .unnumbered}
 
 **1. Frequency.** How does the frequency of the eigenfunctions of the rectangular membrane change (a) If we double the tension? (b) If we take a membrane of half the density of the original one? (c) If we double the sides of the membrane? Give reasons.
 
@@ -1848,7 +1875,7 @@ Represent $f(x, y)$ by a series (@eq-12-9-15), where:
 (b) Do the tasks in (a) for Prob. 4. Graph a portion, say, $0 \le x \le 1$, $0 \le y \le 1$, of several partial sums on common axes, so that you can see how they differ. (See @fig-12-306.)
 (c) Do the tasks in (b) for functions of your choice.
 
-![Fig. 306. Partial sums S_2,2 and S_10,10 in CAS Project 9b](../images/chapter12/fig-12-306.png){#fig-12-306}
+![Partial sums S_2,2 and S_10,10 in CAS Project 9b](../images/chapter12/fig-12-306.png){#fig-12-306}
 
 **10. CAS EXPERIMENT. Quadruples of $F_{mn}$.** Write a program that gives you four numerically equal $\lambda_{mn}$ in Example 1, so that four different $F_{mn}$ correspond to it. Sketch the nodal lines of $F_{18}, F_{81}, F_{47}, F_{74}$ in Example 1 and similarly for further $F_{mn}$ that you will find.
 
@@ -1953,7 +1980,7 @@ $$ {#eq-12-10-9b}
 
 Here (@eq-12-10-8) means that the membrane is fixed along the boundary circle $r = R$. The initial deflection $f(r)$ and the initial velocity $g(r)$ depend only on $r$, not on $\theta$, so that we can expect radially symmetric solutions $u(r, t)$.
 
-![Fig. 307. Circular membrane](../images/chapter12/fig-12-307.png){#fig-12-307}
+![Circular membrane](../images/chapter12/fig-12-307.png){#fig-12-307}
 
 ### Step 1. Two ODEs From the Wave Equation (@eq-12-10-7). Bessel's Equation
 Using the method of separation of variables, we first determine solutions $u(r, t) = W(r)G(t)$. (We write $W$, not $F$ because $W$ depends on $r$, whereas $F$, used before, depended on $x$ and $y$.) Substituting $u = WG$ and its derivatives into (@eq-12-10-7) and dividing the result by $c^2WG$, we get
@@ -2007,7 +2034,7 @@ W_m(r) = J_0(k_m r) = J_0\left( \frac{\alpha_m r}{R} \right), \quad m = 1, 2, \d
 $$ {#eq-12-10-15}
 are solutions of (@eq-12-10-11) that are zero on the boundary circle $r = R$.
 
-![Fig. 308. Bessel function J_0(s)](../images/chapter12/fig-12-308.png){#fig-12-308}
+![Bessel function J_0(s)](../images/chapter12/fig-12-308.png){#fig-12-308}
 
 #### Eigenfunctions and Eigenvalues
 For $W_m$ in (@eq-12-10-15), a corresponding general solution of (@eq-12-10-10) with $\lambda = \lambda_m = ck_m = c\alpha_m / R$ is
@@ -2023,12 +2050,15 @@ with $m = 1, 2, \dots$ are solutions of the wave equation (@eq-12-10-7) satisfyi
 
 The vibration of the membrane corresponding to $u_m$ is called the $m$th normal mode; it has the frequency $\lambda_m / 2\pi$ cycles per unit time. Since the zeros of the Bessel function $J_0$ are not regularly spaced on the axis (in contrast to the zeros of the sine functions appearing in the case of the vibrating string), the sound of a drum is entirely different from that of a violin. The forms of the normal modes can easily be obtained from @fig-12-308 and are shown in @fig-12-309. For $m = 1$, all the points of the membrane move up (or down) at the same time. For $m = 2$, the situation is as follows. The function $W_2(r) = J_0(\alpha_2 r / R)$ is zero for $\alpha_2 r / R = \alpha_1$, thus $r = \alpha_1 R / \alpha_2$. The circle $r = \alpha_1 R / \alpha_2$ is, therefore, a nodal line, and when at some instant the central part of the membrane moves up, the outer part ($r > \alpha_1 R / \alpha_2$) moves down, and conversely. The solution $u_m(r, t)$ has $m-1$ nodal lines, which are circles (@fig-12-309).
 
-![Fig. 309. Normal modes of the circular membrane in the case of vibrations independent of the angle](../images/chapter12/fig-12-309.png){#fig-12-309}
+![Normal modes of the circular membrane in the case of vibrations independent of the angle](../images/chapter12/fig-12-309.png){#fig-12-309}
 
 ### Step 3. Solution of the Entire Problem
 To obtain a solution $u(r, t)$ that also satisfies the initial conditions (@eq-12-10-9a), (@eq-12-10-9b), we may proceed as in the case of the string. That is, we consider the series
 $$
-u(r, t) = \sum_{m=1}^{\infty} W_m(r)G_m(t) = \sum_{m=1}^{\infty} \left( A_m \cos \lambda_m t + B_m \sin \lambda_m t \right) J_0\left( \frac{\alpha_m r}{R} \right)
+\begin{aligned}
+u(r, t) &= \sum_{m=1}^{\infty} W_m(r)G_m(t) \\
+&= \sum_{m=1}^{\infty} \left( A_m \cos \lambda_m t + B_m \sin \lambda_m t \right) J_0\left( \frac{\alpha_m r}{R} \right)
+\end{aligned}
 $$ {#eq-12-10-17}
 (leaving aside the problems of convergence and uniqueness). Setting $t=0$ and using (@eq-12-10-9a), we obtain
 $$
@@ -2102,7 +2132,7 @@ $$
 In @fig-12-309, $m=1$ gives an idea of the motion of the first term of our series, $m=2$ of the second term, and $m=3$ of the third term, so that we can "see" our result about as well as for a violin string in @sec-solution-by-separating-variables. <span class="math inline">\square</span>
 
 
-## PROBLEM SET 12.10 {#sec-problem-set-12-10}
+## PROBLEM SET 12.10 {#sec-problem-set-12-10 .unnumbered}
 
 **1–3 RADIAL SYMMETRY**
 
@@ -2130,7 +2160,10 @@ u(r, \theta) = A_0 + \sum_{n=1}^{\infty} r^n (A_n \cos n\theta + B_n \sin n\thet
 $$
 with arbitrary $A_0$ and
 $$
-A_n = \frac{1}{\pi n R^{n-1}} \int_{-\pi}^{\pi} f(\theta) \cos n\theta \, d\theta, \quad B_n = \frac{1}{\pi n R^{n-1}} \int_{-\pi}^{\pi} f(\theta) \sin n\theta \, d\theta.
+\begin{aligned}
+A_n &= \frac{1}{\pi n R^{n-1}} \int_{-\pi}^{\pi} f(\theta) \cos n\theta \, d\theta, \quad B_n \\
+&= \frac{1}{\pi n R^{n-1}} \int_{-\pi}^{\pi} f(\theta) \sin n\theta \, d\theta.
+\end{aligned}
 $$
 
 (e) **Compatibility condition.** Show that the Neumann problem has a solution if and only if the boundary function $f(\theta)$ satisfies the compatibility condition
@@ -2221,7 +2254,7 @@ $$
 u_{nm}^* = \left( A_{nm}^* \cos c k_{nm} t + B_{nm}^* \sin c k_{nm} t \right) J_n(k_{nm} r) \sin n\theta.
 $$ {#eq-12-10-28b}
 
-![Fig. 310. Nodal lines of some of the solutions (28)](../images/chapter12/fig-12-310.png){#fig-12-310}
+![Nodal lines of some of the solutions (28)](../images/chapter12/fig-12-310.png){#fig-12-310}
 
 **23. Initial condition.** Show that $u_t(r, \theta, 0) = 0$ gives $B_{nm} = 0$, $B_{nm}^* = 0$ in (@eq-12-10-28a), (@eq-12-10-28b).
 
@@ -2271,7 +2304,7 @@ $$
 \nabla^2 u = \frac{\partial^2 u}{\partial r^2} + \frac{1}{r} \frac{\partial u}{\partial r} + \frac{1}{r^2} \frac{\partial^2 u}{\partial \theta^2} + \frac{\partial^2 u}{\partial z^2}.
 $$ {#eq-12-11-5}
 
-![Fig. 311. Cylindrical coordinates](../images/chapter12/fig-12-311.png){#fig-12-311}
+![Cylindrical coordinates](../images/chapter12/fig-12-311.png){#fig-12-311}
 
 ### Laplacian in Spherical Coordinates
 Spherical symmetry (a ball as region $T$ bounded by a sphere $S$) requires spherical coordinates $r, \theta, \phi$ related to $x, y, z$ by
@@ -2290,7 +2323,7 @@ $$ {#eq-12-11-7prime}
 
 **Remark on Notation.** Equation (@eq-12-11-6) is used in calculus and extends the familiar notation for polar coordinates. Unfortunately, some books use $\theta$ and $\phi$ interchanged, which is common in some physics texts and European literature.
 
-![Fig. 312. Spherical coordinates](../images/chapter12/fig-12-312.png){#fig-12-312}
+![Spherical coordinates](../images/chapter12/fig-12-312.png){#fig-12-312}
 
 ### Boundary Value Problem in Spherical Coordinates
 We shall solve the following Dirichlet problem in spherical coordinates:
@@ -2393,7 +2426,7 @@ $$ {#eq-12-11-21}
 
 The next example illustrates all this for a sphere of radius 1 consisting of two hemispheres that are separated by a small strip of insulating material along the equator, so that these hemispheres can be kept at different potentials (110 V and 0 V).
 
-### EXAMPLE 1 Spherical Capacitor {#sec-spherical-capacitor}
+### EXAMPLE Spherical Capacitor {#sec-spherical-capacitor}
 Find the potential inside and outside a spherical capacitor consisting of two metallic hemispheres of radius 1 ft separated by a small slit for reasons of insulation, if the upper hemisphere is kept at 110 V and the lower is grounded (@fig-12-313).
 
 **Solution.** The given boundary condition is
@@ -2440,9 +2473,9 @@ $$ {#eq-12-11-24}
 
 Partial sums of these series can now be used for computing approximate values of the inner and outer potential. Also, it is interesting to see that far away from the sphere the potential is approximately that of a point charge, namely, $55/r$. (Compare with Theorem 3 in @sec-gradient-scalar-field-directional-derivative.) See @fig-12-314. <span class="math inline">\square</span>
 
-![Fig. 313. Spherical capacitor in Example 1](../images/chapter12/fig-12-313.png){#fig-12-313}
+![Spherical capacitor in Example 1](../images/chapter12/fig-12-313.png){#fig-12-313}
 
-![Fig. 314. Partial sums of the first 4, 6, and 11 nonzero terms of (23) for r = R = 1](../images/chapter12/fig-12-314.png){#fig-12-314}
+![Partial sums of the first 4, 6, and 11 nonzero terms of (23) for r = R = 1](../images/chapter12/fig-12-314.png){#fig-12-314}
 
 ### Simpler Cases {#sec-simpler-cases}
 The technicalities encountered in cases that are similar to the one shown in Example 1 can often be avoided. For instance, find the potential inside the sphere $S: r = R = 1$ when $S$ is kept at the potential $f(\phi) = \cos 2\phi$.
@@ -2462,7 +2495,7 @@ u(r, \phi) = -\frac{1}{3} P_0(\cos \phi) + \frac{4}{3} r^2 P_2(\cos \phi) = -\fr
 $$ <span class="math inline">\square</span>
 
 
-## PROBLEM SET 12.11 {#sec-problem-set-12-11}
+## PROBLEM SET 12.11 {#sec-problem-set-12-11 .unnumbered}
 
 **1. Spherical coordinates.** Derive (@eq-12-11-7) from $\nabla^2 u$ in Cartesian coordinates.
 
@@ -2518,7 +2551,7 @@ Find the potential in the interior of the sphere $r < R = 1$ if the interior is 
 
 **24. TEAM PROJECT. Transmission Line and Related PDEs.** Consider a long cable or telephone wire (@fig-12-315) that is imperfectly insulated, so that leaks occur along the entire length of the cable. The source $S$ of the current $i(x, t)$ in the cable is at $x=0$, the receiving end $T$ at $x=l$. The current flows from $S$ to $T$ and through the load, and returns to the ground. Let the constants $R, L, C$, and $G$ denote the resistance, inductance, capacitance to ground, and conductance to ground, respectively, of the cable per unit length.
 
-![Fig. 315. Transmission line](../images/chapter12/fig-12-315.png){#fig-12-315}
+![Transmission line](../images/chapter12/fig-12-315.png){#fig-12-315}
 
 (a) Show that ("first transmission line equation")
 $$
@@ -2573,14 +2606,14 @@ Find the displacement $w(x, t)$ of an elastic string subject to the following co
 (ii) For $t \ge 0$ the left end of the string ($x=0$) is moved in a given fashion, namely, according to a single sine wave
 $$
 w(0, t) = f(t) = \begin{cases}
-\sin t & \text{if } 0 \le t \le 2\pi \
+\sin t & \text{if } 0 \le t \le 2\pi \\
 0 & \text{otherwise}
 \end{cases}
 $$
 (see @fig-12-316).
 (iii) Furthermore, $\lim_{x \to \infty} w(x, t) = 0$ for $t \ge 0$.
 
-![Fig. 316. Motion of the left end of the string in Example 1 as a function of time t](../images/chapter12/fig-12-316.png){#fig-12-316}
+![Motion of the left end of the string in Example 1 as a function of time t](../images/chapter12/fig-12-316.png){#fig-12-316}
 
 Of course there is no infinite string, but our model describes a long string or rope (of negligible weight) with its right end fixed far out on the $x$-axis.
 
@@ -2600,12 +2633,18 @@ $$ {#eq-12-12-3}
 
 We take the Laplace transform with respect to $t$. By (2) in @sec-transforms-derivatives-integrals,
 $$
-\mathcal{L}\left\{ \frac{\partial^2 w}{\partial t^2} \right\} = s^2 \mathcal{L}\{w\} - s w(x, 0) - w_t(x, 0) = c^2 \mathcal{L}\left\{ \frac{\partial^2 w}{\partial x^2} \right\}.
+\begin{aligned}
+\mathcal{L}\left\{ \frac{\partial^2 w}{\partial t^2} \right\} & \\
+&= s^2 \mathcal{L}\{w\} - s w(x, 0) - w_t(x, 0) = c^2 \mathcal{L}\left\{ \frac{\partial^2 w}{\partial x^2} \right\}.
+\end{aligned}
 $$
 
 The expression $-s w(x, 0) - w_t(x, 0)$ drops out because of (@eq-12-12-3). On the right we assume that we may interchange integration and differentiation. Then
 $$
-\mathcal{L}\left\{ \frac{\partial^2 w}{\partial x^2} \right\} = \int_0^{\infty} e^{-st} \frac{\partial^2 w}{\partial x^2} \, dt = \frac{\partial^2}{\partial x^2} \int_0^{\infty} e^{-st} w(x, t) \, dt = \frac{\partial^2}{\partial x^2} \mathcal{L}\{w(x, t)\}.
+\begin{aligned}
+\mathcal{L}\left\{ \frac{\partial^2 w}{\partial x^2} \right\} & \\
+&= \int_0^{\infty} e^{-st} \frac{\partial^2 w}{\partial x^2} \, dt = \frac{\partial^2}{\partial x^2} \int_0^{\infty} e^{-st} w(x, t) \, dt = \frac{\partial^2}{\partial x^2} \mathcal{L}\{w(x, t)\}.
+\end{aligned}
 $$
 
 Writing $W(x, s) = \mathcal{L}\{w(x, t)\}$, we thus obtain
@@ -2644,14 +2683,14 @@ $$ {#eq-12-12-5}
 (see @fig-12-317), that is,
 $$
 w(x, t) = \begin{cases}
-\sin\left(t - \frac{x}{c}\right) & \text{if } \frac{x}{c} \le t \le \frac{x}{c} + 2\pi \
+\sin\left(t - \frac{x}{c}\right) & \text{if } \frac{x}{c} \le t \le \frac{x}{c} + 2\pi \\
 0 & \text{otherwise}.
 \end{cases}
 $$
 
 This is a single sine wave traveling to the right with speed $c$. Note that a point $x$ remains at rest until $t = x/c$, the time needed to reach that $x$ if one starts at $t = 0$ and travels with speed $c$. The result agrees with our physical intuition. We leave the verification that (@eq-12-12-5) satisfies the given conditions to the student. <span class="math inline">\square</span>
 
-![Fig. 317. Traveling wave in Example 1](../images/chapter12/fig-12-317.png){#fig-12-317}
+![Traveling wave in Example 1](../images/chapter12/fig-12-317.png){#fig-12-317}
 
 We have reached the end of @sec-partial-differential-equations, in which we concentrated on the most important partial differential equations (PDEs) in physics and engineering. We have also reached the end of on Fourier Analysis and PDEs.
 
@@ -2659,7 +2698,7 @@ We have reached the end of @sec-partial-differential-equations, in which we conc
 We have seen that PDEs underlie the modeling process of various important engineering applications. Indeed, PDEs are the subject of many ongoing research projects. Numerics for PDEs follows in @sec-methods-elliptic-pdes–@sec-methods-hyperbolic-pdes, which are designed to be independent of the other sections on numerics. In the next part, that is, on complex analysis, we turn to an area of a different nature that is also highly important to the engineer. It is of note that includes another approach to the two-dimensional Laplace equation with applications, as shown in @sec-complex-analysis-potential-theory.
 
 
-## PROBLEM SET 12.12 {#sec-problem-set-12-12}
+## PROBLEM SET 12.12 {#sec-problem-set-12-12 .unnumbered}
 
 **1.** Verify the solution in Example 1. What traveling wave do we obtain in Example 1 for a nonterminating sinusoidal motion of the left end starting at $t=0$?
 
@@ -2703,7 +2742,7 @@ $$
 $$
 w_0(x, t) = 1 - \text{erf}\left( \frac{x}{2c\sqrt{t}} \right)
 $$
-with the error function erf as defined in @sec-problem-set-12-7.
+with the error function erf as defined in [Problem Set 12.7](#sec-problem-set-12-7).
 
 **12. Duhamel's formula.** Show that in Prob. 11, $W_0(x, s) = \frac{1}{s} e^{-x\sqrt{s}/c}$ and the convolution theorem gives Duhamel's formula
 $$
@@ -2711,7 +2750,7 @@ w(x, t) = \int_0^t f(t-\tau) \frac{\partial w_0}{\partial \tau} \, d\tau.
 $$
 
 
-## CHAPTER REVIEW QUESTIONS AND PROBLEMS {#sec-chapter-review-questions-and-problems}
+## CHAPTER REVIEW QUESTIONS AND PROBLEMS {#sec-chapter-review-questions-and-problems .unnumbered}
 
 **1.** For what kinds of problems will modeling lead to an ODE? To a PDE?
 
@@ -2783,7 +2822,7 @@ Find the temperature distribution in a laterally insulated thin copper bar ($c^2
 
 **28–30 ADIABATIC CONDITIONS**
 
-Find the temperature distribution in a laterally insulated bar of length $\pi$ with $c^2 = 1$ for the adiabatic boundary condition (see @sec-problem-set-12-6) and initial temperature:
+Find the temperature distribution in a laterally insulated bar of length $\pi$ with $c^2 = 1$ for the adiabatic boundary condition (see [Problem Set 12.6](#sec-problem-set-12-6)) and initial temperature:
 
 **28.** $3x^2$
 
@@ -2829,7 +2868,7 @@ Find the potential in the following charge-free regions:
 **40.** In the interior of a sphere of radius 1 kept at the potential $f(\phi) = \cos 3\phi + 3 \cos \phi$ (referred to our usual spherical coordinates).
 
 
-## SUMMARY OF CHAPTER {#sec-summary-of-chapter}
+## SUMMARY OF CHAPTER {#sec-summary-of-chapter .unnumbered}
 
 Whereas ODEs (@sec-first-order-odes–@sec-laplace-transforms) serve as models of problems involving only one independent variable, problems involving two or more independent variables (space variables or time $t$ and one or several space variables) lead to PDEs. This accounts for the enormous importance of PDEs to the engineer and physicist. Most important are:
 

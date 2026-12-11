@@ -1,43 +1,73 @@
 project:
   type: book
-  post-render:
-    - python strip_fig_prefixes.py
 
 book:
   title: "Advanced Engineering Mathematics"
   chapters:
     - index.qmd
-    - chapters/ch1.qmd
-    - chapters/ch2.qmd
-    - chapters/ch3.qmd
-    - chapters/ch4.qmd
-    - chapters/ch5.qmd
-    - chapters/ch6.qmd
-    - chapters/ch7.qmd
-    - chapters/ch8.qmd
-    - chapters/ch9.qmd
-    - chapters/ch10.qmd
-    - chapters/ch11.qmd
-    - chapters/ch12.qmd
-    - chapters/ch13.qmd
-    - chapters/ch14.qmd
-    - chapters/ch15.qmd
-    - chapters/ch16.qmd
-    - chapters/ch17.qmd
-    - chapters/ch18.qmd
-    - partE.qmd
-    - chapters/ch19.qmd
-    - chapters/ch20.qmd
-    - chapters/ch21.qmd
-    - chapters/ch22.qmd
-    - chapters/ch23.qmd
-    - chapters/ch24.qmd
-    - chapters/ch25.qmd
-    
+    - part: partA.qmd
+      chapters:
+        - chapters/ch1.qmd
+        - chapters/ch2.qmd
+        - chapters/ch3.qmd
+        - chapters/ch4.qmd
+        - chapters/ch5.qmd
+        - chapters/ch6.qmd
+    - part: partB.qmd
+      chapters:
+        - chapters/ch7.qmd
+        - chapters/ch8.qmd
+        - chapters/ch9.qmd
+        - chapters/ch10.qmd
+    - part: partC.qmd
+      chapters:
+        - chapters/ch11.qmd
+        - chapters/ch12.qmd
+    - part: partD.qmd
+      chapters:
+        - chapters/ch13.qmd
+        - chapters/ch14.qmd
+        - chapters/ch15.qmd
+        - chapters/ch16.qmd
+        - chapters/ch17.qmd
+        - chapters/ch18.qmd
+    - part: partE.qmd
+      chapters:
+        - chapters/ch19.qmd
+        - chapters/ch20.qmd
+        - chapters/ch21.qmd
+    - part: partF.qmd
+      chapters:
+        - chapters/ch22.qmd
+        - chapters/ch23.qmd
+    - part: partG.qmd
+      chapters:
+        - chapters/ch24.qmd
+        - chapters/ch25.qmd
 
-   
+filters:
+  - filters/example-numbering.lua
+
+crossref:
+  eq-prefix: Eq.
+  fig-prefix: Fig.
+  sec-prefix: Sec.
+  tbl-prefix: Table
+  fig-title: Fig.
+  tbl-title: Table
+
+language:
+  crossref-eq-prefix: "Eq."
+  crossref-fig-prefix: "Fig."
+  crossref-sec-prefix: "Sec."
+  crossref-ch-prefix: "Ch."
+  crossref-tbl-prefix: "Table"
+
 format:
   html:
     theme: cosmo
     css: styles.css
-    include-after-body: strip-fig-prefix.html
+    number-depth: 2
+    toc: true
+    toc-depth: 3
+    toc-expand: 2

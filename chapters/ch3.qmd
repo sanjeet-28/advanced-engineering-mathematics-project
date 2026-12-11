@@ -1,7 +1,3 @@
----
-title: "Higher Order Linear ODEs"
----
-
 # Higher Order Linear ODEs {#sec-higher-order-linear-odes}
 
 The concepts and methods of solving linear ODEs of order $n=2$ extend nicely to linear ODEs of higher order $n$, that is, $n=3, 4$, etc. This shows that the theory explained in @sec-second-order-linear-odes for second-order linear ODEs is attractive, since it can be extended in a straightforward way to arbitrary $n$. We do so in this chapter and notice that the formulas become more involved, the variety of roots of the characteristic equation (in @sec-homogeneous-linear-odes-constant-coeff) becomes much larger with increasing $n$, and the Wronskian plays a more prominent role.
@@ -81,11 +77,11 @@ $$
 
 Note that when $n = 2$ these concepts reduce to those defined in @sec-homogeneous-linear-odes.
 
-### EXAMPLE 1 Linear Dependence
+### EXAMPLE Linear Dependence
 Show that the functions $y_1 = x, y_2 = 5x, y_3 = 2x$ are linearly dependent on any interval.
 **Solution.** $y_2 = 5y_1 + 0y_3$. This proves linear dependence on any interval.
 
-### EXAMPLE 2 Linear Independence {#sec-ch3-example-2}
+### EXAMPLE Linear Independence {#sec-ch3-example-2}
 Show that $y_1 = x, y_2 = x^2, y_3 = x^3$ are linearly independent on any interval, for instance, on $-1 \le x \le 2$.
 **Solution.** Equation (@eq-3-4) is $k_1x + k_2x^2 + k_3x^3 = 0$. Taking (a) $x=-1$, (b) $x=1$, (c) $x=2$, we get
 (a) $-k_1 + k_2 - k_3 = 0$
@@ -95,7 +91,7 @@ Show that $y_1 = x, y_2 = x^2, y_3 = x^3$ are linearly independent on any interv
 from (a) + (b) we get $k_2 = 0$. Then from (c) $2k_1 + 8k_3 = 0$. Then from (b) $k_1 + k_3 = 0$. This gives $k_1 = 0, k_3 = 0$. This proves linear independence.
 A better method for testing linear independence of solutions of ODEs will soon be explained.
 
-### EXAMPLE 3 General Solution. Basis
+### EXAMPLE General Solution. Basis
 Solve the fourth-order ODE
 $$
 y^{iv} - 5y'' + 4y = 0
@@ -129,7 +125,7 @@ If the coefficients $p_0(x), \dots, p_{n-1}(x)$ of (@eq-3-2) are continuous on s
 
 Existence is proved in Ref. [A11] in App. 1. Uniqueness can be proved by a slight generalization of the uniqueness proof at the beginning of App. 4.
 
-### EXAMPLE 4 Initial Value Problem for a Third-Order Euler–Cauchy Equation
+### EXAMPLE Initial Value Problem for a Third-Order Euler–Cauchy Equation
 Solve the following initial value problem on any open interval $I$ on the positive $x$-axis containing $x=1$.
 $$
 x^3y''' - 3x^2y'' + 6xy' - 6y = 0, \quad y(1) = 2, \quad y'(1) = 1, \quad y''(1) = -4.
@@ -190,7 +186,7 @@ $$ {#eq-3-8}
 
 (c) If $W$ is zero at an $x_0$ in $I$, we have linear dependence by (b) and then $W \equiv 0$ by (a). Hence if $W$ is not zero at an $x_1$ in $I$, the solutions $y_1, \dots, y_n$ must be linearly independent on $I$.
 
-### EXAMPLE 5 Basis, Wronskian
+### EXAMPLE Basis, Wronskian
 We can now prove that in Example 3 we do have a basis. In evaluating $W$, pull out the exponential functions columnwise. In the result, subtract Column 1 from Columns 2, 3, 4 (without changing Column 1). Then expand by Row 1. In the resulting third-order determinant, subtract Column 1 from Column 2 and expand the result by Row 2:
 
 $$
@@ -359,7 +355,7 @@ $$ {#eq-3-14}
 
 Indeed, the solutions in (@eq-3-13) are linearly independent, as we shall see after the example.
 
-### EXAMPLE 1 Distinct Real Roots
+### EXAMPLE Distinct Real Roots
 Solve the ODE $y''' - 2y'' - y' + 2y = 0$.
 **Solution.** The characteristic equation is $\lambda^3 - 2\lambda^2 - \lambda + 2 = 0$. It has the roots $-1, 1, 2$; if you find one of them by inspection, you can obtain the other two roots by solving a quadratic equation (explain!). The corresponding general solution (@eq-3-14) is
 $$
@@ -408,7 +404,7 @@ $$
 y_1 = e^{\gamma x} \cos \omega x, \quad y_2 = e^{\gamma x} \sin \omega x.
 $$
 
-### EXAMPLE 2 Simple Complex Roots. Initial Value Problem
+### EXAMPLE Simple Complex Roots. Initial Value Problem
 Solve the initial value problem
 $$
 y''' - y'' + 100y' - 100y = 0, \quad y(0) = 4, \quad y'(0) = 11, \quad y''(0) = -299.
@@ -445,7 +441,7 @@ $$ {#eq-3-17}
 
 We derive these solutions after the next example and indicate how to prove their linear independence.
 
-### EXAMPLE 3 Real Double and Triple Roots
+### EXAMPLE Real Double and Triple Roots
 Solve the ODE $y^v - 3y^{iv} + 3y''' - y'' = 0$.
 **Solution.** The characteristic equation $\lambda^5 - 3\lambda^4 + 3\lambda^3 - \lambda^2 = 0$ has the roots $\lambda_1 = \lambda_2 = 0$ and $\lambda_3 = \lambda_4 = \lambda_5 = 1$, and the answer is
 $$
@@ -585,7 +581,7 @@ $$ {#eq-3-27}
 
 The practical application of the method is the same as that in @sec-nonhomogeneous-odes. It suffices to illustrate the typical steps of solving an initial value problem and, in particular, the new Modification Rule, which includes the old Modification Rule as a particular case (with $n = 2, k = 1$ or 2). We shall see that the technicalities are the same as for $n = 2$ except perhaps for the more involved determination of the constants.
 
-### EXAMPLE 1 Initial Value Problem. Modification Rule
+### EXAMPLE Initial Value Problem. Modification Rule
 Solve the initial value problem
 $$
 y''' + 3y'' + 3y' + y = 30e^{-x}, \quad y(0) = 3, \quad y'(0) = -3, \quad y''(0) = -47.
@@ -654,7 +650,7 @@ $$
 
 The proof of (@eq-3-29) uses an extension of the idea of the proof of (2) in @sec-variation-of-parameters and can be found in Ref [A11] listed in App. 1.
 
-### EXAMPLE 2 Variation of Parameters. Nonhomogeneous Euler–Cauchy Equation
+### EXAMPLE Variation of Parameters. Nonhomogeneous Euler–Cauchy Equation
 Solve the nonhomogeneous Euler–Cauchy equation
 $$
 x^3y''' - 3x^2y'' + 6xy' - 6y = x^4 \ln x \quad (x > 0).
@@ -714,7 +710,7 @@ $$
 Whereas second-order ODEs have various applications, of which we have discussed some of the more important ones, higher order ODEs have much fewer engineering applications. An important fourth-order ODE governs the bending of elastic beams, such as wooden or iron girders in a building or a bridge.
 A related application of vibration of beams does not fit in here since it leads to PDEs and will therefore be discussed in @sec-solution-by-separating-variables.
 
-### EXAMPLE 3 Bending of an Elastic Beam under a Load
+### EXAMPLE Bending of an Elastic Beam under a Load
 We consider a beam $B$ of length $L$ and constant (e.g., rectangular) cross section and homogeneous elastic material (e.g., steel); see @fig-3-04. We assume that under its own weight the beam is bent so little that it is practically straight. If we apply a load to $B$ in a vertical plane through the axis of symmetry (the $x$-axis in @fig-3-04), $B$ is bent. Its axis is curved into the so-called elastic curve $C$ (or deflection curve). It is shown in elasticity theory that the bending moment $M(x)$ is proportional to the curvature $k(x)$ of $C$. We assume the bending to be small, so that the deflection $y(x)$ and its derivative $y'(x)$ (determining the tangent direction of $C$) are small. Then, by calculus, $k = y'' / (1 + y'^2)^{3/2} \approx y''$. Hence
 $$
 M(x) = EI y''(x).

@@ -1,7 +1,3 @@
----
-title: "First-Order ODEs"
----
-
 # First-Order ODEs {#sec-first-order-odes}
 
 This Chapter begins the study of ordinary differential equations (ODEs) by deriving them from physical or other problems (modeling), solving them by standard mathematical methods, and interpreting solutions and their graphs in terms of a given problem. The simplest ODEs to be discussed are ODEs of the first order because they involve only the first derivative of the unknown function and no higher derivatives. These unknown functions will usually be denoted by $y(x)$ or $y(t)$ when the independent variable denotes time $t$. The chapter ends with a study of the existence and uniqueness of solutions of ODEs in @sec-existence-uniqueness.
@@ -16,7 +12,7 @@ Understanding the basics of ODEs requires solving problems by hand (paper and pe
 
 ## Basic Concepts. Modeling {#sec-basic-concepts-modeling}
 
-![Fig. 1. Modeling, solving, interpreting](../images/chapter1/fig-1-1.png){#fig-1-1}
+![Modeling, solving, interpreting](../images/chapter1/fig-1-1.png){#fig-1-1}
 
 If we want to solve an engineering problem (usually of a physical nature), we first have to formulate the problem as a mathematical expression in terms of variables, functions, and equations. Such an expression is known as a mathematical model of the given problem. The process of setting up a model, solving it mathematically, and interpreting the result in physical or other terms is called mathematical modeling or, briefly, modeling.
 
@@ -24,7 +20,7 @@ Modeling needs experience, which we shall gain by discussing various examples an
 
 Now many physical concepts, such as velocity and acceleration, are derivatives. Hence a model is very often an equation containing derivatives of an unknown function. Such a model is called a differential equation. Of course, we then want to find a solution (a function that satisfies the equation), explore its properties, graph it, find values of it, and interpret it in physical terms so that we can understand the behavior of the physical system in our given problem. However, before we can turn to methods of solution, we must first define some basic concepts needed throughout this chapter.
 
-![Fig. 2. Some applications of differential equations](../images/chapter1/fig-1-2.png){#fig-1-2}
+![Some applications of differential equations](../images/chapter1/fig-1-2.png){#fig-1-2}
 
 An ordinary differential equation (ODE) is an equation that contains one or several derivatives of an unknown function, which we usually call $y(x)$ (or sometimes $y(t)$ if the independent variable is time $t$). The equation may also contain $y$ itself, known functions of $x$ (or $t$), and constants. For example,
 
@@ -62,17 +58,17 @@ is called a solution of a given ODE (4) on some open interval $a < x < b$ if $h(
 
 Here, open interval $a < x < b$ means that the endpoints $a$ and $b$ are not regarded as points belonging to the interval. Also, $a < x < b$ includes infinite intervals $-\infty < x < b$, $a < x < \infty$, $-\infty < x < \infty$ (the real line) as special cases.
 
-### EXAMPLE 1 Verification of Solution
+### EXAMPLE Verification of Solution
 
 Verify that $y = c/x$ ($c$ an arbitrary constant) is a solution of the ODE $xy' = -y$ for all $x \neq 0$. Indeed, differentiate $y = c/x$ to get $y' = -c/x^2$. Multiply this by $x$, obtaining $xy' = -c/x$; thus, $xy' = -y$, the given ODE.
 
-### EXAMPLE 2 Solution by Calculus. Solution Curves
+### EXAMPLE Solution by Calculus. Solution Curves
 
 The ODE $y' = dy/dx = \cos x$ can be solved directly by integration on both sides. Indeed, using calculus, we obtain $y = \int \cos x \, dx = \sin x + c$, where $c$ is an arbitrary constant. This is a family of solutions. Each value of $c$, for instance, 2.75 or 0 or -8, gives one of these curves. @fig-1-3 shows some of them, for $c = -3, -2, -1, 0, 1, 2, 3, 4$.
 
-![Fig. 3. Solutions $y = \sin x + c$ of the ODE $y' = \cos x$](../images/chapter1/fig-1-3.png){#fig-1-3}
+![Solutions $y = \sin x + c$ of the ODE $y' = \cos x$](../images/chapter1/fig-1-3.png){#fig-1-3}
 
-### EXAMPLE 3 (A) Exponential Growth. (B) Exponential Decay
+### EXAMPLE (A) Exponential Growth. (B) Exponential Decay
 
 From calculus we know that $y = ce^{0.2t}$ has the derivative
 
@@ -82,9 +78,9 @@ Hence $y$ is a solution of $y' = 0.2y$ (@fig-1-4a). This ODE is of the form $y' 
 
 (B) Similarly, $y' = -0.2y$ (with a minus on the right) has the solution $y = ce^{-0.2t}$ (@fig-1-4b) modeling exponential decay, as, for instance, of a radioactive substance (see Example 5).
 
-![Fig. 4A. Solutions of $y' = 0.2y$ in Example 3 (exponential growth)](../images/chapter1/fig-1-4a.png){#fig-1-4a}
+![Solutions of $y' = 0.2y$ in Example 3 (exponential growth)](../images/chapter1/fig-1-4a.png){#fig-1-4a}
 
-![Fig. 4B. Solutions of $y' = -0.2y$ in Example 3 (exponential decay)](../images/chapter1/fig-1-4b.png){#fig-1-4b}
+![Solutions of $y' = -0.2y$ in Example 3 (exponential decay)](../images/chapter1/fig-1-4b.png){#fig-1-4b}
 
 > ^1^ Named after the English pioneer in classic economics, THOMAS ROBERT MALTHUS (1766-1834).
 
@@ -104,7 +100,7 @@ In most cases the unique solution of a given problem, hence a particular solutio
 
 $$y' = f(x,y), \quad y(x_0) = y_0$$ {#eq-5}
 
-### EXAMPLE 4 Initial Value Problem
+### EXAMPLE Initial Value Problem
 
 Solve the initial value problem
 
@@ -116,7 +112,7 @@ The general importance of modeling to the engineer and physicist was emphasized 
 
 And Step 2 requires a solid knowledge and good understanding of solution methods available to you—you have to choose the method for your work by hand or by the computer. Keep this in mind, and always check computer results for errors (which may arise, for instance, from false inputs).
 
-### EXAMPLE 5 Radioactivity. Exponential Decay
+### EXAMPLE Radioactivity. Exponential Decay
 
 Given an amount of a radioactive substance, say, 0.5 g (gram), find the amount present at any later time.
 
@@ -156,9 +152,9 @@ $$
 
 **Step 3. Interpretation of result.** Formula (@eq-9) gives the amount of radioactive substance at time $t$. It starts from the correct initial amount and decreases with time because $k$ is positive. The limit of $y$ as $t \to \infty$ is zero.
 
-![Fig. 5. Radioactivity (Exponential decay, $y = 0.5e^{-kt}$, with $k = 1.5$ as an example)](../images/chapter1/fig-1-5.png){#fig-1-5}
+![Radioactivity (Exponential decay, $y = 0.5e^{-kt}$, with $k = 1.5$ as an example)](../images/chapter1/fig-1-5.png){#fig-1-5}
 
-## PROBLEM SET {#sec-ps-1-1}
+## PROBLEM SET {#sec-ps-1-1 .unnumbered}
 
 ### 1–8 CALCULUS
 Solve the ODE by integration or by remembering a differentiation formula.
@@ -184,7 +180,7 @@ Solve the ODE by integration or by remembering a differentiation formula.
 15. Find two constant solutions of the ODE in Prob. 13 by inspection.
 16. **Singular solution.** An ODE may sometimes have an additional solution that cannot be obtained from the general solution and is then called a **singular solution**. The ODE $y'^2 - xy' + y = 0$ is of this kind. Show by differentiation and substitution that it has the general solution $y = cx - c^2$ and the singular solution $y = x^2/4$. Explain @fig-1-6.
 
-![Fig. 6. Particular solutions and singular solution in Problem 16](../images/chapter1/fig-1-6.png){#fig-1-6}
+![Particular solutions and singular solution in Problem 16](../images/chapter1/fig-1-6.png){#fig-1-6}
 
 ### 17–20 MODELING, APPLICATIONS
 These problems will give you a first impression of modeling. Many more problems on modeling follow throughout this chapter.
@@ -227,7 +223,7 @@ $$ {#eq-sec12-2}
 
 obtained by a CAS (Computer Algebra System) and some approximate solution curves fitted in.
 
-![Fig. 7. Direction field of $y' = y + x$, with three approximate solution curves passing through $(0, 1)$, $(0, 0)$, $(0, -1)$, respectively](../images/chapter1/fig-1-7.png){#fig-1-7}
+![Direction field of $y' = y + x$, with three approximate solution curves passing through $(0, 1)$, $(0, 0)$, $(0, -1)$, respectively](../images/chapter1/fig-1-7.png){#fig-1-7}
 
 If you have no CAS, first draw a few level curves $f(x, y) = \text{const}$ of $f(x, y)$, then parallel lineal elements along each such curve (which is also called an **isocline**, meaning a curve of equal inclination), and finally draw approximation curves fit to the lineal elements.
 
@@ -252,9 +248,9 @@ $$
 
 where the step $h$ equals, e.g., 0.1 or 0.2 (as in @tbl-euler-method) or a smaller value for greater accuracy.
 
-![Fig. 8. First Euler step, showing a solution curve, its tangent at $(x_0, y_0)$, step $h$ and increment $hf(x_0, y_0)$ in the formula for $y_1$](../images/chapter1/fig-1-8.png){#fig-1-8}
+![First Euler step, showing a solution curve, its tangent at $(x_0, y_0)$, step $h$ and increment $hf(x_0, y_0)$ in the formula for $y_1$](../images/chapter1/fig-1-8.png){#fig-1-8}
 
-Table 1.1 shows the computation of $n = 5$ steps with step $h = 0.2$ for the ODE (@eq-sec12-2) and initial condition $y(0) = 0$, corresponding to the middle curve in the direction field. We shall solve the ODE exactly in @sec-linear-odes. For the time being, verify that the initial value problem has the solution $y = e^x - x - 1$. The solution curve and the values in @tbl-euler-method are shown in @fig-1-9. These values are rather inaccurate. The errors $y(x_n) - y_n$ are shown in @tbl-euler-method as well as in @fig-1-9. Decreasing $h$ would improve the values, but would soon require an impractical amount of computation. Much better methods of a similar nature will be discussed in @sec-methods-first-order-odes.
+@tbl-euler-method shows the computation of $n = 5$ steps with step $h = 0.2$ for the ODE (@eq-sec12-2) and initial condition $y(0) = 0$, corresponding to the middle curve in the direction field. We shall solve the ODE exactly in @sec-linear-odes. For the time being, verify that the initial value problem has the solution $y = e^x - x - 1$. The solution curve and the values in @tbl-euler-method are shown in @fig-1-9. These values are rather inaccurate. The errors $y(x_n) - y_n$ are shown in @tbl-euler-method as well as in @fig-1-9. Decreasing $h$ would improve the values, but would soon require an impractical amount of computation. Much better methods of a similar nature will be discussed in @sec-methods-first-order-odes.
 
 
 | $n$ | $x_n$ | $y_n$ | $y(x_n)$ | Error |
@@ -268,9 +264,9 @@ Table 1.1 shows the computation of $n = 5$ steps with step $h = 0.2$ for the ODE
 : Euler method for $y' = y + x, \ y(0) = 0$ with step $h = 0.2$ for $x = 0, \dots, 1.0$ {#tbl-euler-method}
 
 
-![Fig. 9. Euler method: Approximate values in Table 1.1 and solution curve](../images/chapter1/fig-1-9.png){#fig-1-9}
+![Euler method: Approximate values in @tbl-euler-method and solution curve](../images/chapter1/fig-1-9.png){#fig-1-9}
 
-## PROBLEM SET {#sec-ps-1-2}
+## PROBLEM SET {#sec-ps-1-2 .unnumbered}
 
 ### 1–8 DIRECTION FIELDS, SOLUTION CURVES
 Graph a direction field (by a CAS or by hand). In the field graph several solution curves by hand, particularly those passing through the given points $(x, y)$.
@@ -337,7 +333,7 @@ $$ {#eq-sec13-3}
 
 If $f$ and $g$ are continuous functions, the integrals in (@eq-sec13-3) exist, and by evaluating them we obtain a general solution of (@eq-sec13-1). This method of solving ODEs is called the **method of separating variables**, and (@eq-sec13-1) is called a **separable equation**, because in (@eq-sec13-3) the variables are now separated: $x$ appears only on the right and $y$ only on the left.
 
-### EXAMPLE 1 Separable ODE
+### EXAMPLE Separable ODE
 
 The ODE $y' = 1 + y^2$ is separable because it can be written
 
@@ -349,13 +345,13 @@ By integration, $\arctan y = x + c$ or $y = \tan (x + c)$.
 
 It is very important to introduce the constant of integration immediately when the integration is performed. If we wrote $\arctan y = x$, then $y = \tan x$, and then introduced $c$, we would have obtained $y = \tan x + c$, which is not a solution (when $c \neq 0$). Verify this.
 
-### EXAMPLE 2 Separable ODE
+### EXAMPLE Separable ODE
 
 The ODE $y' = (x + 1)e^{-x}y^2$ is separable; we obtain $y^{-2} \, dy = (x + 1)e^{-x} \, dx$.
 
 By integration, $-y^{-1} = -(x + 2)e^{-x} + c$, or $y = \frac{1}{(x + 2)e^{-x} - c}$.
 
-### EXAMPLE 3 Initial Value Problem (IVP). Bell-Shaped Curve
+### EXAMPLE Initial Value Problem (IVP). Bell-Shaped Curve
 
 Solve
 
@@ -371,13 +367,13 @@ $$
 
 This is the general solution. From it and the initial condition, $y(0) = ce^0 = c = 1.8$. Hence the IVP has the solution $y = 1.8e^{-x^2}$. This is a particular solution, representing a bell-shaped curve (@fig-1-10).
 
-![Fig. 10. Solution in Example 3 (bell-shaped curve)](../images/chapter1/fig-1-10.png){#fig-1-10}
+![Solution in Example 3 (bell-shaped curve)](../images/chapter1/fig-1-10.png){#fig-1-10}
 
 ### Modeling
 
 The importance of modeling was emphasized in @sec-basic-concepts-modeling, and separable equations yield various useful models. Let us discuss this in terms of some typical examples.
 
-### EXAMPLE 4 Radiocarbon Dating^2^
+### EXAMPLE Radiocarbon Dating^2^
 
 In September 1991 the famous Iceman (Oetzi), a mummy from the Neolithic period of the Stone Age found in the ice of the Oetztal Alps (hence the name “Oetzi”) in Southern Tyrolia near the Austrian–Italian border, caused a scientific sensation. When did Oetzi approximately live and die if the ratio of carbon $^{14}_{\phantom{0}6}\text{C}$ to carbon $^{12}_{\phantom{0}6}\text{C}$ in this mummy is 52.5% of that of a living organism?
 
@@ -405,7 +401,7 @@ Other methods show that radiocarbon dating values are usually too small. Accordi
 
 > ^2^ Method by WILLARD FRANK LIBBY (1908–1980), American chemist, who was awarded for this work the 1960 Nobel Prize in chemistry.
 
-### EXAMPLE 5 Mixing Problem
+### EXAMPLE Mixing Problem
 
 Mixing problems occur quite frequently in chemical industry. We explain here how to solve the basic model involving a single tank. The tank in @fig-1-11 contains 1000 gal of water in which initially 100 lb of salt is dissolved. Brine runs in at a rate of 10 gal/min, and each gallon contains 5 lb of dissolved salt. The mixture in the tank is kept uniform by stirring. Brine runs out at 10 gal/min. Find the amount of salt in the tank at any time $t$.
 
@@ -435,11 +431,11 @@ $$ {#eq-sec13-5}
 
 This function shows an exponential approach to the limit 5000 lb; see @fig-1-11. Can you explain physically that $y(t)$ should increase with time? That its limit is 5000 lb? Can you see the limit directly from the ODE?
 
-The model discussed becomes more realistic in problems on pollutants in lakes (see @sec-ps-1-5, Prob. 35) or drugs in organs. These types of problems are more difficult because the mixing may be imperfect and the flow rates (in and out) may be different and known only very roughly.
+The model discussed becomes more realistic in problems on pollutants in lakes (see [Problem Set 1.5](#sec-ps-1-5), Prob. 35) or drugs in organs. These types of problems are more difficult because the mixing may be imperfect and the flow rates (in and out) may be different and known only very roughly.
 
-![Fig. 11. Mixing problem in Example 5](../images/chapter1/fig-1-11.png){#fig-1-11}
+![Mixing problem in Example 5](../images/chapter1/fig-1-11.png){#fig-1-11}
 
-### EXAMPLE 6 Heating an Office Building (Newton’s Law of Cooling³)
+### EXAMPLE Heating an Office Building (Newton’s Law of Cooling³)
 
 Suppose that in winter the daytime temperature in a certain office building is maintained at 70°F. The heating is shut off at 10 P.M. and turned on again at 6 A.M. On a certain day the temperature inside the building at 2 A.M. was found to be 65°F. The outside temperature was 50°F at 10 P.M. and had dropped to 40°F by 6 A.M. What was the temperature inside the building when the heat was turned on at 6 A.M.?
 
@@ -481,11 +477,11 @@ $$
 
 Hence the temperature in the building dropped 9°F, a result that looks reasonable.
 
-![Fig. 12. Particular solution (temperature) in Example 6](../images/chapter1/fig-1-12.png){#fig-1-12}
+![Particular solution (temperature) in Example 6](../images/chapter1/fig-1-12.png){#fig-1-12}
 
 > ³Sir ISAAC NEWTON (1642–1727), great English physicist and mathematician, became a professor at Cambridge in 1669 and Master of the Mint in 1699. He and the German mathematician and philosopher GOTTFRIED WILHELM LEIBNIZ (1646–1716) invented (independently) the differential and integral calculus. Newton discovered many basic physical laws and created the method of investigating physical problems by means of calculus. His *Philosophiae naturalis principia mathematica* (*Mathematical Principles of Natural Philosophy*, 1687) contains the development of classical mechanics. His work is of greatest importance to both mathematics and physics.
 
-### EXAMPLE 7 Leaking Tank. Outflow of Water Through a Hole (Torricelli’s Law)
+### EXAMPLE Leaking Tank. Outflow of Water Through a Hole (Torricelli’s Law)
 
 This is another prototype engineering problem that leads to an ODE. It concerns the outflow of water from a cylindrical tank with a hole at the bottom (@fig-1-13). You are asked to find the height of the water in the tank at any time if the tank has diameter 2 m, the hole has diameter 1 cm, and the initial height of the water when the hole is opened is 2.25 m. When will the tank be empty?
 
@@ -553,7 +549,7 @@ Here you see distinctly the *importance of the choice of units*—we have been w
 
 **Step 5. Checking.** Check the result.
 
-![Fig. 13. Example 7. Outflow from a cylindrical tank (“leaking tank”). Torricelli’s law](../images/chapter1/fig-1-13.png){#fig-1-13}
+![Example 7. Outflow from a cylindrical tank (“leaking tank”). Torricelli’s law](../images/chapter1/fig-1-13.png){#fig-1-13}
 
 > ⁴EVANGELISTA TORRICELLI (1608–1647), Italian physicist, pupil and successor of GALILEO GALILEI (1564–1642) at Florence. The “contraction factor” 0.600 was introduced by J. C. BORDA in 1766 because the stream has a smaller cross section than the area of the hole.
 
@@ -579,7 +575,7 @@ $$
 \frac{du}{f(u) - u} = \frac{dx}{x}.
 $$ {#eq-sec13-10b}
 
-### EXAMPLE 8 Reduction to Separable Form
+### EXAMPLE Reduction to Separable Form
 
 Solve
 
@@ -613,9 +609,9 @@ $$
 
 This general solution represents a family of circles passing through the origin with centers on the $x$-axis.
 
-![Fig. 14. General solution (family of circles) in Example 8](../images/chapter1/fig-1-14.png){#fig-1-14}
+![General solution (family of circles) in Example 8](../images/chapter1/fig-1-14.png){#fig-1-14}
 
-## PROBLEM SET {#sec-ps-1-3}
+## PROBLEM SET {#sec-ps-1-3 .unnumbered}
 
 ### 1. CAUTION! Constant of integration.
 Why is it important to introduce the constant of integration immediately when you integrate?
@@ -669,11 +665,11 @@ Solve the IVP. Show the steps of derivation, beginning with the general solution
 
     > ⁶CHARLES AUGUSTIN DE COULOMB (1736–1806), French physicist and engineer.
 
-    ![Fig. 15. Problem 32](../images/chapter1/fig-1-15.png){#fig-1-15}
+    ![Problem 32](../images/chapter1/fig-1-15.png){#fig-1-15}
 
 33. **Rope.** To tie a boat in a harbor, how many times must a rope be wound around a bollard (a vertical rough cylindrical post fixed on the ground) so that a man holding one end of the rope can resist a force exerted by the boat 1000 times greater than the man can exert? First guess. Experiments show that the change $\Delta S$ of the force $S$ in a small portion of the rope is proportional to $S$ and to the small angle $\Delta \phi$ in @fig-1-16. Take the proportionality constant 0.15. The result should surprise you!
 
-    ![Fig. 16. Problem 33](../images/chapter1/fig-1-16.png){#fig-1-16}
+    ![Problem 33](../images/chapter1/fig-1-16.png){#fig-1-16}
 
 34. **TEAM PROJECT. Family of Curves.** A family of curves can often be characterized as the general solution of $y' = f(x, y)$.
     (a) Show that for the circles with center at the origin we get $y' = -x/y$.
@@ -778,7 +774,7 @@ $$ {#eq-sec14-6star}
 
 To determine $l(x)$, we derive $\partial u/\partial x$ from (@eq-sec14-6star), use (@eq-sec14-4)a to get $dl/dx$, and integrate. We illustrate all this by the following typical examples.
 
-### EXAMPLE 1 An Exact ODE
+### EXAMPLE An Exact ODE
 
 Solve
 
@@ -832,7 +828,7 @@ $$ {#eq-sec14-9}
 
 This completes the check.
 
-### EXAMPLE 2 An Initial Value Problem
+### EXAMPLE An Initial Value Problem
 
 Solve the initial value problem
 
@@ -848,9 +844,9 @@ $$
 
 From this, $\partial u/\partial x = \cos y \sinh x + dl/dx = M = \cos y \sinh x + 1$. Hence $dl/dx = 1$. By integration, $l(x) = x + c^*$. This gives the general solution $u(x, y) = \cos y \cosh x + x = c$. From the initial condition, $\cos 2 \cosh 1 + 1 = 0.358 = c$. Hence the answer is $\cos y \cosh x + x = 0.358$. @fig-1-17 shows the particular solutions for $c = 0, 0.358$ (thicker curve), 1, 2, 3. Check that the answer satisfies the ODE. (Proceed as in Example 1.) Also check that the initial condition is satisfied.
 
-![Fig. 17. Particular solutions in Example 2](../images/chapter1/fig-1-17.png){#fig-1-17}
+![Particular solutions in Example 2](../images/chapter1/fig-1-17.png){#fig-1-17}
 
-### EXAMPLE 3 WARNING! Breakdown in the Case of Nonexactness
+### EXAMPLE WARNING! Breakdown in the Case of Nonexactness
 
 The equation $-y \, dx + x \, dy = 0$ is not exact because $M = -y$ and $N = x$, so that in (@eq-sec14-5), $\partial M/\partial y = -1$ but $\partial N/\partial x = 1$. Let us show that in such a case the present method does not work. From (@eq-sec14-6),
 
@@ -884,7 +880,7 @@ $$ {#eq-sec14-13}
 
 that is exact, so we can solve it as just discussed. Such a function $F(x, y)$ is then called an **integrating factor** of (@eq-sec14-12).
 
-### EXAMPLE 4 Integrating Factor
+### EXAMPLE Integrating Factor
 
 The integrating factor in (@eq-sec14-11) is $F = 1/x^2$. Hence in this case the exact equation (@eq-sec14-13) is
 
@@ -897,7 +893,10 @@ These are straight lines $y = cx$ through the origin. (Note that $x = 0$ is also
 It is remarkable that we can readily find other integrating factors for the equation $-y \, dx + x \, dy = 0$, namely, $1/y^2$, $1/(xy)$, and $1/(x^2 + y^2)$, because
 
 $$
-\frac{-y \, dx + x \, dy}{y^2} = d\left(\frac{x}{y}\right), \quad \frac{-y \, dx + x \, dy}{xy} = -d\left(\ln \frac{x}{y}\right), \quad \frac{-y \, dx + x \, dy}{x^2 + y^2} = d\left(\arctan \frac{y}{x}\right).
+\begin{aligned}
+\frac{-y \, dx + x \, dy}{y^2} &= d\left(\frac{x}{y}\right), \quad \frac{-y \, dx + x \, dy}{xy} \\
+&= -d\left(\ln \frac{x}{y}\right), \quad \frac{-y \, dx + x \, dy}{x^2 + y^2} = d\left(\arctan \frac{y}{x}\right).
+\end{aligned}
 $$ {#eq-sec14-14}
 
 ### How to Find Integrating Factors
@@ -954,7 +953,7 @@ $$
 F^*(y) = \exp \int R^*(y) \, dy.
 $$ {#eq-sec14-19}
 
-### EXAMPLE 5 Application of Theorems 1 and 2. Initial Value Problem
+### EXAMPLE Application of Theorems 1 and 2. Initial Value Problem
 
 Using Theorem 1 or 2, find an integrating factor and solve the initial value problem
 
@@ -965,7 +964,10 @@ $$ {#eq-sec14-20}
 **Solution. Step 1. Nonexactness.** The exactness check fails:
 
 $$
-\frac{\partial P}{\partial y} = \frac{\partial}{\partial y}(e^{x+y} + ye^y) = e^{x+y} + e^y + ye^y \qquad \text{but} \qquad \frac{\partial Q}{\partial x} = \frac{\partial}{\partial x}(xe^y - 1) = e^y.
+\begin{aligned}
+\frac{\partial P}{\partial y} &= \frac{\partial}{\partial y}(e^{x+y} + ye^y) \\
+&= e^{x+y} + e^y + ye^y \qquad \text{but} \qquad \frac{\partial Q}{\partial x} = \frac{\partial}{\partial x}(xe^y - 1) = e^y.
+\end{aligned}
 $$
 
 **Step 2. Integrating factor. General solution.** Theorem 1 fails because $R$ [the right side of (@eq-sec14-16)] depends on both $x$ and $y$.
@@ -1008,9 +1010,9 @@ $$
 
 **Step 4. Checking.** Check by substitution that the answer satisfies the given equation as well as the initial condition.
 
-![Fig. 18. Particular solutions in Example 5](../images/chapter1/fig-1-18.png){#fig-1-18}
+![Particular solutions in Example 5](../images/chapter1/fig-1-18.png){#fig-1-18}
 
-## PROBLEM SET {#sec-ps-1-4}
+## PROBLEM SET {#sec-ps-1-4 .unnumbered}
 
 ### 1–14 ODEs. INTEGRATING FACTORS
 Test for exactness. If exact, solve. If not, use an integrating factor as given or obtained by inspection or by the theorems in the text. Also, if an initial condition is given, find the corresponding particular solution.
@@ -1152,7 +1154,7 @@ $$
 \text{Total Output} = \text{Response to the Input } r + \text{Response to the Initial Data}.
 $$ {#eq-sec15-5}
 
-### EXAMPLE 1 First-Order ODE, General Solution, Initial Value Problem
+### EXAMPLE First-Order ODE, General Solution, Initial Value Problem
 
 Solve the initial value problem
 
@@ -1186,7 +1188,7 @@ $$
 
 Here $3 \cos x$ is the response to the initial data, and $-2 \cos^2 x$ is the response to the input $\sin 2x$.
 
-### EXAMPLE 2 Electric Circuit
+### EXAMPLE Electric Circuit
 
 Model the RL-circuit in @fig-1-19 and solve the resulting ODE for the current $I(t)$ A (amperes), where $t$ is time. Assume that the circuit contains as an EMF (electromotive force) a battery of $E = 48 \text{ V}$ (volts), which is constant, a resistor of $R = 11\ \Omega$ (ohms), and an inductor of $L = 0.1 \text{ H}$ (henrys), and that the current is initially zero.
 
@@ -1220,9 +1222,9 @@ $$
 I = \frac{E}{R}(1 - e^{-(R/L)t}), \quad \text{thus} \quad I = \frac{48}{11}(1 - e^{-110t}).
 $$ {#eq-sec15-8}
 
-![Fig. 19. RL-circuit](../images/chapter1/fig-1-19.png){#fig-1-19}
+![RL-circuit](../images/chapter1/fig-1-19.png){#fig-1-19}
 
-### EXAMPLE 3 Hormone Level
+### EXAMPLE Hormone Level
 
 Assume that the level of a certain hormone in the blood of a patient varies with time. Suppose that the time rate of change is the difference between a sinusoidal input of a 24-hour period from the thyroid gland and a continuous removal rate proportional to the level present. Set up a model for the hormone level in the blood and find its general solution. Find the particular solution satisfying a suitable initial condition.
 
@@ -1259,7 +1261,7 @@ $$
 
 with the steady-state part as before. To plot $y_{\text{part}}$ we must specify values for the constants, say, $A = B = 1$, $K = 0.05$. @fig-1-20 shows this solution. Notice that the transition period is relatively short (although $K$ is small), and the curve soon looks sinusoidal; this is the response to the input $1 + \cos (\pi t / 12)$.
 
-![Fig. 20. Particular solution in Example 3](../images/chapter1/fig-1-20.png){#fig-1-20}
+![Particular solution in Example 3](../images/chapter1/fig-1-20.png){#fig-1-20}
 
 ### Reduction to Linear Form. Bernoulli Equation
 
@@ -1297,7 +1299,7 @@ $$ {#eq-sec15-10}
 
 For further ODEs reducible to linear form, see Ince’s classic [A11] listed in App. 1. See also Team Project 30 in Problem Set 1.5.
 
-### EXAMPLE 4 Logistic Equation
+### EXAMPLE Logistic Equation
 
 Solve the following Bernoulli equation, known as the **logistic equation** (or **Verhulst equation**⁸):
 
@@ -1339,7 +1341,7 @@ $$ {#eq-sec15-12}
 
 Directly from (@eq-sec15-11) we see that $y \equiv 0$ ($y(t) = 0$ for all $t$) is also a solution.
 
-![Fig. 21. Logistic population model. Curves (9) in Example 4 with $A/B = 4$](../images/chapter1/fig-1-21.png){#fig-1-21}
+![Logistic population model. Curves (9) in Example 4 with $A/B = 4$](../images/chapter1/fig-1-21.png){#fig-1-21}
 
 ### Population Dynamics
 
@@ -1357,17 +1359,17 @@ and is called an **autonomous ODE**. Thus the logistic equation (@eq-sec15-11) i
 
 Equation (@eq-sec15-13) has constant solutions, called **equilibrium solutions** or **equilibrium points**. These are determined by the zeros of $f(y)$ because $y = \text{const}$ gives $y' = 0$ by (@eq-sec15-13); hence $f(y) = 0$. These zeros are known as **critical points** of (@eq-sec15-13). An equilibrium solution is called **stable** if solutions close to it for some $t$ remain close to it for all further $t$. It is called **unstable** if solutions initially close to it do not remain close to it as $t$ increases. For instance, in @fig-1-21, $y = 0$ is an unstable equilibrium solution, and $y = A/B$ is a stable one. Note that (@eq-sec15-11) has the critical points $y = 0$ and $y = A/B$.
 
-### EXAMPLE 5 Stable and Unstable Equilibrium Solutions. “Phase Line Plot”
+### EXAMPLE Stable and Unstable Equilibrium Solutions. “Phase Line Plot”
 
 The ODE $y' = (y - 1)(y - 2)$ has the stable equilibrium solution $y_1 = 1$ and the unstable $y_2 = 2$, as the direction field in @fig-1-22 suggests. The values $y_1$ and $y_2$ are the zeros of the parabola $f(y) = (y - 1)(y - 2)$ in the figure. Now, since the ODE is autonomous, we can “condense” the direction field to a “phase line plot” giving $y_1$ and $y_2$ and the direction (upward or downward) of the arrows in the field, and thus giving information about the stability or instability of the equilibrium solutions.
 
-![Fig. 22. Example 5. (A) Direction field. (B) “Phase line”. (C) Parabola $f(y)$](../images/chapter1/fig-1-22.png){#fig-1-22}
+![Example 5. (A) Direction field. (B) “Phase line”. (C) Parabola $f(y)$](../images/chapter1/fig-1-22.png){#fig-1-22}
 
 A few further population models will be discussed in the problem set. For some more details of population dynamics, see C. W. Clark, *Mathematical Bioeconomics: The Mathematics of Conservation*, 3rd ed. Hoboken, NJ: Wiley, 2010.
 
 Further applications of linear ODEs follow in the next section.
 
-## PROBLEM SET {#sec-ps-1-5}
+## PROBLEM SET {#sec-ps-1-5 .unnumbered}
 
 ### 1. CAUTION!
 Show that $e^{-\ln x} = 1/x$ (not $-x$) and $e^{-\ln(\sec x)} = \cos x$.
@@ -1434,7 +1436,7 @@ u' + (2Yg - p)u = -g.
 $$
 Explain the effect of the transformation by writing it as $y = Y + v$, $v = 1/u$.
 (b) Show that $y = Y = x$ is a solution of the ODE $y' - (2x^3 + 1)y = -x^2y^2 - x^4 - x + 1$ and solve this Riccati equation, showing the details.
-(c) Solve the Clairaut equation (@eq-sec15-15) as follows. Differentiate it with respect to $x$, obtaining $y''(xy'' + g'(y')) = 0$. Then solve (A) $y'' = 0$ and (B) $x + g'(y') = 0$ separately and substitute the two solutions (a) and (b) of (A) and (B) into the given ODE. Thus obtain (a) a general solution (straight lines) and (b) a parabola for which those lines (a) are tangents (@fig-1-6 in @sec-ps-1-1); so (b) is the envelope of (a). Such a solution (b) that cannot be obtained from a general solution is called a **singular solution**.
+(c) Solve the Clairaut equation (@eq-sec15-15) as follows. Differentiate it with respect to $x$, obtaining $y''(xy'' + g'(y')) = 0$. Then solve (A) $y'' = 0$ and (B) $x + g'(y') = 0$ separately and substitute the two solutions (a) and (b) of (A) and (B) into the given ODE. Thus obtain (a) a general solution (straight lines) and (b) a parabola for which those lines (a) are tangents (@fig-1-6 in [Problem Set 1.1](#sec-ps-1-1)); so (b) is the envelope of (a). Such a solution (b) that cannot be obtained from a general solution is called a **singular solution**.
 (d) Show that the Clairaut equation (@eq-sec15-15) has as solutions a family of straight lines $y = cx + g(c)$ and a singular solution determined by $g'(s) = -x$, where $s = y'$, that forms the envelope of that family.
 
 ### 31–40 MODELING. FURTHER APPLICATIONS
@@ -1452,7 +1454,7 @@ Explain the effect of the transformation by writing it as $y = Y + v$, $v = 1/u$
 37. **Harvesting.** In Prob. 36 find and graph the solution satisfying $y(0) = 2$ when (for simplicity) $A = B = 1$ and $H = 0.2$. What is the limit? What does it mean? What if there were no fishing?
 38. **Intermittent harvesting.** In Prob. 36 assume that you fish for 3 years, then fishing is banned for the next 3 years. Thereafter you start again. And so on. This is called intermittent harvesting. Describe qualitatively how the population will develop if intermitting is continued periodically. Find and graph the solution for the first 9 years, assuming that $A = B = 1, H = 0.2$, and $y(0) = 2$.
 
-    ![Fig. 23. Fish population in Problem 38](../images/chapter1/fig-1-23.png){#fig-1-23}
+    ![Fish population in Problem 38](../images/chapter1/fig-1-23.png){#fig-1-23}
 
 39. **Extinction vs. unlimited growth.** If in a population the death rate is proportional to the population, and the birth rate is proportional to the chance encounters of meeting mates for reproduction, what will the model be? Without solving, find out what will eventually happen to a small initial population. To a large one. Then solve the model.
 40. **Air circulation.** In a room containing $20,000\text{ ft}^3$ of air, $600\text{ ft}^3$ of fresh air flows in per minute, and the mixture (made practically uniform by circulating fans) is exhausted at a rate of 600 cubic feet per minute (cfm). What is the amount of fresh air $y(t)$ at any time if $y(0) = 0$? After what time will 90% of the air be fresh?
@@ -1495,9 +1497,9 @@ $$
 
 This is the family of orthogonal trajectories, the quadratic parabolas along which electrons or other charged particles (of very small mass) would move in the electric field between the black ellipses (elliptic cylinders).
 
-![Fig. 24. Electrostatic field between two ellipses (elliptic cylinders in space): Elliptic equipotential curves (equipotential surfaces) and orthogonal trajectories (parabolas)](../images/chapter1/fig-1-24.png){#fig-1-24}
+![Electrostatic field between two ellipses (elliptic cylinders in space): Elliptic equipotential curves (equipotential surfaces) and orthogonal trajectories (parabolas)](../images/chapter1/fig-1-24.png){#fig-1-24}
 
-## PROBLEM SET {#sec-ps-1-6}
+## PROBLEM SET {#sec-ps-1-6 .unnumbered}
 
 ### 1–3 FAMILIES OF CURVES
 Represent the given family of curves in the form $G(x, y; c) = 0$ and sketch some of the curves.
@@ -1522,7 +1524,7 @@ Sketch or graph some of the given curves. Guess what their OTs may look like. Fi
 11. **Electric field.** Let the electric equipotential lines (curves of constant potential) between two concentric cylinders with the $z$-axis in space be given by $u(x, y) = x^2 + y^2 = c$ (these are circular cylinders in the $xyz$-space). Using the method in the text, find their orthogonal trajectories (the curves of electric force).
 12. **Electric field.** The lines of electric force of two opposite charges of the same strength at $(-1, 0)$ and $(1, 0)$ are the circles through $(-1, 0)$ and $(1, 0)$. Show that these circles are given by $x^2 + (y - c)^2 = 1 + c^2$. Show that the equipotential lines (which are orthogonal trajectories of those circles) are the circles given by $(x + c^*)^2 + y^2 = c^{*2} - 1$ (dashed in @fig-1-25).
 
-    ![Fig. 25. Electric field in Problem 12](../images/chapter1/fig-1-25.png){#fig-1-25}
+    ![Electric field in Problem 12](../images/chapter1/fig-1-25.png){#fig-1-25}
 
 13. **Temperature field.** Let the isotherms (curves of constant temperature) in a body in the upper half-plane be given by $4x^2 + 9y^2 = c \ (y > 0)$. Find the orthogonal trajectories (the curves along which heat will flow in regions filled with heat-conducting material and free of heat sources or heat sinks).
 14. **Conic sections.** Find the conditions under which the orthogonal trajectories of families of ellipses $x^2/a^2 + y^2/b^2 = c$ are again conic sections. Illustrate your result graphically by sketches or by using your CAS. What happens if $a = 0$? If $b = 0$?
@@ -1579,7 +1581,7 @@ $$ {#eq-sec17-2}
 
 Then the initial value problem (@eq-sec17-1) has at least one solution $y(x)$. This solution exists at least for all $x$ in the subinterval $|x - x_0| < \alpha$ of the interval $|x - x_0| < a$; here, $\alpha$ is the smaller of the two numbers $a$ and $b/K$.
 
-![Fig. 26. Rectangle R in the existence and uniqueness theorems](../images/chapter1/fig-1-26.png){#fig-1-26}
+![Rectangle R in the existence and uniqueness theorems](../images/chapter1/fig-1-26.png){#fig-1-26}
 
 (Example of Boundedness. The function $f(x, y) = x^2 + y^2$ is bounded (with $K = 2$) in the square $|x| \le 1, |y| \le 1$. The function $f(x, y) = \tan(x + y)$ is not bounded for $|x + y| \le \pi/2$. Explain!)
 
@@ -1605,11 +1607,11 @@ Proofs of these theorems are beyond the level of this book (see Ref. [A11] in Ap
 
 Since $y' = f(x, y)$, the condition (@eq-sec17-2) implies that $|y'| \le K$; that is, the slope of any solution curve $y(x)$ in $R$ is at least $-K$ and at most $K$. Hence a solution curve that passes through the point $(x_0, y_0)$ must lie in the colored region in @fig-1-27 bounded by the lines $l_1$ and $l_2$ whose slopes are $-K$ and $K$, respectively. Depending on the form of $R$, two different cases may arise. In the first case, shown in @fig-1-27(a), we have $b/K \ge a$ and therefore $\alpha = a$ in the existence theorem, which then asserts that the solution exists for all $x$ between $x_0 - a$ and $x_0 + a$. In the second case, shown in @fig-1-27(b), we have $b/K < a$. Therefore, $\alpha = b/K < a$ and all we can conclude from the theorems is that the solution exists for all $x$ between $x_0 - b/K$ and $x_0 + b/K$. For larger or smaller $x$'s the solution curve may leave the rectangle $R$, and since nothing is assumed about $f$ outside $R$, nothing can be concluded about the solution for those larger or smaller $x$'s; that is, for such $x$'s the solution may or may not exist—we don't know.
 
-![Fig. 27. The condition (2) of the existence theorem. (a) First case. (b) Second case](../images/chapter1/fig-1-27.png){#fig-1-27}
+![The condition (2) of the existence theorem. (a) First case. (b) Second case](../images/chapter1/fig-1-27.png){#fig-1-27}
 
 Let us illustrate our discussion with a simple example. We shall see that our choice of a rectangle $R$ with a large base (a long $x$-interval) will lead to the case in Fig. 27b.
 
-### EXAMPLE 1 Choice of a Rectangle
+### EXAMPLE Choice of a Rectangle
 
 Consider the initial value problem $y' = 1 + y^2, \ y(0) = 0$ and take the rectangle $R; |x| < 5, |y| < 3$. Then $|f(x, y)| = |1 + y^2| \le K = 10$, and
 
@@ -1633,7 +1635,7 @@ $$ {#eq-sec17-4}
 
 It can be shown that (@eq-sec17-3)b may be replaced by the weaker condition (@eq-sec17-4), which is known as a **Lipschitz condition**.^[RUDOLF LIPSCHITZ (1832–1903), German mathematician. Lipschitz and similar conditions are important in modern theories, for instance, in partial differential equations.] However, continuity of $f(x, y)$ is not enough to guarantee the uniqueness of the solution. This may be illustrated by the following example.
 
-### EXAMPLE 2 Nonuniqueness
+### EXAMPLE Nonuniqueness
 
 The initial value problem $y' = 2\sqrt{|y|}, \ y(0) = 0$ has the two solutions
 
@@ -1649,7 +1651,7 @@ $$ {#eq-sec17-5}
 
 and this can be made as large as we please by choosing $y_2$ sufficiently small, whereas (@eq-sec17-4) requires that the quotient on the left side of (@eq-sec17-5) should not exceed a fixed constant $M$. $\blacksquare$
 
-## PROBLEM SET {#sec-ps-1-7}
+## PROBLEM SET {#sec-ps-1-7 .unnumbered}
 
 1. **Linear ODE.** If $p$ and $r$ in $y' + p(x)y = r(x)$ are continuous for all $x$ in an interval $|x - x_0| \le a$, show that in this ODE $f(x, y)$ satisfies the conditions of our present theorems, so that a corresponding initial value problem has a unique solution. Do you actually need these theorems for this ODE?
 2. **Existence?** Does the initial value problem $(x - 2)y' = y, \ y(2) = 1$ have a solution? Does your result contradict our present theorems?
@@ -1678,7 +1680,7 @@ and this can be made as large as we please by choosing $y_2$ sufficiently small,
 9. **Common points.** Can two solution curves of the same ODE have a common point in a rectangle in which the assumptions of the present theorems are satisfied?
 10. **Three possible cases.** Find all initial conditions such that $(x^2 - x)y' = (2x - 1)y$ has no solution, precisely one solution, and more than one solution.
 
-## Chapter Review Questions and Problems {#sec-ch1-review}
+## Chapter Review Questions and Problems {#sec-ch1-review .unnumbered}
 
 1. Explain the basic concepts ordinary and partial differential equations (ODEs, PDEs), order, general and particular solutions, initial value problems (IVPs). Give examples.
 2. What is a linear ODE? Why is it easier to solve than a nonlinear ODE?
@@ -1724,12 +1726,12 @@ Solve the IVP. Indicate the method used. Show the details of your work.
 27. **Exponential growth.** If the growth rate of a culture of bacteria is proportional to the number of bacteria present and after 1 day is 1.25 times the original number, within what interval of time will the number of bacteria (a) double, (b) triple?
 28. **Mixing problem.** The tank in @fig-1-28 contains 80 lb of salt dissolved in 500 gal of water. The inflow per minute is 20 lb of salt dissolved in 20 gal of water. The outflow is 20 gal/min of the uniform mixture. Find $y(t)$ and the time when the salt content in the tank reaches 95% of its limiting value (as $t \to \infty$).
 
-    ![Fig. 28. Tank in Problem 28](../images/chapter1/fig-1-28.png){#fig-1-28}
+    ![Tank in Problem 28](../images/chapter1/fig-1-28.png){#fig-1-28}
 
 29. **Half-life.** If in a reactor, uranium ${}^{237}_{\ 97}\text{U}$ loses 10% of its weight within one day, what is its half-life? How long would it take for 99% of the original amount to disappear?
 30. **Newton's law of cooling.** A metal bar whose temperature is $20°\text{C}$ is placed in boiling water. How long does it take to heat the bar to practically $100°\text{C}$, say, to $99.9°\text{C}$, if the temperature of the bar after 1 min of heating is $51.5°\text{C}$? First guess, then calculate.
 
-## Summary of Chapter {#sec-ch1-summary}
+## Summary of Chapter {#sec-ch1-summary .unnumbered}
 
 ### First-Order ODEs
 
@@ -1767,7 +1769,7 @@ $$
 M(x, y) \, dx + N(x, y) \, dy = 0 \qquad \text{(Sec. 1.4)}
 $$ {#eq-summary-4}
 
-where $M \, dx + N \, dy = du$ is the differential of a function $u(x, y)$, so that from $du = 0$ we immediately get the implicit general solution $u(x, y) = c$. This method extends to nonexact ODEs that can be made exact by multiplying them by some function $F(x, y)$, called an **integrating factor** (Sec. 1.4).
+where $M \, dx + N \, dy = du$ is the differential of a function $u(x, y)$, so that from $du = 0$ we immediately get the implicit general solution $u(x, y) = c$. This method extends to nonexact ODEs that can be made exact by multiplying them by some function $F(x, y)$, called an **integrating factor** (@sec-exact-odes).
 
 **Linear ODEs**
 
@@ -1779,6 +1781,6 @@ are very important. Their solutions are given by the integral formula (@eq-sec15
 
 Applications and modeling are discussed throughout the chapter, in particular in @sec-basic-concepts-modeling, @sec-separable-odes, @sec-linear-odes (population dynamics, etc.), and @sec-orthogonal-trajectories (trajectories).
 
-**Picard's existence and uniqueness theorems** are explained in @sec-existence-uniqueness (and Picard's iteration in @sec-ps-1-7).
+**Picard's existence and uniqueness theorems** are explained in @sec-existence-uniqueness (and Picard's iteration in [Problem Set 1.7](#sec-ps-1-7)).
 
 Numeric methods for first-order ODEs can be studied in @sec-methods-first-order-odes and @sec-multistep-methods immediately after this chapter, as indicated in the chapter opening.

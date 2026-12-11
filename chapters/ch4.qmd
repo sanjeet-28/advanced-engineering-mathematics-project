@@ -1,10 +1,6 @@
----
-title: "Systems of ODEs. Phase Plane. Qualitative Methods"
----
-
 # Systems of ODEs. Phase Plane. Qualitative Methods {#sec-systems-of-odes-phase-plane-qualitative-methods}
 
-Tying in with @sec-higher-order-linear-odes, we present another method of solving higher order ODEs in @sec-4-1. This converts any $n$th-order ODE into a system of $n$ first-order ODEs. We also show some applications. Moreover, in the same section we solve systems of first-order ODEs that occur directly in applications, that is, not derived from an $n$th-order ODE but dictated by the application such as two tanks in mixing problems and two circuits in electrical networks. (The elementary aspects of vectors and matrices needed in this chapter are reviewed in @sec-4-0 and are probably familiar to most students.)
+Tying in with @sec-higher-order-linear-odes, we present another method of solving higher order ODEs in @sec-4-1. This converts any $n$th-order ODE into a system of $n$ first-order ODEs. We also show some applications. Moreover, in the same section we solve systems of first-order ODEs that occur directly in applications, that is, not derived from an $n$th-order ODE but dictated by the application such as two tanks in mixing problems and two circuits in electrical networks. (The elementary aspects of vectors and matrices needed in this chapter are reviewed in [Sec. 4.0](#sec-4-0) and are probably familiar to most students.)
 
 In @sec-4-3 we introduce a totally different way of looking at systems of ODEs. The method consists of examining the general behavior of whole families of solutions of ODEs in the phase plane, and aptly is called the phase plane method. It gives information on the stability of solutions. (Stability of a physical system is desirable and means roughly that a small change at some instant causes only a small change in the behavior of the system at later times.) This approach to systems of ODEs is a qualitative method because it depends only on the nature of the ODEs and does not require the actual solutions. This can be very useful because it is often difficult or even impossible to solve systems of ODEs. In contrast, the approach of actually solving a system is known as a quantitative method.
 
@@ -16,9 +12,9 @@ The phase plane method has many applications in control theory, circuit theory, 
 
 **References and Answers to Problems:** App. 1 Part A, and App. 2.
 
-## For Reference: Basics of Matrices and Vectors {#sec-4-0}
+## For Reference: Basics of Matrices and Vectors {#sec-4-0 .unnumbered}
 
-For clarity and simplicity of notation, we use matrices and vectors in our discussion of linear systems of ODEs. We need only a few elementary facts (and not the bulk of the material of @sec-linear-algebra-matrices-vectors-determinants-linear-systems and @sec-matrix-eigenvalue-problems). Most students will very likely be already familiar with these facts. Thus this section is for reference only. Begin with @sec-4-1 and consult @sec-4-0 as needed.
+For clarity and simplicity of notation, we use matrices and vectors in our discussion of linear systems of ODEs. We need only a few elementary facts (and not the bulk of the material of @sec-linear-algebra-matrices-vectors-determinants-linear-systems and @sec-matrix-eigenvalue-problems). Most students will very likely be already familiar with these facts. Thus this section is for reference only. Begin with @sec-4-1 and consult [Sec. 4.0](#sec-4-0) as needed.
 
 Most of our linear systems will consist of two linear ODEs in two unknown functions $y_1(t), y_2(t)$,
 $$
@@ -205,7 +201,7 @@ $$
 $$ {#eq-4-15}
 This quadratic equation in $\lambda$ is called the **characteristic equation** of $\mathbf{A}$. Its solutions are the eigenvalues $\lambda_1$ and $\lambda_2$ of $\mathbf{A}$. First determine these. Then use (@eq-4-14star) with $\lambda = \lambda_1$ to determine an eigenvector $\mathbf{x}^{(1)}$ of $\mathbf{A}$ corresponding to $\lambda_1$. Finally use (@eq-4-14star) with $\lambda = \lambda_2$ to find an eigenvector $\mathbf{x}^{(2)}$ of $\mathbf{A}$ corresponding to $\lambda_2$. Note that if $\mathbf{x}$ is an eigenvector of $\mathbf{A}$, so is $k\mathbf{x}$ with any $k \neq 0$.
 
-### EXAMPLE 1 Eigenvalue Problem
+### EXAMPLE Eigenvalue Problem
 
 Find the eigenvalues and eigenvectors of the matrix
 $$
@@ -241,11 +237,11 @@ is an eigenvector of $\mathbf{A}$ corresponding to $\lambda_2 = -0.8$, as obtain
 
 We show how systems of ODEs are of practical importance as follows. We first illustrate how systems of ODEs can serve as models in various applications. Then we show how a higher order ODE (with the highest derivative standing alone on one side) can be reduced to a first-order system.
 
-### EXAMPLE 1 Mixing Problem Involving Two Tanks
+### EXAMPLE Mixing Problem Involving Two Tanks
 
 A mixing problem involving a single tank is modeled by a single ODE, and you may first review the corresponding Example 3 in @sec-separable-odes because the principle of modeling will be the same for two tanks. The model will be a system of two first-order ODEs.
 
-![Fig. 78: Fertilizer content in Tanks $T_1$ (lower curve) and $T_2$ (upper curve)](../images/chapter4/fig-4-78.png){#fig-4-78}
+![Fertilizer content in Tanks $T_1$ (lower curve) and $T_2$ (upper curve)](../images/chapter4/fig-4-78.png){#fig-4-78}
 
 Tanks $T_1$ and $T_2$ in @fig-4-78 contain initially 100 gal of water each. In $T_1$ the water is pure, whereas 150 lb of fertilizer are dissolved in $T_2$. By circulating liquid at a rate of 2 gal/min and stirring (to keep the mixture uniform) the amounts of fertilizer $y_1(t)$ in $T_1$ and $y_2(t)$ in $T_2$ change with time $t$. How long should we let the liquid circulate so that $T_1$ will contain at least half as much fertilizer as there will be left in $T_2$?
 
@@ -282,7 +278,7 @@ We need nontrivial solutions (solutions that are not identically zero). Hence we
 $$
 \det(\mathbf{A} - \lambda\mathbf{I}) = \begin{vmatrix} -0.02 - \lambda & 0.02 \\ 0.02 & -0.02 - \lambda \end{vmatrix} = (-0.02 - \lambda)^2 - 0.02^2 = \lambda(\lambda + 0.04) = 0
 $$ {#eq-4-19}
-We see that $\lambda_1 = 0$ (which can very well happen—don't get mixed up—it is eigenvectors that must not be zero) and $\lambda_2 = -0.04$. Eigenvectors are obtained from $(\mathbf{A} - \lambda\mathbf{I})\mathbf{x} = \mathbf{0}$ as in @sec-4-0 with $\lambda = \lambda_1$ and $\lambda = \lambda_2$. For our present $\mathbf{A}$ this gives (we need only the first equation in the system):
+We see that $\lambda_1 = 0$ (which can very well happen—don't get mixed up—it is eigenvectors that must not be zero) and $\lambda_2 = -0.04$. Eigenvectors are obtained from $(\mathbf{A} - \lambda\mathbf{I})\mathbf{x} = \mathbf{0}$ as in [Sec. 4.0](#sec-4-0) with $\lambda = \lambda_1$ and $\lambda = \lambda_2$. For our present $\mathbf{A}$ this gives (we need only the first equation in the system):
 $$
 \begin{aligned}
 \text{For } \lambda_1 = 0: \quad -0.02x_1 + 0.02x_2 = 0 &\implies x_1 = x_2 \\
@@ -327,13 +323,13 @@ y_1(t) = 75 - 75e^{-0.04t} = 50 \implies e^{-0.04t} = \frac{1}{3} \implies t = \
 $$
 Hence the fluid should circulate for at least about half an hour. $\blacksquare$
 
-### EXAMPLE 2 Electrical Network
+### EXAMPLE Electrical Network
 
 Find the currents $I_1(t)$ and $I_2(t)$ in the network in @fig-4-79. Assume all currents and charges to be zero at $t = 0$, the instant when the switch is closed.
 
 **Solution.**
 
-![Fig. 79: Electrical network in Example 2](../images/chapter4/fig-4-79.png){#fig-4-79}
+![Electrical network in Example 2](../images/chapter4/fig-4-79.png){#fig-4-79}
 
 **Step 1. Setting up the mathematical model.** The model of this network is obtained from Kirchhoff's Voltage Law, as in Sec. 2.9 (where we considered single circuits). Let $I_1(t)$ and $I_2(t)$ be the currents in the left and right loops, respectively. In the left loop, the voltage drops are over the inductor $L I'_1 = I'_1$ [V] and over the resistor $R_1(I_1 - I_2) = 4(I_1 - I_2)$ [V], the difference because $I_1$ and $I_2$ flow through the resistor in opposite directions. By Kirchhoff's Voltage Law the sum of these drops equals the voltage of the battery; that is, $I'_1 + 4(I_1 - I_2) = 12$, hence
 $$
@@ -366,7 +362,7 @@ $$ {#eq-4-23}
 $$
 \mathbf{J}' = \lambda \mathbf{x} e^{\lambda t} = \mathbf{Ax} e^{\lambda t}, \quad \text{hence} \quad \mathbf{Ax} = \lambda \mathbf{x}
 $$
-Hence, to obtain a nontrivial solution, we again need the eigenvalues and eigenvectors. For the present matrix $\mathbf{A}$ they are derived in Example 1 in @sec-4-0:
+Hence, to obtain a nontrivial solution, we again need the eigenvalues and eigenvectors. For the present matrix $\mathbf{A}$ they are derived in Example 1 in [Sec. 4.0](#sec-4-0):
 $$
 \lambda_1 = -2, \quad \mathbf{x}^{(1)} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}; \quad \lambda_2 = -0.8, \quad \mathbf{x}^{(2)} = \begin{bmatrix} 1 \\ 0.8 \end{bmatrix}
 $$
@@ -416,7 +412,7 @@ Now comes an important idea, on which we shall elaborate further, beginning in @
 
 The $I_1I_2$-plane is called the **phase plane** of our system (@eq-4-23), and the curve in @fig-4-80(b) is called a **trajectory**. We shall see that such "phase plane representations" are far more important than graphs as in @fig-4-80(a) because they will give a much better qualitative overall impression of the general behavior of whole families of solutions, not merely of one solution as in the present case. $\blacksquare$
 
-![Fig. 80: Currents in Example 2](../images/chapter4/fig-4-80.png){#fig-4-80}
+![Currents in Example 2](../images/chapter4/fig-4-80.png){#fig-4-80}
 
 **Remark.** In both examples, by growing the dimension of the problem (from one tank to two tanks or one circuit to two circuits) we also increased the number of ODEs (from one ODE to two ODEs). This "growth" in the problem being reflected by an "increase" in the mathematical model is attractive and affirms the quality of our mathematical modeling and theory.
 
@@ -447,7 +443,7 @@ $$ {#eq-4-28}
 
 **PROOF.** The first $n-1$ of these $n$ ODEs follow immediately from (@eq-4-27) by differentiation: $y'_1 = y' = y_2$, $y'_2 = y'' = y_3$, etc. Also, $y'_n = y^{(n)}$ by (@eq-4-27), so that the last equation in (@eq-4-28) results from the given ODE (@eq-4-26). $\blacksquare$
 
-### EXAMPLE 3 Mass on a Spring
+### EXAMPLE Mass on a Spring
 
 To gain confidence in the conversion method, let us apply it to an old friend of ours, modeling the free motions of a mass on a spring (see Sec. 2.4)
 $$
@@ -485,7 +481,7 @@ $$
 y_2 = y'_1 = y' = -c_1e^{-0.5t} - 1.5c_2e^{-1.5t}
 $$ $\blacksquare$
 
-## PROBLEM SET 4.1 {#sec-4-1-problems}
+## PROBLEM SET 4.1 {#sec-4-1-problems .unnumbered}
 
 ### 1–6 MIXING PROBLEMS
 1. Find out, without calculation, whether doubling the flow rate in Example 1 has the same effect as halving the tank sizes. (Give a reason.)
@@ -497,12 +493,14 @@ $$ $\blacksquare$
 
 ### 7–9 ELECTRICAL NETWORK
 In Example 2 find the currents:
+
 7. If the initial currents are 0 A and $-3$ A (minus meaning that $I_2$ flows against the direction of the arrow).
 8. If the capacitance is changed to $C = 5/27$ F. (General solution only.)
 9. If the initial currents in Example 2 are 28 A and 14 A.
 
 ### 10–13 CONVERSION TO SYSTEMS
 Find a general solution of the given ODE (a) by first converting it to a system, (b) as given. Show the details of your work.
+
 10. $y'' + 3y' + 2y = 0$
 11. $4y'' - 15y' - 4y = 0$
 12. $y''' + 2y'' - y' - 2y = 0$
@@ -513,7 +511,7 @@ Find a general solution of the given ODE (a) by first converting it to a system,
 (b) Solve the system of ODEs obtained. *Hint.* Try $\mathbf{y} = \mathbf{x} e^{vt}$ and set $v^2 = \lambda$. Proceed as in Example 1 or 2.
 (c) Describe the influence of initial conditions on the possible kind of motions.
 
-![Fig. 81: Mechanical system in Team Project](../images/chapter4/fig-4-81.png){#fig-4-81}
+![Mechanical system in Team Project](../images/chapter4/fig-4-81.png){#fig-4-81}
 
 ### 15 CAS EXPERIMENT. Electrical Network.
 (a) In Example 2 choose a sequence of values of $C$ that increases beyond bound, and compare the corresponding sequences of eigenvalues of $\mathbf{A}$. What limits of these sequences do your numeric values (approximately) suggest?
@@ -589,8 +587,11 @@ If $\mathbf{y}^{(1)}$ and $\mathbf{y}^{(2)}$ are solutions of the homogeneous li
 
 **PROOF.** Differentiating and using (@eq-4-33), we obtain
 $$
-\mathbf{y}' = [c_1 \mathbf{y}^{(1)} + c_2 \mathbf{y}^{(2)}]' = c_1 \mathbf{y}^{(1)\prime} + c_2 \mathbf{y}^{(2)\prime} = c_1 \mathbf{A}\mathbf{y}^{(1)} + c_2 \mathbf{A}\mathbf{y}^{(2)} = \mathbf{A}(c_1 \mathbf{y}^{(1)} + c_2 \mathbf{y}^{(2)}) = \mathbf{A}\mathbf{y}
-$$ $\blacksquare$
+\begin{aligned}
+\mathbf{y}' &= [c_1 \mathbf{y}^{(1)} + c_2 \mathbf{y}^{(2)}]' \\
+&= c_1 \mathbf{y}^{(1)\prime} + c_2 \mathbf{y}^{(2)\prime} = c_1 \mathbf{A}\mathbf{y}^{(1)} + c_2 \mathbf{A}\mathbf{y}^{(2)} = \mathbf{A}(c_1 \mathbf{y}^{(1)} + c_2 \mathbf{y}^{(2)}) = \mathbf{A}\mathbf{y}
+\end{aligned}
+$$
 
 ### Basis. General Solution. Wronskian
 
@@ -689,7 +690,7 @@ Studies of solutions in the phase plane have become quite important, along with 
 
 > ^1^ A name that comes from physics, where it is the $y$-$(mv)$-plane, used to plot a motion in terms of position $y$ and velocity $y' = v$ ($m = \text{mass}$); but the name is now used quite generally for the $y_1 y_2$-plane. The use of the phase plane is a qualitative method, a method of obtaining general qualitative information on solutions without actually solving an ODE or a system. This method was created by HENRI POINCARÉ (1854–1912), a great French mathematician, whose work was also fundamental in complex analysis, divergent series, topology, and astronomy.
 
-### EXAMPLE 1 Trajectories in the Phase Plane (Phase Portrait)
+### EXAMPLE Trajectories in the Phase Plane (Phase Portrait)
 
 Find and graph solutions of the system
 $$
@@ -724,15 +725,15 @@ This associates with every point $P : (y_1, y_2)$ a unique tangent direction $dy
 
 There are five types of critical points depending on the geometric shape of the trajectories near them. They are called **improper nodes**, **proper nodes**, **saddle points**, **centers**, and **spiral points**. We define and illustrate them in Examples 1–5.
 
-### EXAMPLE 1 (Continued) Improper Node
+### EXAMPLE (Continued) Improper Node
 
 An **improper node** is a critical point at which all the trajectories, except for two of them, have the same limiting direction of the tangent at the critical point. The two exceptional trajectories also have a limiting direction of the tangent at $P_0$ which, however, is different.
 
 The system (@eq-4-43) has an improper node at $0$, as its phase portrait @fig-4-82 shows. The common limiting direction at $0$ is that of the eigenvector $\mathbf{x}^{(1)} = [1\ \ 1]^T$ because $e^{-4t}$ goes to zero faster than $e^{-2t}$ as $t$ increases. The two exceptional limiting tangent directions are those of $\mathbf{x}^{(2)} = [1\ \ -1]^T$ and $-\mathbf{x}^{(2)} = [-1\ \ 1]^T$. $\blacksquare$
 
-![Fig. 82: Trajectories of the system (8) (Improper node)](../images/chapter4/fig-4-82.png){#fig-4-82}
+![Trajectories of the system (8) (Improper node)](../images/chapter4/fig-4-82.png){#fig-4-82}
 
-### EXAMPLE 2 Proper Node
+### EXAMPLE Proper Node
 
 A **proper node** is a critical point at which every trajectory has a definite limiting direction and for any given direction $d$ at $P_0$ there is a trajectory having $d$ as its limiting direction.
 
@@ -745,9 +746,9 @@ $$
 \mathbf{y} = c_1 \begin{bmatrix} 1 \\ 0 \end{bmatrix} e^t + c_2 \begin{bmatrix} 0 \\ 1 \end{bmatrix} e^t \quad \text{or} \quad \begin{aligned} y_1 &= c_1 e^t \\ y_2 &= c_2 e^t \end{aligned} \quad \text{or} \quad c_1 y_2 = c_2 y_1
 $$ $\blacksquare$
 
-![Fig. 83: Trajectories of the system (10) (Proper node)](../images/chapter4/fig-4-83.png){#fig-4-83}
+![Trajectories of the system (10) (Proper node)](../images/chapter4/fig-4-83.png){#fig-4-83}
 
-### EXAMPLE 3 Saddle Point
+### EXAMPLE Saddle Point
 
 A **saddle point** is a critical point at which there are two incoming trajectories, two outgoing trajectories, and all the other trajectories in a neighborhood of $P_0$ bypass $P_0$.
 
@@ -761,9 +762,9 @@ $$
 $$
 This is a family of hyperbolas (and the coordinate axes); see @fig-4-84. $\blacksquare$
 
-![Fig. 84: Trajectories of the system (11) (Saddle point)](../images/chapter4/fig-4-84.png){#fig-4-84}
+![Trajectories of the system (11) (Saddle point)](../images/chapter4/fig-4-84.png){#fig-4-84}
 
-### EXAMPLE 4 Center
+### EXAMPLE Center
 
 A **center** is a critical point that is enclosed by infinitely many closed trajectories.
 
@@ -777,9 +778,9 @@ $$
 $$
 A real solution is obtained by the Euler formula or directly from the system by a trick. Namely, the left side of (a) times the right side of (b) is $-4y_1 y'_1$. This must equal the left side of (b) times the right side of (a). Thus, $-4y_1 y'_1 = y_2 y'_2$. By integration, $2y_1^2 + \frac{1}{2}y_2^2 = \text{const}$. This is a family of ellipses (see @fig-4-85) enclosing the center at the origin. $\blacksquare$
 
-![Fig. 85: Trajectories of the system (12) (Center)](../images/chapter4/fig-4-85.png){#fig-4-85}
+![Trajectories of the system (12) (Center)](../images/chapter4/fig-4-85.png){#fig-4-85}
 
-### EXAMPLE 5 Spiral Point
+### EXAMPLE Spiral Point
 
 A **spiral point** is a critical point about which the trajectories spiral, approaching $P_0$ as $t \to \infty$ (or tracing these spirals in the opposite sense, away from $P_0$).
 
@@ -801,9 +802,9 @@ r r' = -r^2, \quad \text{Thus,} \quad r' = -r, \quad \frac{dr}{r} = -dt, \quad \
 $$
 For each real $c$ this is a spiral, as claimed (see @fig-4-86). $\blacksquare$
 
-![Fig. 86: Trajectories of the system (13) (Spiral point)](../images/chapter4/fig-4-86.png){#fig-4-86}
+![Trajectories of the system (13) (Spiral point)](../images/chapter4/fig-4-86.png){#fig-4-86}
 
-### EXAMPLE 6 No Basis of Eigenvectors Available. Degenerate Node
+### EXAMPLE No Basis of Eigenvectors Available. Degenerate Node
 
 This cannot happen if $\mathbf{A}$ in (@eq-4-38) is symmetric ($a_{kj} = a_{jk}$, as in Examples 1–3) or skew-symmetric ($a_{kj} = -a_{jk}$ thus $a_{jj} = 0$). And it does not happen in many other cases (see Examples 4 and 5). Hence it suffices to explain the method to be used by an example.
 
@@ -826,7 +827,10 @@ $$
 $$
 with constant $\mathbf{u} = [u_1\ \ u_2]^T$ into (@eq-4-50). (The $\mathbf{x}te^{\lambda t}$-term alone, the analog of what we did in @sec-constant-coefficient-odes in the case of a double root, would not be enough. Try it.) This gives
 $$
-\mathbf{y}^{(2)\prime} = \mathbf{x} e^{\lambda t} + \lambda \mathbf{x} t e^{\lambda t} + \lambda \mathbf{u} e^{\lambda t} = \mathbf{A}\mathbf{y}^{(2)} = \mathbf{A}\mathbf{x} t e^{\lambda t} + \mathbf{A}\mathbf{u} e^{\lambda t}
+\begin{aligned}
+\mathbf{y}^{(2)\prime} &= \mathbf{x} e^{\lambda t} + \lambda \mathbf{x} t e^{\lambda t} + \lambda \mathbf{u} e^{\lambda t} \\
+&= \mathbf{A}\mathbf{y}^{(2)} = \mathbf{A}\mathbf{x} t e^{\lambda t} + \mathbf{A}\mathbf{u} e^{\lambda t}
+\end{aligned}
 $$
 On the right, $\mathbf{A}\mathbf{x} = \lambda \mathbf{x}$. Hence the $t e^{\lambda t}$-terms cancel, and then division by $e^{\lambda t}$ gives
 $$
@@ -849,7 +853,7 @@ $$
 $$ {#eq-4-51}
 The critical point at the origin is often called a **degenerate node**. $c_1 \mathbf{y}^{(1)}$ gives the heavy straight line, with $c_1 > 0$ the lower part and $c_1 < 0$ the upper part of it. $c_2 \mathbf{y}^{(2)}$ gives the right part of the heavy curve from $0$ through the second, first, and—finally—fourth quadrants. $-c_2 \mathbf{y}^{(2)}$ gives the other part of that curve. $\blacksquare$
 
-![Fig. 87: Degenerate node in Example 6](../images/chapter4/fig-4-87.png){#fig-4-87}
+![Degenerate node in Example 6](../images/chapter4/fig-4-87.png){#fig-4-87}
 
 We mention that for a system (@eq-4-38) with three or more equations and a triple eigenvalue $\lambda$ with only one linearly independent eigenvector, one will get two solutions, as just discussed, and a third linearly independent one from
 $$
@@ -857,10 +861,11 @@ $$
 $$
 with $\mathbf{v}$ from $\mathbf{u} + \lambda \mathbf{v} = \mathbf{A}\mathbf{v}$.
 
-## PROBLEM SET 4.3 {#sec-4-3-problems}
+## PROBLEM SET 4.3 {#sec-4-3-problems .unnumbered}
 
 ### 1–9 GENERAL SOLUTION
 Find a real general solution of the following systems. Show the details.
+
 1. $\begin{aligned} y'_1 &= y_1 + 2y_2 \\ y'_2 &= \frac{1}{2}y_1 + y_2 \end{aligned}$
 2. $\begin{aligned} y'_1 &= 6y_1 + 9y_2 \\ y'_2 &= y_1 + 6y_2 \end{aligned}$
 3. $\begin{aligned} y'_1 &= y_1 + y_2 \\ y'_2 &= y_1 - y_2 \end{aligned}$
@@ -873,6 +878,7 @@ Find a real general solution of the following systems. Show the details.
 
 ### 10–15 INITIAL VALUE PROBLEMS
 Solve the following initial value problems.
+
 10. $\begin{aligned} y'_1 &= y_2 \\ y'_2 &= y_1 \end{aligned}, \quad y_1(0) = 0, \ y_2(0) = 2$
 11. $\begin{aligned} y'_1 &= y_1 + 3y_2 \\ y'_2 &= \frac{1}{3}y_1 + y_2 \end{aligned}, \quad y_1(0) = 12, \ y_2(0) = 2$
 12. $\begin{aligned} y'_1 &= 2y_1 + 5y_2 \\ y'_2 &= -\frac{1}{2}y_1 - \frac{3}{2}y_2 \end{aligned}, \quad y_1(0) = -12, \ y_2(0) = 0$
@@ -882,13 +888,14 @@ Solve the following initial value problems.
 
 ### 16–17 CONVERSION
 Find a general solution by conversion to a single ODE.
+
 16. The system in Prob. 8.
 17. The system in Example 5 of the text.
 
 ### 18 MIXING PROBLEM
 Each of the two tanks in @fig-4-88 contains 200 gal of water, in which initially 100 lb (Tank $T_1$) and 200 lb (Tank $T_2$) of fertilizer are dissolved. The inflow, circulation, and outflow are shown in @fig-4-88. The mixture is kept uniform by stirring. Find the fertilizer contents $y_1(t)$ in $T_1$ and $y_2(t)$ in $T_2$.
 
-![Fig. 88: Tanks in Problem 18](../images/chapter4/fig-4-88.png){#fig-4-88}
+![Tanks in Problem 18](../images/chapter4/fig-4-88.png){#fig-4-88}
 
 ### 19 ELECTRICAL NETWORK
 Show that a model for the currents $I_1(t)$ and $I_2(t)$ in @fig-4-89 is
@@ -897,7 +904,7 @@ $$
 $$
 Find a general solution, assuming that $R = 3\ \Omega$, $L = 4$ H, $C = 1/12$ F.
 
-![Fig. 89: Network in Problem 19](../images/chapter4/fig-4-89.png){#fig-4-89}
+![Network in Problem 19](../images/chapter4/fig-4-89.png){#fig-4-89}
 
 ### 20 CAS PROJECT. Phase Portraits.
 Graph some of the figures in this section, in particular @fig-4-87 on the degenerate node, in which the vector $\mathbf{y}^{(2)}$ depends on $t$. In each figure highlight a trajectory that satisfies an initial condition of your choice.
@@ -925,7 +932,7 @@ $$
 $$ {#eq-4-53}
 Hence $\mathbf{y}(t) = \mathbf{x} e^{\lambda t}$ is a (nonzero) solution of (@eq-4-52) if $\lambda$ is an eigenvalue of $\mathbf{A}$ and $\mathbf{x}$ a corresponding eigenvector.
 
-Our examples in the last section show that the general form of the phase portrait is determined to a large extent by the type of critical point of the system (@eq-4-52) defined as a point at which $dy_2/dy_1$ becomes undetermined, $0/0$; here [see (@eq-4-45) in Sec. 4.3]:
+Our examples in the last section show that the general form of the phase portrait is determined to a large extent by the type of critical point of the system (@eq-4-52) defined as a point at which $dy_2/dy_1$ becomes undetermined, $0/0$; here [see (@eq-4-45) in @sec-4-3]:
 $$
 \frac{dy_2}{dy_1} = \frac{y'_2}{y'_1} = \frac{a_{21}y_1 + a_{22}y_2}{a_{11}y_1 + a_{12}y_2}
 $$ {#eq-4-54}
@@ -955,15 +962,16 @@ Hence $p$ is the sum and $q$ the product of the eigenvalues. Also $\lambda_1 - \
 $$
 p = \lambda_1 + \lambda_2, \quad q = \lambda_1\lambda_2, \quad \Delta = (\lambda_1 - \lambda_2)^2
 $$ {#eq-4-58}
-This gives the criteria in Table 4.1 for classifying critical points. A derivation will be indicated later in this section.
+This gives the criteria in @tbl-4-1 for classifying critical points. A derivation will be indicated later in this section.
 
-### Table 4.1: Eigenvalue Criteria for Critical Points
 | Name | Real/Complex | Mathematical Conditions |
 | --- | --- | --- |
 | (a) Node | Real, same sign | $q > 0, \ \Delta \ge 0$ |
 | (b) Saddle point | Real, opposite signs | $q < 0$ |
 | (c) Center | Pure imaginary | $p = 0, \ q > 0$ |
 | (d) Spiral point | Complex, not pure imaginary | $p \neq 0, \ \Delta < 0$ |
+
+: Eigenvalue Criteria for Critical Points {#tbl-4-1}
 
 ### Stability
 
@@ -979,32 +987,33 @@ $P_0$ is called **stable and attractive** (or **asymptotically stable**) if $P_0
 
 > ^2^ In the sense of the Russian mathematician ALEXANDER MICHAILOVICH LYAPUNOV (1857–1918), whose work was fundamental in stability theory for ODEs. This is perhaps the most appropriate definition of stability (and the only we shall use), but there are others, too.
 
-Classification criteria for critical points in terms of stability are given in Table 4.2. Both tables are summarized in the stability chart in @fig-4-92. In this chart region of instability is dark blue.
+Classification criteria for critical points in terms of stability are given in @tbl-4-2. Both tables are summarized in the stability chart in @fig-4-92. In this chart region of instability is dark blue.
 
-![Fig. 90: Stable critical point $P_0$ of (1) (The trajectory initiating at $P_1$ stays in the disk of radius $\epsilon$.)](../images/chapter4/fig-4-90.png){#fig-4-90}
+![Stable critical point $P_0$ of (1) (The trajectory initiating at $P_1$ stays in the disk of radius $\epsilon$.)](../images/chapter4/fig-4-90.png){#fig-4-90}
 
-![Fig. 91: Stable and attractive critical point $P_0$ of (1)](../images/chapter4/fig-4-91.png){#fig-4-91}
+![Stable and attractive critical point $P_0$ of (1)](../images/chapter4/fig-4-91.png){#fig-4-91}
 
-### Table 4.2: Stability Criteria for Critical Points
 | Type of Stability | Conditions on eigenvalues | Conditions on $p$ and $q$ |
 | --- | --- | --- |
 | (a) Stable and attractive | Real negative or complex with negative real part | $q > 0, \ p < 0$ |
 | (b) Stable | Pure imaginary or stable and attractive | $q > 0, \ p \le 0$ |
 | (c) Unstable | Positive real eigenvalues or positive real part | $q < 0$ or $p > 0$ |
 
-![Fig. 92: Stability chart of the system (1) with $p, q, \Delta$ defined in (5)](../images/chapter4/fig-4-92.png){#fig-4-92}
+: Stability Criteria for Critical Points {#tbl-4-2}
 
-We indicate how the criteria in Tables 4.1 and 4.2 are obtained. If $q = \lambda_1\lambda_2 > 0$, both of the eigenvalues are positive or both are negative or complex conjugates. If also $p = \lambda_1 + \lambda_2 < 0$, both are negative or have a negative real part. Hence $P_0$ is stable and attractive. The reasoning for the other two lines in Table 4.2 is similar.
+![Stability chart of the system (1) with $p, q, \Delta$ defined in (5)](../images/chapter4/fig-4-92.png){#fig-4-92}
+
+We indicate how the criteria in @tbl-4-1 and @tbl-4-2 are obtained. If $q = \lambda_1\lambda_2 > 0$, both of the eigenvalues are positive or both are negative or complex conjugates. If also $p = \lambda_1 + \lambda_2 < 0$, both are negative or have a negative real part. Hence $P_0$ is stable and attractive. The reasoning for the other two lines in @tbl-4-2 is similar.
 
 If $\Delta < 0$, the eigenvalues are complex conjugates, say, $\lambda_1 = \alpha + i\beta$ and $\lambda_2 = \alpha - i\beta$. If also $p = \lambda_1 + \lambda_2 = 2\alpha < 0$, this gives a spiral point that is stable and attractive. If $p = 2\alpha > 0$, this gives an unstable spiral point.
 
 If $p = 0$, then $\lambda_2 = -\lambda_1$ and $q = -\lambda_1^2$. If also $q > 0$, then $\lambda_1^2 < 0$, so that $\lambda_1$, and thus $\lambda_2$, must be pure imaginary. This gives periodic solutions, their trajectories being closed curves around $P_0$, which is a center.
 
-### EXAMPLE 1 Application of the Criteria in Tables 4.1 and 4.2
+### EXAMPLE Application of the Criteria in @tbl-4-1 and @tbl-4-2
 
-In Example 1, @sec-4-3, we have $\mathbf{y}' = \begin{bmatrix} -3 & 1 \\ 1 & -3 \end{bmatrix} \mathbf{y}$. Here $p = -6, \ q = 8, \ \Delta = 4$. By Table 4.1(a) we have a node, which is stable and attractive by Table 4.2(a). $\blacksquare$
+In Example 1, @sec-4-3, we have $\mathbf{y}' = \begin{bmatrix} -3 & 1 \\ 1 & -3 \end{bmatrix} \mathbf{y}$. Here $p = -6, \ q = 8, \ \Delta = 4$. By @tbl-4-1 (a) we have a node, which is stable and attractive by @tbl-4-2 (a). $\blacksquare$
 
-### EXAMPLE 2 Free Motions of a Mass on a Spring
+### EXAMPLE Free Motions of a Mass on a Spring
 
 What kind of critical point does $my'' + cy' + ky = 0$ in @sec-free-oscillations have?
 
@@ -1023,10 +1032,11 @@ From this and Tables 4.1 and 4.2 we obtain the following results. Note that in t
 - **Critical damping.** $c^2 = 4mk, \ p < 0, \ q > 0, \ \Delta = 0$, a stable and attractive node.
 - **Overdamping.** $c^2 > 4mk, \ p < 0, \ q > 0, \ \Delta > 0$, a stable and attractive node. $\blacksquare$
 
-## PROBLEM SET 4.4 {#sec-4-4-problems}
+## PROBLEM SET 4.4 {#sec-4-4-problems .unnumbered}
 
 ### 1–10 TYPE AND STABILITY OF CRITICAL POINT
 Determine the type and stability of the critical point. Then find a real general solution and sketch or graph some of the trajectories in the phase plane. Show the details of your work.
+
 1. $\begin{aligned} y'_1 &= y_1 \\ y'_2 &= 2y_2 \end{aligned}$
 2. $\begin{aligned} y'_1 &= -4y_1 \\ y'_2 &= -3y_2 \end{aligned}$
 3. $\begin{aligned} y'_1 &= y_2 \\ y'_2 &= 2y_2 \end{aligned}$
@@ -1087,7 +1097,7 @@ $$
 $$ {#eq-4-61}
 **Exceptions** occur if $\mathbf{A}$ has equal or pure imaginary eigenvalues; then (@eq-4-59) may have the same kind of critical point as (@eq-4-61) or a spiral point.
 
-### EXAMPLE 1 Free Undamped Pendulum. Linearization
+### EXAMPLE Free Undamped Pendulum. Linearization
 
 @fig-4-93(a) shows a pendulum consisting of a body of mass $m$ (the bob) and a rod of length $L$. Determine the locations and types of the critical points. Assume that the mass of the rod and air resistance are negligible.
 
@@ -1118,7 +1128,7 @@ the linearized system at $(0, 0)$ is
 $$
 y'_1 = y_2, \quad y'_2 = -ky_1, \quad \text{thus} \quad \mathbf{y}' = \mathbf{Ay} = \begin{bmatrix} 0 & 1 \\ -k & 0 \end{bmatrix} \mathbf{y}
 $$
-To apply our criteria in Sec. 4.4 we calculate $p = a_{11} + a_{22} = 0$ and $q = \det \mathbf{A} = k = g/L > 0$, and $\Delta = p^2 - 4q = -4k < 0$. From this and Table 4.1(c) in Sec. 4.4 we conclude that $(0, 0)$ is a center, which is always stable. Since $\sin y_1$ is periodic with period $2\pi$, the critical points $(0, 0), (\pm 2\pi, 0), (\pm 4\pi, 0), \dots$ are all centers.
+To apply our criteria in @sec-4-4 we calculate $p = a_{11} + a_{22} = 0$ and $q = \det \mathbf{A} = k = g/L > 0$, and $\Delta = p^2 - 4q = -4k < 0$. From this and @tbl-4-1(c) in @sec-4-4 we conclude that $(0, 0)$ is a center, which is always stable. Since $\sin y_1$ is periodic with period $2\pi$, the critical points $(0, 0), (\pm 2\pi, 0), (\pm 4\pi, 0), \dots$ are all centers.
 
 **Step 3. Critical points $(\pm \pi, 0), (\pm 3\pi, 0), \dots$. Linearization.** We now consider the critical point $(\pi, 0)$, setting $u - \pi = y_1$ and linearizing:
 $$
@@ -1128,7 +1138,7 @@ $(u - \pi)' = \dot{u} = y_2$. This gives the new linearized system at $(\pi, 0)$
 $$
 y'_1 = y_2, \quad y'_2 = ky_1, \quad \text{thus} \quad \mathbf{y}' = \mathbf{Ay} = \begin{bmatrix} 0 & 1 \\ k & 0 \end{bmatrix} \mathbf{y}
 $$
-We see that $p = 0, q = -k < 0$, and $\Delta = 4k > 0$. Hence, by Table 4.1(b), this gives a saddle point, which is always unstable. Because of periodicity, the critical points $(\pm\pi, 0), (\pm 3\pi, 0), \dots$ are all saddle points.
+We see that $p = 0, q = -k < 0$, and $\Delta = 4k > 0$. Hence, by @tbl-4-1(b), this gives a saddle point, which is always unstable. Because of periodicity, the critical points $(\pm\pi, 0), (\pm 3\pi, 0), \dots$ are all saddle points.
 
 These results agree with the impression we get from @fig-4-93(b). $\blacksquare$
 
@@ -1141,7 +1151,7 @@ These results agree with the impression we get from @fig-4-93(b). $\blacksquare$
 Fig. 93. Example 1. (a) Pendulum. (b) Solution curves $y_2(y_1)$ of (4) in the phase plane
 :::
 
-### EXAMPLE 2 Linearization of the Damped Pendulum Equation
+### EXAMPLE Linearization of the Damped Pendulum Equation
 
 To gain further experience in investigating critical points, as another practically important case, let us see how Example 1 changes when we add a damping term (damping proportional to the angular velocity) to equation (@eq-4-62), so that it becomes
 $$
@@ -1158,7 +1168,7 @@ We see that the critical points have the same locations as before, namely $(0, 0
 $$
 y'_1 = y_2, \quad y'_2 = -ky_1 - cy_2, \quad \text{thus} \quad \mathbf{y}' = \mathbf{Ay} = \begin{bmatrix} 0 & 1 \\ -k & -c \end{bmatrix} \mathbf{y}
 $$ {#eq-4-64}
-This is identical with the system in Example 2 of Sec. 4.4, except for the (positive!) factor $m$ (and except for the physical meaning of $y_1$). Hence for $c = 0$ (no damping) we have a center (see @fig-4-93(b)), for small damping we have a spiral point (see @fig-4-94), and so on.
+This is identical with the system in Example 2 of @sec-4-4, except for the (positive!) factor $m$ (and except for the physical meaning of $y_1$). Hence for $c = 0$ (no damping) we have a center (see @fig-4-93(b)), for small damping we have a spiral point (see @fig-4-94), and so on.
 
 We now consider the critical point $(\pi, 0)$. We set $u - \pi = y_1$ and linearize:
 $$
@@ -1179,11 +1189,11 @@ Since $\sin y_1$ is periodic with period $2\pi$, the critical points $(0, 0), (\
 
 @fig-4-94 shows the trajectories in the case of damping. What we see agrees with our physical intuition. Indeed, damping means loss of energy. Hence instead of the closed trajectories of periodic solutions in @fig-4-93(b) we now have trajectories spiraling around one of the critical points $(0, 0), (\pm 2\pi, 0), \dots$. Even the wavy trajectories corresponding to whirly motions eventually spiral around one of these points. Furthermore, there are no more trajectories that connect critical points (as there were in the undamped case for the saddle points). $\blacksquare$
 
-![Fig. 94: Trajectories in the phase plane for the damped pendulum in Example 2](../images/chapter4/fig-4-94.png){#fig-4-94}
+![Trajectories in the phase plane for the damped pendulum in Example 2](../images/chapter4/fig-4-94.png){#fig-4-94}
 
 ### Lotka–Volterra Population Model
 
-### EXAMPLE 3 Predator–Prey Population Model^3^
+### EXAMPLE Predator–Prey Population Model^3^
 
 This model concerns two species, say, rabbits and foxes, and the foxes prey on the rabbits.
 
@@ -1241,7 +1251,7 @@ We see that the predators and prey have a cyclic variation about the critical po
 
 For models of more complicated situations and a systematic discussion, see C. W. Clark, *Mathematical Bioeconomics: The Mathematics of Conservation*, 3rd ed. Hoboken, NJ, Wiley, 2010. $\blacksquare$
 
-![Fig. 95: Ecological equilibrium point and trajectory of the linearized Lotka–Volterra system (7**)](../images/chapter4/fig-4-95.png){#fig-4-95}
+![Ecological equilibrium point and trajectory of the linearized Lotka–Volterra system (7**)](../images/chapter4/fig-4-95.png){#fig-4-95}
 
 ### Transformation to a First-Order Equation in the Phase Plane
 
@@ -1259,7 +1269,7 @@ F\!\left(y_1, y_2, \frac{dy_2}{dy_1} y_2\right) = 0
 $$ {#eq-4-68}
 and can sometimes be solved or treated by direction fields. We illustrate this for the equation in Example 1 and shall gain much more insight into the behavior of solutions.
 
-### EXAMPLE 4 An ODE (8) for the Free Undamped Pendulum
+### EXAMPLE An ODE (8) for the Free Undamped Pendulum
 
 If in (@eq-4-62) we set $y = y_1$ (the angular velocity) and use $\ddot{u} = \frac{dy_2}{dy_1} y_2$, we get $y_2\frac{dy_2}{dy_1} = -k\sin y_1$.
 
@@ -1277,7 +1287,7 @@ We see that these three terms are energies. Indeed, $y_2$ is the angular velocit
 
 The phase plane method of deriving a single first-order equation (@eq-4-68) may be of practical interest not only when (@eq-4-68) can be solved (as in Example 4) but also when a solution is not possible and we have to utilize direction fields (@sec-geometric-meaning). We illustrate this with a very famous example:
 
-### EXAMPLE 5 Self-Sustained Oscillations. Van der Pol Equation
+### EXAMPLE Self-Sustained Oscillations. Van der Pol Equation
 
 There are physical systems such that for small oscillations, energy is fed into the system, whereas for large oscillations, energy is taken from the system. In other words, large oscillations will be damped, whereas for small oscillations there is "negative damping" (feeding of energy into the system). For physical reasons we expect such a system to approach a periodic behavior, which will thus appear as a closed trajectory in the phase plane, called a **limit cycle**. A differential equation describing such vibrations is the famous **van der Pol equation**^4^
 $$
@@ -1303,11 +1313,11 @@ $$
 
 > ^4^ BALTHASAR VAN DER POL (1889–1959), Dutch physicist and engineer.
 
-![Fig. 96: Direction field for the van der Pol equation with $\mu = 0.1$ in the phase plane, showing also the limit cycle and two trajectories. See also Fig. 8 in Sec. 1.2](../images/chapter4/fig-4-96.png){#fig-4-96}
+![Direction field for the van der Pol equation with $\mu = 0.1$ in the phase plane, showing also the limit cycle and two trajectories. See also Fig. 8 in Sec. 1.2](../images/chapter4/fig-4-96.png){#fig-4-96}
 
-![Fig. 97: Direction field for the van der Pol equation with $\mu = 1$ in the phase plane, showing also the limit cycle and two trajectories approaching it](../images/chapter4/fig-4-97.png){#fig-4-97}
+![Direction field for the van der Pol equation with $\mu = 1$ in the phase plane, showing also the limit cycle and two trajectories approaching it](../images/chapter4/fig-4-97.png){#fig-4-97}
 
-## PROBLEM SET 4.5 {#sec-4-5-problems}
+## PROBLEM SET 4.5 {#sec-4-5-problems .unnumbered}
 
 1. **Pendulum.** To what state (position, speed, direction of motion) do the four points of intersection of a closed trajectory with the axes in @fig-4-93(b) correspond? The point of intersection of a wavy curve with the $y_1$-axis?
 2. **Limit cycle.** What is the essential difference between a limit cycle and a closed trajectory surrounding a center?
@@ -1315,6 +1325,7 @@ $$
 
 ### 4–8 CRITICAL POINTS. LINEARIZATION
 Find the location and type of all critical points by linearization. Show the details of your work.
+
 4. $\begin{aligned} y'_1 &= y_2 \\ y'_2 &= 4y_1 - y_1^2 \end{aligned}$
 5. $\begin{aligned} y'_1 &= y_2 \\ y'_2 &= y_2 \end{aligned}$
 6. $\begin{aligned} y'_1 &= -y_1 + y_2 - y_2^2 \\ y'_2 &= -y_1 - y_2 \end{aligned}$
@@ -1323,6 +1334,7 @@ Find the location and type of all critical points by linearization. Show the det
 
 ### 9–13 CRITICAL POINTS OF ODEs
 Find the location and type of all critical points by first converting the ODE to a system and then linearizing it.
+
 9. $y'' + 9y - y^3 = 0$
 10. $y'' - 9y + y^3 = 0$
 11. $y'' + y - y^3 = 0$
@@ -1346,7 +1358,7 @@ where usually $|b|$ is small, thus characterizing a small deviation of the resto
 
 15. **Trajectories.** Write the ODE $y'' - 4y + y^3 = 0$ as a system, solve it for $y_2$ as a function of $y_1$, and sketch or graph some of the trajectories in the phase plane.
 
-![Fig. 98: Trajectories in Problem 15](../images/chapter4/fig-4-98.png){#fig-4-98}
+![Trajectories in Problem 15](../images/chapter4/fig-4-98.png){#fig-4-98}
 
 ## Nonhomogeneous Linear Systems {#sec-4-6}
 
@@ -1368,7 +1380,10 @@ where $\mathbf{c}$ is an arbitrary constant vector.
 
 **Proof.** Let $\tilde{\mathbf{y}}$ be any solution of (@eq-4-72) on $J$. Then $\tilde{\mathbf{y}} - \mathbf{y}^{(p)}$ is a solution of the homogeneous system because
 $$
-(\tilde{\mathbf{y}} - \mathbf{y}^{(p)})' = \tilde{\mathbf{y}}' - \mathbf{y}^{(p)\prime} = (\mathbf{A}\tilde{\mathbf{y}} + \mathbf{g}) - (\mathbf{A}\mathbf{y}^{(p)} + \mathbf{g}) = \mathbf{A}(\tilde{\mathbf{y}} - \mathbf{y}^{(p)})
+\begin{aligned}
+(\tilde{\mathbf{y}} - \mathbf{y}^{(p)})' &= \tilde{\mathbf{y}}' - \mathbf{y}^{(p)\prime} \\
+&= (\mathbf{A}\tilde{\mathbf{y}} + \mathbf{g}) - (\mathbf{A}\mathbf{y}^{(p)} + \mathbf{g}) = \mathbf{A}(\tilde{\mathbf{y}} - \mathbf{y}^{(p)})
+\end{aligned}
 $$
 Since $\mathbf{\Phi}(t)$ is a fundamental matrix, by Theorem 2 of @sec-4-1, $\tilde{\mathbf{y}} - \mathbf{y}^{(p)} = \mathbf{\Phi}(t)\mathbf{c}$ for some constant vector $\mathbf{c}$, so that $\tilde{\mathbf{y}} = \mathbf{\Phi}(t)\mathbf{c} + \mathbf{y}^{(p)}$. This proves the theorem. $\square$
 
@@ -1376,7 +1391,7 @@ Since $\mathbf{\Phi}(t)$ is a fundamental matrix, by Theorem 2 of @sec-4-1, $\ti
 
 In the case of constant $\mathbf{A}$ and a "simple" $\mathbf{g}(t)$, a particular solution can be found by the **method of undetermined coefficients**. In this method, one chooses for $\mathbf{y}^{(p)}$ a form similar to $\mathbf{g}$, substitutes into the system, and equates coefficients of like terms on both sides. This is completely analogous to the scalar case discussed in @sec-nonhomogeneous-odes.
 
-### EXAMPLE 1 Method of Undetermined Coefficients
+### EXAMPLE Method of Undetermined Coefficients
 
 Find a solution of
 $$
@@ -1422,7 +1437,7 @@ $$ {#eq-4-75}
 
 This is the formula for variation of parameters for systems.
 
-### EXAMPLE 2 Variation of Parameters
+### EXAMPLE Variation of Parameters
 
 Solve the system
 $$
@@ -1457,7 +1472,7 @@ $$
 $$
 Thus $y_1 = (c_1 + t + c_2 t)e^{2t}$ and $y_2 = c_2 e^{2t}$. $\blacksquare$
 
-### EXAMPLE 3 Forced Oscillations
+### EXAMPLE Forced Oscillations
 
 Solve the system
 $$
@@ -1485,7 +1500,10 @@ $$
 $$
 Expanding (using $\cos t\cos 2t + \sin t\sin 2t = \cos t$ and $-\sin t\cos 2t + \cos t \sin 2t = \sin t$):
 $$
-y_1^{(p)} = \tfrac{1}{4}\cos t + \tfrac{1}{2}t\sin t, \quad y_2^{(p)} = -\tfrac{1}{4}\sin t + \tfrac{1}{2}t\cos t + \tfrac{1}{2}\sin t = \tfrac{1}{2}t\cos t + \tfrac{1}{4}\sin t
+\begin{aligned}
+y_1^{(p)} &= \tfrac{1}{4}\cos t + \tfrac{1}{2}t\sin t, \quad y_2^{(p)} \\
+&= -\tfrac{1}{4}\sin t + \tfrac{1}{2}t\cos t + \tfrac{1}{2}\sin t = \tfrac{1}{2}t\cos t + \tfrac{1}{4}\sin t
+\end{aligned}
 $$
 The general solution of (@eq-4-76) is
 $$
@@ -1496,7 +1514,7 @@ y_2 &= -(c_1 + \tfrac{1}{4})\sin t + (c_2 + \tfrac{1}{2}t)\cos t + \tfrac{1}{2}\
 $$
 The terms with $t\sin t$ and $t\cos t$ represent **resonance**, analogous to the scalar case. $\blacksquare$
 
-## PROBLEM SET 4.6 {#sec-4-6-problems}
+## PROBLEM SET 4.6 {#sec-4-6-problems .unnumbered}
 
 1. Prove that (@eq-4-73) includes every solution of (@eq-4-72).
 
@@ -1506,14 +1524,19 @@ Find a general solution. Show the details of your work.
 
 2. $y'_1 = y_1 + y_2 + 10\cos t$  
    $y'_2 = 3y_1 - y_2 - 10\sin t$
+
 3. $y'_1 = y_2 + e^{3t}$  
    $y'_2 = y_1 - 3e^{3t}$
+
 4. $y'_1 = 4y_1 - 8y_2 + 2\cosh t$  
    $y'_2 = 2y_1 - 6y_2 + \cosh t + 2\sinh t$
+
 5. $y'_1 = 4y_1 + y_2 + 0.6t$  
    $y'_2 = 2y_1 + 3y_2 - 2.5t$
+
 6. $y'_1 = 4y_2$  
    $y'_2 = 4y_1 - 16t^2 + 2$
+
 7. $y'_1 = -3y_1 - 4y_2 + 11t + 15$  
    $y'_2 = 5y_1 + 6y_2 + 3e^{-t} - 15t - 20$
 
@@ -1553,13 +1576,13 @@ Find the currents in @fig-4-99 (Probs. 17–19) and @fig-4-100 (Prob. 20) for th
 18. Solve Prob. 17 with $E = 440\sin t\text{ V}$ and the other data as before.
 19. In Prob. 17 find the particular solution when currents and charge at $t = 0$ are zero.
 
-![Fig. 99. Problems 17–19](../images/chapter4/fig-4-99.png){#fig-4-99}
+![Problems 17–19](../images/chapter4/fig-4-99.png){#fig-4-99}
 
 20. $R_1 = 1\ \Omega, R_2 = 1.4\ \Omega, L_1 = 0.8\text{ H}, L_2 = 1\text{ H}, E = 100\text{ V}, I_1(0) = I_2(0) = 0$
 
-![Fig. 100. Problem 20](../images/chapter4/fig-4-100.png){#fig-4-100}
+![Problem 20](../images/chapter4/fig-4-100.png){#fig-4-100}
 
-## Chapter 4 Review Questions and Problems {#sec-ch4-review}
+## Chapter 4 Review Questions and Problems {#sec-ch4-review .unnumbered}
 
 1. State some applications that can be modeled by systems of ODEs.
 2. What is population dynamics? Give examples.
@@ -1574,6 +1597,7 @@ Find the currents in @fig-4-99 (Probs. 17–19) and @fig-4-100 (Prob. 20) for th
 
 ### 11–17 GENERAL SOLUTION. CRITICAL POINTS
 Find a general solution. Determine the kind and stability of the critical point.
+
 11. $y'_1 = 2y_2, \quad y'_2 = 8y_1$
 12. $y'_1 = 5y_1, \quad y'_2 = y_2$
 13. $y'_1 = -2y_1 + 5y_2, \quad y'_2 = -y_1 - 6y_2$
@@ -1584,43 +1608,46 @@ Find a general solution. Determine the kind and stability of the critical point.
 
 ### 18–19 CRITICAL POINT
 What kind of critical point does $\mathbf{y}' = \mathbf{A}\mathbf{y}$ have if $\mathbf{A}$ has the eigenvalues
+
 18. $-4$ and $-2$
 19. $-2 + 3i, \quad -2 - 3i$
 
 ### 20–23 NONHOMOGENEOUS SYSTEMS
 Find a general solution. Show the details of your work.
+
 20. $y'_1 = 2y_1 + 2y_2 + e^t, \quad y'_2 = -2y_1 - 3y_2 + e^t$
 21. $y'_1 = 4y_2, \quad y'_2 = 4y_1 + 32t^2$
 22. $y'_1 = y_1 + y_2 + \sin t, \quad y'_2 = 4y_1 + y_2$
 23. $y'_1 = y_1 + 4y_2 - 2\cos t, \quad y'_2 = y_1 + y_2 - \cos t + \sin t$
 
-24. **Mixing problem.** Tank $T_1$ in Fig. 101 initially contains 200 gal of water in which 160 lb of salt are dissolved. Tank $T_2$ initially contains 100 gal of pure water. Liquid is pumped through the system as indicated, and the mixtures are kept uniform by stirring. Find the amounts of salt $y_1(t)$ and $y_2(t)$ in $T_1$ and $T_2$, respectively.
+24. **Mixing problem.** Tank $T_1$ in @fig-4-101 initially contains 200 gal of water in which 160 lb of salt are dissolved. Tank $T_2$ initially contains 100 gal of pure water. Liquid is pumped through the system as indicated, and the mixtures are kept uniform by stirring. Find the amounts of salt $y_1(t)$ and $y_2(t)$ in $T_1$ and $T_2$, respectively.
 
 ![Tanks in Problem 24](../images/chapter4/fig-4-101.png){#fig-4-101}
 
-25. **Network.** Find the currents in Fig. 102 when $R = 2.5\ \Omega$, $L = 1\text{ H}$, $C = 0.04\text{ F}$, $E(t) = 169\sin t\text{ V}$, $I_1(0) = 0$, $I_2(0) = 0$.
+25. **Network.** Find the currents in @fig-4-102 when $R = 2.5\ \Omega$, $L = 1\text{ H}$, $C = 0.04\text{ F}$, $E(t) = 169\sin t\text{ V}$, $I_1(0) = 0$, $I_2(0) = 0$.
 
 ![Network in Problem 25](../images/chapter4/fig-4-102.png){#fig-4-102}
 
-26. **Network.** Find the currents in Fig. 103 when $R = 1\ \Omega$, $L = 1.25\text{ H}$, $C = 0.2\text{ F}$, $I_1(0) = 1\text{ A}$, $I_2(0) = 1\text{ A}$.
+26. **Network.** Find the currents in @fig-4-103 when $R = 1\ \Omega$, $L = 1.25\text{ H}$, $C = 0.2\text{ F}$, $I_1(0) = 1\text{ A}$, $I_2(0) = 1\text{ A}$.
 
 ![Network in Problem 26](../images/chapter4/fig-4-103.png){#fig-4-103}
 
 ### 27–30 LINEARIZATION
 Find the location and kind of all critical points of the given nonlinear system by linearization.
+
 27. $y'_1 = y_2, \quad y'_2 = y_1 - y_1^3$
 28. $y'_1 = \cos y_2, \quad y'_2 = 3y_1$
 29. $y'_1 = -4y_2, \quad y'_2 = \sin y_1$
 30. $y'_1 = 2y_2 + 2y_2^2, \quad y'_2 = -8y_1$
 
-## Summary of Chapter 4 {#sec-ch4-summary}
+## Summary of Chapter 4 {#sec-ch4-summary .unnumbered}
 **Systems of ODEs. Phase Plane. Qualitative Methods**
 
-Whereas single electric circuits or single mass–spring systems are modeled by single ODEs (Chap. 2), networks of several circuits, systems of several masses and springs, and other engineering problems lead to **systems of ODEs**, involving several unknown functions $y_1(t), \cdots, y_n(t)$. Of central interest are **first-order systems** (Sec. 4.2):
+Whereas single electric circuits or single mass–spring systems are modeled by single ODEs (Chap. 2), networks of several circuits, systems of several masses and springs, and other engineering problems lead to **systems of ODEs**, involving several unknown functions $y_1(t), \cdots, y_n(t)$. Of central interest are **first-order systems** (@sec-4-2):
 $$
 \mathbf{y}' = \mathbf{f}(t, \mathbf{y}), \qquad \text{in components,} \qquad \begin{aligned} y'_1 &= f_1(t, y_1, \cdots, y_n) \\ &\ \ \vdots \\ y'_n &= f_n(t, y_1, \cdots, y_n), \end{aligned}
 $$
-to which higher order ODEs and systems of ODEs can be reduced (Sec. 4.1). In this summary we let $n = 2$, so that
+to which higher order ODEs and systems of ODEs can be reduced (@sec-4-1). In this summary we let $n = 2$, so that
 $$
 (1) \qquad \mathbf{y}' = \mathbf{f}(t, \mathbf{y}), \qquad \text{in components,} \qquad \begin{aligned} y'_1 &= f_1(t, y_1, y_2) \\ y'_2 &= f_2(t, y_1, y_2). \end{aligned}
 $$
@@ -1644,6 +1671,6 @@ $$
 $$
 (These $\lambda$'s are called the **eigenvalues** and these vectors $\mathbf{x}$ **eigenvectors** of the matrix $\mathbf{A}$. Further explanation is given in Sec. 4.0.)
 
-A system (2) with $\mathbf{g} \neq \mathbf{0}$ is called **nonhomogeneous**. Its general solution is of the form $\mathbf{y} = \mathbf{y}_h + \mathbf{y}_p$, where $\mathbf{y}_h$ is a general solution of (3) and $\mathbf{y}_p$ a particular solution of (2). Methods of determining the latter are discussed in Sec. 4.6.
+A system (2) with $\mathbf{g} \neq \mathbf{0}$ is called **nonhomogeneous**. Its general solution is of the form $\mathbf{y} = \mathbf{y}_h + \mathbf{y}_p$, where $\mathbf{y}_h$ is a general solution of (3) and $\mathbf{y}_p$ a particular solution of (2). Methods of determining the latter are discussed in @sec-4-6.
 
-The discussion of critical points of linear systems based on eigenvalues is summarized in Tables 4.1 and 4.2 in Sec. 4.4. It also applies to nonlinear systems if the latter are first linearized. The key theorem for this is Theorem 1 in Sec. 4.5, which also includes three famous applications, namely the pendulum and van der Pol equations and the Lotka–Volterra predator–prey population model.
+The discussion of critical points of linear systems based on eigenvalues is summarized in Tables 4.1 and 4.2 in @sec-4-4. It also applies to nonlinear systems if the latter are first linearized. The key theorem for this is Theorem 1 in @sec-4-5, which also includes three famous applications, namely the pendulum and van der Pol equations and the Lotka–Volterra predator–prey population model.

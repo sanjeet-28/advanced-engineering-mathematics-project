@@ -1,8 +1,4 @@
----
-title: "Mathematical Statistics"
----
-
-# PART G: Probability, Statistics (Continued) {#sec-mathematical-statistics}
+# Mathematical Statistics {#sec-mathematical-statistics}
 
 In probability theory we set up mathematical models of processes that are affected by "chance." In mathematical statistics or, briefly, statistics, we check these models against the observable reality. This is called **statistical inference**. It is done by **sampling**, that is, by drawing **random samples**, briefly called **samples**. These are sets of values from a much larger set of values that could be studied, called the **population**. An example is 10 diameters of screws drawn from a large lot of screws. Sampling is done in order to see whether a model of the population is accurate enough for practical purposes. If this is the case, the model can be used for predictions, decisions, and actions, for instance, in planning productions, buying equipment, investing in business projects, and so on.
 
@@ -31,7 +27,7 @@ Independent sample values will be obtained in experiments with an infinite sampl
 
 Random numbers help in obtaining samples that are in fact random selections. This is sometimes not easy to accomplish because there are many subtle factors that can bias sampling (by personal interviews, by poorly working machines, by the choice of nontypical observation conditions, etc.). Random numbers can be obtained from a random number generator in Maple, Mathematica, or other systems listed on p. 789. (The numbers are not truly random, as they would be produced in flipping coins or rolling dice, but are calculated by a tricky formula that produces numbers that do have practically all the essential features of true randomness. Because these numbers eventually repeat, they must not be used in cryptography, for example, where true randomness is required.)
 
-### EXAMPLE 1: Random Numbers from a Random Number Generator
+### EXAMPLE Random Numbers from a Random Number Generator
 To select a sample of size $n = 10$ from 80 given ball bearings, we number the bearings from 1 to 80. We then let the generator randomly produce 10 of the integers from 1 to 80 and include the bearings with the numbers obtained in our sample, for example:
 $$
 44, \quad 55, \quad 53, \quad 03, \quad 52, \quad 61, \quad 67, \quad 78, \quad 39, \quad 54
@@ -42,12 +38,18 @@ Representing and processing data were considered in @sec-data-representation in 
 
 Also, we now call the mean $\bar{x}$ in (5), @sec-data-representation, the **sample mean**
 $$
-\bar{x} = \frac{1}{n} \sum_{j=1}^n x_j = \frac{1}{n} (x_1 + x_2 + \dots + x_n).
+\begin{aligned}
+\bar{x} &= \frac{1}{n} \sum_{j=1}^n x_j \\
+&= \frac{1}{n} (x_1 + x_2 + \dots + x_n).
+\end{aligned}
 $$ {#eq-sample-mean}
 
 We call $n$ the **sample size**, the variance $s^2$ in (6), Sec. 24.1, the **sample variance**
 $$
-s^2 = \frac{1}{n - 1} \sum_{j=1}^n (x_j - \bar{x})^2 = \frac{1}{n - 1} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right],
+\begin{aligned}
+s^2 &= \frac{1}{n - 1} \sum_{j=1}^n (x_j - \bar{x})^2 \\
+&= \frac{1}{n - 1} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right],
+\end{aligned}
 $$ {#eq-sample-variance}
 and its positive square root $s$ the **sample standard deviation**. $\bar{x}$, $s^2$, and $s$ are called **parameters of a sample**; they will be needed throughout this chapter.
 
@@ -102,7 +104,7 @@ $$
 \frac{\partial \ln l}{\partial \theta_1} = 0, \quad \dots, \quad \frac{\partial \ln l}{\partial \theta_r} = 0.
 $$ {#eq-likelihood-multi-cond}
 
-### EXAMPLE 1: Normal Distribution
+### EXAMPLE Normal Distribution
 Find maximum likelihood estimates for $\theta_1 = \mu$ and $\theta_2 = \sigma$ in the case of the normal distribution.
 
 **Solution.** From (1), Sec. 24.8, and (@eq-likelihood-discrete) we obtain the likelihood function
@@ -127,7 +129,10 @@ $$
 $$
 The second equation in (@eq-likelihood-multi-cond) is $\partial(\ln l) / \partial \sigma = 0$, written out:
 $$
-\frac{\partial \ln l}{\partial \sigma} = -\frac{n}{\sigma} - \frac{\partial h}{\partial \sigma} = -\frac{n}{\sigma} + \frac{1}{\sigma^3} \sum_{j=1}^n (x_j - \mu)^2 = 0.
+\begin{aligned}
+\frac{\partial \ln l}{\partial \sigma} &= -\frac{n}{\sigma} - \frac{\partial h}{\partial \sigma} \\
+&= -\frac{n}{\sigma} + \frac{1}{\sigma^3} \sum_{j=1}^n (x_j - \mu)^2 = 0.
+\end{aligned}
 $$
 Replacing $\mu$ by $\hat{\mu}$ and solving for $\sigma^2$, we obtain the estimate
 $$
@@ -135,7 +140,7 @@ $$
 $$
 which we shall use in Sec. 25.7. Note that this differs from (@eq-sample-variance). We cannot discuss criteria for the goodness of estimates but want to mention that for small $n$, formula (@eq-sample-variance) is preferable. $\blacksquare$
 
-## PROBLEM SET 25.2
+## PROBLEM SET 25.2 {.unnumbered}
 
 1. **Normal distribution.** Apply the maximum likelihood method to the normal distribution with $\mu = 0$.
 2. Find the maximum likelihood estimate for the parameter $\mu$ of a normal distribution with known variance $\sigma^2 = \sigma_0^2 = 16$.
@@ -195,7 +200,7 @@ $$
 \text{CONF}_{\gamma} \{\bar{x} - k \le \mu \le \bar{x} + k\}.
 $$ {#eq-conf-mean-known}
 
-### EXAMPLE 1: Confidence Interval for $\mu$ of the Normal Distribution with Known $\sigma^2$
+### EXAMPLE Confidence Interval for $\mu$ of the Normal Distribution with Known $\sigma^2$
 Determine a 95% confidence interval for the mean of a normal distribution with variance $\sigma^2 = 9$, using a sample of $n = 100$ values with mean $\bar{x} = 5$.
 
 **Solution.**  
@@ -207,7 +212,7 @@ Hence $\bar{x} - k = 4.412$, $\bar{x} + k = 5.588$ and the confidence interval i
 
 This is sometimes written $\mu = 5 \pm 0.588$, but we shall not use this notation, which can be misleading. With your CAS you can determine this interval more directly. Similarly for the other examples in this section. $\blacksquare$
 
-### Theory for Table 25.1
+### Theory for @tbl-confidence-mean-known
 The method in @tbl-confidence-mean-known follows from the basic:
 
 ### THEOREM 1: Sum of Independent Normal Random Variables {#thm-sum-independent-normal}
@@ -225,14 +230,14 @@ $$ {#eq-standardized-mean}
 **PROOF**  
 The statements about the mean and variance in (a) follow from Theorems 1 and 3 in @sec-several-variables. From this, and Theorem 2 in @sec-mean-variance, we see that $\bar{X}$ has the mean $(1/n)n\mu = \mu$ and the variance $(1/n)^2 n\sigma^2 = \sigma^2/n$. This implies that $Z$ has the mean 0 and variance 1, by Theorem 2(b) in @sec-mean-variance. The normality of $X_1 + \dots + X_n$ is proved in Ref. [G3] listed in App. 1. This implies the normality of (@eq-sample-mean-rv) and (@eq-standardized-mean). $\blacksquare$
 
-**Derivation of (@eq-conf-mean-known) in Table 25.1.** Sampling from a normal distribution gives independent sample values (see @sec-sampling-intro), so that Theorem 1 applies. Hence we can choose $\gamma$ and then determine $c$ such that
+**Derivation of (@eq-conf-mean-known) in @tbl-confidence-mean-known.** Sampling from a normal distribution gives independent sample values (see @sec-sampling-intro), so that Theorem 1 applies. Hence we can choose $\gamma$ and then determine $c$ such that
 $$
 P(-c \le Z \le c) = P \left( -c \le \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \le c \right) = \Phi(c) - \Phi(-c) = \gamma.
 $$ {#eq-derivation-mean-known-prob}
 
 For the value $\gamma = 0.95$ we obtain $c = 1.960$ from Table A8 in App. 5, as used in Example 1. For $\gamma = 0.9, 0.99, 0.999$ we get the other values of $c$ listed in @tbl-confidence-mean-known.
 
-Finally, all we have to do is to convert the inequality in (@eq-derivation-mean-known-prob) into one for $\mu$ and insert observed values obtained from the sample. We multiply $-c \le Z \le c$ by $-1$ and then by $\sigma/\sqrt{n}$, writing $c\sigma/\sqrt{n} = k$ (as in Table 25.1),
+Finally, all we have to do is to convert the inequality in (@eq-derivation-mean-known-prob) into one for $\mu$ and insert observed values obtained from the sample. We multiply $-c \le Z \le c$ by $-1$ and then by $\sigma/\sqrt{n}$, writing $c\sigma/\sqrt{n} = k$ (as in @tbl-confidence-mean-known),
 $$
 P(-c \le Z \le c) = P(c \ge -Z \ge -c) = P \left( c \ge \frac{\mu - \bar{X}}{\sigma/\sqrt{n}} \ge -c \right) = P(k \ge \mu - \bar{X} \ge -k) = \gamma.
 $$
@@ -243,7 +248,7 @@ $$ {#eq-mean-known-conf-rv}
 
 Inserting the observed value $\bar{x}$ of $\bar{X}$ gives (@eq-conf-mean-known). Here we have regarded $x_1, \dots, x_n$ as single observations of $X_1, \dots, X_n$ (the standard trick!), so that $x_1 + \dots + x_n$ is an observed value of $X_1 + \dots + X_n$ and $\bar{x}$ is an observed value of $\bar{X}$. Note further that (@eq-mean-known-conf-rv) is of the form (@eq-conf-prob-def) with $\Theta_1 = \bar{X} - k$ and $\Theta_2 = \bar{X} + k$. $\blacksquare$
 
-### EXAMPLE 2: Sample Size Needed for a Confidence Interval of Prescribed Length
+### EXAMPLE Sample Size Needed for a Confidence Interval of Prescribed Length
 How large must $n$ be in Example 1 if we want to obtain a 95% confidence interval of length $L = 0.4$?
 
 **Solution.** The interval (@eq-conf-mean-known) has the length $L = 2k = 2c\sigma/\sqrt{n}$. Solving for $n$, we obtain
@@ -254,7 +259,7 @@ In the present case the answer is $n = (2 \cdot 1.960 \cdot 3 / 0.4)^2 \approx 8
 
 @fig-25-01 shows how $L$ decreases as $n$ increases and that for $\gamma = 99\%$ the confidence interval is substantially longer than for $\gamma = 95\%$ (and the same sample size $n$). $\blacksquare$
 
-![Fig. 526. Length of the confidence interval (3) (measured in multiples of $\sigma$) as a function of the sample size $n$ for $\gamma = 95\%$ and $\gamma = 99\%$](../images/chapter25/fig-25-526.png){#fig-25-01}
+![Length of the confidence interval (3) (measured in multiples of $\sigma$) as a function of the sample size $n$ for $\gamma = 95\%$ and $\gamma = 99\%$](../images/chapter25/fig-25-526.png){#fig-25-01}
 
 ### Confidence Interval for $\mu$ of the Normal Distribution with Unknown $\sigma^2$
 
@@ -279,13 +284,13 @@ where $\Gamma$ is the gamma function (see (24) in App. A3.1).
 
 @fig-25-03 compares the curve of the density of the $t$-distribution with that of the normal distribution. The latter is steeper. This illustrates that @tbl-confidence-mean-known (which uses more information, namely, the known value of $\sigma^2$) yields shorter confidence intervals than @tbl-confidence-mean-unknown. This is confirmed in @fig-25-04, which also gives an idea of the gain by increasing the sample size.
 
-![Fig. 527. Distribution functions of the $t$-distribution with 1 and 3 d.f. and of the standardized normal distribution (steepest curve)](../images/chapter25/fig-25-527.png){#fig-25-02}
+![Distribution functions of the $t$-distribution with 1 and 3 d.f. and of the standardized normal distribution (steepest curve)](../images/chapter25/fig-25-527.png){#fig-25-02}
 
-![Fig. 528. Densities of the $t$-distribution with 1 and 3 d.f. and of the standardized normal distribution](../images/chapter25/fig-25-528.png){#fig-25-03}
+![Densities of the $t$-distribution with 1 and 3 d.f. and of the standardized normal distribution](../images/chapter25/fig-25-528.png){#fig-25-03}
 
-![Fig. 529. Ratio of the lengths $L'$ and $L$ of the confidence intervals (10) and (3) with $\gamma = 95\%$ and $\gamma = 99\%$ as a function of the sample size $n$ for equal $s$ and $\sigma$](../images/chapter25/fig-25-529.png){#fig-25-04}
+![Ratio of the lengths $L'$ and $L$ of the confidence intervals (10) and (3) with $\gamma = 95\%$ and $\gamma = 99\%$ as a function of the sample size $n$ for equal $s$ and $\sigma$](../images/chapter25/fig-25-529.png){#fig-25-04}
 
-### EXAMPLE 3: Confidence Interval for $\mu$ of the Normal Distribution with Unknown $\sigma^2$
+### EXAMPLE Confidence Interval for $\mu$ of the Normal Distribution with Unknown $\sigma^2$
 Five independent measurements of the point of inflammation (flash point) of Diesel oil (D-2) gave the values (in °F) 144, 147, 146, 142, 144. Assuming normality, determine a 99% confidence interval for the mean.
 
 **Solution.**  
@@ -297,8 +302,8 @@ The confidence interval is $\text{CONF}_{0.99} \{140.5 \le \mu \le 148.7\}$.
 
 If the variance $\sigma^2$ were known and equal to the sample variance $s^2$, thus $\sigma^2 = 3.8$, then @tbl-confidence-mean-known would give $k = c\sigma/\sqrt{n} = 2.576 \cdot \sqrt{3.8}/\sqrt{5} = 2.25$ and $\text{CONF}_{0.99} \{142.35 \le \mu \le 146.85\}$. We see that the present interval is almost twice as long as that obtained from @tbl-confidence-mean-known (with $\sigma^2 = 3.8$). Hence for small samples the difference is considerable! See also @fig-25-04. $\blacksquare$
 
-### Theory for Table 25.2
-For deriving (@eq-conf-mean-unknown) in Table 25.2 we need the following:
+### Theory for @tbl-confidence-mean-unknown
+For deriving (@eq-conf-mean-unknown) in @tbl-confidence-mean-unknown we need the following:
 
 ### THEOREM 2: Student's t-Distribution {#thm-students-t}
 Let $X_1, \dots, X_n$ be independent normal random variables with the same mean $\mu$ and the same variance $\sigma^2$. Then the random variable
@@ -335,7 +340,7 @@ By inserting the observed values $\bar{x}$ of $\bar{X}$ and $s$ of $S$ into (@eq
 
 : Determination of a Confidence Interval for the Variance $\sigma^2$ of a Normal Distribution, Whose Mean Need Not Be Known {#tbl-confidence-variance}
 
-### EXAMPLE 4: Confidence Interval for the Variance of the Normal Distribution
+### EXAMPLE Confidence Interval for the Variance of the Normal Distribution
 Determine a 95% confidence interval (@eq-conf-variance) for the variance, using @tbl-confidence-variance and a sample (tensile strength of sheet steel in $\text{kg/mm}^2$, rounded to integer values):
 $$
 89, \quad 84, \dots, 89.
@@ -355,16 +360,16 @@ $$
 - **Step 4.** $13s^2/c_1 = 326.9 / 5.01 = 65.25$, $13s^2/c_2 = 326.9 / 24.74 = 13.21$.  
 The confidence interval is $\text{CONF}_{0.95} \{13.21 \le \sigma^2 \le 65.25\}$. This is rather large, and for obtaining a more precise result, one would need a much larger sample. $\blacksquare$
 
-### Theory for Table 25.3
+### Theory for @tbl-confidence-variance
 In @tbl-confidence-mean-known we used the normal distribution, in @tbl-confidence-mean-unknown the $t$-distribution, and now we shall use the **$\chi^2$-distribution** (chi-square distribution), whose distribution function is $F(z) = 0$ if $z < 0$ and
 $$
 F(z) = C_m \int_{0}^{z} e^{-u/2} u^{\frac{m}{2}-1} \, du \quad \text{if } z \ge 0.
 $$ {#eq-chi-square-cdf}
 The parameter $m$ ($= 1, 2, \dots$) is called the number of degrees of freedom (d.f.), and $C_m = 1 / [2^{m/2} \Gamma(m/2)]$. Note that the distribution is not symmetric (see @fig-25-05 and @fig-25-06).
 
-![Fig. 530. Distribution function of the chi-square distribution with 2, 3, 5 d.f.](../images/chapter25/fig-25-530.png){#fig-25-05}
+![Distribution function of the chi-square distribution with 2, 3, 5 d.f.](../images/chapter25/fig-25-530.png){#fig-25-05}
 
-![Fig. 531. Density of the chi-square distribution with 2, 3, 5 d.f.](../images/chapter25/fig-25-531.png){#fig-25-06}
+![Density of the chi-square distribution with 2, 3, 5 d.f.](../images/chapter25/fig-25-531.png){#fig-25-06}
 
 For deriving (@eq-conf-variance) in @tbl-confidence-variance we need the following:
 
@@ -430,7 +435,7 @@ A proof can be found in Ref. [G3] listed in App. 1.
 
 Hence, when applying Tables 25.1–25.3 to a nonnormal distribution, we must use sufficiently large samples. As a rule of thumb, if the sample indicates that the skewness of the distribution (the asymmetry; see Team Project 20(d), Problem Set 24.6) is small, use at least $n = 20$ for the mean and at least $n = 50$ for the variance.
 
-## PROBLEM SET 25.3
+## PROBLEM SET 25.3 {.unnumbered}
 
 1. Why are interval estimates generally more useful than point estimates?
 
@@ -469,7 +474,7 @@ The ideas of confidence intervals and of tests are the two most important ideas 
 
 Let us explain such a test in terms of a typical example and introduce the corresponding standard notions of statistical testing.
 
-### EXAMPLE 1: Test of a Hypothesis. Alternative. Significance Level $\alpha$
+### EXAMPLE Test of a Hypothesis. Alternative. Significance Level $\alpha$
 We want to buy 100 coils of a certain kind of wire, provided we can verify the manufacturer's claim that the wire has a breaking limit $\mu = \mu_0 = 200\text{ lb}$ (or more). This is a test of the hypothesis (also called null hypothesis) $\mu = \mu_0 = 200$. We shall not buy the wire if the (statistical) test shows that actually $\mu = \mu_1 < \mu_0$, the wire is weaker, the claim does not hold. $\mu_1$ is called the **alternative** (or alternative hypothesis) of the test. We shall accept the hypothesis if the test suggests that it is true, except for a small error probability $\alpha$, called the **significance level** of the test. Otherwise we reject the hypothesis. Hence $\alpha$ is the probability of rejecting a hypothesis although it is true. The choice of $\alpha$ is up to us. 5% and 1% are popular values.
 
 For the test we need a sample. We randomly select 25 coils of the wire, cut a piece from each coil, and determine the breaking limit experimentally. Suppose that this sample of $n = 25$ values of the breaking limit has the mean $\bar{x} = 197\text{ lb}$ (somewhat less than the claim!) and the standard deviation $s = 6\text{ lb}$.
@@ -486,9 +491,10 @@ We now reason as follows—this is the crucial idea of the test. If the hypothes
 
 A simple calculation finally gives $t = (197 - 200)/(6/\sqrt{25}) = -2.5$ as an observed value of $T$. Since $-2.5 < -1.71$, we reject the hypothesis (the manufacturer's claim) and accept the alternative $\mu = \mu_1 < 200$, the wire seems to be weaker than claimed. $\blacksquare$
 
-![Fig. 532. $t$-distribution in Example 1](../images/chapter25/fig-25-532.png){#fig-25-07}
+![$t$-distribution in Example 1](../images/chapter25/fig-25-532.png){#fig-25-07}
 
 This example illustrates the steps of a test:
+
 1. Formulate the hypothesis $\theta = \theta_0$ to be tested. ($\mu = \mu_0$ in the example.)
 2. Formulate an alternative $\theta = \theta_1$. ($\mu = \mu_1$ in the example.)
 3. Choose a significance level $\alpha$ (5%, 1%, 0.1%).
@@ -515,7 +521,7 @@ $$ {#eq-alt-two}
 
 We call **rejection region** (or **critical region**) the region such that we reject the hypothesis if the observed value in the test falls in this region. In (@eq-alt-right) the critical $c$ lies to the right of $\theta_0$ because so does the alternative. Hence the rejection region extends to the right. This is called a **right-sided test**. In (@eq-alt-left) the critical $c$ lies to the left of $\theta_0$ (as in Example 1), the rejection region extends to the left, and we have a **left-sided test** (@fig-25-08, middle part). These are one-sided tests. In (@eq-alt-two) we have two rejection regions. This is called a **two-sided test** (@fig-25-08, lower part).
 
-![Fig. 533. Test in the case of alternative (1) (upper part of the figure), alternative (2) (middle part), and alternative (3) (lower part)](../images/chapter25/fig-25-533.png){#fig-25-08}
+![Test in the case of alternative (1) (upper part of the figure), alternative (2) (middle part), and alternative (3) (lower part)](../images/chapter25/fig-25-533.png){#fig-25-08}
 
 ### Errors in Tests
 Tests always involve risks of making false decisions:
@@ -554,7 +560,7 @@ $h = 1 - \beta$ is called the **power of the test**. Obviously, the power $h$ is
 
 Formulas (@eq-type-i-prob) and (@eq-type-ii-prob) show that both $\alpha$ and $\beta$ depend on $c$, and we would like to choose $c$ so that these probabilities of making errors are as small as possible. But the important @fig-25-09 shows that these are conflicting requirements because to let $\alpha$ decrease we must shift $c$ to the right, but then $\beta$ increases. In practice we first choose $\alpha$ (5%, sometimes 1%), then determine $c$, and finally compute $\beta$. If $\beta$ is large so that the power $h = 1 - \beta$ is small, we should repeat the test, choosing a larger sample, for reasons that will appear shortly.
 
-![Fig. 534. Illustration of Type I and II errors in testing a hypothesis $\theta = \theta_0$ against an alternative $\theta = \theta_1$ (> $\theta_0$, right-sided test)](../images/chapter25/fig-25-534.png){#fig-25-09}
+![Illustration of Type I and II errors in testing a hypothesis $\theta = \theta_0$ against an alternative $\theta = \theta_1$ (> $\theta_0$, right-sided test)](../images/chapter25/fig-25-534.png){#fig-25-09}
 
 If the alternative is not a single number but is of the form (@eq-alt-right)–(@eq-alt-two), then $\beta$ becomes a function of $\theta$. This function $\beta(\theta)$ is called the **operating characteristic (OC)** of the test and its curve the **OC curve**. Clearly, in this case $h = 1 - \beta$ also depends on $\theta$. This function $h(\theta)$ is called the **power function** of the test. (Examples will follow.)
 
@@ -563,7 +569,7 @@ Of course, from a test that leads to the acceptance of a certain hypothesis $\th
 ### Test for $\mu$ of the Normal Distribution with Known $\sigma^2$
 The following example explains the three kinds of hypotheses.
 
-### EXAMPLE 2: Test for the Mean of the Normal Distribution with Known Variance
+### EXAMPLE Test for the Mean of the Normal Distribution with Known Variance
 Let $X$ be a normal random variable with variance $\sigma^2 = 9$. Using a sample of size $n = 10$ with mean $\bar{x}$, test the hypothesis $\mu = \mu_0 = 24$ against the three kinds of alternatives, namely,
 (a) $\mu > \mu_0$
 (b) $\mu < \mu_0$
@@ -611,18 +617,21 @@ $$ {#eq-oc-two-sided}
 
 If we take a larger sample, say, of size $n = 100$ (instead of 10), then $\sigma^2/n = 0.09$ (instead of 0.9) and the critical values are $c_1 = 23.41$ and $c_2 = 24.59$, as can be readily verified. Then the operating characteristic of the test is
 $$
-\beta(\mu) = \Phi\left(\frac{24.59 - \mu}{\sqrt{0.09}}\right) - \Phi\left(\frac{23.41 - \mu}{\sqrt{0.09}}\right) = \Phi(81.97 - 3.33\mu) - \Phi(78.03 - 3.33\mu).
+\begin{aligned}
+\beta(\mu) &= \Phi\left(\frac{24.59 - \mu}{\sqrt{0.09}}\right) - \Phi\left(\frac{23.41 - \mu}{\sqrt{0.09}}\right) \\
+&= \Phi(81.97 - 3.33\mu) - \Phi(78.03 - 3.33\mu).
+\end{aligned}
 $$ {#eq-oc-two-sided-n100}
 
 @fig-25-11 shows that the corresponding OC curve is steeper than that for $n = 10$. This means that the increase of $n$ has led to an improvement of the test. In any practical case, $n$ is chosen as small as possible but so large that the test brings out deviations between $\mu$ and $\mu_0$ that are of practical interest. For instance, if deviations of $\pm 2$ units are of interest, we see from @fig-25-11 that $n = 10$ is much too small because when $\mu = 24 - 2 = 22$ or $\mu = 24 + 2 = 26$, $\beta$ is almost 50%. On the other hand, we see that $n = 100$ is sufficient for that purpose. $\blacksquare$
 
-![Fig. 535. Power function $h(\mu)$ in Example 2, case (a) (dashed) and case (c)](../images/chapter25/fig-25-535.png){#fig-25-10}
+![Power function $h(\mu)$ in Example 2, case (a) (dashed) and case (c)](../images/chapter25/fig-25-535.png){#fig-25-10}
 
-![Fig. 536. Curves of the operating characteristic (OC curves) in Example 2, case (c), for two different sample sizes $n$](../images/chapter25/fig-25-536.png){#fig-25-11}
+![Curves of the operating characteristic (OC curves) in Example 2, case (c), for two different sample sizes $n$](../images/chapter25/fig-25-536.png){#fig-25-11}
 
 ### Test for $\mu$ When $\sigma^2$ Is Unknown, and for $\sigma^2$
 
-### EXAMPLE 3: Test for the Mean of the Normal Distribution with Unknown Variance
+### EXAMPLE Test for the Mean of the Normal Distribution with Unknown Variance
 The tensile strength of a sample of $n = 16$ manila ropes (diameter 3 in.) was measured. The sample mean was $\bar{x} = 4482\text{ kg}$, and the sample standard deviation was $s = 115\text{ kg}$ (N. C. Wiley, 41st Annual Meeting of the American Society for Testing Materials). Assuming that the tensile strength is a normal random variable, test the hypothesis $\mu_0 = 4500\text{ kg}$ against the alternative $\mu_1 = 4400\text{ kg}$. Here $\mu_0$ may be a value given by the manufacturer, while $\mu_1$ may result from previous experience.
 
 **Solution.** We choose the significance level $\alpha = 5\%$. If the hypothesis is true, it follows from Theorem 2 in @sec-confidence-intervals, that the random variable
@@ -631,7 +640,7 @@ T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} = \frac{\bar{X} - 4500}{S/4}
 $$
 has a $t$-distribution with $n - 1 = 15$ d.f. The test is left-sided. The critical value $c$ is obtained from $P(T < c)_{\mu_0} = \alpha = 0.05$. Table A9 in App. 5 gives $c = -1.75$. As an observed value of $T$ we obtain from the sample $t = (4482 - 4500)/(115/4) = -0.626$. We see that $t > c$ and accept the hypothesis. For obtaining numeric values of the power of the test, we would need tables called noncentral Student $t$-tables; we shall not discuss this question here. $\blacksquare$
 
-### EXAMPLE 4: Test for the Variance of the Normal Distribution
+### EXAMPLE Test for the Variance of the Normal Distribution
 Using a sample of size $n = 15$ and sample variance $s^2 = 13$ from a normal population, test the hypothesis $\sigma^2 = \sigma_0^2 = 10$ against the alternative $\sigma^2 = \sigma_1^2 = 20$.
 
 **Solution.** We choose the significance level $\alpha = 5\%$. If the hypothesis is true, then
@@ -648,7 +657,7 @@ From a more extensive table of the chi-square distribution (e.g., in Ref. [G3] o
 
 ### Comparison of Means and Variances
 
-### EXAMPLE 5: Comparison of the Means of Two Normal Distributions
+### EXAMPLE Comparison of the Means of Two Normal Distributions
 Using a sample $x_1, \dots, x_{n1}$ from a normal distribution with unknown mean $\mu_x$ and a sample $y_1, \dots, y_{n2}$ from another normal distribution with unknown mean $\mu_y$, we want to test the hypothesis that the means are equal, $\mu_x = \mu_y$, against an alternative, say, $\mu_x > \mu_y$. The variances need not be known but are assumed to be equal.
 
 Two cases of comparing means are of practical importance:
@@ -707,7 +716,7 @@ t = \sqrt{8} \frac{7.625 - 0}{\sqrt{45.696}} = 3.19.
 $$
 From $P(T \le c_1) = 2.5\%$, $P(T \le c_2) = 97.5\%$ and Table A9 in App. 5 with $n - 1 = 7$ degrees of freedom we obtain $c_1 = -2.36$, $c_2 = 2.36$ and reject the hypothesis because $t = 3.19$ does not lie between $c_1$ and $c_2$. Hence our present test, in which we used more information (but the same samples), shows that the difference in output is significant. $\blacksquare$
 
-### EXAMPLE 6: Comparison of the Variance of Two Normal Distributions
+### EXAMPLE Comparison of the Variance of Two Normal Distributions
 Using the two samples in the last example, test the hypothesis $\sigma_x^2 = \sigma_y^2$; assume that the corresponding populations are normal and the nature of the experiment suggests the alternative $\sigma_x^2 > \sigma_y^2$.
 
 **Solution.** We find $s_x^2 = 106.125$, $s_y^2 = 84.000$. We choose the significance level $\alpha = 5\%$. Using $P(V \le c) = 1 - \alpha = 95\%$ and Table A11 in App. 5, with $(n_1 - 1, n_2 - 1) = (7, 7)$ degrees of freedom, we determine $c = 3.79$. We finally compute
@@ -724,7 +733,7 @@ where $K_{mn} = m^{m/2} n^{n/2} \frac{\Gamma\left(\frac{m+n}{2}\right)}{\Gamma\l
 
 This long section contained the basic ideas and concepts of testing, along with typical examples. In the next section we apply these ideas to quality control, a method of statistical testing during a production run.
 
-## PROBLEM SET 25.4
+## PROBLEM SET 25.4 {.unnumbered}
 
 1. From memory: Make a list of the three types of alternatives, each with a typical example of your own.
 2. Make a list of methods in this section, each with the distribution needed in testing.
@@ -787,7 +796,7 @@ Additional, more subtle controls are often used in industry. For instance, one o
 
 : Twelve Samples of Five Values Each (Diameter of Small Cylinders, Measured in Millimeters) {#tbl-cylinders-samples}
 
-![Fig. 537. Control charts for the mean (upper part of figure) and the standard deviation in the case of the samples in Table 25.5](../images/chapter25/fig-25-537.png){#fig-25-12}
+![Control charts for the mean (upper part of figure) and the standard deviation in the case of the samples in @tbl-cylinders-samples](../images/chapter25/fig-25-537.png){#fig-25-12}
 
 ### Control Chart for the Variance
 In addition to the mean, one often controls the variance, the standard deviation, or the range. To set up a control chart for the variance in the case of a normal distribution, we may employ the method in Example 4 of @sec-hypothesis-testing for determining control limits. It is customary to use only one control limit, namely, an upper control limit. Now from Example 4 of @sec-hypothesis-testing we have $S^2 = \sigma_0^2 Y/(n - 1)$, where, because of our normality assumption, the random variable $Y$ has a chi-square distribution with $n - 1$ degrees of freedom. Hence the desired control limit is
@@ -839,7 +848,7 @@ Instead of the variance or standard deviation, one often controls the range $R$ 
 
 Since $R$ depends on two sample values only, it gives less information about a sample than $s$ does. Clearly, the larger the sample size $n$ is, the more information we lose in using $R$ instead of $s$. A practical rule is to use $s$ when $n$ is larger than 10.
 
-## PROBLEM SET 25.5
+## PROBLEM SET 25.5 {.unnumbered}
 
 1. Suppose a machine for filling cans with lubricating oil is set so that it will generate fillings which form a normal population with mean 1 gal and standard deviation 0.02 gal. Set up a control chart of the type shown in @fig-25-12 for controlling the mean, that is, find LCL and UCL, assuming that the sample size is 4.
 2. **Three-sigma control chart.** Show that in Prob. 1, the requirement of the significance level $\alpha = 0.3\%$ leads to $\text{LCL} = \mu - 3\sigma/\sqrt{n}$ and $\text{UCL} = \mu + 3\sigma/\sqrt{n}$, and find the corresponding numeric values.
@@ -861,11 +870,13 @@ Since $R$ depends on two sample values only, it gives less information about a s
 | **Length** | 3.50 <br> 3.51 | 3.51 <br> 3.48 | 3.49 <br> 3.50 | 3.52 <br> 3.50 | 3.53 <br> 3.49 | 3.49 <br> 3.50 | 3.48 <br> 3.47 | 3.52 <br> 3.49 |
 
 Assuming that the population is normal with mean 3.500 and variance 0.0004 and using (1), set up a control chart for the mean and graph the sample means on the chart.
+
 10. **Attribute control charts.** Fifteen samples of size 100 were taken from a production of containers. The numbers of defectives (leaking containers) in those samples (in the order observed) were:
 $$
 1, \quad 4, \quad 5, \quad 4, \quad 9, \quad 7, \quad 0, \quad 5, \quad 6, \quad 13, \quad 0, \quad 2, \quad 1, \quad 12, \quad 8.
 $$
 From previous experience it was known that the average fraction defective is $p = 4\%$ provided that the process of production is running properly. Using the binomial distribution, set up a fraction defective chart (also called a **$p$-chart**), that is, choose the $\text{LCL} = 0$ and determine the UCL for the fraction defective (in percent) by the use of 3-sigma limits, where $\sigma^2$ is the variance of the random variable $X = \text{Fraction defective in a sample of size } 100$. Is the process under control?
+
 11. **Number of defectives.** Find formulas for the UCL, CL, and LCL (corresponding to 3-sigma limits) in the case of a control chart for the number of defectives, assuming that, in a state of statistical control, the fraction of defectives is $p$.
 12. **CAS PROJECT. Control Charts.**
     (a) Obtain 100 samples of 4 values each from the normal distribution with mean 8.0 and variance 0.16 and their means, variances, and ranges.
@@ -895,7 +906,7 @@ $$ {#eq-acc-sampling-hypergeom-theta}
 
 $P(A; \theta)$ can assume $n + 1$ values corresponding to $\theta = 0, 1/N, 2/N, \dots, N/N$; here, $n$ and $c$ are fixed. A monotone smooth curve through these points is called the **operating characteristic curve (OC curve)** of the sampling plan considered.
 
-### EXAMPLE 1: Sampling Plan
+### EXAMPLE Sampling Plan
 Suppose that certain tool bits are packaged 20 to a box, and the following sampling plan is used. A sample of two tool bits is drawn, and the corresponding box is accepted if and only if both bits in the sample are good.
 
 In this case, $N = 20$, $n = 2$, $c = 0$, and (@eq-acc-sampling-hypergeom-theta) takes the form (a factor 2 drops out)
@@ -904,14 +915,14 @@ P(A; \theta) = \frac{\binom{20\theta}{0} \binom{20 - 20\theta}{2}}{\binom{20}{2}
 $$
 The values of $P(A; \theta)$ for $\theta = 0, 1/20, 2/20, \dots, 20/20$ and the resulting OC curve are shown in @fig-25-13. (Verify!) $\blacksquare$
 
-![Fig. 538. OC curve of the sampling plan with $n = 2$ and $c = 0$ for lots of size $N = 20$](../images/chapter25/fig-25-538.png){#fig-25-13}
+![OC curve of the sampling plan with $n = 2$ and $c = 0$ for lots of size $N = 20$](../images/chapter25/fig-25-538.png){#fig-25-13}
 
 In most practical cases $\theta$ will be small (less than 10%). Then if we take small samples compared to $N$, we can approximate (@eq-acc-sampling-hypergeom-theta) by the Poisson distribution (@sec-sampling-intro); thus
 $$
 P(A; \theta) \approx e^{-\mu} \sum_{x=0}^c \frac{\mu^x}{x!} \quad (\mu = n\theta).
 $$ {#eq-acc-sampling-poisson}
 
-### EXAMPLE 2: Sampling Plan. Poisson Approximation
+### EXAMPLE Sampling Plan. Poisson Approximation
 Suppose that for large lots the following sampling plan is used. A sample of size $n = 20$ is taken. If it contains not more than one defective, the lot is accepted. If the sample contains two or more defectives, the lot is rejected.
 
 In this plan, we obtain from (@eq-acc-sampling-poisson)
@@ -921,7 +932,7 @@ P(A; \theta) \approx e^{-20\theta}(1 + 20\theta).
 $$
 The corresponding OC curve is shown in @fig-25-14. $\blacksquare$
 
-![Fig. 539. OC curve in Example 2](../images/chapter25/fig-25-539.png){#fig-25-14}
+![OC curve in Example 2](../images/chapter25/fig-25-539.png){#fig-25-14}
 
 ### Errors in Acceptance Sampling
 We show how acceptance sampling fits into general test theory (@sec-hypothesis-testing) and what this means from a practical point of view. The producer wants the probability $\alpha$ of rejecting an acceptable lot (a lot for which $\theta$ does not exceed a certain number $\theta_0$ on which the two parties agree) to be small. $\theta_0$ is called the **acceptable quality level (AQL)**. Similarly, the consumer (the buyer) wants the probability $\beta$ of accepting an unacceptable lot (a lot for which $\theta$ is greater than or equal to some $\theta_1$) to be small. $\theta_1$ is called the **lot tolerance percent defective (LTPD)** or the **rejectable quality level (RQL)**. $\alpha$ is called **producer's risk**. It corresponds to a Type I error in @sec-hypothesis-testing. $\beta$ is called **consumer's risk** and corresponds to a Type II error. @fig-25-15 shows an example. We see that the points $(\theta_0, 1 - \alpha)$ and $(\theta_1, \beta)$ lie on the OC curve. It can be shown that for large lots we can choose $\theta_0$, $\theta_1$ ($> \theta_0$), $\alpha$, $\beta$ and then determine $n$ and $c$ such that the OC curve runs very close to those prescribed points. @tbl-acc-sampling-analogy shows the analogy between acceptance sampling and hypothesis testing in @sec-hypothesis-testing.
@@ -936,7 +947,7 @@ We show how acceptance sampling fits into general test theory (@sec-hypothesis-t
 
 : Analogy between Acceptance Sampling and Hypothesis Testing {#tbl-acc-sampling-analogy}
 
-![Fig. 540. OC curve, producer's and consumer's risks](../images/chapter25/fig-25-540.png){#fig-25-15}
+![OC curve, producer's and consumer's risks](../images/chapter25/fig-25-540.png){#fig-25-15}
 
 ### Rectification
 Rectification of a rejected lot means that the lot is inspected item by item and all defectives are removed and replaced by nondefective items. (This may be too expensive if the lot is cheap; in this case the lot may be sold at a cut-rate price or scrapped.) If a production turns out $100\theta\%$ defectives, then in $K$ lots of size $N$ each, $KN\theta$ of the $KN$ items are defectives. Now $KP(A; \theta)$ of these lots are accepted. These contain $K P(A; \theta) N \theta$ defectives, whereas the rejected and rectified lots contain no defectives, because of the rectification. Hence after the rectification the fraction defective in all $K$ lots equals $K P(A; \theta) N \theta / (KN)$. This is called the **average outgoing quality (AOQ)**; thus
@@ -946,9 +957,9 @@ $$ {#eq-aoq-def}
 
 @fig-25-16 shows an example. Since $\text{AOQ}(0) = 0$ and $P(A; 1) = 0$, the AOQ curve has a maximum at some $\theta = \theta^*$, giving the **average outgoing quality limit (AOQL)**. This is the worst average quality that may be expected to be accepted under rectification.
 
-![Fig. 541. OC curve and AOQ curve for the sampling plan in Fig. 538](../images/chapter25/fig-25-541.png){#fig-25-16}
+![OC curve and AOQ curve for the sampling plan in Fig. 538](../images/chapter25/fig-25-541.png){#fig-25-16}
 
-## PROBLEM SET 25.6
+## PROBLEM SET 25.6 {.unnumbered}
 
 1. Lots of kitchen knives are inspected by a sampling plan that uses a sample of size 20 and the acceptance number $c = 1$. What is the probability of accepting a lot with 1%, 2%, 10% defectives (knives with dull blades)? Use Table A6 of the Poisson distribution in App. 5. Graph the OC curve.
 2. What happens in Prob. 1 if the sample size is increased to 50? First guess. Then calculate. Graph the OC curve and compare.
@@ -1006,7 +1017,7 @@ To test in that fashion, we have to know how much $\tilde{F}(x)$ can differ from
 
 : Sample of 100 Values of the Splitting Tensile Strength ($\text{lb/in.}^2$) of Concrete Cylinders [D. L. Ivey, *Splitting tensile tests on structural lightweight aggregate concrete*, Texas Transportation Institute, College Station, Texas] {#tbl-concrete-tensile-strength}
 
-### EXAMPLE 1: Test of Normality
+### EXAMPLE Test of Normality
 Test whether the population from which the sample in @tbl-concrete-tensile-strength was taken is normal.
 
 **Solution.** @tbl-concrete-tensile-strength shows the values (column by column) in the order obtained in the experiment. @tbl-concrete-frequency gives the frequency distribution and @fig-25-17 the histogram. It is hard to guess the outcome of the test—does the histogram resemble a normal density curve sufficiently well or not?
@@ -1031,11 +1042,11 @@ The maximum likelihood estimates for $\mu$ and $\sigma^2$ are $\hat{\mu} = \bar{
 | 430 | 0 | 0.00 | 99 | 0.99 |
 | 440 | 1 | 0.01 | 100 | 1.00 |
 
-: Frequency Table of the Sample in Table 25.8 {#tbl-concrete-frequency}
+: Frequency Table of the Sample in @tbl-concrete-tensile-strength {#tbl-concrete-frequency}
 
 We choose $\alpha = 5\%$. Since $K = 10$ and we estimated $r = 2$ parameters ($\mu$ and $\sigma$), we have to use Table A10 in App. 5 with $K - r - 1 = 7$ degrees of freedom. We find $c = 14.07$ as the solution of $P(\chi^2 \le c) = 95\%$. Since $\chi^2_0 < c$ (2.688 < 14.07), we accept the hypothesis that the population is normal. $\blacksquare$
 
-![Fig. 542. Frequency histogram of the sample in Table 25.8](../images/chapter25/fig-25-542.png){#fig-25-17}
+![Frequency histogram of the sample in @tbl-concrete-tensile-strength](../images/chapter25/fig-25-542.png){#fig-25-17}
 
 | Interval $I_j$ | Boundary $z$ | Probability $p_j$ | Expected $e_j = n p_j$ | Observed $b_j$ | Term $(b_j - e_j)^2 / e_j$ |
 |---|---|---|---|---|---|
@@ -1052,7 +1063,7 @@ We choose $\alpha = 5\%$. Since $K = 10$ and we estimated $r = 2$ parameters ($\
 
 : Computations in Example 1 {#tbl-chi-sq-computations}
 
-## PROBLEM SET 25.7
+## PROBLEM SET 25.7 {.unnumbered}
 
 1. Verify the calculations in Example 1 of the text.
 2. If it is known that 25% of certain steel rods produced by a standard process will break when subjected to a load of 5000 lb, can we claim that a new, less expensive process yields the same breakage rate if we find that in a sample of 80 rods produced by the new process, 27 rods broke when subjected to that load? (Use $\alpha = 5\%$.)
@@ -1078,6 +1089,7 @@ If the selection were completely random, the following hypotheses should be true
 (b) The 10 even numbers together are as likely as the 10 odd numbers together.
 (c) The 6 prime numbers together have probability 0.3 and the 14 other numbers together have probability 0.7.
 Test these hypotheses, using $\alpha = 5\%$. Design further experiments that illustrate the difficulties of random selection.
+
 11. **CAS EXPERIMENT. Random Number Generator.** Check your generator experimentally by imitating results of $n$ trials of rolling a fair die, with a convenient $n$ (e.g., 60 or 300 or the like). Do this many times and see whether you can notice any "nonrandomness" features, for example, too few Sixes, too many even numbers, etc., or whether your generator seems to work properly. Design and perform other kinds of checks.
 12. Test for normality at the 1% level using a sample of $n = 79$ (rounded) values $x$ (tensile strength [$\text{kg/mm}^2$] of steel sheets of 0.3 mm thickness). $a = a(x) = \text{absolute frequency}$. (Take the first two values together, also the last three, to get $K = 5$.)
 
@@ -1102,7 +1114,7 @@ If there is a choice, then tests designed for a specific distribution generally 
 
 We shall discuss two tests in terms of typical examples. In deriving the distributions used in the test, it is essential that the distributions, from which we sample, are continuous. (Nonparametric tests can also be derived for discrete distributions, but this is slightly more complicated.)
 
-### EXAMPLE 1: Sign Test for the Median
+### EXAMPLE Sign Test for the Median
 A median of the population is a solution $x = \tilde{\mu}$ of the equation $F(x) = 0.5$, where $F$ is the distribution function of the population.
 
 Suppose that eight radio operators were tested, first in rooms without air-conditioning and then in air-conditioned rooms over the same period of time, and the difference of errors (unconditioned minus conditioned) were:
@@ -1121,7 +1133,7 @@ P(X = 6) = \binom{6}{6} (0.5)^6 (0.5)^0 = 0.0156 = 1.56\%
 $$
 we have observed an event whose probability is very small if the hypothesis is true; in fact $1.56\% < \alpha = 5\%$. Hence we assert that the alternative $\tilde{\mu} > 0$ is true. That is, the number of errors made in unconditioned rooms is significantly higher, so that installation of air conditioning should be considered. $\blacksquare$
 
-### EXAMPLE 2: Test for Arbitrary Trend
+### EXAMPLE Test for Arbitrary Trend
 A certain machine is used for cutting lengths of wire. Five successive pieces had the lengths:
 $$
 29, \quad 31, \quad 28, \quad 30, \quad 32.
@@ -1157,7 +1169,7 @@ Values of the distribution function of $T$ in the case of no trend are shown in 
 
 Our method and those values refer to continuous distributions. Theoretically, we may then expect that all the values of a sample are different. Practically, some sample values may still be equal, because of rounding: If $m$ values are equal, add $m(m - 1)/4$ (= mean value of the transpositions in the case of the permutations of $m$ elements), that is, $1/2$ for each pair of equal values, $3/2$ for each triple, etc. $\blacksquare$
 
-## PROBLEM SET 25.8
+## PROBLEM SET 25.8 {.unnumbered}
 
 1. What would change in Example 1 had we observed only 5 positive values? Only 4?
 2. Test $\tilde{\mu} = 0$ against $\tilde{\mu} > 0$, using $1, -1, 1, 3, -8, 6, 0$ (deviations of the azimuth [multiples of 0.01 radian] in some revolution of a satellite).
@@ -1178,6 +1190,7 @@ $$
 ## Regression. Fitting Straight Lines. Correlation {#sec-regression-correlation}
 
 So far we were concerned with random experiments in which we observed a single quantity (random variable) and got samples whose values were single numbers. In this section we discuss experiments in which we observe or measure two quantities simultaneously, so that we get samples of pairs of values $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$. Most applications involve one of two kinds of experiments, as follows.
+
 1. In **regression analysis** one of the two variables, call it $x$, can be regarded as an ordinary variable because we can measure it without substantial error or we can even give it values we want. $x$ is called the independent variable, or sometimes the controlled variable because we can control it (set it at values we choose). The other variable, $Y$, is a random variable, and we are interested in the dependence of $Y$ on $x$. Typical examples are the dependence of the blood pressure $Y$ on the age $x$ of a person or, as we shall now say, the regression of $Y$ on $x$, the regression of the gain of weight $Y$ of certain animals on the daily ration of food $x$, the regression of the heat conductivity $Y$ of cork on the specific weight $x$ of the cork, etc.
 2. In **correlation analysis** both quantities are random variables and we are interested in relations between them. Examples are the relation (one says "correlation") between wear $X$ and wear $Y$ of the front tires of cars, between grades $X$ and $Y$ of students in mathematics and in physics, respectively, between the hardness $X$ of steel plates in the center and the hardness $Y$ near the edges of the plates, etc.
 
@@ -1207,7 +1220,7 @@ and call it the **sample regression line** because it will be the counterpart of
 
 Now a sample point $(x_j, y_j)$ has the vertical distance (distance measured in the $y$-direction) from (@eq-regression-line-sample) given by $|y_j - (k_0 + k_1 x_j)|$ (see @fig-25-18).
 
-![Fig. 543. Vertical distance of a point ($xj$, $yj$) from a straight line $y = k_0 + k_1 x$](../images/chapter25/fig-25-543.png){#fig-25-18}
+![Vertical distance of a point ($xj$, $yj$) from a straight line $y = k_0 + k_1 x$](../images/chapter25/fig-25-543.png){#fig-25-18}
 
 Hence the sum of the squares of these distances is
 $$
@@ -1236,7 +1249,10 @@ $$ {#eq-regression-slope-coeff}
 
 Here the **sample covariance** $s_{xy}$ is
 $$
-s_{xy} = \frac{1}{n - 1} \sum_{j=1}^n (x_j - \bar{x})(y_j - \bar{y}) = \frac{1}{n - 1} \left[ \sum_{j=1}^n x_j y_j - \frac{1}{n} \left(\sum_{i=1}^n x_i\right) \left(\sum_{j=1}^n y_j\right) \right]
+\begin{aligned}
+s_{xy} &= \frac{1}{n - 1} \sum_{j=1}^n (x_j - \bar{x})(y_j - \bar{y}) \\
+&= \frac{1}{n - 1} \left[ \sum_{j=1}^n x_j y_j - \frac{1}{n} \left(\sum_{i=1}^n x_i\right) \left(\sum_{j=1}^n y_j\right) \right]
+\end{aligned}
 $$ {#eq-sample-covariance}
 and $s_x^2$ is given by
 $$
@@ -1267,15 +1283,18 @@ $$ {#eq-regression-normal-eqs}
 
 This is a linear system of two equations in the two unknowns $k_0$ and $k_1$. Its coefficient determinant is [see (@eq-sample-variance-x)]
 $$
-\begin{vmatrix} n & \sum x_j \\ \sum x_j & \sum x_j^2 \end{vmatrix} = n \sum x_j^2 - \left(\sum x_j\right)^2 = n(n - 1)s_x^2 = n \sum (x_j - \bar{x})^2
+\begin{aligned}
+\begin{vmatrix} n & \sum x_j \\ \sum x_j & \sum x_j^2 \end{vmatrix} &= n \sum x_j^2 - \left(\sum x_j\right)^2 \\
+&= n(n - 1)s_x^2 = n \sum (x_j - \bar{x})^2
+\end{aligned}
 $$
 and is not zero because of Assumption (A1). Hence the system has a unique solution. Dividing the first equation of (@eq-regression-normal-eqs) by $n$ and using (@eq-regression-means), we get $k_0 = \bar{y} - k_1 \bar{x}$. Together with $y = k_0 + k_1 x$ in (@eq-regression-line-sample) this gives (@eq-regression-line-formula). To get (@eq-regression-slope-coeff), we solve the system (@eq-regression-normal-eqs) by Cramer's rule or elimination, finding
 $$
-k_1 = \frac{n \sum x_j y_j - \sum x_i \sum y_j}{n(n - 1)s_x^2}.
+k_1 = \frac{n \sum x_j y_j - \sum x_j \sum y_j}{n(n - 1)s_x^2}.
 $$ {#eq-regression-slope-cramer}
 This gives (@eq-regression-slope-coeff)–(@eq-sample-variance-x) and completes the derivation. $\blacksquare$
 
-### EXAMPLE 1: Regression Line
+### EXAMPLE Regression Line
 The decrease of volume $y$ [%] of leather for certain fixed values of high pressure $x$ [atmospheres] was measured. The results are shown in the first two columns of @tbl-leather-volume. Find the regression line of $y$ on $x$.
 
 | Given $x_j$ [atm] | Given $y_j$ [%] | Auxiliary $x_j^2$ | Auxiliary $x_j y_j$ |
@@ -1327,7 +1346,7 @@ Under Assumptions (A1)–(A3), we may now obtain a confidence interval for $\kap
 
 : Determination of a Confidence Interval for $\kappa_1$ in $\mu(x) = \kappa_0 + \kappa_1 x$ under Assumptions (A1)–(A3) {#tbl-regression-conf-interval}
 
-### EXAMPLE 2: Confidence Interval for the Regression Coefficient
+### EXAMPLE Confidence Interval for the Regression Coefficient
 Using the sample in @tbl-leather-volume, determine a confidence interval for $\kappa_1$ by the method in @tbl-regression-conf-interval.
 
 **Solution.**  
@@ -1397,14 +1416,14 @@ $$ {#eq-bivariate-normal-exponent}
 
 In Theorem 3(b), normality is important, as we can see from the following example.
 
-### EXAMPLE 3: Uncorrelated But Dependent Random Variables
+### EXAMPLE Uncorrelated But Dependent Random Variables
 If $X$ assumes $-1, 0, 1$ with probability $1/3$ and $Y = X^2$, then $E(X) = 0$ and in (@eq-pop-covariance):
 $$
 \sigma_{XY} = E(XY) = E(X^3) = (-1)^3 \cdot \frac{1}{3} + 0^3 \cdot \frac{1}{3} + 1^3 \cdot \frac{1}{3} = 0,
 $$
 so that $\rho = 0$ and $X$ and $Y$ are uncorrelated. But they are certainly not independent since they are even functionally related. $\blacksquare$
 
-![Fig. 544. Samples with various values of the correlation coefficient $r$](../images/chapter25/fig-25-544.png){#fig-25-19}
+![Samples with various values of the correlation coefficient $r$](../images/chapter25/fig-25-544.png){#fig-25-19}
 
 ### Test for the Correlation Coefficient $\rho$
 @tbl-correlation-test shows a test for $\rho$ in the case of the two-dimensional normal distribution. $t$ is an observed value of a random variable that has a $t$-distribution with $n - 2$ degrees of freedom. This was shown by R. A. Fisher [*Biometrika* 10 (1915), 507–521].
@@ -1418,7 +1437,7 @@ so that $\rho = 0$ and $X$ and $Y$ are uncorrelated. But they are certainly not 
 
 : Test of the Hypothesis $\rho = 0$ Against the Alternative $\rho > 0$ in the Case of the Two-Dimensional Normal Distribution {#tbl-correlation-test}
 
-### EXAMPLE 4: Test for the Correlation Coefficient
+### EXAMPLE Test for the Correlation Coefficient
 Test the hypothesis $\rho = 0$ (independence of $X$ and $Y$, because of Theorem 3) against the alternative $\rho > 0$, using the data in the lower left corner of @fig-25-19, where $r = 0.6$ (manual soldering errors on 10 two-sided circuit boards done by 10 workers; $x$ = front, $y$ = back of the boards).
 
 **Solution.** We choose $\alpha = 5\%$; thus $1 - \alpha = 95\%$. Since $n = 10$, $n - 2 = 8$, the table gives $c = 1.86$. Also,
@@ -1427,7 +1446,7 @@ t = 0.6 \sqrt{\frac{8}{1 - 0.36}} = 2.12.
 $$
 Since $t = 2.12 > c = 1.86$, we reject the hypothesis and assert that there is a positive correlation. A worker making few (many) errors on the front side also tends to make few (many) errors on the reverse side of the board. $\blacksquare$
 
-## PROBLEM SET 25.9
+## PROBLEM SET 25.9 {.unnumbered}
 
 **1–10 SAMPLE REGRESSION LINE**  
 **Find and graph the sample regression line of $y$ on $x$ and the given data as points on the same axes. Show the details of your work.**
@@ -1495,7 +1514,7 @@ Since $t = 2.12 > c = 1.86$, we reject the hypothesis and assert that there is a
 | **$y$** | 0.8 | 1.6 | 2.3 | 2.8 |
 
 
-## Chapter 25 Review Questions and Problems {#sec-ch25-review-questions}
+## Chapter 25 Review Questions and Problems {#sec-ch25-review-questions .unnumbered}
 
 1. What is a sample? A population? Why do we sample in statistics?
 2. If we have several samples from the same population, do they have the same sample distribution function? The same mean and variance?
@@ -1524,7 +1543,7 @@ Since $t = 2.12 > c = 1.86$, we reject the hypothesis and assert that there is a
 25. Find the regression line of $y$ on $x$ for the data $(x, y) = (0, 4), \ (2, 0), \ (4, -5), \ (6, -9), \ (8, -10)$.
 
 
-## Summary of Chapter 25 {#sec-ch25-summary}
+## Summary of Chapter 25 {#sec-ch25-summary .unnumbered}
 
 We recall from Chap. 24 that, with an experiment in which we observe some quantity (number of defectives, height of persons, etc.), there is associated a random variable $X$ whose probability distribution is given by a distribution function:
 $$

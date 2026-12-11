@@ -1,7 +1,3 @@
----
-title: "Numerics in General"
----
-
 # Numerics in General {#sec-numerics-general}
 
 Numeric analysis or briefly **numerics** has a distinct flavor that is different from basic calculus, from solving ODEs algebraically, or from other (nonnumeric) areas. Whereas in calculus and in ODEs there were very few choices on how to solve the problem and your answer was an algebraic answer, in numerics you have many more choices and your answers are given as tables of values (numbers) or graphs. You have to make judicious choices as to what numeric method or algorithm you want to use, how accurate you need your result to be, with what value (starting value) do you want to begin your computation, and others. This chapter is designed to provide a good transition from the algebraic type of mathematics to the numeric type of mathematics.
@@ -75,7 +71,7 @@ An error is caused by **chopping** (discarding all digits from some decimal on) 
 
 > **Roundoff Rule.** To round a number $x$ to $k$ decimals, add $5 \times 10^{-(k+1)}$ to $x$ and chop the digits after the $(k+1)$st digit.
 
-### EXAMPLE 1 Roundoff Rule {#exm-roundoff-rule}
+### EXAMPLE Roundoff Rule {#exm-roundoff-rule}
 
 Round the number 1.23454621 to (a) 2 decimals, (b) 3 decimals, (c) 4 decimals, (d) 5 decimals, and (e) 6 decimals.
 
@@ -107,7 +103,7 @@ Rounding errors may ruin a computation completely, even a small computation. In 
 
 This means that a result of a calculation has fewer correct digits than the numbers from which it was obtained. This happens if we subtract two numbers of about the same size, for example ($0.1439 - 0.1426$) ("subtractive cancellation"). It may occur in simple problems, but it can be avoided in most cases by simple changes of the algorithm—if one is aware of it! Let us illustrate this with the following basic problem.
 
-### EXAMPLE 2 Quadratic Equation. Loss of Significant Digits {#exm-quadratic-loss}
+### EXAMPLE Quadratic Equation. Loss of Significant Digits {#exm-quadratic-loss}
 
 Find the roots of the equation
 
@@ -158,7 +154,7 @@ This still looks problematic because $\varepsilon$ is unknown. But what one ofte
 This is an important matter. It refers to how errors at the beginning and in later steps (roundoff, for example) propagate into the computation and affect accuracy, sometimes very drastically. We state here what happens to error bounds. Namely, bounds for the error add under addition and subtraction, whereas bounds for the relative error add under multiplication and division. You do well to keep this in mind.
 
 ::: {#thm-error-propagation}
-## Theorem 1: Error Propagation
+### Theorem 1: Error Propagation
 
 (a) In addition and subtraction, a bound for the error of the results is given by the sum of the error bounds for the terms.
 
@@ -279,7 +275,7 @@ $$x_{n+1} = g(x_n) \quad (n = 0, 1, \ldots).$$ {#eq-sec192-3}
 
 A solution of (@eq-sec192-2) is called a **fixed point** of $g$, motivating the name of the method. This is a solution of (@eq-sec192-1), since from $x = g(x)$ we can return to the original form $f(x) = 0$. From (@eq-sec192-1) we may get several different forms of (@eq-sec192-2). The behavior of corresponding iterative sequences may differ, in particular, with respect to their speed of convergence. Indeed, some of them may not converge at all.
 
-### EXAMPLE 1 An Iteration Process (Fixed-Point Iteration) {#exm-fixed-point}
+### EXAMPLE An Iteration Process (Fixed-Point Iteration) {#exm-fixed-point}
 
 Set up an iteration process for the equation $f(x) = x^2 - 3x + 1 = 0$. Since we know the solutions $x = 1.5 \pm 1.25$, thus $x \approx 2.618034$ and $x \approx 0.381966$, we can watch the behavior of the error as the iteration proceeds.
 
@@ -297,12 +293,12 @@ $$x = g_2(x) = 3 - \frac{1}{x}, \quad \text{thus} \quad x_{n+1} = 3 - \frac{1}{x
 
 and if we choose $x_0 = 1$, we obtain the sequence $x_0 = 1.000, x_1 = 2.000, x_2 = 2.500, x_3 = 2.600, x_4 = 2.615, \ldots$, which seems to approach the larger solution. $\blacksquare$
 
-![Fig. 426. Example 1, iterations (@eq-sec192-4a) and (@eq-sec192-4b)](../images/chapter19/fig-19-426.png){#fig-19-426 width=55%}
+![Example 1, iterations (@eq-sec192-4a) and (@eq-sec192-4b)](../images/chapter19/fig-19-426.png){#fig-19-426 width=55%}
 
 An iteration process defined by (@eq-sec192-3) is called **convergent** for an $x_0$ if the corresponding sequence $\{x_n\}$ is convergent. A sufficient condition for convergence is given in the following theorem.
 
 ::: {#thm-fixed-point-convergence}
-## Theorem 1: Convergence of Fixed-Point Iteration
+### Theorem 1: Convergence of Fixed-Point Iteration
 
 Let $s$ be a solution of $x = g(x)$, and suppose that $g$ has a continuous derivative in some interval $J$ containing $s$. Then, if $|g'(x)| \le K < 1$ in $J$, the iteration process defined by (@eq-sec192-3) converges for any $x_0$ in $J$. The limit of the sequence is $s$.
 :::
@@ -315,7 +311,7 @@ Applying this inequality $n$ times gives $|x_n - s| \le K^n |x_0 - s|$. Since $K
 
 We mention that a function $g$ satisfying the condition in Theorem 1 is called a **contraction** because $|g(x) - g(v)| \le K|x - v|$ where $K < 1$. Furthermore, $K$ gives information on the speed of convergence. For instance, if $K = 0.5$, then the accuracy increases by at least 2 digits in only 7 steps because $0.5^7 < 0.01$.
 
-### EXAMPLE 2 An Iteration Process. Illustration of Theorem 1 {#exm-iteration-theorem}
+### EXAMPLE An Iteration Process. Illustration of Theorem 1 {#exm-iteration-theorem}
 
 Find a solution of $f(x) = x^3 + x - 1 = 0$ by iteration.
 
@@ -327,7 +323,7 @@ $$x_1 = 0.500, \quad x_2 = 0.800, \quad x_3 = 0.610, \quad x_4 = 0.729, \quad x_
 
 The solution exact to 6D is $s = 0.682328$. $\blacksquare$
 
-![Fig. 427. Iteration in Example 2](../images/chapter19/fig-19-427.png){#fig-19-427 width=35%}
+![Iteration in Example 2](../images/chapter19/fig-19-427.png){#fig-19-427 width=35%}
 
 ### Newton's Method for Solving Equations
 
@@ -337,7 +333,7 @@ The underlying idea is that we approximate the graph of $f$ by suitable tangents
 
 $$\tan \beta = f'(x_0) = \frac{f(x_0)}{x_0 - x_1}, \quad \text{hence} \quad x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}.$$
 
-![Fig. 428. Newton's method](../images/chapter19/fig-19-428.png){#fig-19-428 width=35%}
+![Newton's method](../images/chapter19/fig-19-428.png){#fig-19-428 width=35%}
 
 In the second step we compute $x_2$ from $x_1$, in the third step $x_3$ from $x_2$, again by the same formula. We thus have the algorithm shown in the Table below. Formula (@eq-sec192-5) in this algorithm can also be obtained if we algebraically solve Taylor's formula
 
@@ -366,7 +362,7 @@ End
 
 End NEWTON
 
-### EXAMPLE 3 Square Root {#exm-square-root}
+### EXAMPLE Square Root {#exm-square-root}
 
 Set up a Newton iteration for computing the square root $x$ of a given positive number $c$ and apply it to $c = 2$.
 
@@ -380,7 +376,7 @@ $$x_1 = 1.500000, \quad x_2 = 1.416667, \quad x_3 = 1.414216, \quad x_4 = 1.4142
 
 $x_4$ is exact to 6D. $\blacksquare$
 
-### EXAMPLE 4 Iteration for a Transcendental Equation {#exm-transcendental}
+### EXAMPLE Iteration for a Transcendental Equation {#exm-transcendental}
 
 Find the positive solution of $2\sin x = x$.
 
@@ -399,7 +395,7 @@ From the graph of $f$ we conclude that the solution is near $x_0 = 2$. We comput
 
 $x_4 = 1.89549$ is exact to 5D since the solution to 6D is 1.895494. $\blacksquare$
 
-### EXAMPLE 5 Newton's Method Applied to an Algebraic Equation {#exm-newton-algebraic}
+### EXAMPLE Newton's Method Applied to an Algebraic Equation {#exm-newton-algebraic}
 
 Apply Newton's method to the equation $f(x) = x^3 + x - 1 = 0$.
 
@@ -438,7 +434,7 @@ $$g''(s) = \frac{f''(s)}{f'(s)}$$ {#eq-sec192-8star}
 which will not be zero in general. This proves:
 
 ::: {#thm-newton-convergence}
-## Theorem 2: Second-Order Convergence of Newton's Method
+### Theorem 2: Second-Order Convergence of Newton's Method
 
 If $f$ is three times differentiable and $f'(s)$ and $f''(s)$ are not zero at a solution $s$ of $f(x) = 0$, then for $x_0$ sufficiently close to $s$, Newton's method is of second order.
 :::
@@ -447,7 +443,7 @@ For Newton's method, (@eq-sec192-7) becomes, by (@eq-sec192-8star),
 
 $$\varepsilon_{n+1} \approx -\frac{f''(s)}{2f'(s)} \varepsilon_n^2.$$ {#eq-sec192-9}
 
-### EXAMPLE 6 Prior Error Estimate of the Number of Newton Iteration Steps {#exm-error-estimate}
+### EXAMPLE Prior Error Estimate of the Number of Newton Iteration Steps {#exm-error-estimate}
 
 Use $x_1 = 1.901$ and $x_0 = 2$ in Example 4 for estimating how many iteration steps we need to produce the solution to 5D-accuracy.
 
@@ -465,7 +461,7 @@ $$x_{n+1} = x_n - f(x_n) \cdot \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}.$$ {#eq
 
 Geometrically, we intersect the $x$-axis with the secant of $y = f(x)$ passing through $(x_{n-1}, f(x_{n-1}))$ and $(x_n, f(x_n))$. We need two starting values $x_0$ and $x_1$. Evaluation of derivatives is now avoided. It can be shown that convergence is superlinear (that is, more rapid than linear), almost quadratic like Newton's method. The algorithm is similar to that of Newton's method.
 
-![Fig. 429. Secant method](../images/chapter19/fig-19-429.png){#fig-19-429 width=35%}
+![Secant method](../images/chapter19/fig-19-429.png){#fig-19-429 width=35%}
 
 **CAUTION!** It is not good to write (@eq-sec192-10) as $x_{n+1} = [x_{n-1}f(x_n) - x_n f(x_{n-1})]/[f(x_n) - f(x_{n-1})]$ because this may lead to loss of significant digits if $f(x_n)$ and $f(x_{n-1})$ are about equal.
 
@@ -553,9 +549,9 @@ This gives the linear Lagrange polynomial
 
 $$p_1(x) = L_0(x)f_0 + L_1(x)f_1 = \frac{x - x_1}{x_0 - x_1} \cdot f_0 + \frac{x - x_0}{x_1 - x_0} \cdot f_1.$$ {#eq-sec193-2}
 
-![Fig. 431. Linear Interpolation](../images/chapter19/fig-19-431.png){#fig-19-431 width=35%}
+![Linear Interpolation](../images/chapter19/fig-19-431.png){#fig-19-431 width=35%}
 
-### EXAMPLE 1 Linear Lagrange Interpolation {#exm-linear-interp}
+### EXAMPLE Linear Lagrange Interpolation {#exm-linear-interp}
 
 Compute a 4D-value of $\ln 9.2$ from $\ln 9.0 = 2.1972$, $\ln 9.5 = 2.2513$ by linear Lagrange interpolation and determine the error, using $\ln 9.2 = 2.2192$ (4D).
 
@@ -571,7 +567,7 @@ $$\ln 9.2 \approx p_1(9.2) = L_0(9.2)f_0 + L_1(9.2)f_1 = 0.6 \cdot 2.1972 + 0.4 
 
 The error is $\epsilon = a - \tilde{a} = 2.2192 - 2.2188 = 0.0004$. Hence linear interpolation is not sufficient here to get 4D accuracy; it would suffice for 3D accuracy. $\blacksquare$
 
-![Fig. 432. $L_0$ and $L_1$ in Example 1](../images/chapter19/fig-19-432.png){#fig-19-432 width=35%}
+![$L_0$ and $L_1$ in Example 1](../images/chapter19/fig-19-432.png){#fig-19-432 width=35%}
 
 **Quadratic interpolation** is interpolation of given $(x_0, f_0), (x_1, f_1), (x_2, f_2)$ by a second-degree polynomial $p_2(x)$, which by Lagrange's idea is
 
@@ -583,19 +579,25 @@ $$\begin{aligned} L_0(x) &= \frac{l_0(x)}{l_0(x_0)} = \frac{(x - x_1)(x - x_2)}{
 
 How did we get this? Well, the numerator makes $L_k(x_j) = 0$ if $j \ne k$. And the denominator makes $L_k(x_k) = 1$ because it equals the numerator at $x = x_k$.
 
-### EXAMPLE 2 Quadratic Lagrange Interpolation {#exm-quadratic-interp}
+### EXAMPLE Quadratic Lagrange Interpolation {#exm-quadratic-interp}
 
 Compute $\ln 9.2$ by (@eq-sec193-3a)–(@eq-sec193-3b) from the data in Example 1 and the additional third value $\ln 11.0 = 2.3979$.
 
 **Solution.** In (@eq-sec193-3a)–(@eq-sec193-3b),
 
-$$\begin{aligned} L_0(x) &= \frac{(x - 9.5)(x - 11.0)}{(9.0 - 9.5)(9.0 - 11.0)} = x^2 - 20.5x + 104.5, \qquad L_0(9.2) = 0.5400, \\ L_1(x) &= \frac{(x - 9.0)(x - 11.0)}{(9.5 - 9.0)(9.5 - 11.0)} = -\frac{1}{0.75}(x^2 - 20x + 99), \qquad L_1(9.2) = 0.4800, \\ L_2(x) &= \frac{(x - 9.0)(x - 9.5)}{(11.0 - 9.0)(11.0 - 9.5)} = \frac{1}{3}(x^2 - 18.5x + 85.5), \qquad L_2(9.2) = -0.0200 \end{aligned}$$
+$$
+\begin{aligned}
+L_0(x) &= \frac{(x - 9.5)(x - 11.0)}{(9.0 - 9.5)(9.0 - 11.0)} = x^2 - 20.5x + 104.5, & L_0(9.2) &= 0.5400, \\
+L_1(x) &= \frac{(x - 9.0)(x - 11.0)}{(9.5 - 9.0)(9.5 - 11.0)} = -\frac{1}{0.75}(x^2 - 20x + 99), & L_1(9.2) &= 0.4800, \\
+L_2(x) &= \frac{(x - 9.0)(x - 9.5)}{(11.0 - 9.0)(11.0 - 9.5)} = \frac{1}{3}(x^2 - 18.5x + 85.5), & L_2(9.2) &= -0.0200
+\end{aligned}
+$$
 
 (see @fig-19-433), so that (@eq-sec193-3a) gives, exact to 4D,
 
 $$\ln 9.2 \approx p_2(9.2) = 0.5400 \cdot 2.1972 + 0.4800 \cdot 2.2513 - 0.0200 \cdot 2.3979 = 2.2192. \qquad \blacksquare$$
 
-![Fig. 433. $L_0$, $L_1$, $L_2$ in Example 2](../images/chapter19/fig-19-433.png){#fig-19-433 width=35%}
+![$L_0$, $L_1$, $L_2$ in Example 2](../images/chapter19/fig-19-433.png){#fig-19-433 width=35%}
 
 **General Lagrange Interpolation Polynomial.** For general $n$ we obtain
 
@@ -620,14 +622,14 @@ Thus $|\epsilon_n(x)|$ is $0$ at the nodes and small near them, because of conti
 Most importantly, since $p_n$ is unique, as we have shown, we have
 
 ::: {#thm-interpolation-error}
-## Theorem 1: Error of Interpolation
+### Theorem 1: Error of Interpolation
 
 Formula (@eq-sec193-5) gives the error for *any* polynomial interpolation method if $f(x)$ has a continuous $(n+1)$st derivative.
 :::
 
 **Practical error estimate.** If the derivative in (@eq-sec193-5) is difficult or impossible to obtain, apply the Error Principle (@sec-introduction), that is, take another node and the Lagrange polynomial $p_{n+1}(x)$ and regard $p_{n+1}(x) - p_n(x)$ as a (crude) error estimate for $p_n(x)$.
 
-### EXAMPLE 3 Error Estimate (@eq-sec193-5) of Linear Interpolation. Damage by Roundoff. Error Principle {#exm-error-linear}
+### EXAMPLE Error Estimate (@eq-sec193-5) of Linear Interpolation. Damage by Roundoff. Error Principle {#exm-error-linear}
 
 Estimate the error in Example 1 first by (@eq-sec193-5) directly and then by the Error Principle (@sec-introduction).
 
@@ -673,7 +675,7 @@ Newton's divided difference interpolation formula is
 
 $$\begin{aligned} f(x) \approx f_0 &+ (x - x_0)f[x_0, x_1] + (x - x_0)(x - x_1)f[x_0, x_1, x_2] + \cdots \\ &+ (x - x_0)(x - x_1)\cdots(x - x_{n-1})f[x_0, \ldots, x_n]. \end{aligned}$$ {#eq-sec193-10}
 
-### EXAMPLE 4 Newton's Divided Difference Interpolation Formula {#exm-divided-diff}
+### EXAMPLE Newton's Divided Difference Interpolation Formula {#exm-divided-diff}
 
 Compute $f(9.2) = \ln 9.2$ from the values $\ln 8.0 = 2.079442$, $\ln 9.0 = 2.197225$, $\ln 9.5 = 2.251292$, $\ln 11.0 = 2.397895$.
 
@@ -711,13 +713,18 @@ $$f[x_0, \ldots, x_k] = \frac{1}{k! h^k} \Delta^k f_0.$$ {#eq-sec193-13}
 
 With this and (@eq-sec193-13), formula (@eq-sec193-10) becomes **Newton's (Gregory–Newton's) forward difference interpolation formula** (setting $x = x_0 + rh$, $r = (x - x_0)/h$):
 
-$$f(x) \approx p_n(x) = \sum_{s=0}^{n} \binom{r}{s} \Delta^s f_0 = f_0 + r\Delta f_0 + \frac{r(r-1)}{2!}\Delta^2 f_0 + \cdots + \frac{r(r-1)\cdots(r-n+1)}{n!}\Delta^n f_0.$$ {#eq-sec193-14}
+$$
+\begin{aligned}
+f(x) \approx p_n(x) &= \sum_{s=0}^{n} \binom{r}{s} \Delta^s f_0 \\
+&= f_0 + r\Delta f_0 + \frac{r(r-1)}{2!}\Delta^2 f_0 + \cdots + \frac{r(r-1)\cdots(r-n+1)}{n!}\Delta^n f_0.
+\end{aligned}
+$$ {#eq-sec193-14}
 
 The error from (@eq-sec193-5) is
 
 $$P_n(x) = f(x) - p_n(x) = \frac{h^{n+1}}{(n+1)!} r(r-1)\cdots(r-n) f^{(n+1)}(t).$$ {#eq-sec193-16}
 
-### EXAMPLE 5 Newton's Forward Difference Formula. Error Estimation {#exm-forward-diff}
+### EXAMPLE Newton's Forward Difference Formula. Error Estimation {#exm-forward-diff}
 
 Compute $\cosh 0.56$ from (@eq-sec193-14) and the four values in the following table and estimate the error.
 
@@ -753,7 +760,7 @@ A formula similar to (@eq-sec193-14) but involving backward differences is **New
 
 $$f(x) \approx p_n(x) = \sum_{s=0}^{n} \binom{r+s-1}{s} \nabla^s f_0, \quad x = x_0 + rh.$$ {#eq-sec193-18}
 
-### EXAMPLE 6 Newton's Forward and Backward Interpolations {#exm-forward-backward}
+### EXAMPLE Newton's Forward and Backward Interpolations {#exm-forward-backward}
 
 Compute a 7D-value of the Bessel function $J_0(x)$ for $x = 1.72$ from the four values in the following table, using (a) Newton's forward formula (@eq-sec193-14), (b) Newton's backward formula (@eq-sec193-18).
 
@@ -827,7 +834,7 @@ Given data $(x_0, f_0), (x_1, f_1), \ldots, (x_n, f_n)$ can be interpolated by a
 
 Now if $n$ is large, there may be trouble: $P_n(x)$ may tend to oscillate for $x$ between the nodes $x_0, \ldots, x_n$. Hence we must be prepared for numeric instability (@sec-introduction). A famous example by C. Runge shows that the maximum error even approaches $\infty$ as $n \to \infty$ (with the nodes kept equidistant and their number increased). Those undesirable oscillations are avoided by the method of **splines** initiated by I. J. Schoenberg in 1946. This method is widely used in practice. It also laid the foundation for much of modern CAD (computer-aided design). Its name is borrowed from a draftman's spline, which is an elastic rod bent to pass through given points and held in place by weights.
 
-![Fig. 434. Runge's example $f(x) = 1/(1 + x^2)$ and interpolating polynomial $P_{10}(x)$](../images/chapter19/fig-19-434.png){#fig-19-434 width=55%}
+![Runge's example $f(x) = 1/(1 + x^2)$ and interpolating polynomial $P_{10}(x)$](../images/chapter19/fig-19-434.png){#fig-19-434 width=55%}
 
 Instead of using a single high-degree polynomial over the entire interval $[x_0, x_n]$:
 
@@ -839,7 +846,7 @@ $$g(x_0) = f_0, \quad g(x_1) = f_1, \quad \ldots, \quad g(x_n) = f_n.$$ {#eq-sec
 
 Thus **spline interpolation is piecewise polynomial interpolation**.
 
-![Fig. 435. Piecewise linear function $f(x)$ and interpolation polynomials of increasing degrees](../images/chapter19/fig-19-435.png){#fig-19-435 width=45%}
+![Piecewise linear function $f(x)$ and interpolation polynomials of increasing degrees](../images/chapter19/fig-19-435.png){#fig-19-435 width=45%}
 
 We shall consider **cubic splines** because these are the most important ones in applications. By definition, a cubic spline $g(x)$ interpolating given data $(x_0, f_0), \ldots, (x_n, f_n)$ is a continuous function on the interval $[x_0, x_n]$ that has continuous first and second derivatives and satisfies the interpolation condition (@eq-sec194-2); furthermore, between adjacent nodes, $g(x)$ is given by a polynomial $q_j(x)$ of degree 3 or less.
 
@@ -850,7 +857,7 @@ $$g'(x_0) = k_0, \quad g'(x_n) = k_n$$ {#eq-sec194-3}
 (given tangent directions of $g$ at the two endpoints of the interval), then we have a uniquely determined cubic spline.
 
 ::: {#thm-spline-existence}
-## Theorem 1: Existence and Uniqueness of Cubic Splines
+### Theorem 1: Existence and Uniqueness of Cubic Splines
 
 Let $(x_0, f_0), (x_1, f_1), \ldots, (x_n, f_n)$ with given (arbitrarily spaced) $x_j$ [see (@eq-sec194-1)] and given $f_j = f(x_j)$, $j = 0, 1, \ldots, n$. Let $k_0$ and $k_n$ be any given numbers. Then there is one and only one cubic spline $g(x)$ corresponding to (@eq-sec194-1) and satisfying (@eq-sec194-2) and (@eq-sec194-3).
 :::
@@ -904,7 +911,7 @@ Note that for equidistant nodes of distance $h$, we can write $c_j = c = 1/h$ in
 
 $$k_{j-1} + 4k_j + k_{j+1} = \frac{3}{h}(f_{j+1} - f_{j-1}) \quad (j = 1, \ldots, n-1).$$ {#eq-sec194-14}
 
-### EXAMPLE 1 Spline Interpolation. Equidistant Nodes {#exm-spline-equidist}
+### EXAMPLE Spline Interpolation. Equidistant Nodes {#exm-spline-equidist}
 
 Interpolate $f(x) = x^4$ on the interval $[-1, 1]$ by the cubic spline corresponding to the nodes $x_0 = -1, x_1 = 0, x_2 = 1$ and satisfying the clamped conditions $g'(-1) = f'(-1), g'(1) = f'(1)$.
 
@@ -933,13 +940,13 @@ $$q_0(x) = 1 - 4(x+1) + 5(x+1)^2 - 2(x+1)^3 = -x^2 - 2x^3 \quad (-1 \le x \le 0)
 
 $$q_1(x) = -x^2 + 2x^3 \quad (0 \le x \le 1). \quad \blacksquare$$
 
-![Fig. 436. Function $f(x) = x^4$ and cubic spline $g(x)$ in Example 1](../images/chapter19/fig-19-436.png){#fig-19-436 width=35%}
+![Function $f(x) = x^4$ and cubic spline $g(x)$ in Example 1](../images/chapter19/fig-19-436.png){#fig-19-436 width=35%}
 
-### EXAMPLE 2 Natural Spline. Arbitrarily Spaced Nodes {#exm-natural-spline}
+### EXAMPLE Natural Spline. Arbitrarily Spaced Nodes {#exm-natural-spline}
 
 Find a spline approximation and a polynomial approximation for the curve of the cross section of the circular-shaped Shrine of the Book in Jerusalem (@fig-19-437).
 
-![Fig. 437. Shrine of the Book in Jerusalem (Architects F. Kissler and A. M. Bartus)](../images/chapter19/fig-19-437.png){#fig-19-437 width=55%}
+![Shrine of the Book in Jerusalem (Architects F. Kissler and A. M. Bartus)](../images/chapter19/fig-19-437.png){#fig-19-437 width=55%}
 
 **Solution.** Thirteen points, about equally distributed along the contour, give these data:
 
@@ -992,7 +999,7 @@ Find the cubic spline $g(x)$ for the given data with $k_0$ and $k_n$ as given.
 
 11. If we started from the piecewise linear function, we would obtain in Prob. 10 the spline satisfying $g'(-2) = f'(-2) = 0, g'(2) = f'(2) = 0$. Find $g(x)$ and sketch or graph the corresponding interpolation polynomial of 4th degree and compare it with the spline.
 
-![Fig. 438. Spline and interpolation polynomial in Problem 11](../images/chapter19/fig-19-438.png){#fig-19-438 width=40%}
+![Spline and interpolation polynomial in Problem 11](../images/chapter19/fig-19-438.png){#fig-19-438 width=40%}
 
 12. $f_0 = f(0) = 2, f_1 = f(2) = 8, f_2 = f(4) = 41, f_3 = f(6) = 41$, $k_0 = 0, k_3 = -12$.
 
@@ -1016,7 +1023,7 @@ $$\mathbf{r}(t) = \mathbf{r}_0 + \mathbf{v}_0 t + (3(\mathbf{r}_1 - \mathbf{r}_0
 
 The two guidepoints $\mathbf{g}_0 = \mathbf{r}_0 + \mathbf{v}_0$ and $\mathbf{g}_1 = \mathbf{r}_1 - \mathbf{v}_1$ specify the tangents graphically. A curve consisting of such Hermite interpolation polynomials is called a **Bezier curve**, after the French engineer P. Bezier of the Renault Automobile Company, who introduced them in the early 1960s in designing car bodies. (b) Find and graph the Bezier curve and its guidepoints if $A: [0, 0], B: [1, 0], \mathbf{v}_0 = [1/2, 1/2], \mathbf{v}_1 = [-1/2, -1/4 + 1/3]$.
 
-![Fig. 439. Team Project 20(b) and (c): Bezier curves](../images/chapter19/fig-19-439.png){#fig-19-439 width=45%}
+![Team Project 20(b) and (c): Bezier curves](../images/chapter19/fig-19-439.png){#fig-19-439 width=45%}
 
 ## Numeric Integration and Differentiation {#sec-numeric-integration}
 
@@ -1028,7 +1035,7 @@ $$J = \int_a^b f(x) \, dx$$
 
 where $a$ and $b$ are given and $f$ is a function given analytically by a formula or empirically by a table of values. Geometrically, $J$ is the area under the curve of $f$ between $a$ and $b$, taken with a minus sign where $f$ is negative.
 
-![Fig. 440. Geometric interpretation of a definite integral](../images/chapter19/fig-19-440.png){#fig-19-440 width=35%}
+![Geometric interpretation of a definite integral](../images/chapter19/fig-19-440.png){#fig-19-440 width=35%}
 
 ### Rectangular Rule. Trapezoidal Rule
 
@@ -1038,15 +1045,15 @@ The simplest formula, the **rectangular rule**, is obtained if we subdivide the 
 
 $$J = \int_a^b f(x) \, dx \approx h[f(x_1^*) + f(x_2^*) + \cdots + f(x_n^*)].$$ {#eq-sec195-1}
 
-![Fig. 441. Rectangular rule](../images/chapter19/fig-19-441.png){#fig-19-441 width=40%}
+![Rectangular rule](../images/chapter19/fig-19-441.png){#fig-19-441 width=40%}
 
 The **trapezoidal rule** is generally more accurate. We take the same subdivision as before and approximate $f$ by a broken line of segments (chords) with endpoints on the curve of $f$. Then the area under the curve of $f$ between $a$ and $b$ is approximated by $n$ trapezoids, giving the trapezoidal rule
 
 $$J = \int_a^b f(x) \, dx \approx h\left[\frac{1}{2}f(a) + f(x_1) + f(x_2) + \cdots + f(x_{n-1}) + \frac{1}{2}f(b)\right].$$ {#eq-sec195-2}
 
-![Fig. 442. Trapezoidal rule](../images/chapter19/fig-19-442.png){#fig-19-442 width=40%}
+![Trapezoidal rule](../images/chapter19/fig-19-442.png){#fig-19-442 width=40%}
 
-### EXAMPLE 1 Trapezoidal Rule {#exm-trapezoidal}
+### EXAMPLE Trapezoidal Rule {#exm-trapezoidal}
 
 Evaluate $J = \int_0^1 e^{-x^2} \, dx$ by means of (@eq-sec195-2) with $n = 10$.
 
@@ -1087,7 +1094,7 @@ $$KM_2 \le P \le KM_2^* \quad \text{where} \quad K = -\frac{(b-a)^3}{12n^2} = -\
 
 $$P_{h/2} \approx \frac{1}{3}(J_{h/2} - J_h).$$ {#eq-sec195-5}
 
-### EXAMPLE 2 Error Estimation for the Trapezoidal Rule by (@eq-sec195-4) and (@eq-sec195-5) {#exm-trap-error}
+### EXAMPLE Error Estimation for the Trapezoidal Rule by (@eq-sec195-4) and (@eq-sec195-5) {#exm-trap-error}
 
 Estimate the error of the approximate value in Example 1 by (@eq-sec195-4) and (@eq-sec195-5).
 
@@ -1107,7 +1114,7 @@ $$J = \int_a^b f(x) \, dx \approx \frac{h}{3}(f_0 + 4f_1 + 2f_2 + 4f_3 + \cdots 
 
 where $h = (b-a)/(2m)$ and $f_j = f(x_j)$.
 
-![Fig. 443. Simpson's rule](../images/chapter19/fig-19-443.png){#fig-19-443 width=45%}
+![Simpson's rule](../images/chapter19/fig-19-443.png){#fig-19-443 width=45%}
 
 **Table 19.4: Simpson's Rule of Integration**
 
@@ -1138,7 +1145,7 @@ $$CM_4 \le P_S \le CM_4^* \quad \text{where} \quad C = -\frac{b-a}{180}h^4.$$ {#
 
 $$P_{h/2} \approx \frac{1}{15}(J_{h/2} - J_h).$$ {#eq-sec195-10}
 
-### EXAMPLE 3 Simpson's Rule. Error Estimate {#exm-simpsons}
+### EXAMPLE Simpson's Rule. Error Estimate {#exm-simpsons}
 
 Evaluate $J = \int_0^1 e^{-x^2} \, dx$ by Simpson's rule with $2m = 10$ and estimate the error.
 
@@ -1150,7 +1157,7 @@ $$J \approx \frac{0.1}{3}(1.367879 + 4 \times 3.740266 + 2 \times 3.037901) = 0.
 
 Hence $J$ must lie between $0.746818$ and $0.746830$, so that at least four digits of our approximate value are exact. Actually, $J = 0.746824$ (exact to 6D). $\blacksquare$
 
-### EXAMPLE 4 Determination of $n$ in Simpson's Rule from the Required Accuracy {#exm-simpsons-n}
+### EXAMPLE Determination of $n$ in Simpson's Rule from the Required Accuracy {#exm-simpsons-n}
 
 What $n$ should we choose in Example 3 to get 6D-accuracy?
 
@@ -1166,7 +1173,7 @@ The idea is to adapt step $h$ to the variability of $f$. That is, where $f$ vari
 
 Changing $h$ is done systematically, usually by halving $h$, and automatically (not "by hand") depending on the size of the (estimated) error over a subinterval. The subinterval is halved if the corresponding error is still too large, that is, larger than a given tolerance TOL (maximum admissible absolute error), or is not halved if the error is less than or equal to TOL.
 
-### EXAMPLE 5 Error Estimation for Simpson's Rule by Halving {#exm-simpson-halving}
+### EXAMPLE Error Estimation for Simpson's Rule by Halving {#exm-simpson-halving}
 
 Integrate $f(x) = \frac{1}{4}\pi x^4 \cos \frac{1}{4}\pi x$ from 0 to 2 with $h = 1$ and apply (@eq-sec195-10).
 
@@ -1178,7 +1185,7 @@ $$J_{h/2} = \frac{1}{6}[f(0) + 4f(1/2) + 2f(1) + 4f(3/2) + f(2)] = 1.22974.$$
 
 Hence (@eq-sec195-10) gives $P_{h/2} = \frac{1}{15}(1.22974 - 0.74048) = 0.032617$, and $J \approx J_{h/2} + P_{h/2} = 1.26236$, with an error which is less than $\frac{1}{10}$ of the error 0.02979 of $J_h$. $\blacksquare$
 
-### EXAMPLE 6 Adaptive Integration with Simpson's Rule {#exm-adaptive}
+### EXAMPLE Adaptive Integration with Simpson's Rule {#exm-adaptive}
 
 Integrate $f(x) = \frac{1}{4}\pi x^4 \cos \frac{1}{4}\pi x$ from 0 to 2 by adaptive integration with Simpson's rule and TOL $= 0.0002$.
 
@@ -1188,7 +1195,7 @@ $$J \approx 0.123716 + 0.528895 + 0.388263 + 0.218483 = 1.25936.$$
 
 The exact 5D-value is $J = 1.25953$. Hence the error is 0.00017, about $1/200$ of the absolute value of that in Example 5. $\blacksquare$
 
-![Fig. 444. Adaptive integration in Example 6](../images/chapter19/fig-19-444.png){#fig-19-444 width=40%}
+![Adaptive integration in Example 6](../images/chapter19/fig-19-444.png){#fig-19-444 width=40%}
 
 | Interval | Integral | Error (10) | TOL | Comment |
 |----------|----------|-----------|-----|---------|
@@ -1240,7 +1247,7 @@ with fixed $n$, and $f_j = f(t_j)$ obtained by setting $x = \frac{1}{2}[a(t-1) +
 
 : Gauss Integration: Nodes $t_j$ and Coefficients $A_j$ {#tbl-gauss-integration}
 
-### EXAMPLE 7 Gauss Integration Formula with $n = 3$ {#exm-gauss-3}
+### EXAMPLE Gauss Integration Formula with $n = 3$ {#exm-gauss-3}
 
 Evaluate $\int_0^1 e^{-x^2} \, dx$ by the Gauss integration formula (@eq-sec195-11) with $n = 3$.
 
@@ -1250,7 +1257,7 @@ $$\int_0^1 e^{-x^2} \, dx = \frac{1}{2}\int_{-1}^{1} e^{-(t+1)^2/4} \, dt \appro
 
 (exact to 6D: 0.746825), which is almost as accurate as the Simpson result obtained in Example 3 with a much larger number of arithmetic operations. $\blacksquare$
 
-### EXAMPLE 8 Gauss Integration Formula with $n = 4$ and 5 {#exm-gauss-45}
+### EXAMPLE Gauss Integration Formula with $n = 4$ and 5 {#exm-gauss-45}
 
 Integrate $f(x) = \frac{1}{4}\pi x^4 \cos \frac{1}{4}\pi x$ from 0 to 2 by Gauss. Compare with the adaptive integration in Example 6 and comment.
 
@@ -1366,7 +1373,7 @@ Integrate by (@eq-sec195-11) with $n = 5$:
 
 30. Derive the formula in Prob. 29 from (@eq-sec193-14) in @sec-interpolation.
 
-## Review Questions and Problems {#sec-ch19-review}
+## Review Questions and Problems {#sec-ch19-review .unnumbered}
 
 1. What is a numeric method? How has the computer influenced numerics?
 
@@ -1438,7 +1445,7 @@ Integrate by (@eq-sec195-11) with $n = 5$:
 
 35. Compute $f''(0.2)$ for $f(x) = x^3$ using (@eq-sec195-13) in @sec-numeric-integration with (a) $h = 0.2$, (b) $h = 0.1$.
 
-## Summary of Numerics in General {#sec-ch19-summary}
+## Summary of Numerics in General {#sec-ch19-summary .unnumbered}
 
 In this chapter we discussed concepts that are relevant throughout numeric work as a whole and methods of a general nature, as opposed to methods for linear algebra (@sec-numeric-linear-algebra) or differential equations (@sec-numerics-odes-pdes).
 

@@ -1,7 +1,3 @@
----
-title: "Second-Order Linear ODEs"
----
-
 # Second-Order Linear ODEs {#sec-second-order-linear-odes}
 
 Many important applications in mechanical and electrical engineering, as shown in @sec-free-oscillations, @sec-forced-oscillations, and @sec-electric-circuits, are modeled by linear ordinary differential equations (linear ODEs) of the second order. Their theory is representative of all linear ODEs as is seen when compared to linear ODEs of third and higher order, respectively. However, the solution formulas for second-order linear ODEs are simpler than those of higher order, so it is a natural progression to study ODEs of second order first in this chapter and then of higher order in @sec-higher-order-linear-odes.
@@ -74,7 +70,7 @@ is called a **solution** of a (linear or nonlinear) second-order ODE on some ope
 
 Linear ODEs have a rich solution structure. For the homogeneous equation the backbone of this structure is the **superposition principle** or **linearity principle**, which says that we can obtain further solutions from given ones by adding them or by multiplying them with any constants. Of course, this is a great advantage of homogeneous linear ODEs. Let us first discuss an example.
 
-### EXAMPLE 1 Homogeneous Linear ODEs: Superposition of Solutions
+### EXAMPLE Homogeneous Linear ODEs: Superposition of Solutions
 The functions $y = \cos x$ and $y = \sin x$ are solutions of the homogeneous linear ODE
 
 $$
@@ -118,7 +114,7 @@ since $y_1'' + py_1' + qy_1 = 0$ and $y_2'' + py_2' + qy_2 = 0$ because $y_1$ an
 
 **CAUTION!** Don't forget that this highly important theorem holds for homogeneous linear ODEs only but does not hold for nonhomogeneous linear or nonlinear ODEs, as the following two examples illustrate.
 
-### EXAMPLE 2 A Nonhomogeneous Linear ODE
+### EXAMPLE A Nonhomogeneous Linear ODE
 Verify by substitution that the functions $y = 1 + \cos x$ and $y = 1 + \sin x$ are solutions of the nonhomogeneous linear ODE
 
 $$
@@ -127,7 +123,7 @@ $$
 
 but their sum $y = 2 + \cos x + \sin x$ is not a solution. Neither is, for instance, $5(1 + \cos x)$ or $5(1 + \sin x)$. (Verify!)
 
-### EXAMPLE 3 A Nonlinear ODE
+### EXAMPLE A Nonlinear ODE
 Verify by substitution that the functions $y_1 = x^2$ and $y_2 = 1$ are solutions of the nonlinear ODE
 
 $$
@@ -156,7 +152,7 @@ $$ {#eq-2-5}
 
 of the ODE; here, $y_1$ and $y_2$ are suitable solutions of the ODE, with "suitable" to be explained after the next example. This results in a unique solution, passing through the point $(x_0, K_0)$ with $K_1$ as the tangent direction (the slope) at that point. That solution is called a **particular solution** of the ODE (@eq-2-2).
 
-### EXAMPLE 4 Initial Value Problem
+### EXAMPLE Initial Value Problem
 Solve the initial value problem
 
 $$
@@ -186,7 +182,7 @@ $$
 
 @fig-2-29 shows that at $x = 0$ it has the value $3.0$ and the slope $-0.5$, so that its tangent intersects the $x$-axis at $x = 3.0 / 0.5 = 6.0$. (The scales on the axes differ!)
 
-![Fig. 29. Particular solution and initial tangent in Example 4](../images/chapter2/fig-2-29.png){#fig-2-29}
+![Particular solution and initial tangent in Example 4](../images/chapter2/fig-2-29.png){#fig-2-29}
 
 **Observation.** Our choice of $y_1$ and $y_2$ was general enough to satisfy both initial conditions. Now let us take instead two proportional solutions $y_1 = \cos x$ and $y_2 = k \cos x$, so that $y_2 / y_1 = k = \text{const}$. Then we can write $y = c_1 y_1 + c_2 y_2$ in the form
 
@@ -230,10 +226,10 @@ A **basis** of solutions of (@eq-2-2) on an open interval $I$ is a pair of linea
 
 If the coefficients $p$ and $q$ of (@eq-2-2) are continuous on some open interval $I$, then (@eq-2-2) has a general solution. It yields the unique solution of any initial value problem (@eq-2-2), (@eq-2-4). It includes all solutions of (@eq-2-2) on $I$; hence (@eq-2-2) has no singular solutions (solutions not obtainable from a general solution; see also Problem Set 1.1). All this will be shown in @sec-ch2-existence-uniqueness.
 
-### EXAMPLE 5 Basis, General Solution, Particular Solution
+### EXAMPLE Basis, General Solution, Particular Solution
 $\cos x$ and $\sin x$ in Example 4 form a basis of solutions of the ODE $y'' + y = 0$ for all $x$ because their quotient is $\cot x \neq \text{const}$ (or $\tan x \neq \text{const}$). Hence $y = c_1 \cos x + c_2 \sin x$ is a general solution. The solution $y = 3.0 \cos x - 0.5 \sin x$ of the initial value problem is a particular solution.
 
-### EXAMPLE 6 Basis, General Solution, Particular Solution
+### EXAMPLE Basis, General Solution, Particular Solution
 Verify by substitution that $y_1 = e^x$ and $y_2 = e^{-x}$ are solutions of the ODE $y'' - y = 0$. Then solve the initial value problem
 
 $$
@@ -255,7 +251,7 @@ It happens quite often that one solution can be found by inspection or in some o
 
 [^1]: Credited to the great mathematician JOSEPH LOUIS LAGRANGE (1736–1813), who was born in Turin, of French extraction, got his first professorship when he was 19 (at the Military Academy of Turin), became director of the mathematical section of the Berlin Academy in 1766, and moved to Paris in 1787. His important major work was in the calculus of variations, celestial mechanics, general mechanics (*Mécanique analytique*, Paris, 1788), differential equations, approximation theory, algebra, and number theory.
 
-### EXAMPLE 7 Reduction of Order if a Solution Is Known. Basis
+### EXAMPLE Reduction of Order if a Solution Is Known. Basis
 Find a basis of solutions of the ODE
 
 $$
@@ -367,7 +363,7 @@ $$ {#eq-2-9}
 
 The quotient $y_2 / y_1 = u$ cannot be constant since $U = u' = \frac{e^{-\int p dx}}{y_1^2} \neq 0$, so that $y_1$ and $y_2$ form a basis of solutions.
 
-## PROBLEM SET 2.1
+## PROBLEM SET 2.1 {.unnumbered}
 
 ### 1–2 REDUCTION OF ORDER
 1. **Reduction.** Show that a general second-order ODE $F(x, y', y'') = 0$, linear or not, in which $y$ does not occur explicitly, can be reduced to a first-order ODE in $z = y'$ (from which $y$ follows by integration). Give two examples of your own.
@@ -400,6 +396,7 @@ Reduce to first order and solve, showing each step in detail.
 
 ### 15–19 GENERAL SOLUTION. INITIAL VALUE PROBLEM (IVP)
 (a) Verify that the given functions are linearly independent and form a basis of solutions of the given ODE. (b) Solve the IVP. Graph or sketch the solution.
+
 15. $4y'' + 25y = 0, \quad y(0) = 3.0, \quad y'(0) = -2.5, \quad \text{basis: } \cos 2.5x, \sin 2.5x$
 16. $y'' + 0.6y' + 0.09y = 0, \quad y(0) = 2.2, \quad y'(0) = 0.14, \quad \text{basis: } e^{-0.3x}, xe^{-0.3x}$
 17. $4x^2 y'' - 3y = 0, \quad y(1) = -3, \quad y'(1) = 0, \quad \text{basis: } x^{3/2}, x^{-1/2}$
@@ -476,14 +473,14 @@ $$
 y = c_1 e^{\lambda_1 x} + c_2 e^{\lambda_2 x}.
 $$ {#eq-2-14}
 
-### EXAMPLE 1 General Solution in the Case of Distinct Real Roots
+### EXAMPLE General Solution in the Case of Distinct Real Roots
 We can now solve the ODE $y'' - y = 0$ in Example 6 of @sec-homogeneous-linear-odes systematically. The characteristic equation is $\lambda^2 - 1 = 0$. Its roots are $\lambda_1 = 1$ and $\lambda_2 = -1$. Hence a basis of solutions is $e^x$ and $e^{-x}$ and gives the same general solution as before,
 
 $$
 y = c_1 e^x + c_2 e^{-x}.
 $$
 
-### EXAMPLE 2 Initial Value Problem in the Case of Distinct Real Roots
+### EXAMPLE Initial Value Problem in the Case of Distinct Real Roots
 Solve the initial value problem
 
 $$
@@ -517,7 +514,7 @@ $$
 
 Hence $c_1 = 1$ and $c_2 = 3$. This gives the answer $y = e^x + 3e^{-2x}$. @fig-2-30 shows that the curve begins at $(0, 4)$ with a negative slope (but note that the axes have different scales!), in agreement with the initial conditions.
 
-![Fig. 30. Solution in Example 2](../images/chapter2/fig-2-30.png){#fig-2-30}
+![Solution in Example 2](../images/chapter2/fig-2-30.png){#fig-2-30}
 
 ### Case II. Real Double Root
 
@@ -561,10 +558,10 @@ $$ {#eq-2-15}
 
 **WARNING!** If $\lambda$ is a simple root of (@eq-2-12), then $y = (c_1 + c_2 x) e^{\lambda x}$ is not a solution of (@eq-2-10).
 
-### EXAMPLE 3 General Solution in the Case of a Double Root
+### EXAMPLE General Solution in the Case of a Double Root
 The characteristic equation of the ODE $y'' + 6y' + 9y = 0$ is $\lambda^2 + 6\lambda + 9 = (\lambda + 3)^2 = 0$. It has the double root $\lambda = -3$. Hence a basis is $e^{-3x}$ and $x e^{-3x}$. The corresponding general solution is $y = (c_1 + c_2 x) e^{-3x}$.
 
-### EXAMPLE 4 Initial Value Problem in the Case of a Double Root
+### EXAMPLE Initial Value Problem in the Case of a Double Root
 Solve the initial value problem
 
 $$
@@ -592,7 +589,7 @@ $$
 
 Hence $c_2 = -3.5 + 1.5 = -2$. The particular solution of the initial value problem is $y = (3.0 - 2x) e^{-0.5x}$. See @fig-2-31.
 
-![Fig. 31. Solution in Example 4](../images/chapter2/fig-2-31.png){#fig-2-31}
+![Solution in Example 4](../images/chapter2/fig-2-31.png){#fig-2-31}
 
 ### Case III. Complex Roots
 
@@ -618,7 +615,7 @@ $$ {#eq-2-17}
 
 ($A, B$ arbitrary constants).
 
-### EXAMPLE 5 Complex Roots. Initial Value Problem
+### EXAMPLE Complex Roots. Initial Value Problem
 Solve the initial value problem
 
 $$
@@ -652,9 +649,9 @@ $$
 
 @fig-2-32 shows $y$ and the curves of $e^{-0.2x}$ and $-e^{-0.2x}$ (dashed), between which the curve of $y$ oscillates. Such "damped vibrations" (with $x$ being time $t$) have important mechanical and electrical applications, as we shall soon see (in @sec-free-oscillations).
 
-![Fig. 32. Solution in Example 5](../images/chapter2/fig-2-32.png){#fig-2-32}
+![Solution in Example 5](../images/chapter2/fig-2-32.png){#fig-2-32}
 
-### EXAMPLE 6 Complex Roots
+### EXAMPLE Complex Roots
 A general solution of the ODE
 
 $$
@@ -688,7 +685,10 @@ $$ {#eq-2-18}
 This is motivated as follows. For real $z$, hence $t = 0$, $\cos 0 = 1$, $\sin 0 = 0$, we get the real exponential function $e^r$. It can be shown that $e^{z_1 + z_2} = e^{z_1} e^{z_2}$, just as in the real case (Proof in @sec-exponential-function). Finally, if we use the Maclaurin series of $e^{it}$ with $i^2 = -1, i^3 = -i, i^4 = 1, i^5 = i$, etc., and reorder the terms as shown (this is permissible, as can be proved), we obtain the series
 
 $$
-e^{it} = \sum_{n=0}^{\infty} \frac{(it)^n}{n!} = 1 + it - \frac{t^2}{2!} - i \frac{t^3}{3!} + \frac{t^4}{4!} + \cdots = \left( 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \cdots \right) + i \left( t - \frac{t^3}{3!} + \frac{t^5}{5!} - \cdots \right).
+\begin{aligned}
+e^{it} &= \sum_{n=0}^{\infty} \frac{(it)^n}{n!} \\
+&= 1 + it - \frac{t^2}{2!} - i \frac{t^3}{3!} + \frac{t^4}{4!} + \cdots = \left( 1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \cdots \right) + i \left( t - \frac{t^3}{3!} + \frac{t^5}{5!} - \cdots \right).
+\end{aligned}
 $$
 
 We see that we have obtained the formula
@@ -723,7 +723,7 @@ $$
 
 We now add these two lines and multiply the result by $1/2$. This gives $e^{-ax/2} \cos \omega x$ as in (@eq-2-16). Then we subtract the second line from the first and multiply the result by $1/(2i)$. This gives $e^{-ax/2} \sin \omega x$ as in (@eq-2-16). These results obtained by addition and multiplication by constants are again solutions, as follows from the superposition principle in @sec-homogeneous-linear-odes. This concludes the derivation of these real solutions in Case III.
 
-## PROBLEM SET 2.2
+## PROBLEM SET 2.2 {.unnumbered}
 
 ### 1–15 GENERAL SOLUTION
 Find a general solution. Check your answer by substitution. ODEs of this kind have important applications to be discussed in @sec-free-oscillations, @sec-nonhomogeneous-odes, and @sec-electric-circuits.
@@ -863,7 +863,7 @@ This confirms our result of @sec-constant-coefficient-odes that $e^{\lambda x}$ 
 
 $P(\lambda)$ is a polynomial in the usual sense of algebra. If we replace $\lambda$ by the operator $D$, we obtain the "operator polynomial" $P(D)$. The point of this operational calculus is that $P(D)$ can be treated just like an algebraic quantity. In particular, we can factor it.
 
-### EXAMPLE 1 Factorization, Solution of an ODE
+### EXAMPLE Factorization, Solution of an ODE
 Factor and solve $P(D)y = (D^2 - 3D - 40I)y = 0$.
 
 **Solution.**
@@ -882,7 +882,7 @@ It was essential that $L$ in (@eq-2-22) had constant coefficients. Extension of 
 
 If operational methods were limited to the simple situations illustrated in this section, it would perhaps not be worth mentioning. Actually, the power of the operator approach appears in more complicated engineering problems, as we shall see in Chap. 6. $\square$
 
-## PROBLEM SET 2.3
+## PROBLEM SET 2.3 {.unnumbered}
 
 ### 1–5 APPLICATION OF DIFFERENTIAL OPERATORS
 Apply the given operator to the given functions. Show all steps in detail.
@@ -928,7 +928,7 @@ Linear ODEs with constant coefficients have important applications in mechanics,
 
 We take an ordinary coil spring that resists extension as well as compression. We suspend it vertically from a fixed support and attach a body at its lower end, for instance, an iron ball, as shown in @fig-2-33. We let $y = 0$ denote the position of the ball when the system is at rest. Furthermore, we choose the downward direction as positive, thus regarding downward forces as positive and upward forces as negative.
 
-![Fig. 33. Mechanical mass–spring system](../images/chapter2/fig-2-33.png){#fig-2-33}
+![Mechanical mass–spring system](../images/chapter2/fig-2-33.png){#fig-2-33}
 
 We now let the ball move, as follows. We pull it down by an amount $y > 0$. This causes a spring force
 
@@ -964,7 +964,7 @@ $$ {#eq-2-27}
 
 where $\omega_0 = \sqrt{k/m}$. This motion is called a **harmonic oscillation** (@fig-2-34). Its frequency is $f = \omega_0 / 2\pi$ Hertz (cycles/sec) because $\cos \omega_0 t$ and $\sin \omega_0 t$ in (@eq-2-27) have the period $2\pi/\omega_0$. The frequency $f$ is called the natural frequency of the system. (We write $\omega_0$ to reserve $\omega$ for @sec-forced-oscillations.)
 
-![Fig. 34. Typical harmonic oscillations (4) and (4*) with the same $\omega_0$ and different initial velocities: positive (1), zero (2), negative (3)](../images/chapter2/fig-2-34.png){#fig-2-34}
+![Typical harmonic oscillations (4) and (4*) with the same $\omega_0$ and different initial velocities: positive (1), zero (2), negative (3)](../images/chapter2/fig-2-34.png){#fig-2-34}
 
 An alternative representation of (@eq-2-27), which shows the physical characteristics of amplitude and phase shift, is
 
@@ -974,7 +974,7 @@ $$ {#eq-2-27star}
 
 with amplitude $C = \sqrt{A^2 + B^2}$ and phase angle $\delta$, where $\tan \delta = B/A$. This follows from the addition formula (6) in App. 3.1.
 
-### EXAMPLE 1 Harmonic Oscillation of an Undamped Mass–Spring System
+### EXAMPLE Harmonic Oscillation of an Undamped Mass–Spring System
 If a mass–spring system with an iron ball of weight $W = 98\text{ nt}$ (about 22 lb) can be regarded as undamped, and the spring is such that the ball stretches it $1.09\text{ m}$ (about 43 in.), how many cycles per minute will the system execute? What will its motion be if we pull the ball down from rest by $16\text{ cm}$ (about 6 in.) and let it start with zero initial velocity?
 
 **Solution.**
@@ -987,7 +987,7 @@ y(t) = 0.16 \cos 3t\text{ [meter]} \quad (\text{or } 0.52 \cos 3t\text{ [ft]}) $
 
 (@fig-2-35). If you have a chance of experimenting with a mass–spring system, don't miss it. You will be surprised about the good agreement between theory and experiment, usually within a fraction of one percent if you measure carefully. $\square$
 
-![Fig. 35. Harmonic oscillation in Example 1](../images/chapter2/fig-2-35.png){#fig-2-35}
+![Harmonic oscillation in Example 1](../images/chapter2/fig-2-35.png){#fig-2-35}
 
 ### ODE of the Damped System
 
@@ -999,7 +999,7 @@ $$ {#eq-2-28}
 
 Physically this can be done by connecting the ball to a dashpot; see @fig-2-36. We assume this damping force to be proportional to the velocity $y' = dy/dt$. This is generally a good approximation for small velocities.
 
-![Fig. 36. Damped system](../images/chapter2/fig-2-36.png){#fig-2-36}
+![Damped system](../images/chapter2/fig-2-36.png){#fig-2-36}
 
 The constant $c$ is called the damping constant. Let us show that $c$ is positive. Indeed, the damping force acts against the motion; hence for a downward motion we have $y' > 0$ which for positive $c$ makes $F_2$ negative (an upward force), as it should be. Similarly, for an upward motion we have $y' < 0$ which makes $F_2$ positive (a downward force).
 
@@ -1037,7 +1037,7 @@ $$ {#eq-2-30}
 
 We see that in this case, damping takes out energy so quickly that the body does not oscillate. For both exponents in (@eq-2-30) are negative because $\alpha > 0$, $\beta > 0$, and $\beta^2 = \alpha^2 - k/m < \alpha^2 \Rightarrow \beta < \alpha$. Hence both terms in (@eq-2-30) approach zero as $t \to \infty$. Practically speaking, after a sufficiently long time the mass will be at rest at the static equilibrium position ($y = 0$). @fig-2-37 shows (@eq-2-30) for some typical initial conditions.
 
-![Fig. 37. Typical motions (7) in the overdamped case: (a) Positive initial displacement, (b) Negative initial displacement](../images/chapter2/fig-2-37.png){#fig-2-37}
+![Typical motions (7) in the overdamped case: (a) Positive initial displacement, (b) Negative initial displacement](../images/chapter2/fig-2-37.png){#fig-2-37}
 
 #### Case II. Critical Damping
 
@@ -1049,7 +1049,7 @@ $$ {#eq-2-31}
 
 This solution can pass through the equilibrium position at most once because $e^{-\alpha t}$ is never zero and $c_1 + c_2 t$ can have at most one positive zero. If both $c_1$ and $c_2$ are positive (or both negative), it has no positive zero, so that $y$ does not pass through $0$ at all. @fig-2-38 shows typical forms of (@eq-2-31). Note that they look almost like those in @fig-2-37.
 
-![Fig. 38. Critical damping [see (8)]](../images/chapter2/fig-2-38.png){#fig-2-38}
+![Critical damping [see (8)]](../images/chapter2/fig-2-38.png){#fig-2-38}
 
 #### Case III. Underdamping
 
@@ -1073,9 +1073,9 @@ This represents **damped oscillations**. Their curve lies between the dashed cur
 
 The frequency is $\omega^* / (2\pi)\text{ Hz}$. From (@eq-2-32) we see that the smaller $c$ is, the larger is $\omega^*$ and the more rapid the oscillations become. If $c$ approaches $0$, then $\omega^*$ approaches $\omega_0 = \sqrt{k/m}$, giving the harmonic oscillation (@eq-2-27), whose frequency is the natural frequency of the system.
 
-![Fig. 39. Damped oscillation in Case III [see (10)]](../images/chapter2/fig-2-39.png){#fig-2-39}
+![Damped oscillation in Case III [see (10)]](../images/chapter2/fig-2-39.png){#fig-2-39}
 
-### EXAMPLE 2 The Three Cases of Damped Motion
+### EXAMPLE The Three Cases of Damped Motion
 How does the motion in Example 1 change if we change the damping constant $c$ from one to another of the following three values, with $y(0) = 0.16\text{ [meter]}$ and $y'(0) = 0$ as before?
 (I) $c = 100\text{ kg/sec}$, (II) $c = 60\text{ kg/sec}$, (III) $c = 10\text{ kg/sec}$.
 
@@ -1142,11 +1142,11 @@ $$
 
 We see that these damped oscillations have a smaller frequency than the harmonic oscillations in Example 1 by about 1% (since 2.96 is smaller than 3.00 by about 1.3%). Their amplitude goes to zero. See @fig-2-40. $\square$
 
-![Fig. 40. The three solutions in Example 2](../images/chapter2/fig-2-40.png){#fig-2-40}
+![The three solutions in Example 2](../images/chapter2/fig-2-40.png){#fig-2-40}
 
 This section concerned free motions of mass–spring systems. Their models are homogeneous linear ODEs. Nonhomogeneous linear ODEs will arise as models of forced motions, that is, motions under the influence of a "driving force." We shall study them in @sec-forced-oscillations, after we have learned how to solve those ODEs.
 
-## PROBLEM SET 2.4
+## PROBLEM SET 2.4 {.unnumbered}
 
 ### 1–10 HARMONIC OSCILLATIONS (UNDAMPED MOTION)
 1. **Initial value problem.** Find the harmonic motion (@eq-2-27) that starts from $y(0) = y_0$ with initial velocity $y'(0) = v_0$. Graph or sketch the solutions for $\omega_0 = \pi$, $y_0 = 1$, and various $v_0$ of your choice on common axes. At what $t$-values do all these curves intersect? Why?
@@ -1155,29 +1155,29 @@ This section concerned free motions of mass–spring systems. Their models are h
 4. **Initial velocity.** Could you make a harmonic oscillation move faster by giving the body a greater initial push?
 5. **Springs in parallel.** What are the frequencies of vibration of a body of mass $m = 5\text{ kg}$ (i) on a spring of modulus $k_1 = 20\text{ nt/m}$, (ii) on a spring of modulus $k_2 = 45\text{ nt/m}$, (iii) on the two springs in parallel? See @fig-2-41.
 
-![Fig. 41. Parallel springs (Problem 5)](../images/chapter2/fig-2-41.png){#fig-2-41}
+![Parallel springs (Problem 5)](../images/chapter2/fig-2-41.png){#fig-2-41}
 
 6. **Springs in series.** If a body hangs on a spring of modulus $k_1$, which in turn hangs on a spring of modulus $k_2$, what is the modulus $k$ of this combination of springs?
 7. **Pendulum.** Find the frequency of oscillation of a pendulum of length $L$ (@fig-2-42), neglecting air resistance and the weight of the rod, and assuming the angle of displacement $\theta$ to be so small that $\sin \theta$ practically equals $\theta$.
 
-![Fig. 42. Pendulum (Problem 7)](../images/chapter2/fig-2-42.png){#fig-2-42}
+![Pendulum (Problem 7)](../images/chapter2/fig-2-42.png){#fig-2-42}
 
 8. **Archimedean principle.** This principle states that the buoyancy force equals the weight of the water displaced by the body (partly or totally submerged). A cylindrical buoy of diameter $60\text{ cm}$ in @fig-2-43 is floating in water with its axis vertical. When depressed downward in the water and released, it vibrates with period $2\text{ sec}$. What is its weight?
 
-![Fig. 43. Buoy (Problem 8)](../images/chapter2/fig-2-43.png){#fig-2-43}
+![Buoy (Problem 8)](../images/chapter2/fig-2-43.png){#fig-2-43}
 
 9. **Vibration of water in a U-tube.** If 1 liter of water (about 1.06 US quart) is vibrating up and down under the influence of gravitation in a U-shaped tube of diameter $2\text{ cm}$ (@fig-2-44), what is the frequency? Neglect friction.
 
-![Fig. 44. Tube (Problem 9)](../images/chapter2/fig-2-44.png){#fig-2-44}
+![Tube (Problem 9)](../images/chapter2/fig-2-44.png){#fig-2-44}
 
 10. **TEAM PROJECT. Harmonic Motions of Similar Models.** The unifying power of mathematical methods results to a large extent from the fact that different physical (or other) systems may have the same or very similar models. Illustrate this for the following three systems:
     (a) **Pendulum clock.** A clock has a 1-meter pendulum. The clock ticks once for each time the pendulum completes a full swing, returning to its original position. How many times a minute does the clock tick?
     (b) **Flat spring.** The harmonic oscillations of a flat spring (@fig-2-45) with a body attached at one end and horizontally clamped at the other are also governed by (@eq-2-26). Find its motions, assuming that the body weighs $8\text{ nt}$ (about 1.8 lb), the system has its static equilibrium $1\text{ cm}$ below the horizontal line, and we let it start from this position with initial velocity $10\text{ cm/sec}$.
     (c) **Torsional vibrations.** Undamped torsional vibrations (rotations back and forth) of a wheel attached to an elastic thin rod or wire (@fig-2-46) are governed by the equation $I_0 \theta'' + K \theta = 0$, where $\theta$ is the angle measured from the state of equilibrium. Solve this equation for $K/I_0 = 13.69\text{ sec}^{-2}$, initial angle $\theta(0) = 30^\circ\text{ (= 0.5235 rad)}$ and initial angular velocity $\theta'(0) = 20^\circ/\text{sec (= 0.349 rad/sec)}$.
 
-![Fig. 45. Flat spring](../images/chapter2/fig-2-45.png){#fig-2-45}
+![Flat spring](../images/chapter2/fig-2-45.png){#fig-2-45}
 
-![Fig. 46. Torsional vibrations](../images/chapter2/fig-2-46.png){#fig-2-46}
+![Torsional vibrations](../images/chapter2/fig-2-46.png){#fig-2-46}
 
 ### 11–20 DAMPED MOTION
 11. **Overdamping.** Show that for (@eq-2-30) to satisfy initial conditions $y(0) = y_0$ and $y'(0) = v_0$ we must have $c_1 = \frac{1}{2}[(1 + \alpha/\beta)y_0 + v_0/\beta]$ and $c_2 = \frac{1}{2}[(1 - \alpha/\beta)y_0 - v_0/\beta]$.
@@ -1201,7 +1201,7 @@ This section concerned free motions of mass–spring systems. Their models are h
     (d) Solve (A) analytically. Give a reason why the solution $t_2$ of $y(t_2) = -0.001$, with $y(t)$ being the solution of (A), will give you the best possible $c$ satisfying (11).
     (e) Consider (B) empirically as in (a) and (b). What is the main difference between (B) and (A)?
 
-![Fig. 47. CAS Project 20](../images/chapter2/fig-2-47.png){#fig-2-47}
+![CAS Project 20](../images/chapter2/fig-2-47.png){#fig-2-47}
 
 ## Euler–Cauchy Equations {#sec-euler-cauchy}
 
@@ -1253,7 +1253,7 @@ $$
 y = c_1 x^{m_1} + c_2 x^{m_2}.
 $$ {#eq-2-37}
 
-### EXAMPLE 1 General Solution in the Case of Different Real Roots
+### EXAMPLE General Solution in the Case of Different Real Roots
 The Euler–Cauchy equation $x^2 y'' + 1.5xy' - 0.5y = 0$ has the auxiliary equation $m^2 + 0.5m - 0.5 = 0$. The roots are $0.5$ and $-1$. Hence a basis of solutions for all positive $x$ is $y_1 = x^{0.5}$ and $y_2 = 1/x$ and gives the general solution
 
 $$
@@ -1283,7 +1283,7 @@ $$
 y = (c_1 + c_2 \ln x) x^m.
 $$ {#eq-2-38}
 
-### EXAMPLE 2 General Solution in the Case of a Double Root
+### EXAMPLE General Solution in the Case of a Double Root
 Solve the Euler-Cauchy equation $x^2 y'' - 5xy' + 9y = 0$ for $x > 0$.
 
 **Solution.**
@@ -1316,7 +1316,7 @@ $$ {#eq-2-40}
 
 where $A, B$ are arbitrary constants.
 
-### EXAMPLE 3 Real General Solution in the Case of Complex Roots
+### EXAMPLE Real General Solution in the Case of Complex Roots
 Solve the Euler–Cauchy equation $x^2 y'' + 0.6xy' + 16.04y = 0$ for $x > 0$.
 
 **Solution.**
@@ -1341,9 +1341,9 @@ $$ {#eq-2-40a}
 
 @fig-2-48 illustrates typical solution curves across all three cases, including the real basis functions from Examples 1 and 3. $\square$
 
-![Fig. 48. Euler–Cauchy equations](../images/chapter2/fig-2-48.png){#fig-2-48}
+![Euler–Cauchy equations](../images/chapter2/fig-2-48.png){#fig-2-48}
 
-### EXAMPLE 4 Boundary Value Problem. Electric Potential Field Between Two Concentric Spheres
+### EXAMPLE Boundary Value Problem. Electric Potential Field Between Two Concentric Spheres
 Find the electrostatic potential $v(r)$ between two concentric spheres of radii $r_1 = 5\text{ cm}$ and $r_2 = 10\text{ cm}$ kept at potentials $v_1 = 110\text{ V}$ and $v_2 = 0\text{ V}$, respectively.
 
 **Physical Information.** The potential $v(r)$ is a solution of the Euler-Cauchy equation $r v'' + 2 v' = 0$ (or $r^2 v'' + 2 r v' = 0$), where $r$ is the radial distance.
@@ -1369,9 +1369,9 @@ $$
 
 @fig-2-49 shows that the potential is not a straight line, as it would be for a potential between two parallel plates. For example, on the sphere of radius $7.5\text{ cm}$ it is not $55\text{ V}$, but considerably less: $v(7.5) = -110 + 1100/7.5 \approx 36.7\text{ V}$. $\square$
 
-![Fig. 49. Potential in Example 4](../images/chapter2/fig-2-49.png){#fig-2-49}
+![Potential in Example 4](../images/chapter2/fig-2-49.png){#fig-2-49}
 
-## PROBLEM SET 2.5
+## PROBLEM SET 2.5 {.unnumbered}
 
 **1. Double root.** Verify directly by substitution that $x^{(1-a)/2} \ln x$ is a solution of (@eq-2-34) if (@eq-2-35) has a double root, but $x^{m_1}\ln x$ and $x^{m_2}\ln x$ are not solutions of (@eq-2-34) if the roots $m_1$ and $m_2$ of (@eq-2-35) are different.
 
@@ -1520,7 +1520,10 @@ on $I$. Since $k_1$ and $k_2$ are not both zero, this means $y_1$ and $y_2$ are 
 For calculations, the following formulas are often simpler than (@eq-2-45):
 
 $$
-\text{(a)} \quad W(y_1, y_2) = \left( \frac{y_2}{y_1} \right)' y_1^2 \quad (y_1 \neq 0), \qquad \text{(b)} \quad W(y_1, y_2) = -\left( \frac{y_1}{y_2} \right)' y_2^2 \quad (y_2 \neq 0).
+\begin{aligned}
+\text{(a)} \quad W(y_1, y_2) &= \left( \frac{y_2}{y_1} \right)' y_1^2 \quad (y_1 \neq 0), \qquad \text{(b)} \quad W(y_1, y_2) \\
+&= -\left( \frac{y_1}{y_2} \right)' y_2^2 \quad (y_2 \neq 0).
+\end{aligned}
 $$ {#eq-2-47}
 
 These formulas follow from the quotient rule of differentiation.
@@ -1533,7 +1536,7 @@ $$ {#eq-2-48}
 
 This determinant is called the **Wronski determinant** or, briefly, the **Wronskian**.
 
-### EXAMPLE 1 Illustration of Theorem 2
+### EXAMPLE Illustration of Theorem 2
 The functions $y_1 = \cos \omega x$ and $y_2 = \sin \omega x$ are solutions of $y'' + \omega^2 y = 0$. Their Wronskian is
 
 $$
@@ -1542,7 +1545,7 @@ $$
 
 Theorem 2 shows that these solutions are linearly independent if and only if $\omega \neq 0$. Of course, we can see this directly since their quotient is $\tan \omega x \neq \text{const}$ when $\omega \neq 0$.
 
-### EXAMPLE 2 Illustration of Theorem 2 for a Double Root
+### EXAMPLE Illustration of Theorem 2 for a Double Root
 A general solution of $y'' - 2y' + y = 0$ on any interval is $y = (c_1 + c_2 x) e^x$. The corresponding Wronskian of $y_1 = e^x$ and $y_2 = x e^x$ is:
 
 $$
@@ -1601,12 +1604,13 @@ $$
 Since $y_1, y_2$ is a basis, $W \neq 0$ and we can solve for $c_1, c_2$ uniquely. Let these unique values be $C_1, C_2$. By substituting them into the general solution we obtain the particular solution $y^*(x) = C_1 y_1(x) + C_2 y_2(x)$.
 Since $y^*(x_0) = Y(x_0)$ and $y^{*'}(x_0) = Y'(x_0)$, by the uniqueness in Theorem 1 we conclude that $Y(x) \equiv y^*(x)$ everywhere on $I$. $\square$
 
-## PROBLEM SET 2.6
+## PROBLEM SET 2.6 {.unnumbered}
 
 1. **Abel's formula.** Prove Abel's formula: $W(y_1(x), y_2(x)) = C e^{-\int p(x) dx}$ for two solutions $y_1, y_2$ of (@eq-2-41). Hint: Differentiate the Wronskian $W = y_1 y_2' - y_2 y_1$ and substitute $y_i'' = -p y_i' - q y_i$ to obtain $W' = -p W$. Solve this first-order ODE.
 
 ### 2–8 BASIS OF SOLUTIONS. WRONSKIAN
 Find the Wronskian. Show linear independence by using quotients and confirm it by Theorem 2.
+
 2. $e^{4.0x}, e^{-1.5x}$
 3. $e^{-0.4x}, e^{-2.6x}$
 4. $x, 1/x$
@@ -1617,6 +1621,7 @@ Find the Wronskian. Show linear independence by using quotients and confirm it b
 
 ### 9–15 ODE FOR GIVEN BASIS. WRONSKIAN. IVP
 (a) Find a second-order homogeneous linear ODE for which the given functions are solutions. (b) Show linear independence by the Wronskian. (c) Solve the initial value problem.
+
 9. $e^{4x}, e^{-1.5x}, \quad y(0) = 3, \quad y'(0) = -7.5$
 10. $e^{-0.4x}, e^{-2.6x}, \quad y(0) = -2, \quad y'(0) = -0.3258$
 11. $x, 1/x, \quad y(1) = 4, \quad y'(1) = 6$
@@ -1723,9 +1728,9 @@ Let us illustrate Rules (a)–(c) by the typical Examples 1–3.
 | $ke^{\alpha x}\cos \omega x$ | $e^{\alpha x}(K\cos \omega x + M\sin \omega x)$ |
 | $ke^{\alpha x}\sin \omega x$ | $e^{\alpha x}(K\cos \omega x + M\sin \omega x)$ |
 
-: Table 2.1 Method of Undetermined Coefficients {#tbl-2-1}
+: @tbl-2-1 Method of Undetermined Coefficients {#tbl-2-1}
 
-### EXAMPLE 1 Application of the Basic Rule (a)
+### EXAMPLE Application of the Basic Rule (a)
 
 Solve the initial value problem
 
@@ -1742,7 +1747,7 @@ $$
 $$
 2K + Kx^2 = 0.001x^2.
 $$
-For this to hold for all $x$, the coefficient of each power of $x$ must be the same on both sides; thus $K = 0.001$ and $2K = 0$, a contradiction. The second line in Table 2.1 suggests the choice
+For this to hold for all $x$, the coefficient of each power of $x$ must be the same on both sides; thus $K = 0.001$ and $2K = 0$, a contradiction. The second line in @tbl-2-1 suggests the choice
 $$
 y_p = K_2 x^2 + K_1 x + K_0.
 $$
@@ -1752,17 +1757,17 @@ y_p = 0.001x^2 - 0.002, \qquad K_0 = -2K_2 = -0.002.
 $$
 This gives $y = y_h + y_p = A\cos x + B\sin x + 0.001x^2 - 0.002$.
 
-**Step 3. Solution of the initial value problem.** Setting $x = 0$ and using the first initial condition gives $y(0) = A - 0.002 = 0$, hence $A = 0.002$. By differentiation and from the second initial condition, $y'(0) = B = 1.5$. This gives the answer (Fig. 50)
+**Step 3. Solution of the initial value problem.** Setting $x = 0$ and using the first initial condition gives $y(0) = A - 0.002 = 0$, hence $A = 0.002$. By differentiation and from the second initial condition, $y'(0) = B = 1.5$. This gives the answer (@fig-2-50)
 
 $$
 y = 0.002\cos x + 1.5\sin x + 0.001x^2 - 0.002.
 $$
 
-![Fig. 50. Solution in Example 1](../images/chapter2/fig-2-50.png){#fig-2-50}
+![Solution in Example 1](../images/chapter2/fig-2-50.png){#fig-2-50}
 
 Figure 50 shows $y$ as well as the quadratic parabola $y_p$ about which $y$ is oscillating, practically like a sine curve since the cosine term is smaller by a factor of about $1/1000$. $\square$
 
-### EXAMPLE 2 Application of the Modification Rule (b)
+### EXAMPLE Application of the Modification Rule (b)
 
 Solve the initial value problem
 
@@ -1798,11 +1803,11 @@ $$
 y = (1 + 1.5x - 5x^2)e^{-1.5x}.
 $$
 
-![Fig. 51. Solution in Example 2](../images/chapter2/fig-2-51.png){#fig-2-51}
+![Solution in Example 2](../images/chapter2/fig-2-51.png){#fig-2-51}
 
 The curve begins with a horizontal tangent, crosses the $x$-axis at $x \approx 0.6217$ (where $1 + 1.5x - 5x^2 = 0$) and approaches the axis from below as $x$ increases. $\square$
 
-### EXAMPLE 3 Application of the Sum Rule (c)
+### EXAMPLE Application of the Sum Rule (c)
 
 Solve the initial value problem
 
@@ -1816,7 +1821,7 @@ $$
 $$
 which gives the general solution $y_h = c_1 e^{-x/2} + c_2 e^{-3x/2}$.
 
-**Step 2. Particular solution of the nonhomogeneous ODE.** We write $y_p = y_{p1} + y_{p2}$ and, following Table 2.1 (columns C and B),
+**Step 2. Particular solution of the nonhomogeneous ODE.** We write $y_p = y_{p1} + y_{p2}$ and, following @tbl-2-1 (columns C and B),
 $$
 y_{p1} = K\cos x + M\sin x \qquad \text{and} \qquad y_{p2} = K_1 x + K_0.
 $$
@@ -1834,19 +1839,19 @@ $$
 y = c_1 e^{-x/2} + c_2 e^{-3x/2} + \sin x + 0.12x - 0.32.
 $$
 
-**Step 3. Solution of the initial value problem.** From $y, y'$ and the initial conditions we obtain $y(0) = c_1 + c_2 - 0.32 = 2.78$ and $y'(0) = -\tfrac{1}{2}c_1 - \tfrac{3}{2}c_2 + 1 + 0.12 = -0.43$. Hence $c_1 = 3.1$, $c_2 = 0$. This gives the solution of the IVP (Fig. 52)
+**Step 3. Solution of the initial value problem.** From $y, y'$ and the initial conditions we obtain $y(0) = c_1 + c_2 - 0.32 = 2.78$ and $y'(0) = -\tfrac{1}{2}c_1 - \tfrac{3}{2}c_2 + 1 + 0.12 = -0.43$. Hence $c_1 = 3.1$, $c_2 = 0$. This gives the solution of the IVP (@fig-2-52)
 
 $$
 y = 3.1e^{-x/2} + \sin x + 0.12x - 0.32.
 $$
 
-![Fig. 52. Solution in Example 3](../images/chapter2/fig-2-52.png){#fig-2-52}
+![Solution in Example 3](../images/chapter2/fig-2-52.png){#fig-2-52}
 
 $\square$
 
 **Stability.** The following is important. If (and only if) all the roots of the characteristic equation of the homogeneous ODE in (@eq-2-53) are negative, or have a negative real part, then a general solution $y_h$ of this ODE goes to 0 as $x \to \infty$, so that the "transient solution" $y = y_h + y_p$ of (@eq-2-53) approaches the "steady-state solution" $y_p$. In this case the nonhomogeneous ODE and the physical or other system modeled by the ODE are called **stable**; otherwise they are called **unstable**. For instance, the ODE in Example 1 is unstable. Applications follow in the next two sections.
 
-## PROBLEM SET 2.7
+## PROBLEM SET 2.7 {.unnumbered}
 
 ### 1–10 NONHOMOGENEOUS LINEAR ODEs: GENERAL SOLUTION
 Find a (real) general solution. State which rule you are using. Show each step of your work.
@@ -1874,9 +1879,9 @@ Solve the initial value problem. State which rule you are using. Show each step 
 17. $(D^2 - 0.2D - 0.26I)y = 1.22e^{0.5x}, \quad y(0) = 3.5,\quad y'(0) = 0.35$
 18. $(D^2 + 2D + 10I)y = 17\sin x - 37\sin 3x, \quad y(0) = 6.6,\quad y'(0) = -2.2$
 
-19. **CAS PROJECT. Structure of Solutions of Initial Value Problems.** Using the present method, find, graph, and discuss the solutions $y$ of initial value problems of your own choice. Explore effects on solutions caused by changes of initial conditions. Graph $y_p$, $y$, $y - y_p$ separately, to see the separate effects. Find a problem in which (a) the part of $y$ resulting from $y_h$ decreases to zero, (b) increases, (c) is not present in the answer $y$. Study a problem with $y(0) = 0$, $y'(0) = 0$. Consider a problem in which you need the Modification Rule (a) for a simple root, (b) for a double root. Make sure that your problems cover all three Cases I, II, III (see Sec. 2.2).
+19. **CAS PROJECT. Structure of Solutions of Initial Value Problems.** Using the present method, find, graph, and discuss the solutions $y$ of initial value problems of your own choice. Explore effects on solutions caused by changes of initial conditions. Graph $y_p$, $y$, $y - y_p$ separately, to see the separate effects. Find a problem in which (a) the part of $y$ resulting from $y_h$ decreases to zero, (b) increases, (c) is not present in the answer $y$. Study a problem with $y(0) = 0$, $y'(0) = 0$. Consider a problem in which you need the Modification Rule (a) for a simple root, (b) for a double root. Make sure that your problems cover all three Cases I, II, III (see @sec-constant-coefficient-odes).
 
-20. **TEAM PROJECT. Extensions of the Method of Undetermined Coefficients.** (a) Extend the method to products of the functions in Table 2.1. (b) Extend the method to Euler–Cauchy equations. Comment on the practical significance of such extensions.
+20. **TEAM PROJECT. Extensions of the Method of Undetermined Coefficients.** (a) Extend the method to products of the functions in @tbl-2-1. (b) Extend the method to Euler–Cauchy equations. Comment on the practical significance of such extensions.
 
 ---
 
@@ -1892,7 +1897,7 @@ Here $y(t)$ as a function of time $t$ is the displacement of the body of mass $m
 
 The mass–spring system of @sec-free-oscillations exhibited only free motion. This means no external forces (outside forces) but only internal forces controlled the motion. The internal forces are forces within the system. They are the force of inertia $m y''$, the damping force $c y'$ (if $c > 0$), and the spring force $k y$, a restoring force.
 
-![Fig. 53. Mass on a spring](../images/chapter2/fig-2-53.png){#fig-2-53}
+![Mass on a spring](../images/chapter2/fig-2-53.png){#fig-2-53}
 
 We now extend our model by including an additional force, that is, the external force $r(t)$ on the right. Then we have
 
@@ -1965,7 +1970,10 @@ $$
 If we set $\omega_0 = \sqrt{k/m}$ as in Sec. 2.4, then $k = m\omega_0^2$ and we obtain
 
 $$
-a = F_0 \frac{m(\omega_0^2 - \omega^2)}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}, \qquad b = F_0 \frac{\omega c}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}
+\begin{aligned}
+a &= F_0 \frac{m(\omega_0^2 - \omega^2)}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}, \qquad b \\
+&= F_0 \frac{\omega c}{m^2(\omega_0^2 - \omega^2)^2 + \omega^2 c^2}
+\end{aligned}
 $$ {#eq-2-62}
 
 We thus obtain the general solution of the nonhomogeneous ODE (@eq-2-59) in the form
@@ -2008,7 +2016,7 @@ $$ {#eq-2-67}
 
 depends on $\omega$ and $\omega_0$. If $\omega \to \omega_0$, then $\rho$ and $a_0$ tend to infinity. This excitation of large oscillations by matching input and natural frequencies is called **resonance**. $\rho$ is called the **resonance factor** (Fig. 54), and from (@eq-2-66) we see that $\rho$ is the ratio of the amplitude $a_0$ of the particular solution $y_p$ and the static displacement $F_0/k$ under a constant force $F_0$. We shall see later in this section that resonance is of basic importance in the study of vibrating systems.
 
-![Fig. 54. Resonance factor $\rho(\omega)$](../images/chapter2/fig-2-54.png){#fig-2-54}
+![Resonance factor $\rho(\omega)$](../images/chapter2/fig-2-54.png){#fig-2-54}
 
 In the case of resonance the nonhomogeneous ODE (@eq-2-59) becomes
 
@@ -2022,13 +2030,13 @@ $$
 y_p(t) = t(a \cos \omega_0 t + b \sin \omega_0 t).
 $$
 
-By substituting this into (@eq-2-68) we find $a = 0$ and $b = F_0 / (2m\omega_0)$. Hence (Fig. 55)
+By substituting this into (@eq-2-68) we find $a = 0$ and $b = F_0 / (2m\omega_0)$. Hence (@fig-2-55)
 
 $$
 y_p(t) = \frac{F_0}{2m\omega_0} t \sin \omega_0 t
 $$ {#eq-2-69}
 
-![Fig. 55. Particular solution in the case of resonance](../images/chapter2/fig-2-55.png){#fig-2-55}
+![Particular solution in the case of resonance](../images/chapter2/fig-2-55.png){#fig-2-55}
 
 We see that, because of the factor $t$, the amplitude of the vibration becomes larger and larger. Practically speaking, systems with very little damping may undergo large vibrations that can destroy the system. We shall return to this practical aspect of resonance later in this section.
 
@@ -2044,9 +2052,9 @@ $$
 y(t) = \frac{2F_0}{m(\omega_0^2 - \omega^2)} \sin \left( \frac{\omega_0 + \omega}{2} t \right) \sin \left( \frac{\omega_0 - \omega}{2} t \right)
 $$
 
-Since $\omega$ is close to $\omega_0$, the difference $\omega_0 - \omega$ is small. Hence the period of the last sine function is large, and we obtain an oscillation of the type shown in Fig. 56, the dashed curve resulting from the first sine factor. This is what musicians are listening to when they tune their instruments.
+Since $\omega$ is close to $\omega_0$, the difference $\omega_0 - \omega$ is small. Hence the period of the last sine function is large, and we obtain an oscillation of the type shown in @fig-2-56, the dashed curve resulting from the first sine factor. This is what musicians are listening to when they tune their instruments.
 
-![Fig. 56. Forced undamped oscillation when the difference of the input and natural frequencies is small ("beats")](../images/chapter2/fig-2-56.png){#fig-2-56}
+![Forced undamped oscillation when the difference of the input and natural frequencies is small ("beats")](../images/chapter2/fig-2-56.png){#fig-2-56}
 
 ### Case 2. Damped Forced Oscillations
 
@@ -2093,7 +2101,7 @@ $$
 2m^2\omega^2 = 2m^2\omega_0^2 - c^2 = 2mk - c^2
 $$
 
-since $\omega_0^2 = k/m$. The right side of this equation becomes negative if $c^2 > 2mk$, so that then (@eq-2-74) has no real solution and $C^*$ decreases monotonically as $\omega$ increases, as the lowest curve in Fig. 57 shows. If $c$ is smaller, then (@eq-2-74) has a real solution at $\omega = \omega_{max}$ where
+since $\omega_0^2 = k/m$. The right side of this equation becomes negative if $c^2 > 2mk$, so that then (@eq-2-74) has no real solution and $C^*$ decreases monotonically as $\omega$ increases, as the lowest curve in @fig-2-57 shows. If $c$ is smaller, then (@eq-2-74) has a real solution at $\omega = \omega_{max}$ where
 
 $$
 \omega_{max}^2 = \omega_0^2 - \frac{c^2}{2m^2}
@@ -2101,9 +2109,9 @@ $$ {#eq-2-75}
 
 From (@eq-2-75) we see that this solution increases as $c$ decreases and approaches $\omega_0$ as $c$ approaches zero. See also Fig. 57.
 
-![Fig. 57. Amplification as a function of $\omega$ for $m=1, k=1$ and various values of the damping constant $c$](../images/chapter2/fig-2-57.png){#fig-2-57}
+![Amplification as a function of $\omega$ for $m=1, k=1$ and various values of the damping constant $c$](../images/chapter2/fig-2-57.png){#fig-2-57}
 
-![Fig. 58. Phase lag as a function of $\omega$ for $m=1, k=1$ and various values of the damping constant $c$](../images/chapter2/fig-2-58.png){#fig-2-58}
+![Phase lag as a function of $\omega$ for $m=1, k=1$ and various values of the damping constant $c$](../images/chapter2/fig-2-58.png){#fig-2-58}
 
 The size of $C^*(\omega_{max})$ is obtained from (@eq-2-72), with $\omega^2$ given by (@eq-2-75). For this we obtain in the radicand in the denominator of (@eq-2-72) from (@eq-2-75):
 
@@ -2133,11 +2141,11 @@ We see that $C^*(\omega_{max})$ is always finite when $c > 0$. Furthermore, sinc
 
 ---
 
-## PROBLEM SET 2.8
+## PROBLEM SET 2.8 {.unnumbered}
 
 1. **WRITING REPORT. Free and Forced Vibrations.** Write a condensed report of 2–3 pages on the most important similarities and differences of free and forced vibrations, with examples of your own. No proofs.
 
-2. Which of Probs. 1–18 in Sec. 2.7 (with time $t$) can be models of mass–spring systems with a harmonic oscillation as steady-state solution?
+2. Which of Probs. 1–18 in @sec-nonhomogeneous-odes (with time $t$) can be models of mass–spring systems with a harmonic oscillation as steady-state solution?
 
 ### 3–7 STEADY-STATE SOLUTIONS
 Find the steady-state motion of the mass–spring system modeled by the ODE. Show the details of your work.
@@ -2176,20 +2184,20 @@ Find the motion of the mass–spring system modeled by the ODE and the initial c
 23. **TEAM EXPERIMENT. Practical Resonance.**
     (a) Derive, in detail, the crucial formula (@eq-2-76).
     (b) By considering $dC^*(\omega_{max})/dc$ show that $C^*(\omega_{max})$ increases as $c$ decreases (with $c^2 < 2mk$).
-    (c) Illustrate practical resonance with an ODE of your own in which you vary $c$, and sketch or graph corresponding curves as in Fig. 57.
+    (c) Illustrate practical resonance with an ODE of your own in which you vary $c$, and sketch or graph corresponding curves as in @fig-2-57.
     (d) Take your ODE with $c$ fixed and an input of two terms, one with frequency close to the practical resonance frequency and the other not. Discuss and sketch or graph the output.
     (e) Give other applications (not in the book) in which resonance is important.
 
-![Fig. 59. Problem 24](../images/chapter2/fig-2-59.png){#fig-2-59}
+![Problem 24](../images/chapter2/fig-2-59.png){#fig-2-59}
 
-![Fig. 60. Typical solution curves in CAS Experiment 25](../images/chapter2/fig-2-60.png){#fig-2-60}
+![Typical solution curves in CAS Experiment 25](../images/chapter2/fig-2-60.png){#fig-2-60}
 
-24. **Gun barrel.** Solve $y'' + y = 1 - t^2/\pi^2$ if $0 \le t \le \pi$ and $0$ if $t > \pi$; here $y(0) = 0, y'(0) = 0$. This models an undamped system on which a force $F$ acts during some interval of time (see Fig. 59), for instance, the force on a gun barrel when a shell is fired, the barrel being braked by heavy springs (and then damped by a dashpot, which we disregard for simplicity). Hint: At $t = \pi$, both $y$ and $y'$ must be continuous.
+24. **Gun barrel.** Solve $y'' + y = 1 - t^2/\pi^2$ if $0 \le t \le \pi$ and $0$ if $t > \pi$; here $y(0) = 0, y'(0) = 0$. This models an undamped system on which a force $F$ acts during some interval of time (see @fig-2-59), for instance, the force on a gun barrel when a shell is fired, the barrel being braked by heavy springs (and then damped by a dashpot, which we disregard for simplicity). Hint: At $t = \pi$, both $y$ and $y'$ must be continuous.
 
 25. **CAS EXPERIMENT. Undamped Vibrations.**
     (a) Solve the initial value problem $y'' + y = \cos \omega t, \quad \omega^2 \neq 1, \quad y(0) = 0, \quad y'(0) = 0$. Show that the solution can be written
     $$y(t) = \frac{2}{1 - \omega^2} \sin \left[ \frac{1}{2}(1 + \omega)t \right] \sin \left[ \frac{1}{2}(1 - \omega)t \right].$$
-    (b) Experiment with the solution by changing $\omega$ to see the change of the curves from those for small $\omega$ to beats, to resonance, and to large values of $\omega$ (see Fig. 60).
+    (b) Experiment with the solution by changing $\omega$ to see the change of the curves from those for small $\omega$ to beats, to resonance, and to large values of $\omega$ (see @fig-2-60).
 
 ---
 
@@ -2209,9 +2217,9 @@ $$
 I(t) = \frac{dQ}{dt}, \qquad \text{equivalently} \qquad Q(t) = \int I(t) \, dt.
 $$
 
-![Fig. 61. RLC-circuit](../images/chapter2/fig-2-61.png){#fig-2-61}
+![RLC-circuit](../images/chapter2/fig-2-61.png){#fig-2-61}
 
-![Fig. 62. Elements in an RLC-circuit](../images/chapter2/fig-2-62.png){#fig-2-62}
+![Elements in an RLC-circuit](../images/chapter2/fig-2-62.png){#fig-2-62}
 
 | Name | Symbol Notation | Unit | Voltage Drop |
 |:---|:---|:---|:---|
@@ -2221,7 +2229,7 @@ $$
 
 : Elements in an RLC-circuit {#tbl-2-2-elements}
 
-Assuming a sinusoidal EMF as in Fig. 61, we thus have the model of the RLC-circuit:
+Assuming a sinusoidal EMF as in @fig-2-61, we thus have the model of the RLC-circuit:
 
 $$
 L I' + R I + \frac{1}{C} \int I \, dt = E(t) = E_0 \sin \omega t
@@ -2331,7 +2339,7 @@ $$
 
 Now in an actual circuit, $R$ is never zero (hence $R > 0$). From this it follows that $I_h$ approaches zero, theoretically as $t \to \infty$, but practically after a relatively short time. Hence the transient current $I = I_h + I_p$ tends to the steady-state current $I_p$, and after some time the output will practically be a harmonic oscillation, which is given by (@eq-2-83) and whose frequency is that of the input (of the electromotive force).
 
-### EXAMPLE 1 RLC-Circuit
+### EXAMPLE RLC-Circuit
 
 Find the current in an RLC-circuit with $R = 11\ \Omega$, $L = 0.1\text{ H}$, $C = 10^{-2}\text{ F}$, which is connected to a source of EMF $E(t) = 110 \sin (60 \cdot 2\pi t) = 110 \sin 377t\text{ V}$ (hence $60\text{ Hz}$, the usual frequency in the U.S. and Canada; in Europe it would be $220\text{ V}$ and $50\text{ Hz}$). Assume that current and capacitor charge are $0$ when $t = 0$.
 
@@ -2419,7 +2427,7 @@ $$
 I_p(t) = 2.824 \sin(377t - 1.29). \qquad \square
 $$
 
-![Fig. 63. Transient (upper curve) and steady-state currents in Example 1](../images/chapter2/fig-2-63.png){#fig-2-63}
+![Transient (upper curve) and steady-state currents in Example 1](../images/chapter2/fig-2-63.png){#fig-2-63}
 
 ### Analogy of Electrical and Mechanical Quantities
 
@@ -2455,31 +2463,31 @@ Related to this analogy are transducers, devices that convert changes in a mecha
 
 ---
 
-## PROBLEM SET 2.9
+## PROBLEM SET 2.9 {.unnumbered}
 
 ### 1–6 RLC-CIRCUITS: SPECIAL CASES
 
-1. **RC-Circuit.** Model the RC-circuit in Fig. 64. Find the current due to a constant $E$.
+1. **RC-Circuit.** Model the RC-circuit in @fig-2-64. Find the current due to a constant $E$.
 
-![Fig. 64. RC-circuit](../images/chapter2/fig-2-64.png){#fig-2-64}
+![RC-circuit](../images/chapter2/fig-2-64.png){#fig-2-64}
 
-![Fig. 65. Current $I$ in Problem 1](../images/chapter2/fig-2-65.png){#fig-2-65}
+![Current $I$ in Problem 1](../images/chapter2/fig-2-65.png){#fig-2-65}
 
 2. **RC-Circuit.** Solve Prob. 1 when $E = E_0 \sin \omega t$, and $R, C, E_0$, and $\omega$ are arbitrary.
 
-3. **RL-Circuit.** Model the RL-circuit in Fig. 66. Find a general solution when $R, L, E$ are any constants. Graph or sketch solutions when $R = 10\ \Omega$, $L = 0.25\text{ H}$, and $E = 48\text{ V}$.
+3. **RL-Circuit.** Model the RL-circuit in @fig-2-66. Find a general solution when $R, L, E$ are any constants. Graph or sketch solutions when $R = 10\ \Omega$, $L = 0.25\text{ H}$, and $E = 48\text{ V}$.
 
-![Fig. 66. RL-circuit](../images/chapter2/fig-2-66.png){#fig-2-66}
+![RL-circuit](../images/chapter2/fig-2-66.png){#fig-2-66}
 
-![Fig. 67. Currents in Problem 3](../images/chapter2/fig-2-67.png){#fig-2-67}
+![Currents in Problem 3](../images/chapter2/fig-2-67.png){#fig-2-67}
 
 4. **RL-Circuit.** Solve Prob. 3 when $E = E_0 \sin \omega t$ and $R, L$, and $E_0$ are arbitrary. Sketch a typical solution.
 
-![Fig. 68. Typical current in Problem 4](../images/chapter2/fig-2-68.png){#fig-2-68}
+![Typical current in Problem 4](../images/chapter2/fig-2-68.png){#fig-2-68}
 
 5. **LC-Circuit.** This is an RLC-circuit with negligibly small $R$ (analog of an undamped mass–spring system). Find the current when $L = 0.5\text{ H}$, $C = 0.005\text{ F}$, and $E = \sin t\text{ V}$, assuming zero initial current and charge.
 
-![Fig. 69. LC-circuit](../images/chapter2/fig-2-69.png){#fig-2-69}
+![LC-circuit](../images/chapter2/fig-2-69.png){#fig-2-69}
 
 6. **LC-Circuit.** Find the current when $L = 0.5\text{ H}$, $C = 0.005\text{ F}$, $E = 2 t^2\text{ V}$, and initial current and charge are zero.
 
@@ -2487,7 +2495,7 @@ Related to this analogy are transducers, devices that convert changes in a mecha
 
 7. **Tuning.** In tuning a stereo system to a radio station, we adjust the tuning control (turn a knob) that changes $C$ (or perhaps $L$) in an RLC-circuit so that the amplitude of the steady-state current (@eq-2-83) becomes maximum. For what $C$ will this happen?
 
-**8–13 Find the steady-state current in the RLC-circuit in Fig. 61 for the given data. Show the details of your work.**
+**8–13 Find the steady-state current in the RLC-circuit in @fig-2-61 for the given data. Show the details of your work.**
 
 8. $R = 4\ \Omega$, $L = 0.1\text{ H}$, $C = 0.05\text{ F}$, $E = 110\text{ V}$
 9. $R = 2\ \Omega$, $L = 1\text{ H}$, $C = \frac{1}{20}\text{ F}$, $E = 157 \sin 3t\text{ V}$
@@ -2500,13 +2508,13 @@ Related to this analogy are transducers, devices that convert changes in a mecha
 
 15. **Cases of damping.** What are the conditions for an RLC-circuit to be (I) overdamped, (II) critically damped, (III) underdamped? What is the critical resistance $R_{crit}$ (the analog of the critical damping constant $c_0 = 2\sqrt{mk}$)?
 
-**16–18 Solve the initial value problem for the RLC-circuit in Fig. 61 with the given data, assuming zero initial current and charge. Graph or sketch the solution. Show the details of your work.**
+**16–18 Solve the initial value problem for the RLC-circuit in @fig-2-61 with the given data, assuming zero initial current and charge. Graph or sketch the solution. Show the details of your work.**
 
 16. $R = 8\ \Omega$, $L = 0.2\text{ H}$, $C = 12.5 \times 10^{-3}\text{ F}$, $E = 100 \sin 10t\text{ V}$
 17. $R = 6\ \Omega$, $L = 1\text{ H}$, $C = 0.04\text{ F}$, $E = 600(\cos t + 4\sin t)\text{ V}$
 18. $R = 18\ \Omega$, $L = 1\text{ H}$, $C = 12.5 \times 10^{-3}\text{ F}$, $E = 820 \cos 10t\text{ V}$
 
-19. **WRITING REPORT. Mechanic-Electric Analogy.** Explain Table 2.2 in a 1–2 page report with examples, e.g., the analog (with $L = 1\text{ H}$) of a mass–spring system of mass $5\text{ kg}$, damping constant $10\text{ kg/sec}$, spring constant $60\text{ kg/sec}^2$, and driving force $220 \cos 10t\text{ N}$.
+19. **WRITING REPORT. Mechanic-Electric Analogy.** Explain @tbl-2-2-analogy in a 1–2 page report with examples, e.g., the analog (with $L = 1\text{ H}$) of a mass–spring system of mass $5\text{ kg}$, damping constant $10\text{ kg/sec}$, spring constant $60\text{ kg/sec}^2$, and driving force $220 \cos 10t\text{ N}$.
 
 20. **Complex Solution Method.** Solve $L I_p'' + R I_p' + \frac{1}{C} I_p = E_0 \omega \cos \omega t$ by substituting $I_p = K e^{i\omega t}$ ($K$ unknown) and its derivatives and taking the real part of the solution $\tilde{I}_p$. Show agreement with (@eq-2-80), (@eq-2-82). Hint: Use $e^{i\omega t} = \cos \omega t + i \sin \omega t$ and $i^2 = -1$.
 
@@ -2550,7 +2558,7 @@ The solution formula (@eq-2-88) is obtained under the assumption that the ODE is
 
 The integration in (@eq-2-88) may often cause difficulties, and so may the determination of $y_1, y_2$ if (@eq-2-87) has variable coefficients. If you have a choice, use the previous method. It is simpler. Before deriving (@eq-2-88) let us work an example for which you do need the new method. (Try otherwise.)
 
-### EXAMPLE 1 Method of Variation of Parameters
+### EXAMPLE Method of Variation of Parameters
 
 Solve the nonhomogeneous ODE:
 
@@ -2586,7 +2594,7 @@ $$ {#eq-2-92}
 
 Had we included integration constants in (@eq-2-88), then (@eq-2-88) would have given the additional $c_1 y_1 + c_2 y_2$, that is, a general solution of the given ODE directly from (@eq-2-88). This will always be the case. $\square$
 
-![Fig. 70. Particular solution $y_p$ and its first term in Example 1](../images/chapter2/fig-2-70.png){#fig-2-70}
+![Particular solution $y_p$ and its first term in Example 1](../images/chapter2/fig-2-70.png){#fig-2-70}
 
 ### Idea of the Method. Derivation of (@eq-2-88)
 
@@ -2648,7 +2656,7 @@ $$
 u' y_1 + v' y_2 = 0
 $$ {#eq-2-98}
 
-This is a linear system of two algebraic equations for the unknown functions $u'$ and $v'$. We can solve it by elimination as follows (or by Cramer's rule in Sec. 7.6). To eliminate $v'$, we multiply (@eq-2-97) by $y_2$ and (@eq-2-98) by $-y_2'$, and add, obtaining:
+This is a linear system of two algebraic equations for the unknown functions $u'$ and $v'$. We can solve it by elimination as follows (or by Cramer's rule in @sec-reference-second-third-order-determinants). To eliminate $v'$, we multiply (@eq-2-97) by $y_2$ and (@eq-2-98) by $-y_2'$, and add, obtaining:
 
 $$
 u'(y_1' y_2 - y_1 y_2') = y_2 r.
@@ -2682,7 +2690,7 @@ These integrals exist because $r(x)$ and the other functions are continuous. Ins
 
 ---
 
-## PROBLEM SET 2.10
+## PROBLEM SET 2.10 {.unnumbered}
 
 ### 1–13 GENERAL SOLUTION
 Solve the given nonhomogeneous linear ODE by variation of parameters or undetermined coefficients. Show the details of your work.
@@ -2708,7 +2716,7 @@ Solve the given nonhomogeneous linear ODE by variation of parameters or undeterm
 
 ---
 
-## CHAPTER 2 REVIEW QUESTIONS AND PROBLEMS
+## CHAPTER 2 REVIEW QUESTIONS AND PROBLEMS {.unnumbered}
 
 1. Why are linear ODEs preferable to nonlinear ones in modeling?
 2. What does an initial value problem of a second-order ODE look like? Why must you have a general solution to solve it?
@@ -2751,13 +2759,13 @@ Solve the problem, showing the details of your work. Sketch or graph the solutio
 29. Show that the system in Fig. 72 with $m = 4\text{ kg}$, $c = 0$, $k = 36\text{ kg/sec}^2$, and driving force $r(t) = 61 \cos 3.1t\text{ N}$ exhibits beats. Hint: Choose zero initial conditions.
 30. In Fig. 72, let $m = 1\text{ kg}$, $c = 4\text{ kg/sec}$, $k = 24\text{ kg/sec}^2$, and driving force $r(t) = 10 \cos \omega t\text{ N}$. Determine $\omega$ such that you get the steady-state vibration of maximum possible amplitude. Determine this amplitude. Then find the general solution with this $\omega$ and check whether the results are in agreement.
 
-![Fig. 71. RLC-circuit](../images/chapter2/fig-2-71.png){#fig-2-71}
+![RLC-circuit](../images/chapter2/fig-2-71.png){#fig-2-71}
 
-![Fig. 72. Mass–spring system](../images/chapter2/fig-2-72.png){#fig-2-72}
+![Mass–spring system](../images/chapter2/fig-2-72.png){#fig-2-72}
 
 ---
 
-## SUMMARY OF CHAPTER 2
+## SUMMARY OF CHAPTER 2 {.unnumbered}
 
 Second-order linear ODEs are particularly important in applications, for instance, in mechanics (Secs. 2.4, 2.8) and electrical engineering (Sec. 2.9). A second-order ODE is called **linear** if it can be written:
 
@@ -2765,7 +2773,7 @@ $$
 y'' + p(x) y' + q(x) y = r(x)
 $$ {#eq-2-100}
 
-(Sec. 2.1). If the first term is, say, $f(x) y''$, divide by $f(x)$ to get the "standard form" (@eq-2-100) with $y''$ as the first term.
+(@sec-homogeneous-linear-odes). If the first term is, say, $f(x) y''$, divide by $f(x)$ to get the "standard form" (@eq-2-100) with $y''$ as the first term.
 
 @eq-2-100 is called **homogeneous** if $r(x)$ is zero for all $x$ considered, usually in some open interval; this is written:
 
@@ -2783,7 +2791,7 @@ $$
 y(x_0) = K_0, \qquad y'(x_0) = K_1
 $$ {#eq-2-102}
 
-($x_0, K_0, K_1$ given numbers; Sec. 2.1). (@eq-2-101) and (@eq-2-102) together form an **initial value problem**. Similarly for (@eq-2-100) and (@eq-2-102).
+($x_0, K_0, K_1$ given numbers; @sec-homogeneous-linear-odes). (@eq-2-101) and (@eq-2-102) together form an **initial value problem**. Similarly for (@eq-2-100) and (@eq-2-102).
 
 For a nonhomogeneous ODE (@eq-2-100) a general solution is of the form:
 
@@ -2797,7 +2805,7 @@ $$
 y'' + a y' + b y = r(x)
 $$ {#eq-2-104}
 
-(Sec. 2.7). The corresponding homogeneous ODE has solutions $y = e^{\lambda x}$, where $\lambda$ is a root of the **characteristic equation**:
+(@sec-nonhomogeneous-odes). The corresponding homogeneous ODE has solutions $y = e^{\lambda x}$, where $\lambda$ is a root of the **characteristic equation**:
 
 $$
 \lambda^2 + a \lambda + b = 0
@@ -2823,7 +2831,7 @@ $$
 x^2 y'' + a x y' + b y = 0
 $$ {#eq-2-106}
 
-(Sec. 2.5). These have solutions of the form $y = x^m$, where $m$ is a solution of the auxiliary equation:
+(@sec-euler-cauchy). These have solutions of the form $y = x^m$, where $m$ is a solution of the auxiliary equation:
 
 $$
 m^2 + (a - 1)m + b = 0

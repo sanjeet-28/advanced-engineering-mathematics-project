@@ -1,7 +1,3 @@
----
-title: "Graphs. Combinatorial Optimization"
----
-
 # Graphs. Combinatorial Optimization {#sec-graphs-combinatorial-optimization}
 
 
@@ -24,9 +20,9 @@ Combinatorial optimization deals with optimization problems that are of a pronou
 
 Roughly, a graph consists of points, called vertices, and lines connecting them, called edges. For example, these may be four cities and five highways connecting them, as in @fig-23-01. Or the points may represent some people, and we connect by an edge those who do business with each other. Or the vertices may represent computers in a network and the edge connections between them. Let us now give a formal definition.
 
-![Fig. 477. Graph consisting of 4 vertices and 5 edges](../images/chapter23/fig-23-477.png){#fig-23-01}
+![Graph consisting of 4 vertices and 5 edges](../images/chapter23/fig-23-477.png){#fig-23-01}
 
-![Fig. 478. Isolated vertex, loop, double edge. (Excluded by definition.)](../images/chapter23/fig-23-478.png){#fig-23-02}
+![Isolated vertex, loop, double edge. (Excluded by definition.)](../images/chapter23/fig-23-478.png){#fig-23-02}
 
 ### DEFINITION: Graph {#def-graph}
 
@@ -37,7 +33,7 @@ $$ {#eq-graph-def}
 
 Excluded are isolated vertices (vertices that are not endpoints of any edge), loops (edges whose endpoints coincide), and multiple edges (edges that have both endpoints in common). See @fig-23-02.
 
-**CAUTION!** Our three exclusions are practical and widely accepted, but not uniformly. For instance, some authors permit multiple edges and call graphs without them *simple graphs*. $lacksquare$
+**CAUTION!** Our three exclusions are practical and widely accepted, but not uniformly. For instance, some authors permit multiple edges and call graphs without them *simple graphs*. $\blacksquare$
 
 We denote vertices by letters, $u, v, \dots$ or $v_1, v_2, \dots$ or simply by numbers $1, 2, \dots$ (as in @fig-23-01). We denote edges by $e_1, e_2, \dots$ or by their two endpoints; for instance, $e_1 = (1, 4)$, $e_2 = (1, 2)$ in @fig-23-01.
 
@@ -49,7 +45,7 @@ We meet graphs in different fields under different names: as "networks" in elect
 
 Nets of one-way streets, pipeline networks, sequences of jobs in construction work, flows of computation in a computer, producer–consumer relations, and many other applications suggest the idea of a "digraph" ($=$ directed graph), in which each edge has a direction (indicated by an arrow, as in @fig-23-03).
 
-![Fig. 479. Digraph](../images/chapter23/fig-23-479.png){#fig-23-03}
+![Digraph](../images/chapter23/fig-23-479.png){#fig-23-03}
 
 ### DEFINITION: Digraph (Directed Graph) {#def-digraph}
 
@@ -63,13 +59,13 @@ A subgraph or subdigraph of a given graph or digraph $G = (V, E)$, respectively,
 
 Drawings of graphs are useful to people in explaining or illustrating specific situations. Here one should be aware that a graph may be sketched in various ways; see @fig-23-04. For handling graphs and digraphs in computers, one uses matrices or lists as appropriate data structures, as follows.
 
-![Fig. 480. Different sketches of the same graph](../images/chapter23/fig-23-480.png){#fig-23-04}
+![Different sketches of the same graph](../images/chapter23/fig-23-480.png){#fig-23-04}
 
 **Adjacency Matrix of a Graph $G$:** Matrix $A = [a_{ij}]$ with entries
 $$
-a_{ij} = egin{cases}
-1 & 	ext{if } G 	ext{ has an edge } (i, j), \
-0 & 	ext{else.}
+a_{ij} = \begin{cases}
+1 & \text{if } G \text{ has an edge } (i, j), \\
+0 & \text{else.}
 \end{cases}
 $$ {#eq-adj-matrix-graph}
 
@@ -77,49 +73,49 @@ Thus $a_{ij} = 1$ if and only if two vertices $i$ and $j$ are adjacent in $G$. H
 
 The adjacency matrix of a graph is generally much smaller than the so-called incidence matrix (see Prob. 18) and is preferred over the latter if one decides to store a graph in a computer in matrix form.
 
-### EXAMPLE 1 Adjacency Matrix of a Graph
+### EXAMPLE Adjacency Matrix of a Graph
 
 ![Graph for Example 1](../images/chapter23/fig-23-ex1.png){#fig-23-23-ex1 width=25%}
 
 The adjacency matrix is:
 $$
-A = egin{bmatrix}
-0 & 1 & 0 & 1 \
-1 & 0 & 1 & 1 \
-0 & 1 & 0 & 1 \
+A = \begin{bmatrix}
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 1 \\
+0 & 1 & 0 & 1 \\
 1 & 1 & 1 & 0
 \end{bmatrix}
 $$ {#eq-ex1-matrix}
-$lacksquare$
+$\blacksquare$
 
 **Adjacency Matrix of a Digraph $G$:** Matrix $A = [a_{ij}]$ with entries
 $$
-a_{ij} = egin{cases}
-1 & 	ext{if } G 	ext{ has a directed edge } (i, j), \
-0 & 	ext{else.}
+a_{ij} = \begin{cases}
+1 & \text{if } G \text{ has a directed edge } (i, j), \\
+0 & \text{else.}
 \end{cases}
 $$ {#eq-adj-matrix-digraph}
 
 This matrix $A$ need not be symmetric. (Why?)
 
-### EXAMPLE 2 Adjacency Matrix of a Digraph
+### EXAMPLE Adjacency Matrix of a Digraph
 
 ![Digraph for Example 2](../images/chapter23/fig-23-ex2.png){#fig-23-23-ex2 width=25%}
 
 The adjacency matrix is:
 $$
-A = egin{bmatrix}
-0 & 1 & 0 & 0 \
-1 & 0 & 0 & 1 \
-0 & 1 & 0 & 0 \
+A = \begin{bmatrix}
+0 & 1 & 0 & 0 \\
+1 & 0 & 0 & 1 \\
+0 & 1 & 0 & 0 \\
 0 & 0 & 0 & 0
 \end{bmatrix}
 $$ {#eq-ex2-matrix}
-$lacksquare$
+$\blacksquare$
 
 **Lists.** The vertex incidence list of a graph shows, for each vertex, the incident edges. The edge incidence list shows for each edge its two endpoints. Similarly for a digraph; in the vertex list, outgoing edges then get a minus sign, and in the edge list we now have ordered pairs of vertices.
 
-### EXAMPLE 3 Vertex Incidence List and Edge Incidence List of a Graph
+### EXAMPLE Vertex Incidence List and Edge Incidence List of a Graph
 
 This graph is the same as in Example 1, except for notation.
 
@@ -141,7 +137,7 @@ This graph is the same as in Example 1, except for notation.
 | $e_3$  | $v_2, v_4$     |
 | $e_4$  | $v_3, v_4$     |
 | $e_5$  | $v_1, v_4$     |
-$lacksquare$
+$\blacksquare$
 
 Sparse graphs are graphs with few edges (far fewer than the maximum possible number $n(n - 1)/2$, where $n$ is the number of vertices). For these graphs, matrices are not efficient. Lists then have the advantage of requiring much less storage and being easier to handle; they can be ordered, sorted, or manipulated in various other ways directly within the computer. For instance, in tracing a "walk" (a connected sequence of edges with pairwise common endpoints), one can easily go back and forth between the two lists just discussed, instead of scanning a large column of a matrix for a single 1.
 
@@ -149,7 +145,7 @@ Computer science has developed more refined lists, which, in addition to the act
 
 This section was devoted to basic concepts and notations needed throughout this chapter, in which we shall discuss some of the most important classes of combinatorial optimization problems. This will at the same time help us to become more and more familiar with graphs and digraphs.
 
-## PROBLEM SET 23.1
+## PROBLEM SET 23.1 {.unnumbered}
 
 1. Explain how the following can be regarded as a graph or a digraph: a family tree, air connections between given cities, trade relations between countries, a tennis tournament, and memberships of some persons in some committees.
 2. Sketch the graph consisting of the vertices and edges of a triangle. Of a pentagon. Of a tetrahedron.
@@ -175,21 +171,21 @@ This section was devoted to basic concepts and notations needed throughout this 
 
 14.
 $$
-egin{bmatrix}
-0 & 1 & 0 & 1 & 0 \
-1 & 0 & 1 & 0 & 1 \
-0 & 1 & 0 & 0 & 0 \
-1 & 0 & 0 & 0 & 0 \
+\begin{bmatrix}
+0 & 1 & 0 & 1 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+0 & 1 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 & 0 \\
 0 & 1 & 0 & 0 & 0
 \end{bmatrix}
 $$
 
 15.
 $$
-egin{bmatrix}
-0 & 1 & 0 & 0 \
-0 & 0 & 0 & 0 \
-0 & 0 & 0 & 1 \
+\begin{bmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 \\
 1 & 0 & 0 & 0
 \end{bmatrix}
 $$
@@ -198,21 +194,23 @@ $$
 17. In what case are all the off-diagonal entries of the adjacency matrix of a graph $G$ equal to one?
 18. **Incidence matrix $B$ of a graph.** The definition is $B = [b_{jk}]$, where
 $$
-b_{jk} = egin{cases}
-1 & 	ext{if vertex } j 	ext{ is an endpoint of edge } e_k, \
-0 & 	ext{otherwise.}
+b_{jk} = \begin{cases}
+1 & \text{if vertex } j \text{ is an endpoint of edge } e_k, \\
+0 & \text{otherwise.}
 \end{cases}
 $$
 Find the incidence matrix of the graph in Prob. 8.
-19. **Incidence matrix $	ilde{B}$ of a digraph.** The definition is $	ilde{B} = [	ilde{b}_{jk}]$, where
+
+19. **Incidence matrix $\tilde{B}$ of a digraph.** The definition is $\tilde{B} = [\tilde{b}_{jk}]$, where
 $$
-	ilde{b}_{jk} = egin{cases}
--1 & 	ext{if edge } e_k 	ext{ leaves vertex } j, \
-1 & 	ext{if edge } e_k 	ext{ enters vertex } j, \
-0 & 	ext{otherwise.}
+\tilde{b}_{jk} = \begin{cases}
+-1 & \text{if edge } e_k \text{ leaves vertex } j, \\
+1 & \text{if edge } e_k \text{ enters vertex } j, \\
+0 & \text{otherwise.}
 \end{cases}
 $$
 Find the incidence matrix of the digraph in Prob. 11.
+
 20. Make the vertex incidence list of the digraph in Prob. 11.
 
 ## Shortest Path Problems. Complexity {#sec-shortest-path}
@@ -237,7 +235,7 @@ We admit that a walk, trail, or path may end at the vertex it started from, in w
 
 A closed path is called a **cycle**. A cycle has at least three edges (because we do not have double edges; see @sec-graphs-digraphs). @fig-23-11 illustrates all these concepts.
 
-![Fig. 481. Walk, trail, path, cycle](../images/chapter23/fig-23-481.png){#fig-23-11}
+![Walk, trail, path, cycle](../images/chapter23/fig-23-481.png){#fig-23-11}
 
 * $1 - 2 - 3 - 2$ is a walk (not a trail).
 * $4 - 1 - 2 - 3 - 4 - 5$ is a trail (not a path).
@@ -291,11 +289,11 @@ This algorithm determines a shortest path in a connected graph $G = (V, E)$ from
 ```
 ***
 
-### EXAMPLE 1 Application of Moore’s BFS Algorithm
+### EXAMPLE Application of Moore’s BFS Algorithm
 
 Find a shortest path $s \to t$ in the graph $G$ shown in @fig-23-12.
 
-![Fig. 482. Example 1, given graph and result of labeling](../images/chapter23/fig-23-482.png){#fig-23-12}
+![Example 1, given graph and result of labeling](../images/chapter23/fig-23-482.png){#fig-23-12}
 
 **Solution.** @fig-23-12 shows the labels. The blue edges form a shortest path (length 4). There is another shortest path $s \to t$. (Can you find it?) Hence in the program we must introduce a rule that makes backtracking unique because otherwise the computer would not know what to do next if at some step there is a choice (for instance, in @fig-23-12 when it got back to the vertex labeled 2). The following rule seems to be natural.
 
@@ -336,7 +334,7 @@ For a "good" algorithm $\mathcal{A}$, we want that $c_{\mathcal{A}}(m)$ does not
 
 Complexity should be investigated for every algorithm, so that one can also compare different algorithms for the same task. This may often exceed the level in this chapter; accordingly, we shall confine ourselves to a few occasional comments in this direction.
 
-## PROBLEM SET 23.2
+## PROBLEM SET 23.2 {.unnumbered}
 
 **SHORTEST PATHS, MOORE’S BFS (All edges length one)**
 
@@ -357,7 +355,7 @@ Complexity should be investigated for every algorithm, so that one can also comp
 
 10. Find and sketch a Hamiltonian cycle in the graph of a dodecahedron, which has 12 pentagonal faces and 20 vertices (@fig-23-17). This is a problem Hamilton himself considered.
     
-    ![Fig. 483. Dodecahedron graph for Problem 10](../images/chapter23/fig-23-483.png){#fig-23-17 width=25%}
+    ![Dodecahedron graph for Problem 10](../images/chapter23/fig-23-483.png){#fig-23-17 width=25%}
     
 11. Find and sketch a Hamiltonian cycle in Prob. 1.
 12. Does the graph in Prob. 4 have a Hamiltonian cycle?
@@ -366,7 +364,7 @@ Complexity should be investigated for every algorithm, so that one can also comp
 
 13. The postman problem is the problem of finding a closed walk $W: s \to s$ ($s$ the post office) in a graph $G$ with edges $(i, j)$ of length $l_{ij} > 0$ such that every edge of $G$ is traversed at least once and the length of $W$ is minimum. Find a solution for the graph in @fig-23-18 by inspection. (The problem is also called the Chinese postman problem since it was published in the journal *Chinese Mathematics* 1 (1962), 273–277.)
     
-    ![Fig. 484. Problem 13 graph](../images/chapter23/fig-23-484.png){#fig-23-18 width=25%}
+    ![Problem 13 graph](../images/chapter23/fig-23-484.png){#fig-23-18 width=25%}
     
 14. Show that the length of a shortest postman trail is the same for every starting vertex.
 
@@ -375,7 +373,7 @@ Complexity should be investigated for every algorithm, so that one can also comp
 15. An Euler graph $G$ is a graph that has a closed Euler trail. An Euler trail is a trail that contains every edge of $G$ exactly once. Which subgraph with four edges of the graph in Example 1, @sec-graphs-digraphs, is an Euler graph?
 16. Find four different closed Euler trails in @fig-23-19.
     
-    ![Fig. 485. Problem 16 graph](../images/chapter23/fig-23-485.png){#fig-23-19 width=25%}
+    ![Problem 16 graph](../images/chapter23/fig-23-485.png){#fig-23-19 width=25%}
     
 17. Is the graph in @fig-23-18 an Euler graph? Give reason.
 
@@ -395,7 +393,7 @@ We consider the problem of finding shortest paths from a given vertex, denoted b
 
 If $P_j: 1 \to j$ is a shortest path from 1 to $j$ in $G$ and $(i, j)$ is the last edge of $P_j$ (@fig-23-20), then $P_i: 1 \to i$ [obtained by dropping $(i, j)$ from $P_j$] is a shortest path $1 \to i$.
 
-![Fig. 486. Paths P and Pi in Bellman’s minimality principle](../images/chapter23/fig-23-486.png){#fig-23-20}
+![Paths P and Pi in Bellman’s minimality principle](../images/chapter23/fig-23-486.png){#fig-23-20}
 
 **PROOF**  
 Suppose that the conclusion is false. Then there is a path $P_i^*: 1 \to i$ that is shorter than $P_i$. Hence, if we now add $(i, j)$ to $P_i^*$, we get a path $1 \to j$ that is shorter than $P_j$. This contradicts our assumption that $P_j$ is shortest. $\blacksquare$
@@ -427,29 +425,31 @@ We denote by $\mathcal{P}$ and $\mathcal{T}$ the sets of vertices with a permane
 Given a connected graph $G = (V, E)$ with vertices $1, \dots, n$ and edges $(i, j)$ having lengths $l_{ij} > 0$, this algorithm determines the lengths of shortest paths from vertex 1 to the vertices $2, \dots, n$.
 
 **INPUT:** Number of vertices $n$, edges $(i, j)$, and lengths $l_{ij}$
-**OUTPUT:** Lengths $L_j$ of shortest paths $1 	o j$, $j = 2, \dots, n$
+**OUTPUT:** Lengths $L_j$ of shortest paths $1 \to j$, $j = 2, \dots, n$
 
 1. **Initial step**
    Vertex 1 gets PL: $L_1 = 0$.
-   Vertex $j$ ($= 2, \dots, n$) gets TL: $	ilde{L}_j = l_{1j}$ ($= \infty$ if there is no edge $(1, j)$ in $G$).
+   Vertex $j$ ($= 2, \dots, n$) gets TL: $\tilde{L}_j = l_{1j}$ ($= \infty$ if there is no edge $(1, j)$ in $G$).
    Set $\mathcal{P} = \{1\}$, $\mathcal{T} = \{2, 3, \dots, n\}$.
+
 2. **Fixing a permanent label**
-   Find a $k$ in $\mathcal{T}$ for which $	ilde{L}_k$ is minimum, set $L_k = 	ilde{L}_k$. Take the smallest $k$ if there are several. Delete $k$ from $\mathcal{T}$ and include it in $\mathcal{P}$.
+   Find a $k$ in $\mathcal{T}$ for which $\tilde{L}_k$ is minimum, set $L_k = \tilde{L}_k$. Take the smallest $k$ if there are several. Delete $k$ from $\mathcal{T}$ and include it in $\mathcal{P}$.
    If $\mathcal{T} = \emptyset$ (that is, $\mathcal{T}$ is empty) then
        **OUTPUT** $L_2, \dots, L_n$. **Stop**
    Else continue (that is, go to Step 3).
+
 3. **Updating temporary labels**
-   For all $j$ in $\mathcal{T}$, set $	ilde{L}_j = \min \{ 	ilde{L}_j, L_k + l_{kj} \}$ (that is, take the smaller of $	ilde{L}_j$ and $L_k + l_{kj}$ as your new $	ilde{L}_j$).
+   For all $j$ in $\mathcal{T}$, set $\tilde{L}_j = \min \{ \tilde{L}_j, L_k + l_{kj} \}$ (that is, take the smaller of $\tilde{L}_j$ and $L_k + l_{kj}$ as your new $\tilde{L}_j$).
    Go to Step 2.
 **End DIJKSTRA**
 ```
 ***
 
-### EXAMPLE 1 Application of Dijkstra’s Algorithm
+### EXAMPLE Application of Dijkstra’s Algorithm
 
 Applying Dijkstra's algorithm to the graph in @fig-23-21 (a), find shortest paths from vertex 1 to vertices 2, 3, 4.
 
-![Fig. 487. Example 1: (a) Given graph G, (b) Shortest paths in G](../images/chapter23/fig-23-487.png){#fig-23-21}
+![Example 1: (a) Given graph G, (b) Shortest paths in G](../images/chapter23/fig-23-487.png){#fig-23-21}
 
 **Solution.** We list the steps and computations.
 
@@ -457,6 +457,7 @@ Applying Dijkstra's algorithm to the graph in @fig-23-21 (a), find shortest path
 2. $\tilde{L}_3 = \min \{ \tilde{L}_2, \tilde{L}_3, \tilde{L}_4 \} = 5$, $k = 3$, $\mathcal{P} = \{1, 3\}$, $\mathcal{T} = \{2, 4\}$.
 3. $\tilde{L}_2 = \min \{ 8, L_3 + l_{32} \} = \min \{ 8, 5 + 1 \} = 6$.  
    $\tilde{L}_4 = \min \{ 7, L_3 + l_{34} \} = \min \{ 7, \infty \} = 7$.
+
 2. $\tilde{L}_2 = \min \{ \tilde{L}_2, \tilde{L}_4 \} = \min \{ 6, 7 \} = 6$, $k = 2$, $\mathcal{P} = \{1, 2, 3\}$, $\mathcal{T} = \{4\}$.
 3. $\tilde{L}_4 = \min \{ 7, L_2 + l_{24} \} = \min \{ 7, 6 + 2 \} = 7$.
 2. $L_4 = 7$, $k = 4$, $\mathcal{P} = \{1, 2, 3, 4\}$, $\mathcal{T} = \emptyset$.
@@ -468,11 +469,11 @@ Applying Dijkstra's algorithm to the graph in @fig-23-21 (a), find shortest path
 **PROOF**  
 Step 2 requires comparison of elements, first $n - 2$, the next time $n - 3$, etc., a total of $(n - 2)(n - 1)/2$. Step 3 requires the same number of comparisons, a total of $(n - 2)(n - 1)/2$, as well as additions, first $n - 2$, the next time $n - 3$, etc., again a total of $(n - 2)(n - 1)/2$. Hence the total number of operations is $3(n - 2)(n - 1)/2 = O(n^2)$. $\blacksquare$
 
-## PROBLEM SET 23.3
+## PROBLEM SET 23.3 {.unnumbered}
 
 1. The net of roads in @fig-23-22 connecting four villages is to be reduced to minimum length, but so that one can still reach every village from every other village. Which of the roads should be retained? Find the solution (a) by inspection, (b) by Dijkstra's algorithm.
 
-   ![Fig. 488. Problem 1 graph](../images/chapter23/fig-23-488.png){#fig-23-22 width=25%}
+   ![Problem 1 graph](../images/chapter23/fig-23-488.png){#fig-23-22 width=25%}
 
 2. Show that in Dijkstra's algorithm, for $L_k$ there is a path $P: 1 \to k$ of length $L_k$.
 3. Show that in Dijkstra's algorithm, at each instant the demand on storage is light (data for fewer than $n$ edges).
@@ -499,7 +500,7 @@ A **spanning tree** $T$ in a given connected graph $G = (V, E)$ is a tree contai
 
 A **shortest spanning tree** $T$ in a connected graph $G$ (whose edges $(i, j)$ have lengths $l_{ij} > 0$) is a spanning tree for which $\sum l_{ij}$ (sum over all edges of $T$) is minimum compared to $\sum l_{ij}$ for any other spanning tree in $G$.
 
-![Fig. 489. Example of (a) a cycle, (b) a spanning tree in a graph](../images/chapter23/fig-23-489.png){#fig-23-29}
+![Example of (a) a cycle, (b) a spanning tree in a graph](../images/chapter23/fig-23-489.png){#fig-23-29}
 
 Trees are among the most important types of graphs, and they occur in various applications. Familiar examples are family trees and organization charts. Trees can be used to exhibit, organize, or analyze electrical networks, producer–consumer and other business relations, information in database systems, syntactic structure of computer programs, etc. We mention a few specific applications that need no lengthy additional explanations.
 
@@ -527,15 +528,14 @@ Given a connected graph $G = (V, E)$ with vertices $1, 2, \dots, n$ and edges $(
 ```
 ***
 
-### EXAMPLE 1 Application of Kruskal’s Algorithm
+### EXAMPLE Application of Kruskal’s Algorithm
 
 Using Kruskal's algorithm, we shall determine a shortest spanning tree in the graph in @fig-23-30.
 
-![Fig. 490. Graph in Example 1](../images/chapter23/fig-23-490.png){#fig-23-30}
+![Graph in Example 1](../images/chapter23/fig-23-490.png){#fig-23-30}
 
-**Solution.** See Table 23.4. In some of the intermediate stages the edges chosen form a disconnected graph (see @fig-23-31); this is typical. We stop after $n - 1 = 5$ choices since a spanning tree has $n - 1$ edges. In our problem the edges chosen are in the upper part of the list. This is typical of problems of any size; in general, edges farther down in the list have a smaller chance of being chosen. $lacksquare$
+**Solution.** See @tbl-23-4. In some of the intermediate stages the edges chosen form a disconnected graph (see @fig-23-31); this is typical. We stop after $n - 1 = 5$ choices since a spanning tree has $n - 1$ edges. In our problem the edges chosen are in the upper part of the list. This is typical of problems of any size; in general, edges farther down in the list have a smaller chance of being chosen. $\blacksquare$
 
-**Table 23.4 Solution in Example 1**
 | Edge | Length | Choice |
 |---|---|---|
 | $(3, 6)$ | 1 | 1st |
@@ -546,6 +546,8 @@ Using Kruskal's algorithm, we shall determine a shortest spanning tree in the gr
 | $(3, 4)$ | 8 | 5th |
 | $(5, 6)$ | 9 | |
 | $(2, 4)$ | 11 | |
+
+: Solution in Example 1 {#tbl-23-4}
 
 The efficiency of Kruskal's method is greatly increased by double labeling of vertices.
 
@@ -563,11 +565,10 @@ This simplifies rejecting.
 
 If there are several choices for $r_i$, choose the smallest. If subtrees merge (become a single tree), retain the smallest root as the root of the new subtree.
 
-For Example 1 the double-label list is shown in Table 23.5. In storing it, at each instant one may retain only the latest double label. We show all double labels in order to exhibit the process in all its stages. Labels that remain unchanged are not listed again. Underscored are the two 1's that are the common root of vertices 2 and 3, the reason for rejecting the edge $(2, 3)$. By reading for each vertex the latest label we can read from this list that 1 is the vertex we have chosen as a root and the tree is as shown in the last part of @fig-23-31.
+For Example 1 the double-label list is shown in @tbl-23-5. In storing it, at each instant one may retain only the latest double label. We show all double labels in order to exhibit the process in all its stages. Labels that remain unchanged are not listed again. Underscored are the two 1's that are the common root of vertices 2 and 3, the reason for rejecting the edge $(2, 3)$. By reading for each vertex the latest label we can read from this list that 1 is the vertex we have chosen as a root and the tree is as shown in the last part of @fig-23-31.
 
-![Fig. 491. Choice process in Example 1](../images/chapter23/fig-23-491.png){#fig-23-31}
+![Choice process in Example 1](../images/chapter23/fig-23-491.png){#fig-23-31}
 
-**Table 23.5 List of Double Labels in Example 1**
 | Vertex | Choice 1 $(3, 6)$ | Choice 2 $(1, 2)$ | Choice 3 $(1, 3)$ | Choice 4 $(4, 5)$ | Choice 5 $(3, 4)$ |
 |---|---|---|---|---|---|
 | 1 | | (1, 0) | | | |
@@ -577,11 +578,13 @@ For Example 1 the double-label list is shown in Table 23.5. In storing it, at ea
 | 5 | | | | (4, 4) | (1, 4) |
 | 6 | (3, 3) | | (1, 3) | | |
 
+: List of Double Labels in Example 1 {#tbl-23-5}
+
 This is made possible by the predecessor label that each vertex carries. Also, for accepting or rejecting an edge we have to make only one comparison (the roots of the two endpoints of the edge).
 
 Ordering is the more expensive part of the algorithm. It is a standard process in data processing for which various methods have been suggested (see Sorting in Ref. [E25] listed in App. 1). For a complete list of $m$ edges, an algorithm would be $O(m \log_2 m)$, but since the $n - 1$ edges of the tree are most likely to be found earlier, by inspecting the $q$ ($< m$) topmost edges, for such a list of $q$ edges one would have $O(q \log_2 m)$.
 
-## PROBLEM SET 23.4
+## PROBLEM SET 23.4 {.unnumbered}
 
 **1–6 KRUSKAL’S GREEDY ALGORITHM**  
 **Find a shortest spanning tree by Kruskal's algorithm. Sketch it.**
@@ -650,6 +653,7 @@ Given a connected graph $G = (V, E)$ with vertices $1, 2, \dots, n$ and edges $(
 1. **Initial step**
    Set $i(k) = 1, U = \{1\}, S = \emptyset$.
    Label vertex $k$ ($= 2, \dots, n$) with $\lambda_k = l_{1k}$ ($= \infty$ if $G$ has no edge $(1, k)$).
+
 2. **Addition of an edge to the tree $T$**
    Let $\lambda_j$ be the smallest $\lambda_k$ for vertex $k$ not in $U$. Include vertex $j$ in $U$ and edge $(i(j), j)$ in $S$.
    If $U = V$ then compute
@@ -657,6 +661,7 @@ Given a connected graph $G = (V, E)$ with vertices $1, 2, \dots, n$ and edges $(
        **OUTPUT** $S, L(T)$. **Stop**
        [$S$ is the edge set of a shortest spanning tree $T$ in $G$.]
    Else continue (that is, go to Step 3).
+
 3. **Label updating**
    For every $k$ not in $U$, if $l_{jk} < \lambda_k$, then set $\lambda_k = l_{jk}$ and $i(k) = j$.
    Go to Step 2.
@@ -664,28 +669,27 @@ Given a connected graph $G = (V, E)$ with vertices $1, 2, \dots, n$ and edges $(
 ```
 ***
 
-### EXAMPLE 1 Application of Prim’s Algorithm
+### EXAMPLE Application of Prim’s Algorithm
 
 Find a shortest spanning tree in the graph in @fig-23-38 (which is the same as in Example 1, Sec. 23.4, so that we can compare).
 
-![Fig. 492. Graph in Example 1](../images/chapter23/fig-23-492.png){#fig-23-38}
+![Graph in Example 1](../images/chapter23/fig-23-492.png){#fig-23-38}
 
 **Solution.** The steps are as follows.
 
-1. $i(k) = 1$, $U = \{1\}$, $S = \emptyset$, initial labels see Table 23.7.
+1. $i(k) = 1$, $U = \{1\}$, $S = \emptyset$, initial labels see @tbl-23-7.
 2. $\lambda_2 = l_{12} = 2$ is smallest, $U = \{1, 2\}$, $S = \{(1, 2)\}$.
-3. Update labels as shown in Table 23.7, column (I).
+3. Update labels as shown in @tbl-23-7, column (I).
 2. $\lambda_3 = l_{13} = 4$ is smallest, $U = \{1, 2, 3\}$, $S = \{(1, 2), (1, 3)\}$.
-3. Update labels as shown in Table 23.7, column (II).
+3. Update labels as shown in @tbl-23-7, column (II).
 2. $\lambda_6 = l_{36} = 1$ is smallest, $U = \{1, 2, 3, 6\}$, $S = \{(1, 2), (1, 3), (3, 6)\}$.
-3. Update labels as shown in Table 23.7, column (III).
+3. Update labels as shown in @tbl-23-7, column (III).
 2. $\lambda_4 = l_{34} = 8$ is smallest, $U = \{1, 2, 3, 4, 6\}$, $S = \{(1, 2), (1, 3), (3, 4), (3, 6)\}$.
-3. Update labels as shown in Table 23.7, column (IV).
+3. Update labels as shown in @tbl-23-7, column (IV).
 2. $\lambda_5 = l_{45} = 6$ is smallest, $U = V$, $S = \{(1, 2), (1, 3), (3, 4), (3, 6), (4, 5)\}$. Stop.
 
-The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find it interesting to compare the growth process of the present tree with that in Sec. 23.4. $lacksquare$
+The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find it interesting to compare the growth process of the present tree with that in Sec. 23.4. $\blacksquare$
 
-**Table 23.7 Labeling of Vertices in Example 1**
 | Vertex | Initial Label | Relabeling (I) | Relabeling (II) | Relabeling (III) | Relabeling (IV) |
 |---|---|---|---|---|---|
 | 2 | $l_{12} = 2$ | — | — | — | — |
@@ -694,7 +698,9 @@ The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find
 | 5 | $\infty$ | $\infty$ | $\infty$ | $l_{65} = 9$ | $l_{45} = 6$ |
 | 6 | $\infty$ | $\infty$ | $l_{36} = 1$ | — | — |
 
-## PROBLEM SET 23.5
+: Labeling of Vertices in Example 1 {#tbl-23-7}
+
+## PROBLEM SET 23.5 {.unnumbered}
 
 **SHORTEST SPANNING TREES. PRIM’S ALGORITHM**
 
@@ -752,7 +758,7 @@ f & \text{if vertex } i = t,
 $$ {#eq-vertex-cond}
 where $f$ is the total flow (and at $s$ the inflow is zero, whereas at $t$ the outflow is zero). @fig-23-43 illustrates the notation.
 
-![Fig. 493. Notation in (2): inflow and outflow for a vertex i (not s or t)](../images/chapter23/fig-23-493.png){#fig-23-43}
+![Notation in (2): inflow and outflow for a vertex i (not s or t)](../images/chapter23/fig-23-493.png){#fig-23-43}
 
 ### Paths
 
@@ -764,9 +770,9 @@ regardless of their directions in $G$, that forms a path as in a graph (see Sec.
 
 **CAUTION!** Each edge in a network has a given direction, which we cannot change. Accordingly, if $(u, v)$ is a forward edge in a path $v_1 \to v_k$, then $(u, v)$ can become a backward edge only in another path $x_1 \to x_j$ in which it is an edge and is traversed in the opposite direction as one goes from $x_1$ to $x_j$; see @fig-23-45. Keep this in mind, to avoid misunderstandings.
 
-![Fig. 494. Forward edge (u, v) and backward edge (w, v) of a path v1 * vk](../images/chapter23/fig-23-494.png){#fig-23-44}
+![Forward edge (u, v) and backward edge (w, v) of a path v1 * vk](../images/chapter23/fig-23-494.png){#fig-23-44}
 
-![Fig. 495. Edge (u, v) as forward edge in the path v1 * vk and as backward edge in the path x1 * xj](../images/chapter23/fig-23-495.png){#fig-23-45}
+![Edge (u, v) as forward edge in the path v1 * vk and as backward edge in the path x1 * xj](../images/chapter23/fig-23-495.png){#fig-23-45}
 
 ### Flow Augmenting Paths
 
@@ -778,11 +784,11 @@ A flow augmenting path in a network with a given flow $f_{ij}$ on each edge $(i,
 (i) no forward edge is used to capacity; thus $f_{ij} < c_{ij}$ for these;
 (ii) no backward edge has flow 0; thus $f_{ij} > 0$ for these.
 
-### EXAMPLE 1 Flow Augmenting Paths
+### EXAMPLE Flow Augmenting Paths
 
 Find flow augmenting paths in the network in @fig-23-46, where the first number is the capacity and the second number a given flow.
 
-![Fig. 496. Network in Example 1](../images/chapter23/fig-23-496.png){#fig-23-46}
+![Network in Example 1](../images/chapter23/fig-23-496.png){#fig-23-46}
 
 **Solution.** In practical problems, networks are large and one needs a systematic method for augmenting flows, which we discuss in the next section. In our small network, which should help to illustrate and clarify the concepts and ideas, we can find flow augmenting paths by inspection and augment the existing flow $f = 9$ in @fig-23-46. (The outflow from $s$ is $5 + 4 = 9$, which equals the inflow $6 + 3$ into $t$.)
 
@@ -799,15 +805,15 @@ From @fig-23-46 we see that a flow augmenting path $P_1: s \to t$ is $P_1: 1 - 2
 
 We shall now try to increase the flow in this network in @fig-23-46 beyond $f = 12$.
 
-There is another flow augmenting path $P_2: s \to t$, namely, $P_2: 1 - 4 - 5 - 3 - 6$ (@fig-23-47). It shows how a backward edge comes in and how it is handled. Edge $(3, 5)$ is a backward edge. It has flow 2, so that $\Delta_{35} = 2$. We compute $\Delta_{14} = 10 - 4 = 6$, etc. (@fig-23-47) and $\Delta = 2$. Hence we can use $P_2$ for another augmentation to get $f = 12 + 2 = 14$. The new flow is shown in @fig-23-48. No further augmentation is possible. We shall confirm later that $f = 14$ is maximum. $lacksquare$
+There is another flow augmenting path $P_2: s \to t$, namely, $P_2: 1 - 4 - 5 - 3 - 6$ (@fig-23-47). It shows how a backward edge comes in and how it is handled. Edge $(3, 5)$ is a backward edge. It has flow 2, so that $\Delta_{35} = 2$. We compute $\Delta_{14} = 10 - 4 = 6$, etc. (@fig-23-47) and $\Delta = 2$. Hence we can use $P_2$ for another augmentation to get $f = 12 + 2 = 14$. The new flow is shown in @fig-23-48. No further augmentation is possible. We shall confirm later that $f = 14$ is maximum. $\blacksquare$
 
-![Fig. 497. Flow augmenting paths in Example 1](../images/chapter23/fig-23-497.png){#fig-23-47}
+![Flow augmenting paths in Example 1](../images/chapter23/fig-23-497.png){#fig-23-47}
 
 ### Cut Sets
 
 A **cut set** is a set of edges in a network. The underlying idea is simple and natural. If we want to find out what is flowing from $s$ to $t$ in a network, we may cut the network somewhere between $s$ and $t$ (@fig-23-48 shows an example) and see what is flowing in the edges hit by the cut, because any flow from $s$ to $t$ must sometimes pass through some of these edges. These form what is called a cut set. [In @fig-23-48, the cut set consists of the edges $(2, 3)$, $(5, 2)$, $(4, 5)$.] We denote this cut set by $(S, T)$. Here $S$ is the set of vertices on that side of the cut on which $s$ lies ($S = \{s, 2, 4\}$ for the cut in @fig-23-48) and $T$ is the set of the other vertices ($T = \{3, 5, t\}$ in @fig-23-48). We say that a cut partitions the vertex set $V$ into two parts $S$ and $T$. Obviously, the corresponding cut set $(S, T)$ consists of all the edges in the network with one end in $S$ and the other end in $T$.
 
-![Fig. 498. Maximum flow in Example 1](../images/chapter23/fig-23-498.png){#fig-23-48}
+![Maximum flow in Example 1](../images/chapter23/fig-23-498.png){#fig-23-48}
 
 By definition, the **capacity** $\text{cap}(S, T)$ of a cut set $(S, T)$ is the sum of the capacities of all forward edges in $(S, T)$ (forward edges only!), that is, the edges that are directed from $S$ to $T$,
 $$
@@ -848,7 +854,7 @@ $$
 \sum_{i \in S} \sum_{j \in V} (f_{ij} - f_{ji}) = f.
 $$ {#eq-cut-thm-sum}
 
-We claim that in this sum, only the edges belonging to the cut set contribute. Indeed, edges with both ends in $T$ cannot contribute, since we sum only over $i$ in $S$; but edges $(i, j)$ with both ends in $S$ contribute $+f_{ij}$ at one end and $-f_{ij}$ at the other, a total contribution of 0. Hence the left side of (@eq-cut-thm-sum) equals the net flow through the cut set. By (@eq-cut-thm-sum), this is equal to the flow $f$ and proves the theorem. $lacksquare$
+We claim that in this sum, only the edges belonging to the cut set contribute. Indeed, edges with both ends in $T$ cannot contribute, since we sum only over $i$ in $S$; but edges $(i, j)$ with both ends in $S$ contribute $+f_{ij}$ at one end and $-f_{ij}$ at the other, a total contribution of 0. Hence the left side of (@eq-cut-thm-sum) equals the net flow through the cut set. By (@eq-cut-thm-sum), this is equal to the flow $f$ and proves the theorem. $\blacksquare$
 
 This theorem has the following consequence, which we shall also need later in this section.
 
@@ -857,7 +863,7 @@ This theorem has the following consequence, which we shall also need later in th
 A flow $f$ in a network $G$ cannot exceed the capacity of any cut set $(S, T)$ in $G$.
 
 **PROOF**  
-By Theorem 1 the flow $f$ equals the net flow through the cut set, $f = f_1 - f_2$, where $f_1$ is the sum of the flows through the forward edges and $f_2$ ($\ge 0$) is the sum of the flows through the backward edges of the cut set. Thus $f \le f_1$. Now $f_1$ cannot exceed the sum of the capacities of the forward edges; but this sum equals the capacity of the cut set, by definition. Together, $f \le \text{cap}(S, T)$, as asserted. $lacksquare$
+By Theorem 1 the flow $f$ equals the net flow through the cut set, $f = f_1 - f_2$, where $f_1$ is the sum of the flows through the forward edges and $f_2$ ($\ge 0$) is the sum of the flows through the backward edges of the cut set. Thus $f \le f_1$. Now $f_1$ cannot exceed the sum of the capacities of the forward edges; but this sum equals the capacity of the cut set, by definition. Together, $f \le \text{cap}(S, T)$, as asserted. $\blacksquare$
 
 Cut sets will now bring out the full importance of augmenting paths:
 
@@ -875,7 +881,7 @@ c_{ij} & \text{if } (i, j) \text{ is a forward edge of the path } s \to i \to j,
 0 & \text{if } (i, j) \text{ is a backward edge of the path } s \to i \to j.
 \end{cases}
 $$ {#eq-ff-proof-cond}
-Otherwise we could use $(i, j)$ to get a flow augmenting path $s \to i \to j$. Now $(S_0, T_0)$ defines a cut set (since $t$ is in $T_0$; why?). Since by (@eq-ff-proof-cond), forward edges are used to capacity and backward edges carry no flow, the net flow through the cut set $(S_0, T_0)$ equals the sum of the capacities of the forward edges, which is $	ext{cap}(S_0, T_0)$ by definition. This net flow equals the given flow $f$ by Theorem 1. Thus $f = \text{cap}(S_0, T_0)$. We also have $f \le \text{cap}(S_0, T_0)$ by Theorem 2. Hence $f$ must be maximum since we have reached equality. $lacksquare$
+Otherwise we could use $(i, j)$ to get a flow augmenting path $s \to i \to j$. Now $(S_0, T_0)$ defines a cut set (since $t$ is in $T_0$; why?). Since by (@eq-ff-proof-cond), forward edges are used to capacity and backward edges carry no flow, the net flow through the cut set $(S_0, T_0)$ equals the sum of the capacities of the forward edges, which is $\text{cap}(S_0, T_0)$ by definition. This net flow equals the given flow $f$ by Theorem 1. Thus $f = \text{cap}(S_0, T_0)$. We also have $f \le \text{cap}(S_0, T_0)$ by Theorem 2. Hence $f$ must be maximum since we have reached equality. $\blacksquare$
 
 The end of this proof yields another basic result (by Ford and Fulkerson, *Canadian Journal of Mathematics* 8 (1956), 399–404), namely, the so-called:
 
@@ -886,14 +892,14 @@ The maximum flow in any network $G$ equals the capacity of a "minimum cut set" (
 **PROOF**  
 We have just seen that $f = \text{cap}(S_0, T_0)$ for a maximum flow $f$ and a suitable cut set $(S_0, T_0)$. Now by Theorem 2 we also have $f \le \text{cap}(S, T)$ for this $f$ and any cut set $(S, T)$ in $G$. Together, $\text{cap}(S_0, T_0) \le \text{cap}(S, T)$. Hence $(S_0, T_0)$ is a minimum cut set.
 
-The existence of a maximum flow in this theorem follows for rational capacities from the algorithm in the next section and for arbitrary capacities from the Edmonds–Karp BFS also in that section. $lacksquare$
+The existence of a maximum flow in this theorem follows for rational capacities from the algorithm in the next section and for arbitrary capacities from the Edmonds–Karp BFS also in that section. $\blacksquare$
 
 The two basic tools in connection with networks are flow augmenting paths and cut sets. In the next section we show how flow augmenting paths can be used in an algorithm for maximum flows.
 
-## PROBLEM SET 23.6
+## PROBLEM SET 23.6 {.unnumbered}
 
 **1–6 CUT SETS, CAPACITY**  
-**Find $T$ and $	ext{cap}(S, T)$ for:**
+**Find $T$ and $\text{cap}(S, T)$ for:**
 
 1. @fig-23-48, $S = \{1, 2, 4, 5\}$
 2. @fig-23-49, $S = \{1, 2, 3\}$
@@ -902,7 +908,7 @@ The two basic tools in connection with networks are flow augmenting paths and cu
 5. @fig-23-49, $S = \{1, 2, 4, 5\}$
 6. @fig-23-48, $S = \{1, 3, 5\}$
 
-![Fig. 499. Problems 2, 4, and 5](../images/chapter23/fig-23-499.png){#fig-23-49}
+![Problems 2, 4, and 5](../images/chapter23/fig-23-499.png){#fig-23-49}
 
 **7–8 MINIMUM CUT SET**  
 **Find a minimum cut set and its capacity for the network:**
@@ -942,11 +948,11 @@ Flow augmenting paths, as discussed in the last section, are used as the basic t
 
 In Step 1, an initial flow may be given. In Step 3, a vertex $j$ can be labeled if there is an edge $(i, j)$ with $i$ labeled and
 $$
-c_{ij} > f_{ij} \quad (	ext{"forward edge"})
+c_{ij} > f_{ij} \quad (\text{"forward edge"})
 $$
 or if there is an edge $(j, i)$ with $i$ labeled and
 $$
-f_{ji} > 0 \quad (	ext{"backward edge"}).
+f_{ji} > 0 \quad (\text{"backward edge"}).
 $$
 
 To scan a labeled vertex $i$ means to label every unlabeled vertex $j$ adjacent to $i$ that can be labeled. Before scanning a labeled vertex $i$, scan all the vertices that got labeled before $i$. This BFS (Breadth First Search) strategy was suggested by Edmonds and Karp in 1972 (*Journal of the Association for Computing Machinery* 19, 248–264). It has the effect that one gets shortest possible augmenting paths.
@@ -954,7 +960,7 @@ To scan a labeled vertex $i$ means to label every unlabeled vertex $j$ adjacent 
 **Table 23.8 Ford–Fulkerson Algorithm for Maximum Flow**
 
 ```{.algorithm}
-**ALGORITHM FORD–FULKERSON [G = (V, E), 	ext{vertices } 1 (= s), \dots, n (= t), 	ext{edges } (i, j), c_{ij}]**
+**ALGORITHM FORD–FULKERSON [G = (V, E), \text{vertices } 1 (= s), \dots, n (= t), \text{edges } (i, j), c_{ij}]**
 
 This algorithm computes the maximum flow in a network $G$ with source $s$, sink $t$, and capacities $c_{ij} > 0$ of the edges $(i, j)$.
 
@@ -966,9 +972,9 @@ This algorithm computes the maximum flow in a network $G$ with source $s$, sink 
 3. Find a labeled vertex $i$ that has not yet been scanned. Scan $i$ as follows. For every unlabeled adjacent vertex $j$:
    - If $c_{ij} > f_{ij}$, compute
      $$
-     \Delta_{ij} = c_{ij} - f_{ij} \quad 	ext{and} \quad \Delta_j = egin{cases}
-     \Delta_{ij} & 	ext{if } i = 1 \
-     \min(\Delta_i, \Delta_{ij}) & 	ext{if } i > 1
+     \Delta_{ij} = c_{ij} - f_{ij} \quad \text{and} \quad \Delta_j = \begin{cases}
+     \Delta_{ij} & \text{if } i = 1 \\
+     \min(\Delta_i, \Delta_{ij}) & \text{if } i > 1
      \end{cases}
      $$
      and label $j$ with a **forward label** $(i^+, \Delta_j)$.
@@ -980,9 +986,11 @@ This algorithm computes the maximum flow in a network $G$ with source $s$, sink 
    
    If no such $j$ exists, then **OUTPUT** $f$. **Stop**. ($f$ is the maximum flow.)  
    Else continue (that is, go to Step 4).
-4. Repeat Step 3 until $t$ is reached. (This gives a flow augmenting path $P: s 	o t$.)  
+
+4. Repeat Step 3 until $t$ is reached. (This gives a flow augmenting path $P: s \to t$.)  
    If it is impossible to reach $t$, then **OUTPUT** $f$. **Stop**. ($f$ is the maximum flow.)  
    Else continue (that is, go to Step 5).
+
 5. Backtrack the path $P$, using the labels.
 6. Using $P$, augment the existing flow by $\Delta_t$. Set $f = f + \Delta_t$.
 7. Remove all labels from vertices $2, \dots, n$. Go to Step 3.
@@ -990,7 +998,7 @@ This algorithm computes the maximum flow in a network $G$ with source $s$, sink 
 **End FORD–FULKERSON**
 ```
 
-### EXAMPLE 1 Ford–Fulkerson Algorithm
+### EXAMPLE Ford–Fulkerson Algorithm
 
 Applying the Ford–Fulkerson algorithm, determine the maximum flow for the network in @fig-23-56 (which is the same as that in Example 1, @sec-flows, so that we can compare).
 
@@ -999,22 +1007,25 @@ Applying the Ford–Fulkerson algorithm, determine the maximum flow for the netw
 1. An initial flow $f = 9$ is given.
 2. Label $s$ ($= 1$) by $\emptyset$. Mark $2, 3, 4, 5, 6$ "unlabeled."
 
-![Fig. 500. Network in Example 1 with capacities (first numbers) and given flow](../images/chapter23/fig-23-500.png){#fig-23-56}
+![Network in Example 1 with capacities (first numbers) and given flow](../images/chapter23/fig-23-500.png){#fig-23-56}
 
 3. **Scan 1.**  
    Compute $\Delta_{12} = 20 - 5 = 15 = \Delta_2$. Label 2 by $(1^+, 15)$.  
    Compute $\Delta_{14} = 10 - 4 = 6 = \Delta_4$. Label 4 by $(1^+, 6)$.
+
 4. **Scan 2.**  
    Compute $\Delta_{23} = 11 - 8 = 3$, $\Delta_3 = \min(\Delta_2, 3) = 3$. Label 3 by $(2^+, 3)$.  
    Compute $\Delta_5 = \min(\Delta_2, 3) = 3$. Label 5 by $(2^-, 3)$.  
    **Scan 3.**  
    Compute $\Delta_{36} = 13 - 6 = 7$, $\Delta_6 = \Delta_t = \min(\Delta_3, 7) = 3$. Label 6 by $(3^+, 3)$.
+
 5. $P: 1 - 2 - 3 - 6 \ (= t)$ is a flow augmenting path.
 6. $\Delta_t = 3$. Augmentation gives $f_{12} = 8$, $f_{23} = 11$, $f_{36} = 9$, other $f_{ij}$ unchanged. Augmented flow $f = 9 + 3 = 12$.
 7. Remove labels on vertices $2, \dots, 6$. Go to Step 3.
 3. **Scan 1.**  
    Compute $\Delta_{12} = 20 - 8 = 12 = \Delta_2$. Label 2 by $(1^+, 12)$.  
    Compute $\Delta_{14} = 10 - 4 = 6 = \Delta_4$. Label 4 by $(1^+, 6)$.
+
 4. **Scan 2.**  
    Compute $\Delta_5 = \min(\Delta_2, 3) = 3$. Label 5 by $(2^-, 3)$.  
    **Scan 4.** [No vertex left for labeling.]  
@@ -1022,15 +1033,16 @@ Applying the Ford–Fulkerson algorithm, determine the maximum flow for the netw
    Compute $\Delta_3 = \min(\Delta_5, 2) = 2$. Label 3 by $(5^-, 2)$.  
    **Scan 3.**  
    Compute $\Delta_{36} = 13 - 9 = 4$, $\Delta_6 = \min(\Delta_3, 4) = 2$. Label 6 by $(3^+, 2)$.
+
 5. $P: 1 - 2 - 5 - 3 - 6 \ (= t)$ is a flow augmenting path.
 6. $\Delta_t = 2$. Augmentation gives $f_{12} = 10$, $f_{32} = 1$, $f_{35} = 0$, $f_{36} = 11$, other $f_{ij}$ unchanged. Augmented flow $f = 12 + 2 = 14$.
 7. Remove labels on vertices $2, \dots, 6$. Go to Step 3.
 
-One can now scan 1 and then scan 2, as before, but in scanning 4 and then 5 one finds that no vertex is left for labeling. Thus one can no longer reach $t$. Hence the flow obtained (@fig-23-57) is maximum, in agreement with our result in the last section. $lacksquare$
+One can now scan 1 and then scan 2, as before, but in scanning 4 and then 5 one finds that no vertex is left for labeling. Thus one can no longer reach $t$. Hence the flow obtained (@fig-23-57) is maximum, in agreement with our result in the last section. $\blacksquare$
 
-![Fig. 501. Maximum flow in Example 1](../images/chapter23/fig-23-501.png){#fig-23-57}
+![Maximum flow in Example 1](../images/chapter23/fig-23-501.png){#fig-23-57}
 
-## PROBLEM SET 23.7
+## PROBLEM SET 23.7 {.unnumbered}
 
 1. Do the computations indicated near the end of Example 1 in detail.
 2. Solve Example 1 by Ford–Fulkerson with initial flow 0. Is it more work than in Example 1?
@@ -1052,13 +1064,13 @@ One can now scan 1 and then scan 2, as before, but in scanning 4 and then 5 one 
 13. Are the consecutive flow augmenting paths produced by Ford–Fulkerson unique?
 14. If the Ford–Fulkerson algorithm stops without reaching $t$, show that the edges with one end labeled and the other end unlabeled form a cut set $(S, T)$ whose capacity equals the maximum flow.
 15. Find a minimum cut set in @fig-23-56 and its capacity.
-16. Show that in a network $G$ with all $c_{ij} = 1$, the maximum flow equals the number of edge-disjoint paths $s 	o t$.
+16. Show that in a network $G$ with all $c_{ij} = 1$, the maximum flow equals the number of edge-disjoint paths $s \to t$.
 17. In Prob. 15, the cut set contains precisely all forward edges used to capacity by the maximum flow (@fig-23-57). Is this just by chance?
-18. Show that in a network $G$ with capacities all equal to 1, the capacity of a minimum cut set $(S, T)$ equals the minimum number $q$ of edges whose deletion destroys all directed paths $s 	o t$. (A directed path $v 	o w$ is a path in which each edge has the direction in which it is traversed in going from $v$ to $w$.)
+18. Show that in a network $G$ with capacities all equal to 1, the capacity of a minimum cut set $(S, T)$ equals the minimum number $q$ of edges whose deletion destroys all directed paths $s \to t$. (A directed path $v \to w$ is a path in which each edge has the direction in which it is traversed in going from $v$ to $w$.)
 19. **Several sources and sinks.** If a network has several sources $s_1, \dots, s_k$, show that it can be reduced to the case of a single-source network by introducing a new vertex $s$ and connecting $s$ to $s_1, \dots, s_k$ by $k$ edges of capacity $\infty$. Similarly if there are several sinks. Illustrate this idea by a network with two sources and two sinks.
 20. Find the maximum flow in the network in @fig-23-59 with two sources (factories) and two sinks (consumers).
 
-![Fig. 502. Problem 20](../images/chapter23/fig-23-502.png){#fig-23-59}
+![Problem 20](../images/chapter23/fig-23-502.png){#fig-23-59}
 
 ## Bipartite Graphs. Assignment Problems {#sec-bipartite}
 
@@ -1068,7 +1080,7 @@ A **bipartite graph** $G = (V, E)$ is a graph in which the vertex set $V$ is par
 
 @fig-23-60 shows an illustration. $V$ consists of seven elements, three workers $a, b, c$, making up the set $S$, and four jobs $1, 2, 3, 4$, making up the set $T$. The edges indicate that worker $a$ can do the jobs $1$ and $2$, worker $b$ the jobs $1, 2, 3$, and worker $c$ the job $4$. The problem is to assign one job to each worker so that every worker gets one job to do. This suggests the next concept, as follows.
 
-![Fig. 503. Bipartite graph in the assignment of a set $S = \{a, b, c\}$ of workers to a set $T = \{1, 2, 3, 4\}$ of jobs](../images/chapter23/fig-23-503.png){#fig-23-60}
+![Bipartite graph in the assignment of a set $S = \{a, b, c\}$ of workers to a set $T = \{1, 2, 3, 4\}$ of jobs](../images/chapter23/fig-23-503.png){#fig-23-60}
 
 ### DEFINITION: Maximum Cardinality Matching {#def-max-cardinality-matching}
 
@@ -1082,7 +1094,7 @@ We now want to show how one can stepwise increase the cardinality of a matching 
 
 An **alternating path** is a path that consists alternately of edges in $M$ and not in $M$ (@fig-23-61 (A)). An **augmenting path** is an alternating path both of whose endpoints ($a$ and $b$ in @fig-23-61 (B)) are exposed. By dropping from the matching $M$ the edges that are on an augmenting path $P$ (two edges in @fig-23-61 (B)) and adding to $M$ the other edges of $P$ (three in the figure), we get a new matching, with one more edge than $M$. This is how we use an augmenting path in augmenting a given matching by one edge. We assert that this will always lead, after a number of steps, to a maximum cardinality matching. Indeed, the basic role of augmenting paths is expressed in the following theorem.
 
-![Fig. 504. Alternating and augmenting paths. Heavy edges are those belonging to a matching M](../images/chapter23/fig-23-504.png){#fig-23-61}
+![Alternating and augmenting paths. Heavy edges are those belonging to a matching M](../images/chapter23/fig-23-504.png){#fig-23-61}
 
 ### THEOREM 1 Augmenting Path Theorem for Bipartite Matching {#thm-augmenting-path-matching}
 
@@ -1095,9 +1107,9 @@ A matching $M$ in a bipartite graph $G = (S, T; E)$ is of maximum cardinality if
 
 (A) A component of $H$ can be a closed path with an even number of edges (in the case of an odd number, two edges from $M$ or two from $M^*$ would meet, violating the matching property). See (A) in @fig-23-62.
 
-(B) A component of $H$ can be an open path $P$ with the same number of edges from $M$ and edges from $M^*$, for the following reason. $P$ must be alternating, that is, an edge of $M$ is followed by an edge of $M^*$, etc. (since $M$ and $M^*$ are matchings). Now if $P$ had an edge more from $M^*$, then $P$ would be augmenting for $M$ [see (B2) in @fig-23-62], contradicting our assumption that there is no augmenting path for $M$. If $P$ had an edge more from $M$, it would be augmenting for $M^*$ [see (B3) in @fig-23-62], violating the maximum cardinality of $M^*$, by part (a) of this proof. Hence in each component of $H$, the two matchings have the same number of edges. Adding to this the number of edges that belong to both $M$ and $M^*$ (which we left aside when we made up $H$), we conclude that $M$ and $M^*$ must have the same number of edges. Since $M^*$ is of maximum cardinality, this shows that the same holds for $M$, as we wanted to prove. $lacksquare$
+(B) A component of $H$ can be an open path $P$ with the same number of edges from $M$ and edges from $M^*$, for the following reason. $P$ must be alternating, that is, an edge of $M$ is followed by an edge of $M^*$, etc. (since $M$ and $M^*$ are matchings). Now if $P$ had an edge more from $M^*$, then $P$ would be augmenting for $M$ [see (B2) in @fig-23-62], contradicting our assumption that there is no augmenting path for $M$. If $P$ had an edge more from $M$, it would be augmenting for $M^*$ [see (B3) in @fig-23-62], violating the maximum cardinality of $M^*$, by part (a) of this proof. Hence in each component of $H$, the two matchings have the same number of edges. Adding to this the number of edges that belong to both $M$ and $M^*$ (which we left aside when we made up $H$), we conclude that $M$ and $M^*$ must have the same number of edges. Since $M^*$ is of maximum cardinality, this shows that the same holds for $M$, as we wanted to prove. $\blacksquare$
 
-![Fig. 505. Proof of the augmenting path theorem for bipartite matching](../images/chapter23/fig-23-505.png){#fig-23-62}
+![Proof of the augmenting path theorem for bipartite matching](../images/chapter23/fig-23-505.png){#fig-23-62}
 
 This theorem suggests the algorithm in Table 23.9 for obtaining augmenting paths, in which vertices are labeled for the purpose of backtracking paths. Such a label is in addition to the number of the vertex, which is also retained. Clearly, to get an augmenting path, one must start from an exposed vertex, and then trace an alternating path until one arrives at another exposed vertex. After Step 3 all vertices in $S$ are labeled. In Step 4, the set $T$ contains at least one exposed vertex, since otherwise we would have stopped at Step 1.
 
@@ -1114,8 +1126,10 @@ This algorithm determines a maximum cardinality matching $M$ in a bipartite grap
 1. If there is no exposed vertex in $S$, then:
    **OUTPUT** $M$. **Stop**. ($M$ is of maximum cardinality in $G$.)  
    Else label all exposed vertices in $S$ with $\emptyset$.
+
 2. For each $i \in S$ and edge $(i, j) 
 otin M$, label $j$ with $i$, unless already labeled.
+
 3. For each nonexposed $j \in T$, label $i$ with $j$, where $i$ is the other end of the unique edge $(i, j) \in M$.
 4. Backtrack the alternating path $P$ ending on an exposed vertex in $T$ by using the labels on the vertices.
 5. If no $P$ in Step 4 is augmenting, then:
@@ -1127,11 +1141,11 @@ otin M$, label $j$ with $i$, unless already labeled.
 **End MATCHING**
 ```
 
-### EXAMPLE 1 Maximum Cardinality Matching
+### EXAMPLE Maximum Cardinality Matching
 
 Is the matching $M_1$ in @fig-23-63 (a) of maximum cardinality? If not, augment it until maximum cardinality is reached.
 
-![Fig. 506. Example 1: (a) Given graph and matching $M_1$, (b) Matching $M_2$ and new labels](../images/chapter23/fig-23-506.png){#fig-23-63}
+![Example 1: (a) Given graph and matching $M_1$, (b) Matching $M_2$ and new labels](../images/chapter23/fig-23-506.png){#fig-23-63}
 
 **Solution.** We apply the algorithm.
 
@@ -1139,17 +1153,20 @@ Is the matching $M_1$ in @fig-23-63 (a) of maximum cardinality? If not, augment 
 2. Label $7$ with $1$. Label $5, 6, 8$ with $3$.
 3. Label $2$ with $6$, and $3$ with $7$.  
    [All vertices are now labeled as shown in @fig-23-63 (a).]
+
 4. $P_1: 1 - 7 - 3 - 5$. [By backtracking, $P_1$ is augmenting.]  
    $P_2: 1 - 7 - 3 - 8$. [$P_2$ is augmenting.]
+
 5. Augment $M_1$ by using $P_1$, dropping $(3, 7)$ from $M_1$ and including $(1, 7)$ and $(3, 5)$. Remove all labels. Go to Step 1.  
    @fig-23-63 (b) shows the resulting matching $M_2 = \{(1, 7), (2, 6), (3, 5)\}$.
+
 1. Label $4$ with $\emptyset$.
 2. Label $7$ with $2$. Label $6$ and $8$ with $3$.
 3. Label $1$ with $7$, and $2$ with $6$, and $3$ with $5$.
 4. $P_3: 5 - 3 - 8$. [$P_3$ is alternating but not augmenting.]
-5. Stop. $M_2$ is of maximum cardinality (namely, 3). $lacksquare$
+5. Stop. $M_2$ is of maximum cardinality (namely, 3). $\blacksquare$
 
-## PROBLEM SET 23.8
+## PROBLEM SET 23.8 {.unnumbered}
 
 **1–7 BIPARTITE OR NOT?**  
 **If your answer is yes, find $S$ and $T$:**
@@ -1201,7 +1218,7 @@ Is the matching $M_1$ in @fig-23-63 (a) of maximum cardinality? If not, augment 
 25. Find a graph, as simple as possible, that cannot be vertex colored with three colors. Why is this of interest in connection with Prob. 24?
 26. **Edge coloring.** The edge chromatic number $\chi_e(G)$ of a graph $G$ is the minimum number of colors needed for coloring the edges of $G$ so that incident edges get different colors. Clearly, $\chi_e(G) \ge \max d(u)$, where $d(u)$ is the degree of vertex $u$. If $G = (S, T; E)$ is bipartite, the equality sign holds. Prove this for $K_{n,n}$ the complete (cf. @sec-graphs-digraphs) bipartite graph $G = (S, T, E)$ with $S$ and $T$ consisting of $n$ vertices each.
 
-## Chapter 23 Review Questions and Problems {#sec-review-questions}
+## Chapter 23 Review Questions and Problems {#sec-review-questions .unnumbered}
 
 1. What is a graph, a digraph, a cycle, a tree?
 2. State some typical problems that can be modeled and solved by graphs or digraphs.
@@ -1272,7 +1289,7 @@ Is the matching $M_1$ in @fig-23-63 (a) of maximum cardinality? If not, augment 
     
     ![Graph for Problem 24](../images/chapter23/fig-23-82.png){#fig-23-82 width=25%}
 
-## Summary of Chapter 23 {#sec-ch23-summary}
+## Summary of Chapter 23 {#sec-ch23-summary .unnumbered}
 
 ### Graphs. Combinatorial Optimization
 

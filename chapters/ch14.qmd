@@ -1,7 +1,3 @@
----
-title: "Complex Integration"
----
-
 # Complex Integration {#sec-complex-integration}
 
 @sec-complex-numbers-and-functions laid the groundwork for the study of complex analysis, covered complex numbers in the complex plane, limits, and differentiation, and introduced the most important concept of analyticity. A complex function is analytic in some domain if it is differentiable in that domain. Complex analysis deals with such functions and their applications. The Cauchy–Riemann equations, in @sec-cauchy-riemann, were the heart of @sec-complex-numbers-and-functions and allowed a means of checking whether a function is indeed analytic. In that section, we also saw that analytic functions satisfy Laplace’s equation, the most important PDE in physics.
@@ -47,9 +43,9 @@ $$
 $$
 (see @fig-14-01). Here we use a dot since a prime denotes the derivative with respect to $z$.
 
-![Fig. 339. Tangent vector $\dot{z}(t)$ of a curve $C$ in the complex plane given by $z(t)$. The arrowhead on the curve indicates the positive sense (sense of increasing $t$)](../images/chapter14/fig-14-01.png){#fig-14-01}
+![Tangent vector $\dot{z}(t)$ of a curve $C$ in the complex plane given by $z(t)$. The arrowhead on the curve indicates the positive sense (sense of increasing $t$)](../images/chapter14/fig-14-01.png){#fig-14-01}
 
-![Fig. 340. Complex line integral](../images/chapter14/fig-14-02.png){#fig-14-02}
+![Complex line integral](../images/chapter14/fig-14-02.png){#fig-14-02}
 
 ### Definition of the Complex Line Integral
 
@@ -91,7 +87,7 @@ $$
 \int_C f(z) \, dz = \int_{C_1} f(z) \, dz + \int_{C_2} f(z) \, dz.
 $$ {#eq-14-1-6}
 
-![Fig. 341. Partitioning of path [formula (6)]](../images/chapter14/fig-14-03.png){#fig-14-03}
+![Partitioning of path [formula (6)]](../images/chapter14/fig-14-03.png){#fig-14-03}
 
 ### Existence of the Complex Line Integral
 
@@ -140,23 +136,23 @@ This theorem will be proved in the next section.
 
 Simple connectedness is quite essential in Theorem 1, as we shall see in Example 5. Since analytic functions are our main concern, and since differentiation formulas will often help in finding $F(z)$ for a given $f(z) = F'(z)$, the present method is of great practical interest. If $f(z)$ is entire (@sec-exponential-function), we can take for $D$ the complex plane (which is certainly simply connected).
 
-### EXAMPLE 1
+### EXAMPLE
 $$
 \int_0^{1+i} z^2 \, dz = \left. \frac{1}{3} z^3 \right|_0^{1+i} = \frac{1}{3}(1+i)^3 = -\frac{2}{3} + \frac{2}{3}i
 $$
 
-### EXAMPLE 2
+### EXAMPLE
 $$
 \int_{-\pi i}^{\pi i} \cos z \, dz = \left. \sin z \right|_{-\pi i}^{\pi i} = 2 \sin \pi i = 2i \sinh \pi \approx 23.097i
 $$
 
-### EXAMPLE 3
+### EXAMPLE
 $$
 \int_{8 + \pi i}^{8 - 3\pi i} e^{z/2} \, dz = \left. 2e^{z/2} \right|_{8 + \pi i}^{8 - 3\pi i} = 2(e^{4 - 3\pi i / 2} - e^{4 + \pi i / 2}) = 0
 $$
 since $e^z$ is periodic with period $2\pi i$.
 
-### EXAMPLE 4
+### EXAMPLE
 $$
 \int_{-i}^i \frac{dz}{z} = \text{Ln } i - \text{Ln }(-i) = i\frac{\pi}{2} - \left(-i\frac{\pi}{2}\right) = i\pi.
 $$
@@ -185,7 +181,7 @@ $$
 (C) Substitute $z(t)$ for every $z$ in $f(z)$ (hence $x(t)$ for $x$ and $y(t)$ for $y$).  
 (D) Integrate $f[z(t)]\dot{z}(t)$ over $t$ from $a$ to $b$.
 
-### EXAMPLE 5 A Basic Result: Integral of $1/z$ Around the Unit Circle
+### EXAMPLE A Basic Result: Integral of $1/z$ Around the Unit Circle
 We show that by integrating $1/z$ counterclockwise around the unit circle (the circle of radius 1 and center 0; see @sec-derivative-analytic-function) we obtain
 $$
 \oint_C \frac{dz}{z} = 2\pi i \quad (C \text{ the unit circle, counterclockwise}).
@@ -208,10 +204,10 @@ Check this result by using $z(t) = \cos t + i \sin t$.
 
 Simple connectedness is essential in Theorem 1. Equation @eq-14-1-9 in Theorem 1 gives 0 for any closed path because then $z_1 = z_0$, so that $F(z_1) - F(z_0) = 0$. Now $1/z$ is not analytic at $z = 0$. But any simply connected domain containing the unit circle must contain $z = 0$, so that Theorem 1 does not apply—it is not enough that $1/z$ is analytic in an annulus, say, $1/2 < |z| < 3/2$, because an annulus is not simply connected! $\square$
 
-### EXAMPLE 6 Integral of $1/z^m$ with Integer Power $m$
+### EXAMPLE Integral of $1/z^m$ with Integer Power $m$
 Let $f(z) = (z - z_0)^m$ where $m$ is an integer and $z_0$ a constant. Integrate counterclockwise around the circle $C$ of radius $\rho$ with center at $z_0$ (see @fig-14-04).
 
-![Fig. 342. Path in Example 6](../images/chapter14/fig-14-04.png){#fig-14-04}
+![Path in Example 6](../images/chapter14/fig-14-04.png){#fig-14-04}
 
 **Solution.** We may represent $C$ in the form
 $$
@@ -236,10 +232,10 @@ $$ {#eq-14-1-12}
 
 **Dependence on path.** Now comes a very important fact. If we integrate a given function $f(z)$ from a point $z_0$ to a point $z_1$ along different paths, the integrals will in general have different values. In other words, a complex line integral depends not only on the endpoints of the path but in general also on the path itself. The next example gives a first impression of this, and a systematic discussion follows in the next section.
 
-### EXAMPLE 7 Integral of a Nonanalytic Function. Dependence on Path
+### EXAMPLE Integral of a Nonanalytic Function. Dependence on Path
 Integrate $f(z) = \text{Re } z = x$ from 0 to $1 + 2i$ (a) along $C^*$ in @fig-14-05, (b) along $C$ consisting of $C_1$ and $C_2$.
 
-![Fig. 343. Paths in Example 7](../images/chapter14/fig-14-05.png){#fig-14-05}
+![Paths in Example 7](../images/chapter14/fig-14-05.png){#fig-14-05}
 
 **Solution.**  
 (a) $C^*$ can be represented by $z(t) = t + 2it \quad (0 \le t \le 1)$. Hence $\dot{z}(t) = 1 + 2i$ and $f[z(t)] = x(t) = t$ on $C^*$. We now calculate
@@ -275,14 +271,14 @@ Now $|\Delta z_m|$ is the length of the chord whose endpoints are $z_{m-1}$ and 
 
 We cannot see from @eq-14-1-13 how close to the bound $ML$ the actual absolute value of the integral is, but this will be no handicap in applying @eq-14-1-13. For the time being we explain the practical use of @eq-14-1-13 by a simple example.
 
-### EXAMPLE 8 Estimation of an Integral
+### EXAMPLE Estimation of an Integral
 Find an upper bound for the absolute value of the integral
 $$
 \int_C z^2 \, dz, \quad C \text{ the straight-line segment from 0 to } 1+i $$
 
 (see @fig-14-06).
 
-![Fig. 344. Path in Example 8](../images/chapter14/fig-14-06.png){#fig-14-06}
+![Path in Example 8](../images/chapter14/fig-14-06.png){#fig-14-06}
 
 **Solution.** $L = \sqrt{2}$ and $|f(z)| = |z^2| \le 2$ on $C$ gives by @eq-14-1-13
 $$
@@ -292,7 +288,7 @@ The absolute value of the integral is $|-2/3 + 2i/3| = \frac{2}{3}\sqrt{2} \appr
 
 **Summary on Integration.** Line integrals of $f(z)$ can always be evaluated by @eq-14-1-10, using a representation @eq-14-1-1 of the path of integration. If $f(z)$ is analytic, indefinite integration by @eq-14-1-9 as in calculus will be simpler (proof in the next section).
 
-## PROBLEM SET 14.1 {#sec-problem-set-14-1}
+## PROBLEM SET 14.1 {#sec-problem-set-14-1 .unnumbered}
 
 ### 1–10 FIND THE PATH and sketch it.
 1. $z(t) = (1 + i)t \quad (2 \le t \le 5)$
@@ -320,6 +316,7 @@ The absolute value of the integral is $|-2/3 + 2i/3| = \frac{2}{3}\sqrt{2} \appr
 
 ### 21–30 INTEGRATION
 Integrate by the first method or state why it does not apply and use the second method. Show the details.
+
 21. $\int_C \text{Re } z \, dz$, $C$ the shortest path from $1 + i$ to $3 + 3i$
 22. $\int_C \text{Re } z \, dz$, $C$ the parabola $y = 1 + \frac{1}{2}(x - 1)^2$ from $1 + i$ to $3 + 3i$
 23. $\int_C e^z \, dz$, $C$ the shortest path from $\pi i$ to $2\pi i$
@@ -352,13 +349,13 @@ Let us continue our discussion of simple connectedness which we started in @sec-
 
 1. **A simple closed path** is a closed path (defined in @sec-line-integral) that does not intersect or touch itself as shown in @fig-14-07. For example, a circle is simple, but a curve shaped like an 8 is not simple.
 
-![Fig. 345. Closed paths](../images/chapter14/fig-14-07.png){#fig-14-07}
+![Closed paths](../images/chapter14/fig-14-07.png){#fig-14-07}
 
 2. **A simply connected domain** $D$ in the complex plane is a domain (@sec-derivative-analytic-function) such that every simple closed path in $D$ encloses only points of $D$. Examples: The interior of a circle ("open disk"), ellipse, or any simple closed curve. A domain that is not simply connected is called **multiply connected**. Examples: An annulus (@sec-derivative-analytic-function), a disk without the center, for example, $0 < |z| < 1$. See also @fig-14-08.
 
 More precisely, a bounded domain $D$ (that is, a domain that lies entirely in some circle about the origin) is called **$p$-fold connected** if its boundary consists of $p$ closed connected sets without common points. These sets can be curves, segments, or single points (such as $z = 0$ for $0 < |z| < 1$, for which $p = 2$). Thus, $D$ has $p - 1$ "holes," where "hole" may also mean a segment or even a single point. Hence an annulus is doubly connected ($p = 2$).
 
-![Fig. 346. Simply and multiply connected domains](../images/chapter14/fig-14-08.png){#fig-14-08}
+![Simply and multiply connected domains](../images/chapter14/fig-14-08.png){#fig-14-08}
 
 ### THEOREM 1 Cauchy’s Integral Theorem
 If $f(z)$ is analytic in a simply connected domain $D$, then for every simple closed path $C$ in $D$,
@@ -367,35 +364,35 @@ $$
 $$ {#eq-14-2-1}
 See @fig-14-09.
 
-![Fig. 347. Cauchy’s integral theorem](../images/chapter14/fig-14-09.png){#fig-14-09}
+![Cauchy’s integral theorem](../images/chapter14/fig-14-09.png){#fig-14-09}
 
 Before we prove the theorem, let us consider some examples in order to really understand what is going on. A simple closed path is sometimes called a **contour** and an integral over such a path a **contour integral**. Thus, @eq-14-2-1 and our examples involve contour integrals.
 
-### EXAMPLE 1 Entire Functions
+### EXAMPLE Entire Functions
 $$
 \oint_C e^z \, dz = 0, \quad \oint_C \cos z \, dz = 0, \quad \oint_C z^n \, dz = 0 \quad (n = 0, 1, \dots)
 $$
 for any closed path, since these functions are entire (analytic for all $z$).
 
-### EXAMPLE 2 Points Outside the Contour Where $f(z)$ is Not Analytic
+### EXAMPLE Points Outside the Contour Where $f(z)$ is Not Analytic
 $$
 \oint_C \sec z \, dz = 0, \quad \oint_C \frac{dz}{z^2 + 4} = 0
 $$
 where $C$ is the unit circle. $\sec z = 1/\cos z$ is not analytic at $z = \pm\pi/2, \pm3\pi/2, \dots$, but all these points lie outside $C$; none lies on $C$ or inside $C$. Similarly for the second integral, whose integrand is not analytic at $z = \pm 2i$ outside $C$. $\square$
 
-### EXAMPLE 3 Nonanalytic Function
+### EXAMPLE Nonanalytic Function
 $$
 \oint_C \bar{z} \, dz = \int_0^{2\pi} e^{-it} i e^{it} \, dt = 2\pi i
 $$
 where $C: z(t) = e^{it}$ is the unit circle. This does not contradict Cauchy’s theorem because $f(z) = \bar{z}$ is not analytic. $\square$
 
-### EXAMPLE 4 Analyticity Sufficient, Not Necessary
+### EXAMPLE Analyticity Sufficient, Not Necessary
 $$
 \oint_C \frac{dz}{z^2} = 0
 $$
 where $C$ is the unit circle. This result does not follow from Cauchy’s theorem, because $f(z) = 1/z^2$ is not analytic at $z = 0$. Hence the condition that $f$ be analytic in $D$ is sufficient rather than necessary for @eq-14-2-1 to be true. $\square$
 
-### EXAMPLE 5 Simple Connectedness Essential
+### EXAMPLE Simple Connectedness Essential
 $$
 \oint_C \frac{dz}{z} = 2\pi i
 $$
@@ -436,19 +433,19 @@ $$
 $$ {#eq-14-2-2}
 (see @fig-14-10). This proves the theorem for paths that have only the endpoints in common. For paths that have finitely many further common points, apply the present argument to each “loop” (portions of $C_1$ and $C_2$ between consecutive common points; four loops in @fig-14-12). For paths with infinitely many common points we would need additional argumentation not to be presented here. $\square$
 
-![Fig. 348. Formula (2)](../images/chapter14/fig-14-10.png){#fig-14-10}
+![Formula (2)](../images/chapter14/fig-14-10.png){#fig-14-10}
 
-![Fig. 349. Formula (2')](../images/chapter14/fig-14-11.png){#fig-14-11}
+![Formula (2')](../images/chapter14/fig-14-11.png){#fig-14-11}
 
-![Fig. 350. Paths with more common points](../images/chapter14/fig-14-12.png){#fig-14-12}
+![Paths with more common points](../images/chapter14/fig-14-12.png){#fig-14-12}
 
 ### Principle of Deformation of Path
 
 This idea is related to path independence. We may imagine that the path $C_2$ in @eq-14-2-2 was obtained from $C_1$ by continuously moving $C_1$ (with ends fixed!) until it coincides with $C_2$. @fig-14-13 shows two of the infinitely many intermediate paths for which the integral always retains its value (because of Theorem 2). Hence we may impose a continuous deformation of the path of an integral, keeping the ends fixed. As long as our deforming path always contains only points at which $f(z)$ is analytic, the integral retains the same value. This is called the **principle of deformation of path**.
 
-![Fig. 351. Continuous deformation of path](../images/chapter14/fig-14-13.png){#fig-14-13}
+![Continuous deformation of path](../images/chapter14/fig-14-13.png){#fig-14-13}
 
-### EXAMPLE 6 A Basic Result: Integral of Integer Powers
+### EXAMPLE A Basic Result: Integral of Integer Powers
 From Example 6 in @sec-line-integral and the principle of deformation of path it follows that
 $$
 \oint_C (z - z_0)^m \, dz = \begin{cases} 2\pi i & (m = -1), \\ 0 & (m \neq -1 \text{ and integer}) \end{cases}
@@ -468,7 +465,10 @@ F(z) = \int_{z_0}^z f(z^*) \, dz^*
 $$ {#eq-14-2-4}
 which is uniquely determined. We show that this $F(z)$ is analytic in $D$ and $F'(z) = f(z)$. Using @eq-14-2-4 we form the difference quotient
 $$
-\frac{F(z + \Delta z) - F(z)}{\Delta z} = \frac{1}{\Delta z} \left[ \int_{z_0}^{z + \Delta z} f(z^*) \, dz^* - \int_{z_0}^z f(z^*) \, dz^* \right] = \frac{1}{\Delta z} \int_z^{z + \Delta z} f(z^*) \, dz^*.
+\begin{aligned}
+\frac{F(z + \Delta z) - F(z)}{\Delta z} &= \frac{1}{\Delta z} \left[ \int_{z_0}^{z + \Delta z} f(z^*) \, dz^* - \int_{z_0}^z f(z^*) \, dz^* \right] \\
+&= \frac{1}{\Delta z} \int_z^{z + \Delta z} f(z^*) \, dz^*.
+\end{aligned}
 $$ {#eq-14-2-5}
 We now subtract $f(z)$ from @eq-14-2-5 and show that the resulting expression approaches zero as $\Delta z \to 0$. The details are as follows.
 
@@ -486,7 +486,10 @@ $$
 $$
 Since $f(z)$ is analytic, it is continuous (see Team Project (24d) in @sec-derivative-analytic-function). An $\epsilon > 0$ being given, we can thus find a $\delta > 0$ such that $|f(z^*) - f(z)| < \epsilon$ when $|z^* - z| < \delta$. Hence, letting $|\Delta z| < \delta$, we see that the ML-inequality (@sec-line-integral) yields
 $$
-\left| \frac{F(z + \Delta z) - F(z)}{\Delta z} - f(z) \right| = \left| \frac{1}{\Delta z} \int_z^{z + \Delta z} [f(z^*) - f(z)] \, dz^* \right| \le \frac{1}{|\Delta z|} \epsilon |\Delta z| = \epsilon.
+\begin{aligned}
+\left| \frac{F(z + \Delta z) - F(z)}{\Delta z} - f(z) \right| & \\
+&= \left| \frac{1}{\Delta z} \int_z^{z + \Delta z} [f(z^*) - f(z)] \, dz^* \right| \le \frac{1}{|\Delta z|} \epsilon |\Delta z| = \epsilon.
+\end{aligned}
 $$
 By the definition of limit and derivative, this proves that
 $$
@@ -499,7 +502,7 @@ $$
 
 The relationship between $F(z)$ and any other indefinite integral $G(z)$ of $f(z)$ is as in real calculus: $G(z) = F(z) + C$, where $C$ is a constant. (Prove it). This follows because their difference has a derivative that is identically zero, which implies that it must be a constant. (See Example 3 in @sec-cauchy-riemann).
 
-![Fig. 352. Path of integration](../images/chapter14/fig-14-14.png){#fig-14-14}
+![Path of integration](../images/chapter14/fig-14-14.png){#fig-14-14}
 
 ### Cauchy’s Theorem for Multiply Connected Domains
 
@@ -509,7 +512,7 @@ $$
 $$ {#eq-14-2-6}
 both integrals being taken counterclockwise (or both clockwise, and regardless of whether the boundary curves are simple or not, though we assume them to be simple for convenience).
 
-![Fig. 353. Paths in (6)](../images/chapter14/fig-14-15.png){#fig-14-15}
+![Paths in (6)](../images/chapter14/fig-14-15.png){#fig-14-15}
 
 **PROOF** By two cuts $C_a$ and $C_b$ (see @fig-14-16) we cut $D$ into two simply connected domains $D_1$ and $D_2$ in which and on whose boundaries $f(z)$ is analytic. By Cauchy’s integral theorem the integral over the entire boundary of $D_1$ (taken in the sense of the arrows in @fig-14-16) is zero, and so is the integral over the boundary of $D_2$, and thus their sum. In this sum the integrals over the cuts $C_a$ and $C_b$ are taken twice, but in opposite directions—this is the key—and we are left with the integrals over $C_1$ (counterclockwise) and $C_2$ (clockwise; see @fig-14-16); hence by reversing the integration over $C_2$ (to counterclockwise) we have
 $$
@@ -522,11 +525,11 @@ $$
 \oint_{C_1} f(z) \, dz = \oint_{C_2} f(z) \, dz + \oint_{C_3} f(z) \, dz.
 $$ {#eq-14-2-7}
 
-![Fig. 354. Doubly connected domain](../images/chapter14/fig-14-16.png){#fig-14-16}
+![Doubly connected domain](../images/chapter14/fig-14-16.png){#fig-14-16}
 
-![Fig. 355. Triply connected domain](../images/chapter14/fig-14-17.png){#fig-14-17}
+![Triply connected domain](../images/chapter14/fig-14-17.png){#fig-14-17}
 
-## PROBLEM SET 14.2 {#sec-problem-set-14-2}
+## PROBLEM SET 14.2 {#sec-problem-set-14-2 .unnumbered}
 
 ### 1–8 COMMENTS ON TEXT AND EXAMPLES
 1. **Deformation range.** Find the edit range of the path of integration in Example 5 (unit circle) for which the value of the integral is still $2\pi i$.
@@ -540,6 +543,7 @@ $$ {#eq-14-2-7}
 
 ### 9–20 CAUCHY’S THEOREM APPLICABLE?
 Integrate $f(z)$ counterclockwise around the unit circle. State whether Cauchy’s theorem applies. Show the details.
+
 9. $f(z) = e^{-z^2}$
 10. $f(z) = \tan z$
 11. $f(z) = 1/(2z - 1)$
@@ -555,6 +559,7 @@ Integrate $f(z)$ counterclockwise around the unit circle. State whether Cauchy�
 
 ### 21–30 CONTOUR INTEGRATION
 Integrate counterclockwise around the boundary of the region $D$ (where $D$ is the domain bounded by the given curves).
+
 21. $f(z) = z/(z^2 - 1)$, boundary of the square with vertices $\pm 2, \pm 2i$
 22. $f(z) = \text{Re } z$, boundary of the triangle with vertices 0, 1, $i$
 23. $f(z) = 1/(z^2 - 4)$, boundary of the annulus $1 < |z| < 3$
@@ -581,11 +586,14 @@ $$
 $$ {#eq-14-3-1star}
 See @fig-14-18.
 
-![Fig. 356. Cauchy’s integral formula](../images/chapter14/fig-14-18.png){#fig-14-18}
+![Cauchy’s integral formula](../images/chapter14/fig-14-18.png){#fig-14-18}
 
 **PROOF** By assumption, $f(z)$ is analytic in $D$. Hence the integrand $f(z)/(z - z_0)$ is analytic in $D$ except at $z_0$. By @eq-14-2-6 in @sec-cauchy-integral-theorem, we can replace $C$ by a small circle $K$ of radius $r$ and center $z_0$ (see @fig-14-19), without altering the value of the integral. Since $f(z)$ is analytic, it is continuous at $z_0$. Hence, an $\epsilon > 0$ being given, we can find a $\delta > 0$ such that $|f(z) - f(z_0)| < \epsilon$ for all $z$ in the disk $|z - z_0| < \delta$. We choose $r < \delta$. We can now write $f(z) = f(z_0) + [f(z) - f(z_0)]$. Substituting this into the integral over $K$, we obtain
 $$
-\oint_K \frac{f(z)}{z - z_0} \, dz = \oint_K \frac{f(z_0) + [f(z) - f(z_0)]}{z - z_0} \, dz = f(z_0) \oint_K \frac{dz}{z - z_0} + \oint_K \frac{f(z) - f(z_0)}{z - z_0} \, dz.
+\begin{aligned}
+\oint_K \frac{f(z)}{z - z_0} \, dz &= \oint_K \frac{f(z_0) + [f(z) - f(z_0)]}{z - z_0} \, dz \\
+&= f(z_0) \oint_K \frac{dz}{z - z_0} + \oint_K \frac{f(z) - f(z_0)}{z - z_0} \, dz.
+\end{aligned}
 $$
 The first term on the right equals $f(z_0) \cdot 2\pi i$, which follows from Example 6 in @sec-cauchy-integral-theorem. In the second term, $|f(z) - f(z_0)| < \epsilon$ at each point of $K$. The length of $K$ is $2\pi r$. Hence, by the ML-inequality in @sec-line-integral,
 $$
@@ -593,28 +601,31 @@ $$
 $$
 Since $\epsilon > 0$ was arbitrary, this integral must be zero. This proves (1). $\square$
 
-![Fig. 357. Proof of Cauchy’s integral formula](../images/chapter14/fig-14-19.png){#fig-14-19}
+![Proof of Cauchy’s integral formula](../images/chapter14/fig-14-19.png){#fig-14-19}
 
-### EXAMPLE 1 Cauchy’s Integral Formula
+### EXAMPLE Cauchy’s Integral Formula
 $$
 \oint_C \frac{e^z}{z - 2} \, dz = \left. 2\pi i e^z \right|_{z=2} = 2\pi i e^2 \approx 46.4268i
 $$
 for any contour enclosing $z_0 = 2$ (counterclockwise). $\square$
 
-### EXAMPLE 2 Cauchy’s Integral Formula
+### EXAMPLE Cauchy’s Integral Formula
 $$
-\oint_C \frac{z^3 - 6}{2z - i} \, dz = \oint_C \frac{\frac{1}{2} z^3 - 3}{z - i/2} \, dz = \left. 2\pi i \left( \frac{1}{2} z^3 - 3 \right) \right|_{z=i/2} = 2\pi i \left( \frac{i}{16} - 3 \right) = -\frac{\pi}{8} - 6\pi i
+\begin{aligned}
+\oint_C \frac{z^3 - 6}{2z - i} \, dz &= \oint_C \frac{\frac{1}{2} z^3 - 3}{z - i/2} \, dz \\
+&= \left. 2\pi i \left( \frac{1}{2} z^3 - 3 \right) \right|_{z=i/2} = 2\pi i \left( \frac{i}{16} - 3 \right) = -\frac{\pi}{8} - 6\pi i
+\end{aligned}
 $$
 for any contour enclosing $z_0 = i/2$ (counterclockwise). $\square$
 
-### EXAMPLE 3 Integration Around Different Contours
+### EXAMPLE Integration Around Different Contours
 Integrate
 $$
 g(z) = \frac{z^2 + 1}{z^2 - 1} = \frac{z^2 + 1}{(z - 1)(z + 1)}
 $$
 counterclockwise around each of the four circles in @fig-14-20.
 
-![Fig. 358. Example 3](../images/chapter14/fig-14-20.png){#fig-14-20}
+![Example 3](../images/chapter14/fig-14-20.png){#fig-14-20}
 
 **Solution.**  
 (a) The circle $|z - 1| = 1$ encloses $z_0 = 1$ but not $z_0 = -1$. Hence the integrand is analytic except at $z_0 = 1$ in the disk. We write the integrand in the form
@@ -654,12 +665,13 @@ f(z_0) = \frac{1}{2\pi i} \oint_{C_1} \frac{f(z)}{z - z_0} \, dz - \frac{1}{2\pi
 $$ {#eq-14-3-3}
 where both integrals are taken counterclockwise.
 
-![Fig. 359. Formula (3) multiple boundaries](../images/chapter14/fig-14-21.png){#fig-14-21}
+![Formula (3) multiple boundaries](../images/chapter14/fig-14-21.png){#fig-14-21}
 
-## PROBLEM SET 14.3 {#sec-problem-set-14-3}
+## PROBLEM SET 14.3 {#sec-problem-set-14-3 .unnumbered}
 
 ### 1–8 INTEGRATION
 Evaluate the contour integral counterclockwise. Show the details.
+
 1. $\oint_C \frac{\sin z}{z - \pi} \, dz$, $C$ the circle $|z| = 4$
 2. $\oint_C \frac{z^2 - 1}{z^2 + 1} \, dz$, $C$ the circle $|z - i| = 1$
 3. $\oint_C \frac{e^z}{z - 2i} \, dz$, $C$ the circle $|z| = 3$
@@ -671,6 +683,7 @@ Evaluate the contour integral counterclockwise. Show the details.
 
 ### 9–15 CONTOUR INTEGRATION
 Evaluate the contour integral counterclockwise around the given contour.
+
 9. $\oint_C \frac{\cos z}{z(z - 1)} \, dz$, $C$ the circle $|z| = 2$
 10. $\oint_C \frac{z^2 + 1}{z(z - 1)} \, dz$, $C$ the circle $|z - 1| = 0.5$
 11. $\oint_C \frac{\sin\pi z}{z^2 - 1} \, dz$, $C$ the circle $|z - 1| = 1$
@@ -704,7 +717,7 @@ f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z - z_0)^{n+1}} \, dz \qua
 $$ {#eq-14-4-3}
 where $C$ is any simple closed path in $D$ that encloses $z_0$ and whose interior belongs to $D$; and we integrate counterclockwise around $C$ (see @fig-14-22).
 
-![Fig. 360. Theorem 1 and its proof](../images/chapter14/fig-14-22.png){#fig-14-22}
+![Theorem 1 and its proof](../images/chapter14/fig-14-22.png){#fig-14-22}
 
 **PROOF** We prove @eq-14-4-1 and leave the general proof by induction to the reader. By definition of the derivative,
 $$
@@ -716,7 +729,10 @@ $$
 $$
 Simplifying the difference in the bracket, we have:
 $$
-\frac{1}{z - z_0 - \Delta z} - \frac{1}{z - z_0} = \frac{(z - z_0) - (z - z_0 - \Delta z)}{(z - z_0 - \Delta z)(z - z_0)} = \frac{\Delta z}{(z - z_0 - \Delta z)(z - z_0)}.
+\begin{aligned}
+\frac{1}{z - z_0 - \Delta z} - \frac{1}{z - z_0} & \\
+&= \frac{(z - z_0) - (z - z_0 - \Delta z)}{(z - z_0 - \Delta z)(z - z_0)} = \frac{\Delta z}{(z - z_0 - \Delta z)(z - z_0)}.
+\end{aligned}
 $$
 Hence the difference quotient is:
 $$
@@ -728,7 +744,10 @@ $$
 $$
 Simplifying the expression in the bracket, we have:
 $$
-\frac{1}{(z - z_0 - \Delta z)(z - z_0)} - \frac{1}{(z - z_0)^2} = \frac{(z - z_0) - (z - z_0 - \Delta z)}{(z - z_0 - \Delta z)(z - z_0)^2} = \frac{\Delta z}{(z - z_0 - \Delta z)(z - z_0)^2}.
+\begin{aligned}
+\frac{1}{(z - z_0 - \Delta z)(z - z_0)} - \frac{1}{(z - z_0)^2} & \\
+&= \frac{(z - z_0) - (z - z_0 - \Delta z)}{(z - z_0 - \Delta z)(z - z_0)^2} = \frac{\Delta z}{(z - z_0 - \Delta z)(z - z_0)^2}.
+\end{aligned}
 $$
 Hence the difference is:
 $$
@@ -756,22 +775,31 @@ Note that we used Cauchy’s integral formula @eq-14-3-1star, @sec-cauchy-integr
 
 ### Applications of Theorem 1
 
-### EXAMPLE 1 Evaluation of Line Integrals
+### EXAMPLE Evaluation of Line Integrals
 $$
-\oint_C \frac{\cos z}{(z - \pi i)^2} \, dz = \left. 2\pi i (\cos z)' \right|_{z=\pi i} = \left. 2\pi i (-\sin z) \right|_{z=\pi i} = 2\pi \sinh \pi \approx 72.33i
+\begin{aligned}
+\oint_C \frac{\cos z}{(z - \pi i)^2} \, dz &= \left. 2\pi i (\cos z)' \right|_{z=\pi i} \\
+&= \left. 2\pi i (-\sin z) \right|_{z=\pi i} = 2\pi \sinh \pi \approx 72.33i
+\end{aligned}
 $$
 for any contour enclosing $z_0 = \pi i$ (counterclockwise). $\square$
 
-### EXAMPLE 2
+### EXAMPLE
 For any contour enclosing the point $-i$ (counterclockwise), we obtain by @eq-14-4-2
 $$
-\oint_C \frac{z^4 - 3z^2 + 6}{(z + i)^3} \, dz = \left. \frac{2\pi i}{2!} (z^4 - 3z^2 + 6)'' \right|_{z=-i} = \left. \pi i (12z^2 - 6) \right|_{z=-i} = \pi i (-12 - 6) = -18\pi i.
+\begin{aligned}
+\oint_C \frac{z^4 - 3z^2 + 6}{(z + i)^3} \, dz & \\
+&= \left. \frac{2\pi i}{2!} (z^4 - 3z^2 + 6)'' \right|_{z=-i} = \left. \pi i (12z^2 - 6) \right|_{z=-i} = \pi i (-12 - 6) = -18\pi i.
+\end{aligned}
 $$
 
-### EXAMPLE 3
+### EXAMPLE
 For any contour for which 1 lies inside and $\pm 2i$ lie outside (counterclockwise),
 $$
-\oint_C \frac{e^z}{(z - 1)^2 (z^2 + 4)} \, dz = \left. 2\pi i \left( \frac{e^z}{z^2 + 4} \right)' \right|_{z=1} = \left. 2\pi i \left( \frac{e^z(z^2 + 4) - e^z(2z)}{(z^2 + 4)^2} \right) \right|_{z=1} = \frac{6e\pi i}{25} \approx 2.050i.
+\begin{aligned}
+\oint_C \frac{e^z}{(z - 1)^2 (z^2 + 4)} \, dz & \\
+&= \left. 2\pi i \left( \frac{e^z}{z^2 + 4} \right)' \right|_{z=1} = \left. 2\pi i \left( \frac{e^z(z^2 + 4) - e^z(2z)}{(z^2 + 4)^2} \right) \right|_{z=1} = \frac{6e\pi i}{25} \approx 2.050i.
+\end{aligned}
 $$
 
 ### Cauchy’s Inequality. Liouville’s and Morera’s Theorems
@@ -811,10 +839,11 @@ is analytic in $D$ and $F'(z) = f(z)$. In the proof we used only the continuity 
 
 [^2]: GIACINTO MORERA (1856–1909), Italian mathematician who made important contributions to elasticity and complex analysis.
 
-## PROBLEM SET 14.4 {#sec-problem-set-14-4}
+## PROBLEM SET 14.4 {#sec-problem-set-14-4 .unnumbered}
 
 ### 1–8 EVALUATION OF INTEGRALS
 Integrate counterclockwise around the circle $|z| = 2$. Show the details.
+
 1. $\oint_C \frac{\sin 3z}{(z - \pi/4)^3} \, dz$
 2. $\oint_C \frac{ze^{iz}}{(z - i)^4} \, dz$
 3. $\oint_C \frac{\cosh z}{z^{n+1}} \, dz \quad (n = 1, 2, \dots)$
@@ -826,6 +855,7 @@ Integrate counterclockwise around the circle $|z| = 2$. Show the details.
 
 ### 9–19 CONTOUR INTEGRATION
 Evaluate the contour integral counterclockwise around the given contour.
+
 9. $\oint_C \frac{z^6}{(2z - 1)^6} \, dz$, $C$ the unit circle
 10. $\oint_C \frac{z^3 + \sin z}{(z - i)^3} \, dz$, $C$ the boundary of the square with vertices $\pm 2, \pm 2i$
 11. $\oint_C \frac{(1 + z)\sin z}{(2z - 1)^2} \, dz$, $C: |z - i| = 2$
@@ -844,7 +874,7 @@ Evaluate the contour integral counterclockwise around the given contour.
 (c) **Exponential function.** Show that $f(z) = e^z$ has the property characterized in (a) but does not have that characterized in (b).  
 (d) **Fundamental theorem of algebra.** If $f(z)$ is a polynomial in $z$, not a constant, then $f(z) = 0$ for at least one value of $z$. Prove this. *Hint.* Use (a).
 
-## CHAPTER 14 REVIEW QUESTIONS AND PROBLEMS {#sec-chapter-14-review-questions-and-problems}
+## CHAPTER 14 REVIEW QUESTIONS AND PROBLEMS {#sec-chapter-14-review-questions-and-problems .unnumbered}
 
 1. What is a parametric representation of a curve? What is its advantage?
 2. What did we assume about paths of integration $z = z(t)$? What is $\dot{z} = dz/dt$ geometrically?
@@ -869,6 +899,7 @@ Evaluate the contour integral counterclockwise around the given contour.
 
 ### 21–30 INTEGRATION
 Integrate by a suitable method.
+
 21. $\int_C z \sinh(z^2) \, dz$ from $0$ to $\pi i/2$.
 22. $\oint_C (|z| + z) \, dz$ clockwise around the unit circle.
 23. $\oint_C \frac{5e^z}{z} \, dz$ counterclockwise around $|z| = \pi$.
@@ -880,7 +911,7 @@ Integrate by a suitable method.
 29. $\oint_C \left[ \frac{2}{z - 2i} - \frac{1}{z - 4i} \right] \, dz$ clockwise around $|z - 1| = 2.5$.
 30. $\int_C \sin z \, dz$ from 0 to $(1 + i)$.
 
-## SUMMARY OF CHAPTER 14 {#sec-summary-of-chapter-14}
+## SUMMARY OF CHAPTER 14 {#sec-summary-of-chapter-14 .unnumbered}
 
 ### Complex Integration
 The complex line integral of a function $f(z)$ taken over a path $C$ is denoted by

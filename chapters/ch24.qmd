@@ -1,28 +1,4 @@
----
-title: "Data Analysis. Probability Theory"
----
-
-# PART G: Probability, Statistics {#sec-data-analysis-probability-theory}
-
-Probability theory (@sec-data-analysis-probability-theory) provides models of probability distributions (theoretical models of the observable reality involving chance effects) to be tested by statistical methods, and it will also supply the mathematical foundation of these methods in @sec-mathematical-statistics.
-
-Modern mathematical statistics (@sec-mathematical-statistics) has various engineering applications, for instance, in testing materials, control of production processes, quality control of production outputs, performance tests of systems, robotics, and automatization in general, production planning, marketing analysis, and so on.
-
-To this we could add a long list of fields of applications, for instance, in agriculture, biology, computer science, demography, economics, geography, management of natural resources, medicine, meteorology, politics, psychology, sociology, traffic control, urban planning, etc. Although these applications are very heterogeneous, we shall see that most statistical methods are universal in the sense that each of them can be applied in various fields.
-
-### Additional Software for Probability and Statistics
-
-See also the list of software at the beginning of Part E on Numerical Analysis.
-
-- **Data Desk**: Data Description, Inc., Ithaca, NY. Phone 1-800-573-5121 or (607) 257-1000, website at [www.datadesk.com](http://www.datadesk.com).
-- **MINITAB**: Minitab, Inc., State College, PA. Phone 1-800-448-3555 or (814) 238-3280, website at [www.minitab.com](http://www.minitab.com).
-- **SAS**: SAS Institute, Inc., Cary, NC. Phone 1-800-727-0025 or (919) 677-8000, website at [www.sas.com](http://www.sas.com).
-- **R**: website at [www.r-project.org](http://www.r-project.org). Free software, part of the GNU/Free Software Foundation project.
-- **SPSS**: SPSS, Inc., Chicago, IL (part of IBM). Phone 1-800-543-2185 or (312) 651-3000, website at [www.spss.com](http://www.spss.com).
-- **STATISTICA**: StatSoft, Inc., Tulsa, OK. Phone (918) 749-1119, website at [www.statsoft.com](http://www.statsoft.com).
-- **TIBCO Spotfire S+**: TIBCO Software Inc., Palo Alto, CA; Office for this software: Somerville, MA. Phone 1-866-240-0491 (toll-free), (617) 702-1602, website at [spotfire.tibco.com](http://spotfire.tibco.com/products/s-plus/statistical-analysis-software.aspx).
-
----
+# Data Analysis. Probability Theory {#sec-data-analysis-probability-theory}
 
 We first show how to handle data numerically or in terms of graphs, and how to extract information (average size, spread of data, etc.) from them. If these data are influenced by "chance," by factors whose effect we cannot predict exactly (e.g., weather data, stock prices, life spans of tires, etc.), we have to rely on probability theory. This theory originated in games of chance, such as flipping coins, rolling dice, or playing cards. Nowadays it gives mathematical models of chance processes called random experiments or, briefly, experiments. In such an experiment we observe a random variable $X$, that is, a function whose values in a trial (a performance of an experiment) occur "by chance" (@sec-probability) according to a probability distribution that gives the individual probabilities with which possible values of $X$ may occur in the long run. (Example: Each of the six faces of a die should occur with the same probability, $1/6$.) Or we may simultaneously observe more than one random variable, for instance, height and weight of persons or hardness and tensile strength of steel. This is discussed in @sec-several-variables, which will also give the basis for the mathematical justification of the statistical methods in @sec-mathematical-statistics.
 
@@ -35,7 +11,7 @@ Data can be represented numerically or graphically in various ways. For instance
 
 In this section we discuss the use of standard representations of data in statistics. (For these, software packages, such as DATA DESK, R, and MINITAB, are available, and Maple or Mathematica may also be helpful; see pp. 789 and 1009.) We explain corresponding concepts and methods in terms of typical examples.
 
-### EXAMPLE 1 Recording and Sorting
+### EXAMPLE Recording and Sorting
 
 Sample values (observations, measurements) should be recorded in the order in which they occur. Sorting, that is, ordering the sample values by size, is done as a first step of investigating properties of the sample and graphing it. Sorting is a standard process on the computer; see Ref. [E35], listed in App. 1.
 
@@ -54,23 +30,23 @@ $\blacksquare$
 
 We shall now discuss standard graphic representations used in statistics for obtaining information on properties of data.
 
-### EXAMPLE 2 Stem-and-Leaf Plot
+### EXAMPLE Stem-and-Leaf Plot
 
 This is one of the simplest but most useful representations of data. For (@eq-hastelloy-raw) it is shown in @fig-24-01. The numbers range from 78 to 99; see (@eq-hastelloy-sorted). We divide these numbers into 5 groups, 75–79, 80–84, 85–89, 90–94, 95–99. The integers in the tens position of the groups are 7, 8, 8, 9, 9. These form the stem in @fig-24-01. The first leaf is 789, representing 77, 78, 79. The second leaf is 1123344, representing 81, 81, 82, 83, 83, 84, 84. And so on.
 
 The number of times a value occurs is called its **absolute frequency**. Thus 78 has absolute frequency 1, the value 89 has absolute frequency 5, etc. The column to the extreme left in @fig-24-01 shows the **cumulative absolute frequencies**, that is, the sum of the absolute frequencies of the values up to the line of the leaf. Thus, the number 10 in the second line on the left shows that (@eq-hastelloy-raw) has 10 values up to and including 84. The number 23 in the next line shows that there are 23 values not exceeding 89, etc. Dividing the cumulative absolute frequencies by $n$ ($= 30$ in @fig-24-01) gives the **cumulative relative frequencies** 0.1, 0.33, 0.76, 0.93, 1.00.
 $\blacksquare$
 
-![Fig. 507. Stem-and-leaf plot of the data in Example 1](../images/chapter24/fig-24-507.png){#fig-24-01}
+![Stem-and-leaf plot of the data in Example 1](../images/chapter24/fig-24-507.png){#fig-24-01}
 
-### EXAMPLE 3 Histogram
+### EXAMPLE Histogram
 
 For large sets of data, histograms are better in displaying the distribution of data than stem-and-leaf plots. The principle is explained in @fig-24-02. (An application to a larger data set is shown in @sec-goodness-of-fit). The bases of the rectangles in @fig-24-02 are the $x$-intervals (known as **class intervals**) 74.5–79.5, 79.5–84.5, 84.5–89.5, 89.5–94.5, 94.5–99.5, whose midpoints (known as **class marks**) are $x = 77, 82, 87, 92, 97$, respectively. The height of a rectangle with class mark $x$ is the **relative class frequency** $f_{\text{rel}}(x)$, defined as the number of data values in that class interval, divided by $n$ ($= 30$ in our case). Hence the areas of the rectangles are proportional to these relative frequencies, 0.10, 0.23, 0.43, 0.17, 0.07, so that histograms give a good impression of the distribution of data.
 $\blacksquare$
 
-![Fig. 508. Histogram of the data in Example 1 (grouped as in Fig. 507)](../images/chapter24/fig-24-508.png){#fig-24-02}
+![Histogram of the data in Example 1 (grouped as in Fig. 507)](../images/chapter24/fig-24-508.png){#fig-24-02}
 
-### EXAMPLE 4 Boxplot. Median. Interquartile Range. Outlier
+### EXAMPLE Boxplot. Median. Interquartile Range. Outlier
 
 A boxplot of a set of data illustrates the average size and the spread of the values, in many cases the two most important quantities characterizing the set, as follows.
 
@@ -82,7 +58,7 @@ Better information on the spread gives the **interquartile range** $\text{IQR} =
 
 The box in @fig-24-03 extends vertically from $q_L$ to $q_U$; it has height $\text{IQR} = 6$. The vertical lines below and above the box extend from $x_{\text{min}} = 77$ to $x_{\text{max}} = 99$, so that they show $R = 22$.
 
-![Fig. 509. Boxplot of the data set (1)](../images/chapter24/fig-24-509.png){#fig-24-03}
+![Boxplot of the data set (1)](../images/chapter24/fig-24-509.png){#fig-24-03}
 
 The line above the box is suspiciously long. This suggests the concept of an **outlier**, a value that is more than $1.5$ times the $\text{IQR}$ away from either end of the box; here $1.5$ is purely conventional. An outlier indicates that something might have gone wrong in the data collection. In (@eq-hastelloy-sorted) we have $89 + 1.5 \, \text{IQR} = 98$, and we regard $99$ as an outlier.
 $\blacksquare$
@@ -111,7 +87,10 @@ Thus, to obtain the variance of the data, take the difference $x_j - \bar{x}$ of
 
 For example, using $\bar{x} = 260/3$, we get for the data (@eq-hastelloy-raw) the variance
 $$
-s^2 = \frac{1}{29} \left[ \left(89 - \frac{260}{3}\right)^2 + \left(77 - \frac{260}{3}\right)^2 + \dots + \left(89 - \frac{260}{3}\right)^2 \right] = \frac{2006}{87} \approx 23.06
+\begin{aligned}
+s^2 &= \frac{1}{29} \left[ \left(89 - \frac{260}{3}\right)^2 + \left(77 - \frac{260}{3}\right)^2 + \dots + \left(89 - \frac{260}{3}\right)^2 \right] \\
+&= \frac{2006}{87} \approx 23.06
+\end{aligned}
 $$
 Hence the standard deviation is $s = \sqrt{2006/87} \approx 4.802$. Note that the standard deviation has the same dimension as the data values ($1000\text{ lb/sq in.}$), which is an advantage. On the other hand, the variance is preferable to the standard deviation in developing statistical methods, as we shall see in @sec-mathematical-statistics.
 
@@ -129,7 +108,7 @@ $$
 $$
 respectively, of the data points.
 
-### EXAMPLE 5 Empirical Rule and Outliers. z-Score
+### EXAMPLE Empirical Rule and Outliers. z-Score
 
 For (@eq-hastelloy-raw), with $\bar{x} = 86.7$ and $s = 4.8$, the three intervals in the Rule are $81.9 \le x \le 91.5$, $77.1 \le x \le 96.3$, $72.3 \le x \le 101.1$ and contain $73\%$ ($22$ values remain, $5$ are too small, and $5$ too large), $93\%$ ($28$ values, $1$ too small, and $1$ too large), and $100\%$, respectively.
 
@@ -143,7 +122,7 @@ $$ {#eq-z-score-def}
 This is the distance of $x$ from the mean $\bar{x}$ measured in multiples of $s$. For instance, $z(83) = (83 - 86.7) / 4.8 = -0.77$. This is negative because $83$ lies below the mean. By the Empirical Rule, the extreme $z$-values are about $-3$ and $3$.
 $\blacksquare$
 
-## PROBLEM SET 24.1
+## PROBLEM SET 24.1 {.unnumbered}
 
 **1–10 DATA REPRESENTATIONS**  
 **Represent the data by a stem-and-leaf plot, a histogram, and a boxplot:**
@@ -200,7 +179,7 @@ $\blacksquare$
 
 The subsets of $S$ are called **events** and the outcomes **simple events**.
 
-### EXAMPLE 7 Events
+### EXAMPLE Events
 
 In (2), events are $A = \{1, 3, 5\}$ ("Odd number"), $B = \{2, 4, 6\}$ ("Even number"), $C = \{5, 6\}$, etc. Simple events are $\{1\}, \{2\}, \dots, \{6\}$.
 $\blacksquare$
@@ -242,11 +221,11 @@ of $A_1, \dots, A_m$ consists of the points of $S$ that are in each of these eve
 
 Working with events can be illustrated and facilitated by Venn diagrams for showing unions, intersections, and complements, as in @fig-24-04 and @fig-24-05.
 
-![Fig. 510. Venn diagrams showing two events $A$ and $B$ in a sample space $S$ and their union $A \cup B$ (colored) and intersection $A \cap B$ (colored)](../images/chapter24/fig-24-510.png){#fig-24-04}
+![Venn diagrams showing two events $A$ and $B$ in a sample space $S$ and their union $A \cup B$ (colored) and intersection $A \cap B$ (colored)](../images/chapter24/fig-24-510.png){#fig-24-04}
 
-![Fig. 511. Venn diagram for the experiment of rolling a die, showing $S$, $A = \{1, 3, 5\}$, $C = \{5, 6\}$, $A \cup C = \{1, 3, 5, 6\}$, $A \cap C = \{5\}$](../images/chapter24/fig-24-511.png){#fig-24-05}
+![Venn diagram for the experiment of rolling a die, showing $S$, $A = \{1, 3, 5\}$, $C = \{5, 6\}$, $A \cup C = \{1, 3, 5, 6\}$, $A \cap C = \{5\}$](../images/chapter24/fig-24-511.png){#fig-24-05}
 
-### EXAMPLE 8 Unions and Intersections of 3 Events
+### EXAMPLE Unions and Intersections of 3 Events
 
 In rolling a die, consider the events
 - $A$: Number greater than 3,
@@ -256,7 +235,7 @@ In rolling a die, consider the events
 Then $A \cap B = \{4, 5\}$, $B \cap C = \{2, 4\}$, $C \cap A = \{4, 6\}$, and $A \cap B \cap C = \{4\}$. Furthermore, $A \cup B = S$, hence $A \cup B \cup C = S$.
 $\blacksquare$
 
-## PROBLEM SET 24.2
+## PROBLEM SET 24.2 {.unnumbered}
 
 **1–12 SAMPLE SPACES, EVENTS**  
 **Graph a sample space for the experiments:**
@@ -313,7 +292,7 @@ $$
 P(S) = 1.
 $$ {#eq-prob-s-one}
 
-### EXAMPLE 1: Fair Die
+### EXAMPLE Fair Die
 
 In rolling a fair die once, what is the probability $P(A)$ of $A$ of obtaining a 5 or a 6? The probability of $B$: "Even number"?
 
@@ -391,7 +370,7 @@ P(A^c) = 1 - P(A).
 $$
 $\blacksquare$
 
-### EXAMPLE 2: Coin Tossing
+### EXAMPLE Coin Tossing
 
 Five coins are tossed simultaneously. Find the probability of the event $A$: At least one head turns up. Assume that the coins are fair.
 
@@ -406,7 +385,7 @@ $$
 P(A_1 \cup A_2 \cup \dots \cup A_m) = P(A_1) + P(A_2) + \dots + P(A_m).
 $$ {#eq-addition-rule-mut-excl}
 
-### EXAMPLE 3: Mutually Exclusive Events
+### EXAMPLE Mutually Exclusive Events
 
 If the probability that on any workday a garage will get 10–20, 21–30, 31–40, over 40 cars to service is $0.20, 0.35, 0.25, 0.12$, respectively, what is the probability that on a given workday the garage gets at least 21 cars to service?
 
@@ -428,7 +407,7 @@ P(A \cup B) = P(C) + P(D) + P(E).
 $$
 This gives (@eq-addition-rule-arbitrary) because on the right $P(C) + P(D) = P(A)$ by Axiom 3 and disjointness; and $P(E) = P(B) - P(D) = P(B) - P(A \cap B)$, also by Axiom 3 and disjointness. $\blacksquare$
 
-![Fig. 512. Proof of Theorem 3](../images/chapter24/fig-24-512.png){#fig-24-07}
+![Proof of Theorem 3](../images/chapter24/fig-24-512.png){#fig-24-07}
 
 Note that for mutually exclusive events $A$ and $B$ we have $A \cap B = \emptyset$ by definition and, by comparing (@eq-addition-rule-arbitrary) and (@eq-prob-axiom3),
 $$
@@ -437,7 +416,7 @@ $$ {#eq-prob-empty}
 
 (Can you also prove this by Axiom 2 and Complementation Rule?)
 
-### EXAMPLE 4: Union of Arbitrary Events
+### EXAMPLE Union of Arbitrary Events
 
 In tossing a fair die, what is the probability of getting an odd number or a number less than 4?
 
@@ -468,7 +447,7 @@ $$
 P(A \cap B) = P(A)P(B | A) = P(B)P(A | B).
 $$ {#eq-multiplication-rule}
 
-### EXAMPLE 5: Multiplication Rule
+### EXAMPLE Multiplication Rule
 
 In producing screws, let $A$ mean "screw too slim" and $B$ "screw too short." Let $P(A) = 0.1$ and let the conditional probability that a slim screw is also too short be $P(B | A) = 0.2$. What is the probability that a screw that we pick randomly from the lot produced will be both too slim and too short?
 
@@ -515,7 +494,7 @@ $$ {#eq-independence-three}
 1. **In sampling with replacement**, the object that was drawn at random is placed back to the given set and the set is mixed thoroughly. Then we draw the next object at random.
 2. **In sampling without replacement**, the object that was drawn is put aside.
 
-### EXAMPLE 6: Sampling With and Without Replacement
+### EXAMPLE Sampling With and Without Replacement
 
 A box contains 10 screws, three of which are defective. Two screws are drawn at random. Find the probability that neither of the two screws is defective.
 
@@ -534,7 +513,7 @@ $$
 
 Is it intuitively clear that this value must be smaller than the preceding one? $\blacksquare$
 
-## PROBLEM SET 24.3
+## PROBLEM SET 24.3 {.unnumbered}
 
 1. In rolling 3 fair dice, what is the probability of obtaining a sum not greater than 16?
 2. In rolling 2 fair dice, what is the probability of a sum greater than 3 but not exceeding 6?
@@ -586,7 +565,7 @@ where $n_j$ is the number of things in the $j$-th class.
 (a) There are $n$ choices for filling the first place in the row. Then $n - 1$ things are still available for filling the second place, etc.  
 (b) $n_1$ alike things in class 1 make $n_1!$ permutations collapse into a single permutation (those in which class 1 things occupy the same $n_1$ positions), etc., so that (@eq-perms-classes) follows from (@eq-perms-diff). $\blacksquare$
 
-### EXAMPLE 1: Illustration of Theorem 1(b)
+### EXAMPLE Illustration of Theorem 1(b)
 
 If a box contains 6 red and 4 blue balls, the probability of drawing first the red and then the blue balls is
 $$
@@ -609,7 +588,7 @@ $$
 n^k.
 $$ {#eq-perms-with-rep}
 
-### EXAMPLE 2: Illustration of Theorem 2
+### EXAMPLE Illustration of Theorem 2
 
 In an encrypted message the letters are arranged in groups of five letters, called words. From (@eq-perms-with-rep) we see that the number of different such words is
 $$
@@ -645,7 +624,7 @@ $$ {#eq-comb-with-rep}
 **PROOF**  
 The statement involving (@eq-comb-without-rep) follows from the first part of Theorem 2 by noting that there are $k!$ permutations of $k$ things from the given $n$ things that differ by the order of the elements (see Theorem 1), but there is only a single combination of those $k$ things of the type characterized in the first statement of Theorem 3. The last statement of Theorem 3 can be proved by induction (see Team Project 14). $\blacksquare$
 
-### EXAMPLE 3: Illustration of Theorem 3
+### EXAMPLE Illustration of Theorem 3
 
 The number of samples of five lightbulbs that can be selected from a lot of 500 bulbs is [see (@eq-comb-without-rep)]
 $$
@@ -671,7 +650,7 @@ n! \sim \sqrt{2 \pi n} \left(\frac{n}{e}\right)^n \quad (e = 2.718 \dots)
 $$ {#eq-stirling}
 where $\sim$ is read "asymptotically equal" and means that the ratio of the two sides of (@eq-stirling) approaches 1 as $n$ approaches infinity.
 
-### EXAMPLE 4: Stirling Formula
+### EXAMPLE Stirling Formula
 
 | $n$ | Approximate Value by (@eq-stirling) | Exact Value | Relative Error |
 |---|---|---|---|
@@ -718,7 +697,7 @@ $$
 \sum_{k=0}^{r} \binom{p}{k} \binom{q}{r - k} = \binom{p + q}{r} \quad (r \ge 0, \text{ integer}).
 $$ {#eq-binom-vandermonde}
 
-## PROBLEM SET 24.4
+## PROBLEM SET 24.4 {.unnumbered}
 
 Note the large numbers in the answers to some of these problems, which would make counting cases hopeless!
 
@@ -801,7 +780,7 @@ F(x) = \sum_{x_j \le x} f(x_j) = \sum_{x_j \le x} p_j,
 $$ {#eq-dist-func-discrete}
 where for any given $x$ we sum all the probabilities $p_j$ for which $x_j$ is smaller than or equal to that of $x$. This is a step function with upward jumps of size $p_j$ at the possible values $x_j$ of $X$ and constant in between.
 
-### EXAMPLE 1: Probability Function and Distribution Function
+### EXAMPLE Probability Function and Distribution Function
 
 @fig-24-08 shows the probability function $f(x)$ and the distribution function $F(x)$ of the discrete random variable $X = \text{Number a fair die turns up}$.
 
@@ -809,9 +788,9 @@ $X$ has the possible values $x = 1, 2, 3, 4, 5, 6$ with probability $1/6$ each. 
 
 In @fig-24-08 (and the next one) at each jump the fat dot indicates the function value at the jump! $\blacksquare$
 
-![Fig. 513. Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Number obtained in tossing a fair die once}$](../images/chapter24/fig-24-513.png){#fig-24-08}
+![Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Number obtained in tossing a fair die once}$](../images/chapter24/fig-24-513.png){#fig-24-08}
 
-### EXAMPLE 2: Probability Function and Distribution Function
+### EXAMPLE Probability Function and Distribution Function
 
 The random variable $X = \text{Sum of the two numbers two fair dice turn up}$ is discrete and has the possible values $2 \ (= 1 + 1), 3, 4, \dots, 12 \ (= 6 + 6)$. There are $6 \cdot 6 = 36$ equally likely outcomes $(1, 1), (1, 2), \dots, (6, 6)$, where the first number is that shown on the first die and the second number that on the other die. Each such outcome has probability $1/36$. Now $X = 2$ occurs in the case of the outcome $(1, 1)$; $X = 3$ in the case of the two outcomes $(1, 2)$ and $(2, 1)$; $X = 4$ in the case of the three outcomes $(1, 3), (2, 2), (3, 1)$; and so on. Hence $f(x) = P(X = x)$ and $F(x) = P(X \le x)$ have the values:
 
@@ -822,7 +801,7 @@ The random variable $X = \text{Sum of the two numbers two fair dice turn up}$ is
 
 @fig-24-09 shows a bar chart of this function and the graph of the distribution function, which is again a step function, with jumps (of different height!) at the possible values of $X$. $\blacksquare$
 
-![Fig. 514. Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Sum of the two numbers obtained in tossing two fair dice once}$](../images/chapter24/fig-24-514.png){#fig-24-09}
+![Probability function $f(x)$ and distribution function $F(x)$ of the random variable $X = \text{Sum of the two numbers obtained in tossing two fair dice once}$](../images/chapter24/fig-24-514.png){#fig-24-09}
 
 Two useful formulas for discrete distributions are readily obtained as follows. For the probability corresponding to intervals we have from (@eq-interval-prob) and (@eq-dist-func-discrete)
 
@@ -835,7 +814,7 @@ $$
 \sum_{j} p_j = 1 \quad (\text{sum of all probabilities}).
 $$ {#eq-prob-sum-one-discrete}
 
-### EXAMPLE 3: Illustration of Formula (@eq-interval-prob-discrete)
+### EXAMPLE Illustration of Formula (@eq-interval-prob-discrete)
 
 In Example 2, compute the probability of a sum of at least 4 and at most 8.
 
@@ -845,7 +824,7 @@ P(3 < X \le 8) = F(8) - F(3) = \frac{26}{36} - \frac{3}{36} = \frac{23}{36}.
 $$
 $\blacksquare$
 
-### EXAMPLE 4: Waiting Time Problem. Countably Infinite Sample Space
+### EXAMPLE Waiting Time Problem. Countably Infinite Sample Space
 
 In tossing a fair coin, let $X = \text{Number of trials until the first head appears}$. Then, by independence of events (@sec-probability),
 $$
@@ -888,9 +867,9 @@ Continuous random variables are simpler than discrete ones with respect to inter
 
 The next example illustrates notations and typical applications of our present formulas.
 
-![Fig. 515. Example illustrating formula (9)](../images/chapter24/fig-24-515.png){#fig-24-10}
+![Example illustrating formula (9)](../images/chapter24/fig-24-515.png){#fig-24-10}
 
-### EXAMPLE 5: Continuous Distribution
+### EXAMPLE Continuous Distribution
 
 Let $X$ have the density function $f(x) = 0.75(1 - x^2)$ if $-1 \le x \le 1$ and zero otherwise. Find the distribution function. Find the probabilities $P(-1/2 \le X \le 1/2)$ and $P(1/4 \le X \le 2)$. Find $x$ such that $P(X \le x) = 0.95$.
 
@@ -916,7 +895,7 @@ Sketch $f(x)$ and mark $x = -1/2, 1/2, 1/4$, and $0.73$, so that you can see the
 
 Further examples of continuous distributions are included in the next problem set and in later sections.
 
-## PROBLEM SET 24.5
+## PROBLEM SET 24.5 {.unnumbered}
 
 1. Graph the probability function $f(x) = kx^2$ ($x = 1, 2, 3, 4, 5$; $k$ suitable) and the distribution function.
 2. Graph the density function $f(x) = kx^2$ ($0 \le x \le 5$; $k$ suitable) and the distribution function.
@@ -964,11 +943,11 @@ $$
 $$ {#eq-var-pos}
 (except for a discrete "distribution" with only one possible value, so that $\sigma^2 = 0$). We assume that $\mu$ and $\sigma^2$ exist (are finite), as is the case for practically all distributions that are useful in applications.
 
-### EXAMPLE 1: Mean and Variance
+### EXAMPLE Mean and Variance
 
 The random variable $X = \text{Number of heads in a single toss of a fair coin}$ has the possible values $X = 0$ and $X = 1$ with probabilities $P(X = 0) = 1/2$ and $P(X = 1) = 1/2$. From (@eq-mean-def-discrete) we thus obtain the mean $\mu = 0 \cdot 1/2 + 1 \cdot 1/2 = 1/2$, and (@eq-var-def-discrete) yields the variance $\sigma^2 = (0 - 1/2)^2 \cdot 1/2 + (1 - 1/2)^2 \cdot 1/2 = 1/4$. $\blacksquare$
 
-### EXAMPLE 2: Uniform Distribution. Variance Measures Spread
+### EXAMPLE Uniform Distribution. Variance Measures Spread
 
 The distribution with the density
 $$
@@ -984,7 +963,7 @@ $$
 
 @fig-24-11 illustrates that the spread is large if and only if $\sigma^2$ is large. $\blacksquare$
 
-![Fig. 516. Uniform distributions having the same mean (0.5) but different variances $\sigma^2$](../images/chapter24/fig-24-516.png){#fig-24-11}
+![Uniform distributions having the same mean (0.5) but different variances $\sigma^2$](../images/chapter24/fig-24-516.png){#fig-24-11}
 
 ### Symmetry
 
@@ -1026,7 +1005,10 @@ has the mean 0 and the variance 1.
 **PROOF**  
 We prove (@eq-transform-mean) and (@eq-transform-var) for a continuous distribution. To a small interval $I$ of length $\Delta x$ on the $x$-axis there corresponds the probability $f(x) \Delta x$ [approximately; the area of a rectangle of base $\Delta x$ and height $f(x)$]. Then the probability $f(x) \Delta x$ must equal that for the corresponding interval on the $x^*$-axis, that is, $f^*(x^*) \Delta x^*$, where $f^*$ is the density of $X^*$ and $\Delta x^*$ is the length of the interval on the $x^*$-axis corresponding to $I$. Hence for differentials we have $f^*(x^*) \, dx^* = f(x) \, dx$. Also, $x^* = a_1 + a_2 x$ by (@eq-transform-linear), so that (@eq-mean-def-continuous) applied to $X^*$ gives
 $$
-\mu^* = \int_{-\infty}^{\infty} x^* f^*(x^*) \, dx^* = \int_{-\infty}^{\infty} (a_1 + a_2 x) f(x) \, dx = a_1 \int_{-\infty}^{\infty} f(x) \, dx + a_2 \int_{-\infty}^{\infty} x f(x) \, dx.
+\begin{aligned}
+\mu^* &= \int_{-\infty}^{\infty} x^* f^*(x^*) \, dx^* \\
+&= \int_{-\infty}^{\infty} (a_1 + a_2 x) f(x) \, dx = a_1 \int_{-\infty}^{\infty} f(x) \, dx + a_2 \int_{-\infty}^{\infty} x f(x) \, dx.
+\end{aligned}
 $$
 On the right the first integral equals 1, by (@eq-density-integral-one). The second integral is $\mu$. This proves (@eq-transform-mean) for $\mu^*$. It implies
 $$
@@ -1075,7 +1057,7 @@ $$
 E(1) = 1.
 $$ {#eq-exp-one}
 
-## PROBLEM SET 24.6
+## PROBLEM SET 24.6 {.unnumbered}
 
 **1–8 MEAN, VARIANCE**  
 **Find the mean and variance of the random variable $X$ with probability function or density $f(x)$:**
@@ -1158,9 +1140,9 @@ $$
 f(x) = \binom{n}{x} \left(\frac{1}{2}\right)^n \quad (x = 0, 1, \dots, n).
 $$ {#eq-binomial-symmetric}
 
-![Fig. 517. Probability function (2) of the binomial distribution for $n = 5$ and various values of $p$](../images/chapter24/fig-24-517.png){#fig-24-12}
+![Probability function (2) of the binomial distribution for $n = 5$ and various values of $p$](../images/chapter24/fig-24-517.png){#fig-24-12}
 
-### EXAMPLE 1: Binomial Distribution
+### EXAMPLE Binomial Distribution
 
 Compute the probability of obtaining at least two "Six" in rolling a fair die 4 times.
 
@@ -1168,10 +1150,7 @@ Compute the probability of obtaining at least two "Six" in rolling a fair die 4 
 $$
 \begin{aligned}
 P &= f(2) + f(3) + f(4) \\
-&= \binom{4}{2} \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}
-ight)^2 + \binom{4}{3} \left(\frac{1}{6}
-ight)^3 \left(\frac{5}{6}\right) + \binom{4}{4} \left(\frac{1}{6}
-ight)^4 \\
+&= \binom{4}{2} \left(\frac{1}{6}\right)^2 \left(\frac{5}{6}\right)^2 + \binom{4}{3} \left(\frac{1}{6}\right)^3 \left(\frac{5}{6}\right) + \binom{4}{4} \left(\frac{1}{6}\right)^4 \\
 &= \frac{1}{1296} (6 \cdot 25 + 4 \cdot 5 + 1) = \frac{171}{1296} \approx 13.2\%.
 \end{aligned}
 $$
@@ -1190,9 +1169,9 @@ $$ {#eq-poisson-var}
 
 @fig-24-13 gives the impression that, with increasing mean, the spread of the distribution increases, thereby illustrating formula (@eq-poisson-var), and that the distribution becomes more and more (approximately) symmetric.
 
-![Fig. 518. Probability function (5) of the Poisson distribution for various values of $\mu$](../images/chapter24/fig-24-518.png){#fig-24-13}
+![Probability function (5) of the Poisson distribution for various values of $\mu$](../images/chapter24/fig-24-518.png){#fig-24-13}
 
-### EXAMPLE 2: Poisson Distribution
+### EXAMPLE Poisson Distribution
 
 If the probability of producing a defective screw is $p = 0.01$, what is the probability that a lot of 100 screws will contain more than 2 defectives?
 
@@ -1206,7 +1185,7 @@ P(A^c) \approx e^{-1} \left(1 + 1 + \frac{1}{2}\right) \approx 91.97\%.
 $$
 Thus $P(A) = 8.03\%$. Show that the binomial distribution gives $P(A) = 7.94\%$, so that the Poisson approximation is quite good. $\blacksquare$
 
-### EXAMPLE 3: Parking Problems. Poisson Distribution
+### EXAMPLE Parking Problems. Poisson Distribution
 
 If on the average, 2 cars enter a certain parking lot per minute, what is the probability that during any given minute 4 or more cars will enter the lot?
 
@@ -1216,7 +1195,10 @@ $$
 $$
 because 2 cars enter on the average. The complementary event of the event "4 cars or more during a given minute" is "3 cars or fewer enter the lot" and has the probability
 $$
-f(0) + f(1) + f(2) + f(3) = e^{-2} \left( \frac{2^0}{0!} + \frac{2^1}{1!} + \frac{2^2}{2!} + \frac{2^3}{3!} \right) = e^{-2} \left(1 + 2 + 2 + \frac{4}{3}\right) \approx 0.857.
+\begin{aligned}
+f(0) + f(1) + f(2) + f(3) &= e^{-2} \left( \frac{2^0}{0!} + \frac{2^1}{1!} + \frac{2^2}{2!} + \frac{2^3}{3!} \right) \\
+&= e^{-2} \left(1 + 2 + 2 + \frac{4}{3}\right) \approx 0.857.
+\end{aligned}
 $$
 Answer: $14.3\%$. (Why did we consider that complement?) $\blacksquare$
 
@@ -1252,7 +1234,7 @@ $$
 \sigma^2 = \frac{n M (N - M) (N - n)}{N^2 (N - 1)}.
 $$ {#eq-hypergeometric-var}
 
-### EXAMPLE 4: Sampling with and without Replacement
+### EXAMPLE Sampling with and without Replacement
 
 We want to draw random samples of two gaskets from a box containing 10 gaskets, three of which are defective. Find the probability function of the random variable $X = \text{Number of defectives in the sample}$.
 
@@ -1268,7 +1250,10 @@ $$
 f(x) = \frac{\binom{3}{x} \binom{7}{2-x}}{\binom{10}{2}},
 $$
 $$
-f(0) = \frac{\binom{3}{0} \binom{7}{2}}{\binom{10}{2}} = \frac{21}{45} \approx 0.47, \quad f(1) = \frac{\binom{3}{1} \binom{7}{1}}{\binom{10}{2}} = \frac{21}{45} \approx 0.47, \quad f(2) = \frac{\binom{3}{2} \binom{7}{0}}{\binom{10}{2}} = \frac{3}{45} \approx 0.07.
+\begin{aligned}
+f(0) &= \frac{\binom{3}{0} \binom{7}{2}}{\binom{10}{2}} \\
+&= \frac{21}{45} \approx 0.47, \quad f(1) = \frac{\binom{3}{1} \binom{7}{1}}{\binom{10}{2}} = \frac{21}{45} \approx 0.47, \quad f(2) = \frac{\binom{3}{2} \binom{7}{0}}{\binom{10}{2}} = \frac{3}{45} \approx 0.07.
+\end{aligned}
 $$
 $\blacksquare$
 
@@ -1276,7 +1261,7 @@ If $N, M$, and $N - M$ are large compared with $n$, then it does not matter too 
 
 Hence, in sampling from an indefinitely large population ("infinite population"), we may use the binomial distribution, regardless of whether we sample with or without replacement.
 
-## PROBLEM SET 24.7
+## PROBLEM SET 24.7 {.unnumbered}
 
 1. Mark the positions of $\mu$ in @fig-24-12. Comment.
 2. Graph (@eq-binomial-prob-func) for $n = 8$ as in @fig-24-12 and compare with @fig-24-12.
@@ -1334,7 +1319,7 @@ where $\exp$ is the exponential function with base $e = 2.718 \dots$. This is si
 3. The curve of $f(x)$ is symmetric with respect to $x = \mu$ because the exponent is quadratic. Hence for $\mu = 0$ it is symmetric with respect to the $y$-axis $x = 0$ (@fig-24-14, "bell-shaped curves").
 4. The exponential function in (@eq-normal-density) goes to zero very fast—the faster the smaller the standard deviation $\sigma$ is, as it should be (@fig-24-14).
 
-![Fig. 519. Density (1) of the normal distribution with $\mu = 0$ for various values of $\sigma$](../images/chapter24/fig-24-519.png){#fig-24-14}
+![Density (1) of the normal distribution with $\mu = 0$ for various values of $\sigma$](../images/chapter24/fig-24-519.png){#fig-24-14}
 
 ### Distribution Function $F(x)$
 
@@ -1355,7 +1340,7 @@ This integral cannot be integrated by one of the methods of calculus. But this i
 
 **Relation Between $F(x)$ and $\Phi(z)$.** Although your CAS will give you values of $F(x)$ in (@eq-normal-dist-func) with any $\mu$ and $\sigma$ directly, it is important to comprehend that and why any such $F(x)$ can be expressed in terms of the tabulated standard $\Phi(z)$, as follows.
 
-![Fig. 520. Distribution function $\Phi(z)$ of the normal distribution with mean 0 and variance 1](../images/chapter24/fig-24-520.png){#fig-24-15}
+![Distribution function $\Phi(z)$ of the normal distribution with mean 0 and variance 1](../images/chapter24/fig-24-520.png){#fig-24-15}
 
 ### THEOREM 1: Use of the Normal Table A7 in App. 5 {#thm-normal-table}
 
@@ -1389,7 +1374,7 @@ P(a < X \le b) = F(b) - F(a) = \Phi\left(\frac{b - \mu}{\sigma}\right) - \Phi\le
 $$ {#eq-normal-interval-prob}
 
 **PROOF**  
-Formula (@eq-interval-prob) in @sec-random-variables-distributions gives the first equality in (@eq-normal-interval-prob), and (@eq-normal-to-phi) in this section gives the second equality. $lacksquare$
+Formula (@eq-interval-prob) in @sec-random-variables-distributions gives the first equality in (@eq-normal-interval-prob), and (@eq-normal-to-phi) in this section gives the second equality. $\blacksquare$
 
 ### Numeric Values
 
@@ -1404,7 +1389,7 @@ $$ {#eq-normal-sigma-intervals}
 
 Formulas (@eq-normal-sigma-intervals) are illustrated in @fig-24-16.
 
-![Fig. 521. Illustration of formula (6)](../images/chapter24/fig-24-521.png){#fig-24-16}
+![Illustration of formula (6)](../images/chapter24/fig-24-521.png){#fig-24-16}
 
 The formulas in (@eq-normal-sigma-intervals) show that a value deviating from $\mu$ by more than $\sigma$, $2\sigma$, or $3\sigma$ will occur in one of about 3, 20, and 300 trials, respectively.
 
@@ -1421,7 +1406,7 @@ $$ {#eq-normal-prob-intervals}
 
 There are two normal tables in App. 5, Tables A7 and A8. If you want probabilities, use Table A7. If probabilities are given and corresponding intervals or $x$-values are wanted, use Table A8. The following examples are typical. Do them with care, verifying all values, and don’t just regard them as dull exercises for your software. Make sketches of the density to see whether the results look reasonable.
 
-### EXAMPLE 1: Reading Entries from Table A7
+### EXAMPLE Reading Entries from Table A7
 
 If $X$ is standardized normal (so that $\mu = 0$, $\sigma = 1$), then:
 - $P(X \le 2.44) = \Phi(2.44) = 0.9927 \approx 99\frac{1}{4}\%$
@@ -1430,7 +1415,7 @@ If $X$ is standardized normal (so that $\mu = 0$, $\sigma = 1$), then:
 - $P(1.0 \le X \le 1.8) = \Phi(1.8) - \Phi(1.0) = 0.9641 - 0.8413 = 0.1228$.
 $\blacksquare$
 
-### EXAMPLE 2: Probabilities for Given Intervals, Table A7
+### EXAMPLE Probabilities for Given Intervals, Table A7
 
 Let $X$ be normal with mean $0.8$ and variance 4 (so that $\sigma = 2$). Then by (@eq-normal-to-phi) and (@eq-normal-interval-prob):
 $$
@@ -1448,7 +1433,7 @@ P(1.0 \le X \le 1.8) = \Phi(0.5) - \Phi(0.1) = 0.6915 - 0.5398 = 0.1517.
 $$
 $\blacksquare$
 
-### EXAMPLE 3: Unknown Values $c$ for Given Probabilities, Table A8
+### EXAMPLE Unknown Values $c$ for Given Probabilities, Table A8
 
 Let $X$ be normal with mean 5 and variance $0.04$ (hence standard deviation $0.2$). Find $c$ or $k$ corresponding to the given probability:
 
@@ -1467,7 +1452,7 @@ Let $X$ be normal with mean 5 and variance $0.04$ (hence standard deviation $0.2
     $$
 $\blacksquare$
 
-### EXAMPLE 4: Defectives
+### EXAMPLE Defectives
 
 In a production of iron rods let the diameter $X$ be normally distributed with mean $2\text{ in.}$ and standard deviation $0.008\text{ in.}$
 
@@ -1477,7 +1462,10 @@ In a production of iron rods let the diameter $X$ be normally distributed with m
 **Solution.**  
 (a) $1\frac{1}{4}\%$ because from (@eq-normal-interval-prob) and Table A7 we obtain for the complementary event the probability
 $$
-P(1.98 \le X \le 2.02) = \Phi\left(\frac{2.02 - 2.00}{0.008}\right) - \Phi\left(\frac{1.98 - 2.00}{0.008}\right) = \Phi(2.5) - \Phi(-2.5) = 0.9938 - (1 - 0.9938) = 0.9876 = 98\frac{3}{4}\%.
+\begin{aligned}
+P(1.98 \le X \le 2.02) &= \Phi\left(\frac{2.02 - 2.00}{0.008}\right) - \Phi\left(\frac{1.98 - 2.00}{0.008}\right) \\
+&= \Phi(2.5) - \Phi(-2.5) = 0.9938 - (1 - 0.9938) = 0.9876 = 98\frac{3}{4}\%.
+\end{aligned}
 $$
 (b) $2 \pm 0.0164$ because, for the complementary event, we have
 $$
@@ -1521,7 +1509,7 @@ $$ {#eq-binomial-normal-approx-params}
 
 A proof of this theorem can be found in [G3] listed in App. 1. The proof shows that the term $0.5$ in $\alpha$ and $\beta$ is a correction caused by the change from a discrete to a continuous distribution.
 
-## PROBLEM SET 24.8
+## PROBLEM SET 24.8 {.unnumbered}
 
 1. Let $X$ be normal with mean 10 and variance 4. Find $P(X > 12)$, $P(X < 10)$, $P(X < 11)$, $P(9 < X < 13)$.
 2. Let $X$ be normal with mean 105 and variance 25. Find $P(X \le 112.5)$, $P(X > 100)$, $P(110.5 < X < 111.25)$.
@@ -1574,7 +1562,7 @@ $$ {#eq-two-dim-interval}
 
 As before, in the two-dimensional case we shall also have discrete and continuous random variables and distributions.
 
-![Fig. 522. Formula (1)](../images/chapter24/fig-24-522.png){#fig-24-17}
+![Formula (1)](../images/chapter24/fig-24-522.png){#fig-24-17}
 
 ### Discrete Two-Dimensional Distributions
 
@@ -1597,7 +1585,7 @@ $$
 \sum_{i} \sum_{j} f(x_i, y_j) = 1.
 $$ {#eq-prob-sum-one-two-dim}
 
-### EXAMPLE 1: Two-Dimensional Discrete Distribution
+### EXAMPLE Two-Dimensional Discrete Distribution
 
 If we simultaneously toss a dime and a nickel and consider
 - $X = \text{Number of heads the dime turns up}$,
@@ -1609,7 +1597,7 @@ f(0, 0) = f(1, 0) = f(0, 1) = f(1, 1) = \frac{1}{4}, \quad f(x, y) = 0 \text{ ot
 $$
 $\blacksquare$
 
-![Fig. 523. Notion of a two-dimensional distribution](../images/chapter24/fig-24-523.png){#fig-24-18}
+![Notion of a two-dimensional distribution](../images/chapter24/fig-24-523.png){#fig-24-18}
 
 ### Continuous Two-Dimensional Distributions
 
@@ -1624,7 +1612,7 @@ $$
 P(a_1 < X \le b_1, \ a_2 < Y \le b_2) = \int_{a_2}^{b_2} \int_{a_1}^{b_1} f(x, y) \, dx \, dy.
 $$ {#eq-interval-prob-two-dim-continuous}
 
-### EXAMPLE 2: Two-Dimensional Uniform Distribution in a Rectangle
+### EXAMPLE Two-Dimensional Uniform Distribution in a Rectangle
 
 Let $R$ be the rectangle $a_1 < x \le b_1, a_2 < y \le b_2$. The density
 $$
@@ -1633,11 +1621,11 @@ f(x, y) = \begin{cases}
 0 & \text{otherwise}
 \end{cases}
 $$
-defines the so-called **uniform distribution** in the rectangle $R$; here $k = (b_1 - a_1)(b_2 - a_2)$ is the area of $R$. The distribution function is shown in @fig-24-20. $lacksquare$
+defines the so-called **uniform distribution** in the rectangle $R$; here $k = (b_1 - a_1)(b_2 - a_2)$ is the area of $R$. The distribution function is shown in @fig-24-20. $\blacksquare$
 
-![Fig. 524. Density function (8) of the uniform distribution](../images/chapter24/fig-24-524.png){#fig-24-19}
+![Density function (8) of the uniform distribution](../images/chapter24/fig-24-524.png){#fig-24-19}
 
-![Fig. 525. Distribution function of the uniform distribution defined by (8)](../images/chapter24/fig-24-525.png){#fig-24-20}
+![Distribution function of the uniform distribution defined by (8)](../images/chapter24/fig-24-525.png){#fig-24-20}
 
 ### Marginal Distributions of a Discrete Distribution
 
@@ -1661,7 +1649,7 @@ $$
 F_2(y) = P(X \text{ arbitrary}, Y \le y) = \sum_{y^* \le y} f_2(y^*).
 $$ {#eq-marginal-y-dist-discrete}
 
-### EXAMPLE 3: Marginal Distributions of a Discrete Two-Dimensional Random Variable
+### EXAMPLE Marginal Distributions of a Discrete Two-Dimensional Random Variable
 
 In drawing 3 cards with replacement from a bridge deck let us consider $(X, Y)$, where:
 - $X = \text{Number of queens}$,
@@ -1717,7 +1705,7 @@ f(x, y) = f_1(x) f_2(y)
 $$ {#eq-independence-density-two-dim}
 for all $x$ and $y$. Here the $f$’s are the above probability functions if $(X, Y)$ is discrete or those densities if $(X, Y)$ is continuous. (See Prob. 20.)
 
-### EXAMPLE 4: Independence and Dependence
+### EXAMPLE Independence and Dependence
 
 In tossing a dime and a nickel, $X = \text{Number of heads on the dime}$, $Y = \text{Number of heads on the nickel}$ may assume the values 0 or 1 and are independent. The random variables in @tbl-cards-draw are dependent. $\blacksquare$
 
@@ -1850,7 +1838,7 @@ The variance of the sum of independent random variables equals the sum of the va
 
 This is the end of Chap. 24 on probability theory. Most of the concepts, methods, and special distributions discussed in this chapter will play a fundamental role in the next chapter, which deals with methods of statistical inference, that is, conclusions from samples to populations, whose unknown properties we want to know and try to discover by looking at suitable properties of samples that we have obtained.
 
-## PROBLEM SET 24.9
+## PROBLEM SET 24.9 {.unnumbered}
 
 1. Let $f(x, y) = k$ when $8 \le x \le 12$ and $0 \le y \le 2$ and zero elsewhere. Find $k$. Find $P(X \le 11, \ 1 \le Y \le 1.5)$ and $P(9 \le X \le 13, \ Y \le 1)$.
 2. Find $P(X > 4, \ Y > 4)$ and $P(X \le 1, \ Y \le 1)$ if $(X, Y)$ has the density $f(x, y) = 1/32$ if $x \ge 0, y \ge 0, x + y \le 8$.
@@ -1862,6 +1850,7 @@ This is the end of Chap. 24 on probability theory. Most of the concepts, methods
 8. Let $X$ [cm] and $Y$ [cm] be the diameters of a pin and hole, respectively. Suppose that $(X, Y)$ has the density $f(x, y) = 625$ if $0.98 < x < 1.02, \ 1.00 < y < 1.04$ and 0 otherwise.  
    (a) Find the marginal distributions.  
    (b) What is the probability that a pin chosen at random will fit a hole whose diameter is $1.00$?
+
 9. Using Theorems 1 and 3, obtain the formulas for the mean and the variance of the binomial distribution.
 10. Using Theorem 1, obtain the formula for the mean of the hypergeometric distribution. Can you use Theorem 3 to obtain the variance of that distribution?
 11. A 5-gear assembly is put together with spacers between the gears. The mean thickness of the gears is $5.020\text{ cm}$ with a standard deviation of $0.003\text{ cm}$. The mean thickness of the spacers is $0.040\text{ cm}$ with a standard deviation of $0.002\text{ cm}$. Find the mean and standard deviation of the assembled units consisting of 5 randomly selected gears and 4 randomly selected spacers.
@@ -1887,7 +1876,7 @@ This is the end of Chap. 24 on probability theory. Most of the concepts, methods
 20. Prove the statement involving (@eq-independence-density-two-dim).
 
 
-## Chapter 24 Review Questions and Problems {#sec-ch24-review-questions}
+## Chapter 24 Review Questions and Problems {#sec-ch24-review-questions .unnumbered}
 
 1. What are stem-and-leaf plots? Boxplots? Histograms? Compare their advantages.
 2. What properties of data are measured by the mean? The median? The standard deviation? The variance?
@@ -1921,7 +1910,7 @@ This is the end of Chap. 24 on probability theory. Most of the concepts, methods
 24. Let $X$ be normal with mean 14 and variance 4. Determine $c$ such that $P(X \le c) = 95\%$, $P(X \le c) = 5\%$, $P(X \le c) = 99.5\%$.
 25. Let $X$ be normal with mean 80 and variance 9. Find $P(X > 83)$, $P(X < 81)$, $P(X < 80)$, and $P(78 < X < 82)$.
 
-## Summary of Chapter 24 {#sec-ch24-summary}
+## Summary of Chapter 24 {#sec-ch24-summary .unnumbered}
 
 A **random experiment**, briefly called **experiment**, is a process in which the result ("outcome") depends on "chance" (effects of factors unknown to us). Examples are games of chance with dice or cards, measuring the hardness of steel, observing weather conditions, or recording the number of accidents in a city. (Thus the word "experiment" is used here in a much wider sense than in common language.) The outcomes are regarded as points (elements) of a set $S$, called the **sample space**, whose subsets are called **events**. For events $E$ we define a probability $P(E)$ by the axioms (@sec-probability)
 

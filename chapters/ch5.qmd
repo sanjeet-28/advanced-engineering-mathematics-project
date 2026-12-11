@@ -1,7 +1,3 @@
----
-title: "Series Solutions of ODEs. Special Functions"
----
-
 # Series Solutions of ODEs. Special Functions {#sec-series-solutions-of-odes-special-functions}
 
 
@@ -32,7 +28,7 @@ $$ \sum_{m=0}^{\infty} a_m x^m = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \cdots $$ {#e
 We shall assume that all variables and constants are real.
 We note that the term “power series” usually refers to a series of the form (@eq-sec51-1) [or (@eq-sec51-2)] but does not include series of negative or fractional powers of $x$. We use $m$ as the summation letter, reserving $n$ as a standard notation in the Legendre and Bessel equations for integer values of the parameter.
 
-### EXAMPLE 1 Familiar Power Series
+### EXAMPLE Familiar Power Series
 Familiar Power Series are the Maclaurin series:
 $$ \frac{1}{1 - x} = \sum_{m=0}^{\infty} x^m = 1 + x + x^2 + \cdots \quad (|x| < 1, \text{ geometric series}) $$
 $$ e^x = \sum_{m=0}^{\infty} \frac{x^m}{m!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots $$
@@ -42,7 +38,7 @@ $$ \sin x = \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m+1}}{(2m+1)!} = x - \frac{x^3}
 ### Idea and Technique of the Power Series Method
 The idea of the power series method for solving linear ODEs seems natural, once we know that the most important ODEs in applied mathematics have solutions of this form. We explain the idea by an ODE that can readily be solved otherwise.
 
-### EXAMPLE 2 Power Series Solution
+### EXAMPLE Power Series Solution
 Solve $y' - y = 0$.
 
 **Solution.** In the first step we insert
@@ -67,7 +63,7 @@ we first represent $p(x)$ and $q(x)$ by power series in powers of $x$ (or of $x 
 $$ y'' = 2a_2 + 3 \cdot 2 a_3 x + 4 \cdot 3 a_4 x^2 + \cdots = \sum_{m=2}^{\infty} m(m-1)a_m x^{m-2} $$ {#eq-sec51-5}
 into the ODE. Then we collect like powers of $x$ and equate the sum of the coefficients of each occurring power of $x$ to zero, starting with the constant terms, then taking the terms containing $x$, then the terms in $x^2$, and so on. This gives equations from which we can determine the unknown coefficients of (@eq-sec51-2) successively.
 
-### EXAMPLE 3 A Special Legendre Equation
+### EXAMPLE A Special Legendre Equation
 The ODE
 $$ (1 - x^2)y'' - 2xy' + 2y = 0 $$
 occurs in models exhibiting spherical symmetry. Solve it.
@@ -133,7 +129,7 @@ The radius of convergence can be determined from the coefficients of the series 
 $$ \text{(a) } R = 1 \Big/ \lim_{m \to \infty} \sqrt[m]{|a_m|} \qquad \text{(b) } R = 1 \Big/ \lim_{m \to \infty} \left| \frac{a_{m+1}}{a_m} \right| $$ {#eq-sec51-11}
 provided these limits exist and are not zero. [If these limits are infinite, then (@eq-sec51-1) converges only at the center $x_0$.]
 
-### EXAMPLE 4 Convergence Radius $R = \infty, 1, 0$
+### EXAMPLE Convergence Radius $R = \infty, 1, 0$
 For all three series let $m \to \infty$.
 - $e^x = \sum_{m=0}^{\infty} \frac{x^m}{m!} = 1 + x + \frac{x^2}{2!} + \cdots$, $\left| \frac{a_{m+1}}{a_m} \right| = \frac{1/(m+1)!}{1/m!} = \frac{1}{m+1} \to 0$, $R = \infty$.
 - $\frac{1}{1-x} = \sum_{m=0}^{\infty} x^m = 1 + x + x^2 + \cdots$, $\left| \frac{a_{m+1}}{a_m} \right| = \frac{1}{1} = 1$, $R = 1$.
@@ -172,7 +168,7 @@ converges and represents $f(x)g(x)$ for each $x$ in the interior of the converge
 
 4. **Vanishing of All Coefficients (“Identity Theorem for Power Series.”)** If a power series has a positive radius of convergence and a sum that is identically zero throughout its interval of convergence, then each coefficient of the series must be zero.
 
-## PROBLEM SET {#sec-ps-5-1}
+## PROBLEM SET {#sec-ps-5-1 .unnumbered}
 
 ### 1. WRITING AND LITERATURE PROJECT. Power Series in Calculus
 (a) Write a review (2–3 pages) on power series in calculus. Use your own formulations and examples—do not just copy from textbooks. No proofs.
@@ -180,6 +176,7 @@ converges and represents $f(x)g(x)$ for each $x$ in the interior of the converge
 
 ### 2–5 REVIEW: RADIUS OF CONVERGENCE
 Determine the radius of convergence. Show the details of your work.
+
 2. $\sum_{m=0}^{\infty} (m+1)m x^m$
 3. $\sum_{m=0}^{\infty} \frac{(-1)^m}{k^m} x^{2m}$
 4. $\sum_{m=0}^{\infty} \frac{x^{2m+1}}{(2m+1)!}$
@@ -187,6 +184,7 @@ Determine the radius of convergence. Show the details of your work.
 
 ### 6–9 SERIES SOLUTIONS BY HAND
 Apply the power series method. Do this by hand, not by a CAS, to get a feel for the method, e.g., why a series may terminate, or has even powers only, etc. Show the details.
+
 6. $(1 + x)y' = y$
 7. $y' = -2xy$
 8. $xy' - 3y = k$ ($k = \text{const}$)
@@ -194,6 +192,7 @@ Apply the power series method. Do this by hand, not by a CAS, to get a feel for 
 
 ### 10–14 SERIES SOLUTIONS
 Find a power series solution in powers of $x$. Show the details.
+
 10. $y'' - y' + xy = 0$
 11. $y'' - y' + x^2 y = 0$
 12. $(1 - x^2)y'' - 2xy' + 2y = 0$
@@ -206,6 +205,7 @@ $$ \sum_{s=2}^{\infty} \frac{s(s+1)}{s^2 + 1} x^{s-1}, \qquad \sum_{p=1}^{\infty
 
 ### 16–19 CAS PROBLEMS. IVPs
 Solve the initial value problem by a power series. Graph the partial sums of the powers up to and including $x^5$. Find the value of the sum $s$ (5 digits) at $x_1$.
+
 16. $y' + 4y = 1, \quad y(0) = 1.25, \quad x_1 = 0.2$
 17. $y'' + 3xy' + 2y = 0, \quad y(0) = 1, \quad y'(0) = 1, \quad x = 0.5$
 18. $(1 - x^2)y'' - 2xy' + 30y = 0, \quad y(0) = 0, \quad y'(0) = 1.875, \quad x_1 = 0.5$
@@ -285,7 +285,12 @@ $$ a_{n-2m} = (-1)^m \frac{(2n-2m)!}{2^n m! (n-m)! (n-2m)!} $$ {#eq-sec52-10}
 
 The resulting solution of Legendre’s differential equation (@eq-sec52-1) is called the **Legendre polynomial** of degree $n$ and is denoted by $P_n(x)$.
 From (@eq-sec52-10) we obtain
-$$ P_n(x) = \sum_{m=0}^{M} (-1)^m \frac{(2n-2m)!}{2^n m! (n-m)! (n-2m)!} x^{n-2m} = \frac{(2n)!}{2^n (n!)^2} x^n - \frac{(2n-2)!}{2^{n-1} 1! (n-1)! (n-2)!} x^{n-2} + - \cdots $$ {#eq-sec52-11}
+$$
+\begin{aligned}
+P_n(x) &= \sum_{m=0}^{M} (-1)^m \frac{(2n-2m)!}{2^n m! (n-m)! (n-2m)!} x^{n-2m} \\
+&= \frac{(2n)!}{2^n (n!)^2} x^n - \frac{(2n-2)!}{2^{n-1} 1! (n-1)! (n-2)!} x^{n-2} + - \cdots
+\end{aligned}
+$$ {#eq-sec52-11}
 where $M = n/2$ or $(n-1)/2$, whichever is an integer. The first few of these functions are (@fig-5-4)
 
 $$
@@ -301,7 +306,7 @@ and so on. You may now program (@eq-sec52-11) on your CAS and calculate $P_n(x)$
 
 The Legendre polynomials $P_n(x)$ are **orthogonal** on the interval $-1 \le x \le 1$, a basic property to be defined and used in making up “Fourier–Legendre series” in the chapter on Fourier series (see @sec-sturm-liouville-problems–@sec-orthogonal-series).
 
-## PROBLEM SET {#sec-ps-5-2}
+## PROBLEM SET {#sec-ps-5-2 .unnumbered}
 
 ### 1–5 LEGENDRE POLYNOMIALS AND FUNCTIONS
 
@@ -376,7 +381,7 @@ For example, Bessel’s equation (to be discussed in the next section)
 $$ y'' + \frac{1}{x}y' + \left( \frac{x^2 - \nu^2}{x^2} \right) y = 0 \quad (\nu \text{ a parameter}) $$
 is of the form (@eq-sec53-1) with $b(x) = 1$ and $c(x) = x^2 - \nu^2$ analytic at $x = 0$, so that the theorem applies. This ODE could not be handled in full generality by the power series method.
 
-Similarly, the so-called hypergeometric differential equation (see @sec-ps-5-3) also requires the Frobenius method.
+Similarly, the so-called hypergeometric differential equation (see [Problem Set 5.3](#sec-ps-5-3)) also requires the Frobenius method.
 The point is that in (@eq-sec53-2) we have a power series times a single power of $x$ whose exponent $r$ is not restricted to be a nonnegative integer. (The latter restriction would make the whole expression a power series, by definition; see @sec-power-series-method.)
 The proof of the theorem requires advanced methods of complex analysis and can be found in Ref. [A11] listed in App. 1.
 
@@ -436,14 +441,14 @@ where the roots are so denoted that $r_1 - r_2 > 0$ and $k$ may turn out to be z
 ### Typical Applications
 Technically, the Frobenius method is similar to the power series method, once the roots of the indicial equation have been determined. However, (@eq-sec53-5)–(@eq-sec53-10) merely indicate the general form of a basis, and a second solution can often be obtained more rapidly by reduction of order (@sec-homogeneous-linear-odes).
 
-### EXAMPLE 1 Euler–Cauchy Equation, Illustrating Cases 1 and 2 and Case 3 without a Logarithm
+### EXAMPLE Euler–Cauchy Equation, Illustrating Cases 1 and 2 and Case 3 without a Logarithm
 For the Euler–Cauchy equation (@sec-euler-cauchy)
 $$ x^2 y'' + b_0 x y' + c_0 y = 0 \quad (b_0, c_0 \text{ constant}) $$
 substitution of $y = x^r$ gives the auxiliary equation
 $$ r(r - 1) + b_0 r + c_0 = 0 $$
 which is the indicial equation [and $y = x^r$ is a very special form of (@eq-sec53-2)]. For different roots $r_1, r_2$ we get a basis $y_1 = x^{r_1}, y_2 = x^{r_2}$, and for a double root $r$ we get a basis $x^r, x^r \ln x$. Accordingly, for this simple ODE, Case 3 plays no extra role.
 
-### EXAMPLE 2 Illustration of Case 2 (Double Root)
+### EXAMPLE Illustration of Case 2 (Double Root)
 Solve the ODE
 $$ x(x - 1)y'' + (3x - 1)y' + y = 0 $$ {#eq-sec53-11}
 (This is a special hypergeometric equation, as we shall see in the problem set.)
@@ -474,7 +479,7 @@ $y_1$ and $y_2$ are shown in @fig-5-6. These functions are linearly independent 
 
 ![@fig-5-6. Solutions in Example 2](../images/chapter5/fig-5-109.png){#fig-5-6}
 
-### EXAMPLE 3 Case 3, Second Solution with Logarithmic Term
+### EXAMPLE Case 3, Second Solution with Logarithmic Term
 Solve the ODE
 $$ (x^2 - x)y'' - xy' + y = 0 $$ {#eq-sec53-13}
 
@@ -511,13 +516,14 @@ $y_1$ and $y_2$ are linearly independent, and $y_2$ has a logarithmic term. Henc
 
 The Frobenius method solves the **hypergeometric equation**, whose solutions include many known functions as special cases (see the problem set). In the next section we use the method for solving Bessel’s equation.
 
-## PROBLEM SET {#sec-ps-5-3}
+## PROBLEM SET {#sec-ps-5-3 .unnumbered}
 
 ### 1. WRITING PROJECT. Power Series Method and Frobenius Method
 Write a report of 2–3 pages explaining the difference between the two methods. No proofs. Give simple examples of your own.
 
 ### 2–13 FROBENIUS METHOD
 Find a basis of solutions by the Frobenius method. Try to identify the series as expansions of known functions. Show the details of your work.
+
 2. $(x + 2)^2 y'' + (x + 2)y' - y = 0$
 3. $xy'' + 2y' + xy = 0$
 4. $xy'' + y' = 0$
@@ -560,6 +566,7 @@ and parameters related by $C t_1 + D = -c(t_2 - t_1)$, $C = a + b + 1$, $K = ab$
 
 ### 15–20 HYPERGEOMETRIC ODE
 Find a general solution in terms of hypergeometric functions.
+
 15. $2x(1 - x)y'' - (1 + 6x)y' - 2y = 0$
 16. $x(1 - x)y'' + \left( \frac{1}{2} + 2x \right)y' - 2y = 0$
 17. $4x(1 - x)y'' + y' + 8y = 0$
@@ -624,11 +631,16 @@ By inserting these coefficients into (@eq-sec54-2) and remembering that $a_1 = 0
 $$ J_n(x) = x^n \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m}}{2^{2m+n} m! (n+m)!} \quad (n \ge 0) $$ {#eq-sec54-11}
 $J_n(x)$ is called the **Bessel function of the first kind** of order $n$. The series (@eq-sec54-11) converges for all $x$, as the ratio test shows. Hence $J_n(x)$ is defined for all $x$. The series converges very rapidly because of the factorials in the denominator.
 
-### EXAMPLE 1 Bessel Functions $J_0(x)$ and $J_1(x)$
+### EXAMPLE Bessel Functions $J_0(x)$ and $J_1(x)$
 For $n = 0$ we obtain from (@eq-sec54-11) the Bessel function of order 0:
 $$ J_0(x) = \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m}}{2^{2m}(m!)^2} = 1 - \frac{x^2}{2^2(1!)^2} + \frac{x^4}{2^4(2!)^2} - \frac{x^6}{2^6(3!)^2} + - \cdots $$ {#eq-sec54-12}
 which looks similar to a cosine (@fig-5-7). For $n = 1$ we obtain the Bessel function of order 1:
-$$ J_1(x) = \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m+1}}{2^{2m+1}m! (m+1)!} = \frac{x}{2} - \frac{x^3}{2^3 1! 2!} + \frac{x^5}{2^5 2! 3!} - \frac{x^7}{2^7 3! 4!} + - \cdots $$ {#eq-sec54-13}
+$$
+\begin{aligned}
+J_1(x) &= \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m+1}}{2^{2m+1}m! (m+1)!} \\
+&= \frac{x}{2} - \frac{x^3}{2^3 1! 2!} + \frac{x^5}{2^5 2! 3!} - \frac{x^7}{2^7 3! 4!} + - \cdots
+\end{aligned}
+$$ {#eq-sec54-13}
 which looks similar to a sine (@fig-5-7). But the zeros of these functions are not completely regularly spaced (see also Table A1 in App. 5) and the height of the “waves” decreases with increasing $x$. Heuristically, $n^2/x^2$ in (@eq-sec54-1) in standard form [(@eq-sec54-1) divided by $x^2$] is zero (if $n = 0$) or small in absolute value for large $x$, and so is $y'/x$, so that then Bessel’s equation comes close to $y'' + y = 0$, the equation of $\cos x$ and $\sin x$; also $y'/x$ acts as a “damping term,” in part responsible for the decrease in height. One can show that for large $x$,
 $$ J_n(x) \sim \sqrt{\frac{2}{\pi x}} \cos \left( x - \frac{n\pi}{2} - \frac{\pi}{4} \right) $$ {#eq-sec54-14}
 where $\sim$ is read “asymptotically equal” and means that for fixed $n$ the quotient of the two sides approaches 1 as $x \to \infty$.
@@ -680,17 +692,27 @@ $$ \text{(c) } J_{\nu-1}(x) + J_{\nu+1}(x) = \frac{2\nu}{x} J_\nu(x) \qquad \tex
 $$ x^\nu J_\nu(x) = \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m+2\nu}}{2^{2m+\nu} m! \Gamma(\nu+m+1)} $$
 
 We now differentiate this, cancel a factor 2, pull $x^{2\nu-1}$ out, and use the functional relationship $\Gamma(\nu+m+1) = (\nu+m)\Gamma(\nu+m)$ [see (@eq-sec54-17)]. Then (@eq-sec54-20) with $\nu-1$ instead of $\nu$ shows that we obtain the right side of (@eq-sec54-21ab)(a). Indeed,
-$$ (x^\nu J_\nu)' = \sum_{m=0}^{\infty} \frac{(-1)^m 2(m+\nu) x^{2m+2\nu-1}}{2^{2m+\nu} m! \Gamma(\nu+m+1)} = x^\nu x^{\nu-1} \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m}}{2^{2m+\nu-1} m! \Gamma(\nu+m)} $$
+$$
+\begin{aligned}
+(x^\nu J_\nu)' &= \sum_{m=0}^{\infty} \frac{(-1)^m 2(m+\nu) x^{2m+2\nu-1}}{2^{2m+\nu} m! \Gamma(\nu+m+1)} \\
+&= x^\nu x^{\nu-1} \sum_{m=0}^{\infty} \frac{(-1)^m x^{2m}}{2^{2m+\nu-1} m! \Gamma(\nu+m)}
+\end{aligned}
+$$
 
 (b) Similarly, we multiply (@eq-sec54-20) by $x^{-\nu}$, so that $x^\nu$ in (@eq-sec54-20) cancels. Then we differentiate, cancel $2m$, and use $m! = m(m-1)!$. This gives, with $m = s+1$,
-$$ (x^{-\nu} J_\nu)' = \sum_{m=1}^{\infty} \frac{(-1)^m x^{2m-1}}{2^{2m+\nu-1} (m-1)! \Gamma(\nu+m+1)} = \sum_{s=0}^{\infty} \frac{(-1)^{s+1} x^{2s+1}}{2^{2s+\nu+1} s! \Gamma(\nu+s+2)} $$
+$$
+\begin{aligned}
+(x^{-\nu} J_\nu)' &= \sum_{m=1}^{\infty} \frac{(-1)^m x^{2m-1}}{2^{2m+\nu-1} (m-1)! \Gamma(\nu+m+1)} \\
+&= \sum_{s=0}^{\infty} \frac{(-1)^{s+1} x^{2s+1}}{2^{2s+\nu+1} s! \Gamma(\nu+s+2)}
+\end{aligned}
+$$
 Equation (@eq-sec54-20) with $\nu+1$ instead of $\nu$ and $s$ instead of $m$ shows that the expression on the right is $-x^{-\nu} J_{\nu+1}(x)$. This proves (@eq-sec54-21ab)(b).
 
 (c), (d) We perform the differentiation in (@eq-sec54-21ab)(a). Then we do the same in (@eq-sec54-21ab)(b) and multiply the result on both sides by $x^\nu$. This gives
 $$ \begin{aligned} \text{(a*)} & \quad \nu x^{\nu-1} J_\nu + x^\nu J_\nu' = x^\nu J_{\nu-1} \\ \text{(b*)} & \quad -\nu x^{-\nu-1} J_\nu + x^{-\nu} J_\nu' = -x^{-\nu} J_{\nu+1} \end{aligned} $$
 Subtracting (b*) from (a*) and dividing the result by $x^\nu$ gives (@eq-sec54-21cd)(c). Adding (a*) and (b*) and dividing the result by $x^\nu$ gives (@eq-sec54-21cd)(d).
 
-### EXAMPLE 2 Application of Theorem 1 in Evaluation and Integration
+### EXAMPLE Application of Theorem 1 in Evaluation and Integration
 Formula (@eq-sec54-21cd)(c) can be used recursively in the form
 $$ J_{\nu+1}(x) = \frac{2\nu}{x} J_\nu(x) - J_{\nu-1}(x) $$
 for calculating Bessel functions of higher order from those of lower order. For instance, $J_2(x) = 2J_1(x)/x - J_0(x)$, so that $J_2$ can be obtained from tables of $J_0$ and $J_1$ (in App. 5 or, more accurately, in Ref. [GenRef1] in App. 1).
@@ -708,7 +730,7 @@ This is what you get, for instance, with Maple if you type `int(...)`. And if yo
 ### Bessel Functions $J_\nu$ with Half-Integer $\nu$ Are Elementary
 We discover this remarkable fact as another property obtained from the series (@eq-sec54-20) and confirm it in the problem set by using Bessel’s ODE.
 
-### EXAMPLE 3 Elementary Bessel Functions $J_\nu$ with $\nu = \pm\frac{1}{2}, \pm\frac{3}{2}, \pm\frac{5}{2}, \dots$. The Value $\Gamma(\frac{1}{2})$
+### EXAMPLE Elementary Bessel Functions $J_\nu$ with $\nu = \pm\frac{1}{2}, \pm\frac{3}{2}, \pm\frac{5}{2}, \dots$. The Value $\Gamma(\frac{1}{2})$
 We first prove (@fig-5-8)
 
 $$
@@ -738,10 +760,20 @@ We finally prove $\Gamma(\frac{1}{2}) = \sqrt{\pi}$ by a standard trick worth re
 $$ \Gamma\left(\frac{1}{2}\right) = \int_{0}^{\infty} e^{-t} t^{-1/2} \, dt = 2 \int_{0}^{\infty} e^{-u^2} \, du $$
 
 We square on both sides, write $v$ instead of $u$ in the second integral, and then write the product of the integrals as a double integral:
-$$ \left[\Gamma\left(\frac{1}{2}\right)\right]^2 = 4 \int_{0}^{\infty} e^{-u^2} \, du \int_{0}^{\infty} e^{-v^2} \, dv = 4 \int_{0}^{\infty} \int_{0}^{\infty} e^{-(u^2+v^2)} \, du \, dv $$
+$$
+\begin{aligned}
+\left[\Gamma\left(\frac{1}{2}\right)\right]^2 & \\
+&= 4 \int_{0}^{\infty} e^{-u^2} \, du \int_{0}^{\infty} e^{-v^2} \, dv = 4 \int_{0}^{\infty} \int_{0}^{\infty} e^{-(u^2+v^2)} \, du \, dv
+\end{aligned}
+$$
 
 We now use polar coordinates $r, \theta$ by setting $u = r \cos \theta, v = r \sin \theta$. Then the element of area is $du \, dv = r \, dr \, d\theta$ and we have to integrate over $r$ from 0 to $\infty$ and over $\theta$ from 0 to $\pi/2$ (that is, over the first quadrant of the $uv$-plane):
-$$ \left[\Gamma\left(\frac{1}{2}\right)\right]^2 = 4 \int_{0}^{\pi/2} \int_{0}^{\infty} e^{-r^2} r \, dr \, d\theta = 4 \cdot \frac{\pi}{2} \int_{0}^{\infty} e^{-r^2} r \, dr = 2 \left( -\frac{1}{2} \right) e^{-r^2} \Big|_0^\infty = \pi $$
+$$
+\begin{aligned}
+\left[\Gamma\left(\frac{1}{2}\right)\right]^2 & \\
+&= 4 \int_{0}^{\pi/2} \int_{0}^{\infty} e^{-r^2} r \, dr \, d\theta = 4 \cdot \frac{\pi}{2} \int_{0}^{\infty} e^{-r^2} r \, dr = 2 \left( -\frac{1}{2} \right) e^{-r^2} \Big|_0^\infty = \pi
+\end{aligned}
+$$
 By taking the square root on both sides we obtain (@eq-sec54-23).
 
 ### General Solution. Linear Dependence
@@ -762,13 +794,14 @@ The last series represents $(-1)^n J_n(x)$, as you can see from (@eq-sec54-11) w
 
 The difficulty caused by (@eq-sec54-25) will be overcome in the next section by introducing further Bessel functions, called of the second kind and denoted by $Y_\nu$.
 
-## PROBLEM SET {#sec-ps-5-4}
+## PROBLEM SET {#sec-ps-5-4 .unnumbered}
 
 ### 1. Convergence
 Show that the series (@eq-sec54-11) converges for all $x$. Why is the convergence very rapid?
 
 ### 2–10 ODES REDUCIBLE TO BESSEL’S ODE
 This is just a sample of such ODEs; some more follow in the next problem set. Find a general solution in terms of $J_\nu$ and $J_{-\nu}$ or indicate when this is not possible. Use the indicated substitutions. Show the details of your work.
+
 2. $x^2 y'' + xy' + (x^2 - \frac{4}{49})y = 0$
 3. $xy'' + y' + \frac{1}{4} y = 0 \quad (\sqrt{x} = z)$
 4. $y'' + (e^{-2x} - \frac{1}{9})y = 0 \quad (e^{-x} = z)$
@@ -808,6 +841,7 @@ $$ x^2 u'' + \left( x^2 + \frac{1}{4} - \nu^2 \right) u = 0 $$ {#eq-sec54-27}
 
 ### 19–25 APPLICATION OF (@eq-sec54-21ab) AND (@eq-sec54-21cd): DERIVATIVES, INTEGRALS
 Use the powerful formulas (@eq-sec54-21ab) and (@eq-sec54-21cd) to do Probs. 19–25. Show the details of your work.
+
 19. **Derivatives.** Show that $J_0'(x) = -J_1(x)$, $J_1'(x) = J_0(x) - J_1(x)/x$, $J_2'(x) = \frac{1}{2}[J_1(x) - J_3(x)]$.
 20. **Bessel’s equation.** Derive (@eq-sec54-1) from (@eq-sec54-21ab) and (@eq-sec54-21cd).
 21. **Basic integral formula.** Show that
@@ -858,7 +892,12 @@ $$ A_{2m} = \frac{(-1)^{m-1}}{2^{2m}(m!)^2} \left( 1 + \frac{1}{2} + \frac{1}{3}
 Using the short notations
 $$ h_1 = 1, \quad h_m = 1 + \frac{1}{2} + \dots + \frac{1}{m} \quad m = 2, 3, \dots $$ {#eq-sec55-4}
 and inserting (@eq-sec55-4) and $A_1 = A_3 = \dots = 0$ into (@eq-sec55-2), we obtain the result
-$$ y_2(x) = J_0(x) \ln x + \sum_{m=1}^{\infty} \frac{(-1)^{m-1} h_m}{2^{2m}(m!)^2} x^{2m} = J_0(x) \ln x + \frac{1}{4} x^2 - \frac{3}{128} x^4 + \frac{11}{13,824} x^6 - \cdots $$ {#eq-sec55-5}
+$$
+\begin{aligned}
+y_2(x) &= J_0(x) \ln x + \sum_{m=1}^{\infty} \frac{(-1)^{m-1} h_m}{2^{2m}(m!)^2} x^{2m} \\
+&= J_0(x) \ln x + \frac{1}{4} x^2 - \frac{3}{128} x^4 + \frac{11}{13,824} x^6 - \cdots
+\end{aligned}
+$$ {#eq-sec55-5}
 
 Since $J_0$ and $y_2$ are linearly independent functions, they form a basis of (@eq-sec55-1) for $x > 0$. Of course, another basis is obtained if we replace $y_2$ by an independent particular solution of the form $a(y_2 + b J_0)$, where $a \ (\neq 0)$ and $b$ are constants. It is customary to choose $a = 2/\pi$ and $b = \gamma - \ln 2$, where the number $\gamma = 0.57721566490\dots$ is the so-called **Euler constant**, which is defined as the limit of
 $$ 1 + \frac{1}{2} + \cdots + \frac{1}{s} - \ln s $$
@@ -895,10 +934,11 @@ This finishes our discussion on Bessel functions, except for their “orthogonal
 
 ![@fig-5-9. Bessel functions of the second kind $Y_0$ and $Y_1$](../images/chapter5/fig-5-112.png){#fig-5-9}
 
-## PROBLEM SET {#sec-ps-5-5}
+## PROBLEM SET {#sec-ps-5-5 .unnumbered}
 
 ### 1–9 FURTHER ODEs REDUCIBLE TO BESSEL’S ODE
 Find a general solution in terms of $J_\nu$ and $Y_\nu$. Indicate whether you could also use $J_{-\nu}$ instead of $Y_\nu$. Use the indicated substitution. Show the details of your work.
+
 1. $x^2 y'' + xy' + (x^2 - 16)y = 0$
 2. $xy'' + 5y' + xy = 0 \quad (y = u/x^2)$
 3. $9x^2 y'' + 9xy' + (36x^4 - 16)y = 0 \quad (x^2 = z)$
@@ -935,7 +975,7 @@ K_\nu(x) = \frac{\pi}{2 \sin \nu\pi} [I_{-\nu}(x) - I_\nu(x)] $$ {#eq-sec55-14}
 [^7]: CARL NEUMANN (1832–1925), German mathematician and physicist. His work on potential theory using integer equation methods inspired VITO VOLTERRA (1800–1940) of Rome, ERIK IVAR FREDHOLM (1866–1927) of Stockholm, and DAVID HILBERT (1662–1943) of Göttingen (see the footnote in @sec-vector-spaces-inner-product-spaces-linear-transformations) to develop the field of integral equations. For details see Birkhoff, G. and E. Kreyszig, The Establishment of Functional Analysis, *Historia Mathematica* 11 (1984), pp. 258–321.
 [^8]: HERMANN HANKEL (1839–1873), German mathematician.
 
-## REVIEW QUESTIONS AND PROBLEMS {#sec-ch5-review-questions-problems}
+## REVIEW QUESTIONS AND PROBLEMS {#sec-ch5-review-questions-problems .unnumbered}
 
 1. Why are we looking for power series solutions of ODEs?
 2. What is the difference between the two methods in this chapter? Why do we need two methods?
@@ -950,6 +990,7 @@ K_\nu(x) = \frac{\pi}{2 \sin \nu\pi} [I_{-\nu}(x) - I_\nu(x)] $$ {#eq-sec55-14}
 
 ### 11–20 POWER SERIES METHOD OR FROBENIUS METHOD
 Find a basis of solutions. Try to identify the series as expansions of known functions. Show the details of your work.
+
 11. $y'' + 4y = 0$
 12. $xy'' + (1 - 2x)y' + (x - 1)y = 0$
 13. $(x - 1)^2 y'' - (x - 1)y' - 35y = 0$
@@ -961,7 +1002,7 @@ Find a basis of solutions. Try to identify the series as expansions of known fun
 19. $y'' + \frac{1}{4x} y = 0$
 20. $xy'' + y' - xy = 0$
 
-## SUMMARY: Series Solution of ODEs. Special Functions {#sec-ch5-summary}
+## SUMMARY: Series Solution of ODEs. Special Functions {#sec-ch5-summary .unnumbered}
 
 The **power series method** gives solutions of linear ODEs
 $$ y'' + p(x)y' + q(x)y = 0 $$

@@ -1,14 +1,139 @@
-/* Hide automatic section numbering on headings while preserving Quarto cross-references */
-.header-section-number {
-  display: none;
-}
-
 /* Remove the index/cover entry from the left sidebar so Chapter 1 is first */
 #quarto-sidebar .sidebar-item:has(a[href$="index.html"]) {
   display: none;
 }
 
-/* Hide duplicate YAML title-block-header on chapter pages, keeping the #sec-* H1 and sidebar/TOC numbering */
-#title-block-header:not(:has(.subtitle)) {
+/* Prevent any wide display equations or tables from overflowing the content column */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-top: 0.2em;
+  padding-bottom: 0.2em;
+}
+
+/* Styled algorithm blocks */
+.algorithm-box {
+  border-left: 4px solid #0d6efd;
+  background-color: #f8f9fa;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0;
+  border-radius: 0.25rem;
+}
+
+/* Part A-G landing pages (scoped strictly to Part pages) */
+body:has(.part-hero) #title-block-header {
   display: none;
 }
+
+.part-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  margin: 0.5rem 0 1.75rem 0;
+  border-bottom: 1px solid #d5e5f2;
+}
+
+.part-hero-image {
+  overflow: hidden;
+  background-color: #f4f7fa;
+}
+
+.part-hero-img {
+  width: 204%;
+  max-width: none !important;
+  height: auto;
+  display: block;
+}
+
+.part-hero-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.75rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    #f6fafd 0px,
+    #f6fafd 4px,
+    #e9f2f9 4px,
+    #e9f2f9 6px
+  );
+  color: #1f2933;
+}
+
+.part-hero-kicker {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #243b53;
+}
+
+.part-hero-kicker .part-letter {
+  font-size: 2.1rem;
+  letter-spacing: 0;
+  margin-left: 0.25rem;
+}
+
+.part-hero-heading {
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #102a43;
+  margin-top: 1rem;
+}
+
+.part-chapter-list {
+  margin: 1.25rem 0 1.75rem 0;
+  padding-left: 0.5rem;
+}
+
+.part-chapter-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.part-chapter-label {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #102a43;
+}
+
+.part-chapter-link {
+  color: #102a43;
+  text-decoration: none;
+}
+
+.part-chapter-link:hover {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+.part-introduction {
+  margin-left: 9.25rem;
+  line-height: 1.65;
+  color: #1f2933;
+}
+
+@media (max-width: 768px) {
+  .part-hero {
+    grid-template-columns: 1fr;
+  }
+  .part-hero-heading {
+    font-size: 1.65rem;
+  }
+  .part-chapter-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    margin-bottom: 0.75rem;
+  }
+  .part-introduction {
+    margin-left: 0;
+  }
+}
+

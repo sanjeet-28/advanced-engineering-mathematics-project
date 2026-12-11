@@ -1,7 +1,3 @@
----
-title: "Numeric Linear Algebra"
----
-
 # Numeric Linear Algebra {#sec-numeric-linear-algebra}
 
 This chapter deals with two main topics. The first topic is how to solve linear systems of equations numerically. We start with Gauss elimination, which may be familiar to some readers, but this time in an algorithmic setting with partial pivoting. Variants of this method (Doolittle, Crout, Cholesky, Gauss–Jordan) are discussed in @sec-lu-factorization. All these methods are direct methods, that is, methods of numerics where we know in advance how many steps they will take until they arrive at a solution. However, small pivots and roundoff error magnification may produce nonsensical results, such as in the Gauss method. A shift occurs in @sec-iterative-methods, where we discuss numeric iteration methods or indirect methods to address our first topic. Here we cannot be totally sure how many steps will be needed to arrive at a good answer. Several factors—such as how far is the starting value from our initial solution, how is the problem structure influencing speed of convergence, how accurate would we like our result to be—determine the outcome of these methods. Moreover, our computation cycle may not converge. Gauss–Seidel iteration and Jacobi iteration are discussed in @sec-iterative-methods. @sec-ill-conditioning is at the heart of addressing the pitfalls of numeric linear algebra. It is concerned with problems that are ill-conditioned. We learn to estimate how "bad" such a problem is by calculating the condition number of its matrix.
@@ -164,11 +160,11 @@ x_1 &= (26 - 2(-1) - 8(0.5)) / 6 = 4
 $$
 This is the correct solution. $\blacksquare$
 
-The general algorithm for the Gauss elimination is shown in @tbl-gauss-algorithm. To help explain the algorithm, we have numbered some of its lines. $x_i$ is denoted by $x_i$ for uniformity. In lines 1 and 2 we look for a possible pivot. For $j = k, \ldots, n$, we find a row $m$ containing the element in column $k$ of greatest absolute value. If $a_{mk} = 0$, we output "No unique solution exists" (lines 3). Otherwise, we swap row $k$ and row $m$. In lines 4 and 5 we perform row elimination, updating the coefficient matrix and the right-hand side.
+The general algorithm for the Gauss elimination is shown in @tbl-gauss-algorithm. To help explain the algorithm, we have numbered some of its lines. $b_j$ is denoted by $a_{j, n+1}$ for uniformity. In lines 1 and 2 we look for a possible pivot. For $j = k, \ldots, n$, we find a row $m$ containing the element in column $k$ of greatest absolute value. If $a_{mk} = 0$, we output "No unique solution exists" (line 2). Otherwise, we swap row $k$ and row $m$. In lines 4 and 5 we perform row elimination, updating the coefficient matrix and the right-hand side.
 
 ::: {#tbl-gauss-algorithm}
-***
-*ALGORITHM GAUSS* ($A = [a_{jk}], \ b$)
+::: {.algorithm-box}
+**ALGORITHM GAUSS ($A = [a_{jk}], \ b$)**
 
 This algorithm computes a unique solution $x = [x_j]$ of the system $Ax = b$ or indicates that the system has no unique solution.
 
@@ -181,25 +177,25 @@ For $k = 1, \ldots, n-1$, do:
 2. If $a_{mk} = 0$ then OUTPUT "No unique solution exists." Stop. [Procedure completed unsuccessfully]
 3. Else if $m > k$, exchange row $k$ and row $m$.
 4. For $j = k+1, \ldots, n$, do:
-   Compute the multiplier
-   $$m_{jk} = \frac{a_{jk}}{a_{kk}}$$
+   Compute the multiplier $m_{jk} = \dfrac{a_{jk}}{a_{kk}}$.
    For $p = k+1, \ldots, n+1$, do:
-   $$a_{jp} \leftarrow a_{jp} - m_{jk}a_{kp}$$
+   $a_{jp} \leftarrow a_{jp} - m_{jk}a_{kp}$
    End
+
 5. End
 
 End
 
 6. If $a_{nn} = 0$ then OUTPUT "No unique solution exists." Stop.
 7. Else [Start back substitution]
-   $$x_n = \frac{a_{n, n+1}}{a_{nn}}$$
+   $x_n = \dfrac{a_{n, n+1}}{a_{nn}}$
    For $i = n-1, \ldots, 1$, do:
-   $$x_i = \frac{1}{a_{ii}}\left(a_{i, n+1} - \sum_{j=i+1}^n a_{ij}x_j\right)$$
+   $x_i = \dfrac{1}{a_{ii}}\left(a_{i, n+1} - \sum_{j=i+1}^n a_{ij}x_j\right)$
    End
    OUTPUT $x = [x_j]$. Stop.
 
 End GAUSS
-***
+:::
 
 Algorithm Gauss
 :::
@@ -258,6 +254,7 @@ we might pick 4 as pivot, but dividing the first equation by $10^4$ gives the sy
 ### Operation Count
 
 Quite generally, important factors in judging the quality of a numeric method are:
+
 1. Amount of storage
 2. Amount of time (number of operations)
 3. Effect of roundoff error
@@ -737,7 +734,7 @@ $$
 By back substitution we find $x_3 = 5/5 = 1$, then $x_2 = (-27 - (-3)(1))/4 = -6$, and finally $x_1 = (7 - 1(-6) - 7(1))/2 = 3$. The solution is $x^T = [3, -6, 1]$. $\blacksquare$
 
 ::: {#thm-cholesky-stability}
-## Stability of the Cholesky Factorization
+### Stability of the Cholesky Factorization
 
 The Cholesky $LL^T$-factorization is numerically stable.
 :::
@@ -892,6 +889,7 @@ $$
 
 #### Inverse
 Find the inverse by the Gauss–Jordan method, showing the details.
+
 15. In Prob. 1
 16. In Prob. 4
 17. In Team Project 6(c)
@@ -987,8 +985,8 @@ $$x^{(m+1)} = b - Lx^{(m+1)} - Ux^{(m)}$$ {#eq-seidel-matrix-6}
 where $x^{(m+1)}$ is the $(m+1)$-th approximation and $x^{(m)}$ is the $m$-th approximation. In components this gives the formula in line 1 in @tbl-gauss-seidel-iteration. The matrix $A$ must satisfy $a_{jj} \neq 0$ for all $j$. In @tbl-gauss-seidel-iteration our assumption $a_{jj} = 1$ is no longer required, but is automatically taken care of by the factor $1/a_{jj}$ in line 1.
 
 ::: {#tbl-gauss-seidel-iteration}
-***
-*ALGORITHM GAUSS–SEIDEL* ($A, \ b, \ x^{(0)}, \ \varepsilon, \ N$)
+::: {.algorithm-box}
+**ALGORITHM GAUSS–SEIDEL ($A, \ b, \ x^{(0)}, \ \varepsilon, \ N$)**
 
 This algorithm computes a solution $x$ of the system $Ax = b$ given an initial approximation $x^{(0)}$, where $A = [a_{jk}]$ is an $n \times n$ matrix with $a_{jj} \neq 0, \ j = 1, \dots, n$.
 
@@ -999,8 +997,8 @@ For $m = 0, \ldots, N-1$, do:
 
 For $j = 1, \ldots, n$, do:
 
-1.
-$$x_j^{(m+1)} = \frac{1}{a_{jj}}\left(b_j - \sum_{k=1}^{j-1} a_{jk}x_k^{(m+1)} - \sum_{k=j+1}^n a_{jk}x_k^{(m)}\right)$$
+1. $x_j^{(m+1)} = \dfrac{1}{a_{jj}}\left(b_j - \sum_{k=1}^{j-1} a_{jk}x_k^{(m+1)} - \sum_{k=j+1}^n a_{jk}x_k^{(m)}\right)$
+
 End
 
 2. If $\max_j |x_j^{(m+1)} - x_j^{(m)}| < \varepsilon \max_j |x_j^{(m+1)}|$ then OUTPUT $x^{(m+1)}$. Stop. [Procedure completed successfully]
@@ -1010,7 +1008,7 @@ End
 OUTPUT: "No solution satisfying the tolerance condition obtained after $N$ iteration steps." Stop. [Procedure completed unsuccessfully]
 
 End GAUSS–SEIDEL
-***
+:::
 
 Gauss–Seidel Iteration
 :::
@@ -1217,6 +1215,7 @@ $$
 
 #### Jacobi Iteration
 Do 5 steps, starting from $x^{(0)} = [1, \ 1, \ 1]^T$. Compare with the Gauss–Seidel iteration. Which of the two seems to converge faster? Show the details of your work.
+
 14. The system in Prob. 4
 15. The system in Prob. 9
 16. The system in Prob. 8
@@ -1224,6 +1223,7 @@ Do 5 steps, starting from $x^{(0)} = [1, \ 1, \ 1]^T$. Compare with the Gauss–
 
 #### Norms
 Compute the norms (@eq-frob-norm-9), (@eq-col-norm-10), (@eq-row-norm-11) for the following (square) matrices. Comment on the reasons for greater or smaller differences among the three numbers.
+
 18. The matrix in Prob. 8
 19. The matrix in Prob. 4
 20.
@@ -1245,7 +1245,7 @@ These concepts are qualitative. We would certainly regard a magnification of ina
 
 Let us now turn to linear systems. @fig-20-01 explains that ill-conditioning occurs if and only if the two equations $Ax = b$ give two nearly parallel lines, so that their intersection point (the solution of the system) moves substantially if we raise or lower a line just a little. For larger systems the situation is similar in principle, although geometry no longer helps. We shall see that we may regard ill-conditioning as an approach to singularity of the matrix.
 
-![Fig. 445: (a) Well-conditioned and (b) ill-conditioned linear system of two equations in two unknowns](../images/chapter20/fig-20-01.png){#fig-20-01}
+![(a) Well-conditioned and (b) ill-conditioned linear system of two equations in two unknowns](../images/chapter20/fig-20-01.png){#fig-20-01}
 
 ### An Ill-Conditioned System {#exm-ill-conditioned}
 
@@ -1293,6 +1293,7 @@ $$
 From this, a naive person might draw the false conclusion that the approximation should be accurate to 3 or 4 decimals. Our result is probably unexpected, but we shall see that it has to do with the fact that the system is ill-conditioned. $\blacksquare$
 
 Our goal is to show that ill-conditioning of a linear system and of its coefficient matrix $A$ can be measured by a number, the **condition number** $\kappa(A)$. $\kappa(A)$ is defined in terms of norm, a concept of great general interest throughout numerics (and in modern mathematics in general!). We shall reach our goal in three steps, discussing:
+
 1. Vector norms
 2. Matrix norms
 3. Condition number of a square matrix
@@ -1369,14 +1370,14 @@ $$\|A\| = 2.0001, \qquad \|A^{-1}\| = 10,000$$
 $$\|A\| = 2, \qquad \|A^{-1}\| = 10,000.5$$
 We notice that $\|A^{-1}\|$ is surprisingly large, which makes the product $\|A\|\|A^{-1}\|$ large (about $20,001$). We shall see below that this is typical of an ill-conditioned system. $\blacksquare$
 
-### Condition Number of a Matrix
+#### Condition Number of a Matrix
 
 We are now ready to introduce the key concept in our discussion of ill-conditioning, the **condition number** $\kappa(A)$ of a (nonsingular) square matrix $A$, defined by
 $$\kappa(A) = \|A\|\|A^{-1}\|$$ {#eq-cond-def-13}
 The role of the condition number is seen from the following theorem.
 
 ::: {#thm-condition-number}
-## Condition Number
+### Condition Number
 
 A linear system of equations $Ax = b$ and its matrix $A$ whose condition number (@eq-cond-def-13) is small are well-conditioned. A large condition number indicates ill-conditioning.
 :::
@@ -1387,7 +1388,7 @@ Multiplying (@eq-residual-error-2) by $A^{-1}$ from the left, we have $x - \tild
 $$\frac{\|x - \tilde{x}\|}{\|x\|} \le \|A^{-1}\|\frac{\|r\|}{\|x\|} \le \|A^{-1}\|\frac{\|A\|\|r\|}{\|b\|} = \kappa(A)\frac{\|r\|}{\|b\|}$$ {#eq-cond-proof-15}
 Hence if $\kappa(A)$ is small, a small relative residual $\|r\|/\|b\|$ implies a small relative error $\|x - \tilde{x}\|/\|x\|$, so that the system is well-conditioned. However, this does not hold if $\kappa(A)$ is large; then a small relative residual does not necessarily imply a small relative error. $\blacksquare$
 
-### Condition Numbers. Gauss–Seidel Iteration {#exm-cond-gs}
+#### Condition Numbers. Gauss–Seidel Iteration {#exm-cond-gs}
 
 $$
 A = \begin{bmatrix}
@@ -1485,6 +1486,7 @@ This is the end of our discussion of numerics for solving linear systems. In the
 
 #### Vector Norms
 Compute the norms (@eq-standard-norms-5). Compute a corresponding unit vector (vector of norm 1) with respect to the $l_1$-norm.
+
 1. $x^T = [0.2, \ 0.6, \ -2.1, \ 3.0]$
 2. $x^T = [4, \ -1, \ 8]$
 3. $x^T = [1, \ -3, \ 8, \ 0, \ -6, \ 0]$
@@ -1619,7 +1621,7 @@ Let us begin with a motivation. If we require strict equality $f(x_j) = y_j$ and
 $$( -1.3, \ 0.103 ), \quad ( -0.1, \ 1.099 ), \quad ( 0.2, \ 0.808 ), \quad ( 1.3, \ 1.897 )$$ {#eq-four-points-1}
 there corresponds the interpolation polynomial (@fig-20-02), but if we graph the points, we see that they lie nearly on a straight line. Hence if these values are obtained in an experiment and thus involve an experimental error, and if the nature of the experiment suggests a linear relation, we better fit a straight line through the points (@fig-20-02). Such a line may be useful for predicting values to be expected for other values of $x$. A widely used principle for fitting straight lines is the **method of least squares** by Gauss and Legendre. In the present situation it may be formulated as follows.
 
-![Fig. 446: Approximate fitting of a straight line](../images/chapter20/fig-20-02.png){#fig-20-02}
+![Approximate fitting of a straight line](../images/chapter20/fig-20-02.png){#fig-20-02}
 
 **Method of Least Squares.** The straight line
 $$y = a + bx$$ {#eq-least-squares-line-2}
@@ -1643,7 +1645,7 @@ a\sum x_j + b\sum x_j^2 &= \sum x_j y_j
 $$ {#eq-normal-equations-4}
 These equations are called the **normal equations** of our problem.
 
-![Fig. 447: Vertical distance of a point from a straight line $y = a + bx$](../images/chapter20/fig-20-03.png){#fig-20-03}
+![Vertical distance of a point from a straight line $y = a + bx$](../images/chapter20/fig-20-03.png){#fig-20-03}
 
 ### Straight Line {#exm-least-squares-line}
 
@@ -1710,7 +1712,7 @@ $$
 y = 5.11429 - 1.41429x + 0.21429x^2$$
 $\blacksquare$
 
-![Fig. 448: Least squares parabola in Example 2](../images/chapter20/fig-20-04.png){#fig-20-04}
+![Least squares parabola in Example 2](../images/chapter20/fig-20-04.png){#fig-20-04}
 
 For a general polynomial (@eq-least-squares-poly-5) the normal equations form a linear system of equations in the unknowns $b_0, \dots, b_m$. When its matrix $M$ is nonsingular, we can solve the system by Cholesky's method (@sec-lu-factorization) because then $M$ is positive definite (and symmetric). When the equations are nearly linearly dependent, the normal equations may become ill-conditioned and should be replaced by other methods; see [E5], Sec. 5.7, listed in App. 1.
 
@@ -1720,6 +1722,7 @@ For a general polynomial (@eq-least-squares-poly-5) the normal equations form a 
 
 #### Fitting a Straight Line
 Fit a straight line to the given points by least squares. Show the details. Check your result by sketching the points and the line. Judge the goodness of fit.
+
 1. $(0, \ 2), \ (2, \ 0), \ (3, \ -2), \ (5, \ -3)$
 2. How does the line in Prob. 1 change if you add a point far above it, say, $(10, \ 530)$? Guess first.
 3. $(0, \ 1.8), \ (1, \ 1.6), \ (2, \ 1.1), \ (3, \ 1.5), \ (4, \ 2.3)$
@@ -1731,6 +1734,7 @@ Fit a straight line to the given points by least squares. Show the details. Chec
 
 #### Fitting a Quadratic Parabola
 Fit a parabola (@eq-quadratic-poly-7) to the points. Check by sketching.
+
 8. $( -1, \ 5 ), \ ( 1, \ 3 ), \ ( 2, \ 4 ), \ ( 3, \ 8 )$
 9. $( -2, \ -30 ), \ ( -1, \ -4 ), \ ( 0, \ 4 ), \ ( 1, \ 4 ), \ ( 2, \ 22 ), \ ( 3, \ 68 )$
 10. **Worker's reaction time.** Fit a parabola to the following reaction time data: time on duty $t$ [hr], reaction time $y$ [sec]: $(t, y) = (1, \ 2.0), \ (2, \ 1.78), \ (3, \ 1.90), \ (4, \ 2.35), \ (5, \ 2.70)$.
@@ -1773,7 +1777,7 @@ $$(A - \lambda I)x = 0$$ {#eq-eigen-eq-2}
 where $I$ is the unit matrix. This homogeneous system has a nontrivial solution if and only if the characteristic determinant is 0 (see Theorem 2 in @sec-solutions-linear-systems-existence-uniqueness). This gives (see @sec-matrix-eigenvalue-problem-determining-eigenvalues-eigenvectors):
 
 ::: {#thm-eigenvalues}
-## Eigenvalues
+### Eigenvalues
 
 The eigenvalues of $A$ are the solutions of the characteristic equation
 $$\det(A - \lambda I) = 0$$ {#eq-eigen-char-eq-3}
@@ -1803,7 +1807,7 @@ $$B = T^{-1}AT$$ {#eq-similarity-7}
 Similarity is important for the following reason.
 
 ::: {#thm-similar-matrices}
-## Similar Matrices
+### Similar Matrices
 
 Similar matrices have the same eigenvalues. If $x$ is an eigenvector of $A$, then $y = T^{-1}x$ is an eigenvector of $B$ in (@eq-similarity-7) corresponding to the same eigenvalue. (Proof in @sec-eigenbases-diagonalization-quadratic-forms.)
 :::
@@ -1811,7 +1815,7 @@ Similar matrices have the same eigenvalues. If $x$ is an eigenvector of $A$, the
 Another theorem that has various applications in numerics is as follows.
 
 ::: {#thm-spectral-shift}
-## Spectral Shift
+### Spectral Shift
 
 If $A$ has the eigenvalues $\lambda_1, \ldots, \lambda_n$, then $A - kI$ with arbitrary $k$ has the eigenvalues $\lambda_1 - k, \ldots, \lambda_n - k$.
 :::
@@ -1819,7 +1823,7 @@ If $A$ has the eigenvalues $\lambda_1, \ldots, \lambda_n$, then $A - kI$ with ar
 This theorem is a special case of the following spectral mapping theorem.
 
 ::: {#thm-spectral-mapping}
-## Polynomial Matrices
+### Polynomial Matrices
 
 If $\lambda$ is an eigenvalue of $A$, then $q(\lambda) = a_s \lambda^s + a_{s-1} \lambda^{s-1} + \cdots + a_1 \lambda + a_0$ is an eigenvalue of the polynomial matrix:
 $$q(A) = a_s A^s + a_{s-1} A^{s-1} + \cdots + a_1 A + a_0 I$$
@@ -1832,7 +1836,7 @@ $\blacksquare$
 The eigenvalues of important special matrices can be characterized as follows.
 
 ::: {#thm-special-matrices}
-## Special Matrices
+### Special Matrices
 
 - The eigenvalues of Hermitian matrices (i.e., $A^T = A$), hence of real symmetric matrices (i.e., $A^T = A$), are real.
 - The eigenvalues of skew-Hermitian matrices (i.e., $A^T = -A$), hence of real skew-symmetric matrices (i.e., $A^T = -A$), are pure imaginary or 0.
@@ -1845,7 +1849,7 @@ The choice of a numeric method for matrix eigenvalue problems depends essentiall
 
 ### Problem Set {#sec-ps20-6}
 
-#### Eigenvalues and Eigenvectors
+##### Eigenvalues and Eigenvectors
 Find the eigenvalues and eigenvectors of the following matrices.
 1.
 $$
@@ -1905,7 +1909,7 @@ In this section we state a few general theorems that give approximations and err
 The important theorem by Gerschgorin gives a region consisting of closed circular disks in the complex plane and including all the eigenvalues of a given matrix. Indeed, for each $j = 1, \dots, n$, the inequality (@eq-gerschgorin-disk-1) determines a closed circular disk in the complex $\lambda$-plane with center $a_{jj}$ and radius given by the right side of (@eq-gerschgorin-disk-1); and Theorem 1 states that each of the eigenvalues of $A$ lies in one of these $n$ disks.
 
 ::: {#thm-gerschgorin}
-## Gerschgorin's Theorem
+### Gerschgorin's Theorem
 
 Let $\lambda$ be an eigenvalue of an arbitrary $n \times n$ matrix $A = [a_{jk}]$. Then for some integer $j$ ($1 \le j \le n$) we have:
 $$|a_{jj} - \lambda| \le \sum_{k \neq j} |a_{jk}|$$ {#eq-gerschgorin-disk-1}
@@ -1919,7 +1923,7 @@ Division by $x_j$ (which cannot be zero; why?) and reshuffling terms gives
 $$a_{jj} - \lambda = -\sum_{k \neq j} a_{jk}\frac{x_k}{x_j}$$
 By taking absolute values on both sides of this equation, applying the triangle inequality $|a + b| \le |a| + |b|$, and observing that $|x_k/x_j| \le 1$ because of the choice of $j$ (which is crucial!), we obtain (@eq-gerschgorin-disk-1), and the theorem is proved. $\blacksquare$
 
-### Gerschgorin's Theorem {#exm-gerschgorin}
+#### Gerschgorin's Theorem {#exm-gerschgorin}
 
 For the eigenvalues of the matrix
 $$
@@ -1942,10 +1946,10 @@ Since $A$ is symmetric, it follows from Theorem 5, @sec-eigenvalue-problems, tha
 
 It is interesting that here the Gerschgorin disks form two disjoint sets, namely, $D_1 \cup D_3$, which contains two eigenvalues, and $D_2$, which contains one eigenvalue. This is typical, as the following theorem shows. $\blacksquare$
 
-![Fig. 449: Gerschgorin disks in Example 1](../images/chapter20/fig-20-05.png){#fig-20-05}
+![Gerschgorin disks in Example 1](../images/chapter20/fig-20-05.png){#fig-20-05}
 
 ::: {#thm-gerschgorin-disjoint}
-## Gerschgorin disks (disjoint sets)
+### Gerschgorin disks (disjoint sets)
 
 If $S$ disks of the Gerschgorin disks form a connected set $G$ that is disjoint from the remaining $n-S$ disks, then $G$ contains precisely $S$ eigenvalues of $A$. (Proof in Ref. [E5] listed in App. 1.)
 :::
@@ -1953,7 +1957,7 @@ If $S$ disks of the Gerschgorin disks form a connected set $G$ that is disjoint 
 Another important theorem is Collatz's theorem, which gives bounds for the eigenvalues of matrices with positive entries.
 
 ::: {#thm-collatz}
-## Collatz's Theorem
+### Collatz's Theorem
 
 Let $A = [a_{jk}]$ be a real $n \times n$ matrix whose entries are all positive. Let $x$ be any vector with positive components. Let $g = [g_1, \dots, g_n]^T$ be defined by
 $$g_j = \frac{1}{x_j}\sum_{k=1}^n a_{jk}x_k$$
@@ -2039,7 +2043,7 @@ $$
 
 6. Prove that the eigenvalues of $A^T$ are the same as those of $A$. Hence show that we can also use column sums in Gerschgorin's theorem.
 
-#### Collatz's Theorem
+##### Collatz's Theorem
 Apply Collatz's theorem to estimate the dominant eigenvalue of the following matrices, using the given vector $x$.
 7.
 $$
@@ -2214,6 +2218,7 @@ $$
 ## Tridiagonalization and QR-Factorization {#sec-qr-factorization}
 
 For determining all eigenvalues of a real symmetric matrix, two steps are usually performed:
+
 1. **Tridiagonalization:** The matrix is reduced to tridiagonal form (only the main diagonal and the diagonals immediately adjacent to it contain nonzero entries) by orthogonal similarity transformations. The popular method for this is **Householder's method**.
 2. **QR-Factorization:** The tridiagonal matrix is factorized into an orthogonal matrix $Q$ and an upper triangular matrix $R$, and similarity transformations are applied iteratively.
 
@@ -2229,7 +2234,7 @@ In step $k$ we create zeros in Row $k$ and Column $k$ below the subdiagonal entr
 $$A^{(k)} = P^{(k)}A^{(k-1)}P^{(k)}$$
 After $n-2$ steps, we obtain a tridiagonal matrix $B = A^{(n-2)}$ (@fig-20-06).
 
-![Fig. 450: Householder's method for a $5 \times 5$ matrix. $B$ is tridiagonal](../images/chapter20/fig-20-06.png){#fig-20-06}
+![Householder's method for a $5 \times 5$ matrix. $B$ is tridiagonal](../images/chapter20/fig-20-06.png){#fig-20-06}
 
 ### QR-Method
 
@@ -2389,6 +2394,7 @@ $$
 
 #### QR Method
 Do 2 steps of the QR method for the following matrices. Show the details.
+
 6. The tridiagonal matrix in Example 2.
 7.
 $$
@@ -2423,7 +2429,7 @@ $$
 
 15. **CAS Experiment.** Write a program for the QR-method and apply it to Probs. 6–10. Find how many steps are needed to get diagonal entries accurate to 6S.
 
-## Review Questions and Problems {#sec-review-questions-20}
+## Review Questions and Problems {#sec-review-questions-20 .unnumbered}
 
 1. What are direct and indirect methods for solving linear systems? Give examples.
 2. When would you apply Gauss elimination and when Gauss-Seidel iteration?
@@ -2475,7 +2481,7 @@ $$
     \end{bmatrix}
     $$
 
-## Summary of Chapter {#sec-summary-20}
+## Summary of Chapter {#sec-summary-20 .unnumbered}
 
 This chapter deals with numeric methods for solving systems of linear equations and for finding eigenvalues and eigenvectors.
 
