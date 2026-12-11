@@ -1118,7 +1118,7 @@ Fig.&nbsp;23.31: Graph for Problem 9
 <section id="sec-kruskal" class="level2" data-number="23.4">
 <h2 data-number="23.4" class="anchored" data-anchor-id="sec-kruskal"><span class="header-section-number">23.4</span> Shortest Spanning Trees: Greedy Algorithm</h2>
 <p>So far we have discussed shortest path problems. We now turn to a particularly important kind of graph, called a <strong>tree</strong>, along with related optimization problems that arise quite often in practice.</p>
-<p>By definition, a <strong>tree</strong> <span class="math inline">\(T\)</span> is a graph that is connected and has no cycles. “Connected” was defined in Sec. 23.3; it means that there is a path from any vertex in <span class="math inline">\(T\)</span> to any other vertex in <span class="math inline">\(T\)</span>. A cycle is a path <span class="math inline">\(s \to t\)</span> of at least three edges that is closed (<span class="math inline">\(t = s\)</span>); see also Sec. 23.2. <a href="#fig-23-29" class="quarto-xref">Fig.&nbsp;<span>23.32</span></a> shows an example.</p>
+<p>By definition, a <strong>tree</strong> <span class="math inline">\(T\)</span> is a graph that is connected and has no cycles. “Connected” was defined in <a href="#sec-dijkstra" class="quarto-xref"><span>Sec. 23.3</span></a>; it means that there is a path from any vertex in <span class="math inline">\(T\)</span> to any other vertex in <span class="math inline">\(T\)</span>. A cycle is a path <span class="math inline">\(s \to t\)</span> of at least three edges that is closed (<span class="math inline">\(t = s\)</span>); see also <a href="#sec-shortest-path" class="quarto-xref"><span>Sec. 23.2</span></a>. <a href="#fig-23-29" class="quarto-xref">Fig.&nbsp;<span>23.32</span></a> shows an example.</p>
 <p><strong>CAUTION!</strong> The terminology varies; cycles are sometimes also called circuits.</p>
 <p>A <strong>spanning tree</strong> <span class="math inline">\(T\)</span> in a given connected graph <span class="math inline">\(G = (V, E)\)</span> is a tree containing all the <span class="math inline">\(n\)</span> vertices of <span class="math inline">\(G\)</span>. See <a href="#fig-23-29" class="quarto-xref">Fig.&nbsp;<span>23.32</span></a>. Such a tree has <span class="math inline">\(n - 1\)</span> edges. (Proof?)</p>
 <p>A <strong>shortest spanning tree</strong> <span class="math inline">\(T\)</span> in a connected graph <span class="math inline">\(G\)</span> (whose edges <span class="math inline">\((i, j)\)</span> have lengths <span class="math inline">\(l_{ij} &gt; 0\)</span>) is a spanning tree for which <span class="math inline">\(\sum l_{ij}\)</span> (sum over all edges of <span class="math inline">\(T\)</span>) is minimum compared to <span class="math inline">\(\sum l_{ij}\)</span> for any other spanning tree in <span class="math inline">\(G\)</span>.</p>
@@ -1137,7 +1137,7 @@ Fig.&nbsp;23.32: Example of (a) a cycle, (b) a spanning tree in a graph
 <li>The set of shortest paths from vertex 1 to the vertices <span class="math inline">\(2, \dots, n\)</span> in the last section forms a spanning tree.</li>
 <li>Railway lines connecting a number of cities (the vertices) can be set up in the form of a spanning tree, the “length” of a line (edge) being the construction cost, and one wants to minimize the total construction cost. Similarly for bus lines, where “length” may be the average annual operating cost. Or for steamship lines (freight lines), where “length” may be profit and the goal is the maximization of total profit. Or in a network of telephone lines between some cities, a shortest spanning tree may simply represent a selection of lines that connect all the cities at minimal cost. In addition to these examples we could mention others from distribution networks, and so on.</li>
 </ul>
-<p>We shall now discuss a simple algorithm for the problem of finding a shortest spanning tree. This algorithm (Table 23.3) is particularly suitable for sparse graphs (graphs with very few edges; see Sec. 23.1).</p>
+<p>We shall now discuss a simple algorithm for the problem of finding a shortest spanning tree. This algorithm (Table 23.3) is particularly suitable for sparse graphs (graphs with very few edges; see <a href="#sec-graphs-digraphs" class="quarto-xref"><span>Sec. 23.1</span></a>).</p>
 <p><strong>Table 23.3 Kruskal’s Greedy Algorithm for Shortest Spanning Trees</strong><br>
 <em>Proceedings of the American Mathematical Society 7 (1956), 48–50.</em><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
 <hr>
@@ -1463,7 +1463,7 @@ Fig.&nbsp;23.40: Graph for Problem 6
 <ol start="14" type="1">
 <li><strong>Uniqueness.</strong> The path connecting any two vertices <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> in a tree is unique.</li>
 <li>If in a graph any two vertices are connected by a unique path, the graph is a tree.</li>
-<li>If a graph has no cycles, it must have at least 2 vertices of degree 1 (definition in Sec. 23.1).</li>
+<li>If a graph has no cycles, it must have at least 2 vertices of degree 1 (definition in <a href="#sec-graphs-digraphs" class="quarto-xref"><span>Sec. 23.1</span></a>).</li>
 <li>A tree with exactly two vertices of degree 1 must be a path.</li>
 <li>A tree with <span class="math inline">\(n\)</span> vertices has <span class="math inline">\(n - 1\)</span> edges. (Proof by induction.)</li>
 <li>If two vertices in a tree are joined by a new edge, a cycle is formed.</li>
@@ -1472,7 +1472,7 @@ Fig.&nbsp;23.40: Graph for Problem 6
 </section>
 <section id="sec-prim" class="level2" data-number="23.5">
 <h2 data-number="23.5" class="anchored" data-anchor-id="sec-prim"><span class="header-section-number">23.5</span> Shortest Spanning Trees: Prim’s Algorithm</h2>
-<p>Prim’s<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> algorithm, shown in Table 23.6, is another popular algorithm for the shortest spanning tree problem (see Sec. 23.4). This algorithm avoids ordering edges and gives a tree <span class="math inline">\(T\)</span> at each stage, a property that Kruskal’s algorithm in the last section did not have (look back at <a href="#fig-23-31" class="quarto-xref">Fig.&nbsp;<span>23.34</span></a> if you did not notice it).</p>
+<p>Prim’s<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> algorithm, shown in Table 23.6, is another popular algorithm for the shortest spanning tree problem (see <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>). This algorithm avoids ordering edges and gives a tree <span class="math inline">\(T\)</span> at each stage, a property that Kruskal’s algorithm in the last section did not have (look back at <a href="#fig-23-31" class="quarto-xref">Fig.&nbsp;<span>23.34</span></a> if you did not notice it).</p>
 <p>In Prim’s algorithm, starting from any single vertex, which we call 1, we “grow” the tree <span class="math inline">\(T\)</span> by adding edges to it, one at a time, according to some rule (in Table 23.6) until <span class="math inline">\(T\)</span> finally becomes a spanning tree, which is shortest.</p>
 <p>We denote by <span class="math inline">\(U\)</span> the set of vertices of the growing tree <span class="math inline">\(T\)</span> and by <span class="math inline">\(S\)</span> the set of its edges. Thus, initially <span class="math inline">\(U = \{1\}\)</span> and <span class="math inline">\(S = \emptyset\)</span>; at the end, <span class="math inline">\(U = V\)</span>, the vertex set of the given graph <span class="math inline">\(G = (V, E)\)</span>, whose edges <span class="math inline">\((i, j)\)</span> have length <span class="math inline">\(l_{ij} &gt; 0\)</span>, as before.</p>
 <p>Thus at the beginning (Step 1) the labels <span class="math display">\[
@@ -1507,7 +1507,7 @@ Given a connected graph $G = (V, E)$ with vertices $1, 2, \dots, n$ and edges $(
 <hr>
 <section id="example-application-of-prims-algorithm" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="example-application-of-prims-algorithm">EXAMPLE 1: Application of Prim’s Algorithm</h3>
-<p>Find a shortest spanning tree in the graph in <a href="#fig-23-38" class="quarto-xref">Fig.&nbsp;<span>23.41</span></a> (which is the same as in Example 1, Sec. 23.4, so that we can compare).</p>
+<p>Find a shortest spanning tree in the graph in <a href="#fig-23-38" class="quarto-xref">Fig.&nbsp;<span>23.41</span></a> (which is the same as in Example 1, <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>, so that we can compare).</p>
 <div id="fig-23-38" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-23-38-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1531,7 +1531,7 @@ Fig.&nbsp;23.41: Graph in Example 1
 <li>Update labels as shown in <a href="#tbl-23-7" class="quarto-xref">Table&nbsp;<span>23.3</span></a>, column (IV).</li>
 <li><span class="math inline">\(\lambda_5 = l_{45} = 6\)</span> is smallest, <span class="math inline">\(U = V\)</span>, <span class="math inline">\(S = \{(1, 2), (1, 3), (3, 4), (3, 6), (4, 5)\}\)</span>. Stop.</li>
 </ol>
-<p>The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find it interesting to compare the growth process of the present tree with that in Sec. 23.4. <span class="math inline">\(\blacksquare\)</span></p>
+<p>The tree is the same as in Example 1, <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>. Its length is 21. You will find it interesting to compare the growth process of the present tree with that in <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>. <span class="math inline">\(\blacksquare\)</span></p>
 <div id="tbl-23-7" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-23-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1612,7 +1612,7 @@ Table&nbsp;23.3: Labeling of Vertices in Example 1
 <li>When will <span class="math inline">\(S = E\)</span> at the end in Prim’s algorithm?</li>
 <li><strong>Complexity.</strong> Show that Prim’s algorithm has complexity <span class="math inline">\(O(n^2)\)</span>.</li>
 <li>What is the result of applying Prim’s algorithm to a graph that is not connected?</li>
-<li>If for a complete graph (or one with very few edges missing), our data is an <span class="math inline">\(n \times n\)</span> distance table (as in Prob. 13, Sec. 23.4), show that the present algorithm [which is <span class="math inline">\(O(n^2)\)</span>] cannot easily be replaced by an algorithm of order less than <span class="math inline">\(O(n^2)\)</span>.</li>
+<li>If for a complete graph (or one with very few edges missing), our data is an <span class="math inline">\(n \times n\)</span> distance table (as in Prob. 13, <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>), show that the present algorithm [which is <span class="math inline">\(O(n^2)\)</span>] cannot easily be replaced by an algorithm of order less than <span class="math inline">\(O(n^2)\)</span>.</li>
 <li>How does Prim’s algorithm prevent the generation of cycles as you grow <span class="math inline">\(T\)</span>?</li>
 </ol>
 <p><strong>6–13 Find a shortest spanning tree by Prim’s algorithm. Sketch it.</strong></p>
@@ -1657,9 +1657,9 @@ Fig.&nbsp;23.45: Graph for Problem 9
 </figcaption>
 </figure>
 </div></li>
-<li>For the graph in Prob. 6, Sec. 23.4.</li>
-<li>For the graph in Prob. 4, Sec. 23.4.</li>
-<li>For the graph in Prob. 2, Sec. 23.4.</li>
+<li>For the graph in Prob. 6, <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>.</li>
+<li>For the graph in Prob. 4, <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>.</li>
+<li>For the graph in Prob. 2, <a href="#sec-kruskal" class="quarto-xref"><span>Sec. 23.4</span></a>.</li>
 <li><strong>CAS PROBLEM. Prim’s Algorithm.</strong> Write a program and apply it to Probs. 6–9.</li>
 <li><strong>TEAM PROJECT. Center of a Graph and Related Concepts.</strong>
 <ol type="a">
@@ -1679,7 +1679,7 @@ Fig.&nbsp;23.45: Graph for Problem 9
 </section>
 <section id="sec-flows" class="level2" data-number="23.6">
 <h2 data-number="23.6" class="anchored" data-anchor-id="sec-flows"><span class="header-section-number">23.6</span> Flows in Networks</h2>
-<p>After shortest path problems and problems for trees, as a third large area in combinatorial optimization we discuss flow problems in networks (electrical, water, communication, traffic, business connections, etc.), turning from graphs to digraphs (directed graphs; see Sec. 23.1).</p>
+<p>After shortest path problems and problems for trees, as a third large area in combinatorial optimization we discuss flow problems in networks (electrical, water, communication, traffic, business connections, etc.), turning from graphs to digraphs (directed graphs; see <a href="#sec-graphs-digraphs" class="quarto-xref"><span>Sec. 23.1</span></a>).</p>
 <p>By definition, a <strong>network</strong> is a digraph <span class="math inline">\(G = (V, E)\)</span> in which each edge <span class="math inline">\((i, j)\)</span> has assigned to it a <strong>capacity</strong> <span class="math inline">\(c_{ij} &gt; 0\)</span> (<span class="math inline">\(=\)</span> maximum possible flow along <span class="math inline">\((i, j)\)</span>), and at one vertex, <span class="math inline">\(s\)</span>, called the <strong>source</strong>, a flow is produced that flows along the edges of the digraph <span class="math inline">\(G\)</span> to another vertex, <span class="math inline">\(t\)</span>, called the <strong>target</strong> or <strong>sink</strong>, where the flow disappears.</p>
 <p>In applications, this may be the flow of electricity in wires, of water in pipes, of cars on roads, of people in a public transportation system, of goods from a producer to consumers, of e-mail from senders to recipients over the Internet, and so on.</p>
 <p>We denote the flow along a (directed!) edge <span class="math inline">\((i, j)\)</span> by <span class="math inline">\(f_{ij}\)</span> and impose two conditions:</p>
@@ -1711,7 +1711,7 @@ Fig.&nbsp;23.46: Notation in (2): inflow and outflow for a vertex i (not s or t)
 <h3 class="anchored" data-anchor-id="paths">Paths</h3>
 <p>By a path <span class="math inline">\(v_1 \to v_k\)</span> from a vertex <span class="math inline">\(v_1\)</span> to a vertex <span class="math inline">\(v_k\)</span> in a digraph <span class="math inline">\(G\)</span> we mean a sequence of edges <span class="math display">\[
 (v_1, v_2), (v_2, v_3), \dots , (v_{k-1}, v_k),
-\]</span> regardless of their directions in <span class="math inline">\(G\)</span>, that forms a path as in a graph (see Sec. 23.2). Hence when we travel along this path from <span class="math inline">\(v_1\)</span> to <span class="math inline">\(v_k\)</span> we may traverse some edge in its given direction—then we call it a <strong>forward edge</strong> of our path—or opposite to its given direction—then we call it a <strong>backward edge</strong> of our path. In other words, our path consists of one-way streets, and forward edges (backward edges) are those that we travel in the right direction (in the wrong direction). <a href="#fig-23-44" class="quarto-xref">Fig.&nbsp;<span>23.47</span></a> shows a forward edge <span class="math inline">\((u, v)\)</span> and a backward edge <span class="math inline">\((w, v)\)</span> of a path <span class="math inline">\(v_1 \to v_k\)</span>.</p>
+\]</span> regardless of their directions in <span class="math inline">\(G\)</span>, that forms a path as in a graph (see <a href="#sec-shortest-path" class="quarto-xref"><span>Sec. 23.2</span></a>). Hence when we travel along this path from <span class="math inline">\(v_1\)</span> to <span class="math inline">\(v_k\)</span> we may traverse some edge in its given direction—then we call it a <strong>forward edge</strong> of our path—or opposite to its given direction—then we call it a <strong>backward edge</strong> of our path. In other words, our path consists of one-way streets, and forward edges (backward edges) are those that we travel in the right direction (in the wrong direction). <a href="#fig-23-44" class="quarto-xref">Fig.&nbsp;<span>23.47</span></a> shows a forward edge <span class="math inline">\((u, v)\)</span> and a backward edge <span class="math inline">\((w, v)\)</span> of a path <span class="math inline">\(v_1 \to v_k\)</span>.</p>
 <p><strong>CAUTION!</strong> Each edge in a network has a given direction, which we cannot change. Accordingly, if <span class="math inline">\((u, v)\)</span> is a forward edge in a path <span class="math inline">\(v_1 \to v_k\)</span>, then <span class="math inline">\((u, v)\)</span> can become a backward edge only in another path <span class="math inline">\(x_1 \to x_j\)</span> in which it is an edge and is traversed in the opposite direction as one goes from <span class="math inline">\(x_1\)</span> to <span class="math inline">\(x_j\)</span>; see <a href="#fig-23-45" class="quarto-xref">Fig.&nbsp;<span>23.48</span></a>. Keep this in mind, to avoid misunderstandings.</p>
 <div id="fig-23-44" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">

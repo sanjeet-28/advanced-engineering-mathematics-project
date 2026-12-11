@@ -492,7 +492,7 @@ Step 2 requires comparison of elements, first $n - 2$, the next time $n - 3$, et
 
 So far we have discussed shortest path problems. We now turn to a particularly important kind of graph, called a **tree**, along with related optimization problems that arise quite often in practice.
 
-By definition, a **tree** $T$ is a graph that is connected and has no cycles. "Connected" was defined in Sec. 23.3; it means that there is a path from any vertex in $T$ to any other vertex in $T$. A cycle is a path $s \to t$ of at least three edges that is closed ($t = s$); see also Sec. 23.2. @fig-23-29 shows an example.
+By definition, a **tree** $T$ is a graph that is connected and has no cycles. "Connected" was defined in @sec-dijkstra; it means that there is a path from any vertex in $T$ to any other vertex in $T$. A cycle is a path $s \to t$ of at least three edges that is closed ($t = s$); see also @sec-shortest-path. @fig-23-29 shows an example.
 
 **CAUTION!** The terminology varies; cycles are sometimes also called circuits.
 
@@ -507,7 +507,7 @@ Trees are among the most important types of graphs, and they occur in various ap
 * The set of shortest paths from vertex 1 to the vertices $2, \dots, n$ in the last section forms a spanning tree.
 * Railway lines connecting a number of cities (the vertices) can be set up in the form of a spanning tree, the "length" of a line (edge) being the construction cost, and one wants to minimize the total construction cost. Similarly for bus lines, where "length" may be the average annual operating cost. Or for steamship lines (freight lines), where "length" may be profit and the goal is the maximization of total profit. Or in a network of telephone lines between some cities, a shortest spanning tree may simply represent a selection of lines that connect all the cities at minimal cost. In addition to these examples we could mention others from distribution networks, and so on.
 
-We shall now discuss a simple algorithm for the problem of finding a shortest spanning tree. This algorithm (Table 23.3) is particularly suitable for sparse graphs (graphs with very few edges; see Sec. 23.1).
+We shall now discuss a simple algorithm for the problem of finding a shortest spanning tree. This algorithm (Table 23.3) is particularly suitable for sparse graphs (graphs with very few edges; see @sec-graphs-digraphs).
 
 **Table 23.3 Kruskal’s Greedy Algorithm for Shortest Spanning Trees**  
 *Proceedings of the American Mathematical Society 7 (1956), 48–50.*^[JOSEPH BERNARD KRUSKAL (1928– ), American mathematician who worked at Bell Laboratories. He is known for his contributions to graph theory and statistics.]
@@ -617,7 +617,7 @@ Ordering is the more expensive part of the algorithm. It is a standard process i
 
 14. **Uniqueness.** The path connecting any two vertices $u$ and $v$ in a tree is unique.
 15. If in a graph any two vertices are connected by a unique path, the graph is a tree.
-16. If a graph has no cycles, it must have at least 2 vertices of degree 1 (definition in Sec. 23.1).
+16. If a graph has no cycles, it must have at least 2 vertices of degree 1 (definition in @sec-graphs-digraphs).
 17. A tree with exactly two vertices of degree 1 must be a path.
 18. A tree with $n$ vertices has $n - 1$ edges. (Proof by induction.)
 19. If two vertices in a tree are joined by a new edge, a cycle is formed.
@@ -625,7 +625,7 @@ Ordering is the more expensive part of the algorithm. It is a standard process i
 
 ## Shortest Spanning Trees: Prim's Algorithm {#sec-prim}
 
-Prim's^[ROBERT CLAY PRIM (1921– ), American computer scientist at General Electric, Bell Laboratories, and Sandia National Laboratories. For an improved version of the algorithm, see Cheriton and Tarjan, *SIAM Journal on Computation* 5 (1976), 724–742.] algorithm, shown in Table 23.6, is another popular algorithm for the shortest spanning tree problem (see Sec. 23.4). This algorithm avoids ordering edges and gives a tree $T$ at each stage, a property that Kruskal's algorithm in the last section did not have (look back at @fig-23-31 if you did not notice it).
+Prim's^[ROBERT CLAY PRIM (1921– ), American computer scientist at General Electric, Bell Laboratories, and Sandia National Laboratories. For an improved version of the algorithm, see Cheriton and Tarjan, *SIAM Journal on Computation* 5 (1976), 724–742.] algorithm, shown in Table 23.6, is another popular algorithm for the shortest spanning tree problem (see @sec-kruskal). This algorithm avoids ordering edges and gives a tree $T$ at each stage, a property that Kruskal's algorithm in the last section did not have (look back at @fig-23-31 if you did not notice it).
 
 In Prim's algorithm, starting from any single vertex, which we call 1, we "grow" the tree $T$ by adding edges to it, one at a time, according to some rule (in Table 23.6) until $T$ finally becomes a spanning tree, which is shortest.
 
@@ -671,7 +671,7 @@ Given a connected graph $G = (V, E)$ with vertices $1, 2, \dots, n$ and edges $(
 
 ### EXAMPLE Application of Prim’s Algorithm
 
-Find a shortest spanning tree in the graph in @fig-23-38 (which is the same as in Example 1, Sec. 23.4, so that we can compare).
+Find a shortest spanning tree in the graph in @fig-23-38 (which is the same as in Example 1, @sec-kruskal, so that we can compare).
 
 ![Graph in Example 1](../images/chapter23/fig-23-492.png){#fig-23-38}
 
@@ -688,7 +688,7 @@ Find a shortest spanning tree in the graph in @fig-23-38 (which is the same as i
 3. Update labels as shown in @tbl-23-7, column (IV).
 2. $\lambda_5 = l_{45} = 6$ is smallest, $U = V$, $S = \{(1, 2), (1, 3), (3, 4), (3, 6), (4, 5)\}$. Stop.
 
-The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find it interesting to compare the growth process of the present tree with that in Sec. 23.4. $\blacksquare$
+The tree is the same as in Example 1, @sec-kruskal. Its length is 21. You will find it interesting to compare the growth process of the present tree with that in @sec-kruskal. $\blacksquare$
 
 | Vertex | Initial Label | Relabeling (I) | Relabeling (II) | Relabeling (III) | Relabeling (IV) |
 |---|---|---|---|---|---|
@@ -707,7 +707,7 @@ The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find
 1. When will $S = E$ at the end in Prim's algorithm?
 2. **Complexity.** Show that Prim's algorithm has complexity $O(n^2)$.
 3. What is the result of applying Prim's algorithm to a graph that is not connected?
-4. If for a complete graph (or one with very few edges missing), our data is an $n \times n$ distance table (as in Prob. 13, Sec. 23.4), show that the present algorithm [which is $O(n^2)$] cannot easily be replaced by an algorithm of order less than $O(n^2)$.
+4. If for a complete graph (or one with very few edges missing), our data is an $n \times n$ distance table (as in Prob. 13, @sec-kruskal), show that the present algorithm [which is $O(n^2)$] cannot easily be replaced by an algorithm of order less than $O(n^2)$.
 5. How does Prim's algorithm prevent the generation of cycles as you grow $T$?
 
 **6–13 Find a shortest spanning tree by Prim's algorithm. Sketch it.**
@@ -717,9 +717,9 @@ The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find
 8. ![Graph for Problem 8](../images/chapter23/fig-23-41.png){#fig-23-41 width=25%}
 9. ![Graph for Problem 9](../images/chapter23/fig-23-42.png){#fig-23-42 width=25%}
 
-10. For the graph in Prob. 6, Sec. 23.4.
-11. For the graph in Prob. 4, Sec. 23.4.
-12. For the graph in Prob. 2, Sec. 23.4.
+10. For the graph in Prob. 6, @sec-kruskal.
+11. For the graph in Prob. 4, @sec-kruskal.
+12. For the graph in Prob. 2, @sec-kruskal.
 13. **CAS PROBLEM. Prim's Algorithm.** Write a program and apply it to Probs. 6–9.
 14. **TEAM PROJECT. Center of a Graph and Related Concepts.**  
     (a) **Distance, Eccentricity.** Call the length of a shortest path $u \to v$ in a graph $G = (V, E)$ the distance $d(u, v)$ from $u$ to $v$. For fixed $u$, call the greatest $d(u, v)$ as $v$ ranges over $V$ the eccentricity $P(u)$ of $u$. Find the eccentricity of vertices 1, 2, 3 in the graph in Prob. 7.  
@@ -731,7 +731,7 @@ The tree is the same as in Example 1, Sec. 23.4. Its length is 21. You will find
 
 ## Flows in Networks {#sec-flows}
 
-After shortest path problems and problems for trees, as a third large area in combinatorial optimization we discuss flow problems in networks (electrical, water, communication, traffic, business connections, etc.), turning from graphs to digraphs (directed graphs; see Sec. 23.1).
+After shortest path problems and problems for trees, as a third large area in combinatorial optimization we discuss flow problems in networks (electrical, water, communication, traffic, business connections, etc.), turning from graphs to digraphs (directed graphs; see @sec-graphs-digraphs).
 
 By definition, a **network** is a digraph $G = (V, E)$ in which each edge $(i, j)$ has assigned to it a **capacity** $c_{ij} > 0$ ($=$ maximum possible flow along $(i, j)$), and at one vertex, $s$, called the **source**, a flow is produced that flows along the edges of the digraph $G$ to another vertex, $t$, called the **target** or **sink**, where the flow disappears.
 
@@ -766,7 +766,7 @@ By a path $v_1 \to v_k$ from a vertex $v_1$ to a vertex $v_k$ in a digraph $G$ w
 $$
 (v_1, v_2), (v_2, v_3), \dots , (v_{k-1}, v_k),
 $$
-regardless of their directions in $G$, that forms a path as in a graph (see Sec. 23.2). Hence when we travel along this path from $v_1$ to $v_k$ we may traverse some edge in its given direction—then we call it a **forward edge** of our path—or opposite to its given direction—then we call it a **backward edge** of our path. In other words, our path consists of one-way streets, and forward edges (backward edges) are those that we travel in the right direction (in the wrong direction). @fig-23-44 shows a forward edge $(u, v)$ and a backward edge $(w, v)$ of a path $v_1 \to v_k$.
+regardless of their directions in $G$, that forms a path as in a graph (see @sec-shortest-path). Hence when we travel along this path from $v_1$ to $v_k$ we may traverse some edge in its given direction—then we call it a **forward edge** of our path—or opposite to its given direction—then we call it a **backward edge** of our path. In other words, our path consists of one-way streets, and forward edges (backward edges) are those that we travel in the right direction (in the wrong direction). @fig-23-44 shows a forward edge $(u, v)$ and a backward edge $(w, v)$ of a path $v_1 \to v_k$.
 
 **CAUTION!** Each edge in a network has a given direction, which we cannot change. Accordingly, if $(u, v)$ is a forward edge in a path $v_1 \to v_k$, then $(u, v)$ can become a backward edge only in another path $x_1 \to x_j$ in which it is an edge and is traversed in the opposite direction as one goes from $x_1$ to $x_j$; see @fig-23-45. Keep this in mind, to avoid misunderstandings.
 

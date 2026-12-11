@@ -44,7 +44,7 @@ $$
 \end{aligned}
 $$ {#eq-sample-mean}
 
-We call $n$ the **sample size**, the variance $s^2$ in (6), Sec. 24.1, the **sample variance**
+We call $n$ the **sample size**, the variance $s^2$ in (6), @sec-data-representation, the **sample variance**
 $$
 \begin{aligned}
 s^2 &= \frac{1}{n - 1} \sum_{j=1}^n (x_j - \bar{x})^2 \\
@@ -73,7 +73,7 @@ $$
 \hat{p} = \frac{x}{n}.
 $$ {#eq-est-p}
 
-We mention that (@eq-est-mean) is a special case of the so-called method of moments. In this method the parameters to be estimated are expressed in terms of the moments of the distribution (see Sec. 24.6). In the resulting formulas, those moments of the distribution are replaced by the corresponding moments of the sample. This gives the estimates. Here the $k$-th moment of a sample $x_1, \dots, x_n$ is
+We mention that (@eq-est-mean) is a special case of the so-called method of moments. In this method the parameters to be estimated are expressed in terms of the moments of the distribution (see @sec-mean-variance). In the resulting formulas, those moments of the distribution are replaced by the corresponding moments of the sample. This gives the estimates. Here the $k$-th moment of a sample $x_1, \dots, x_n$ is
 $$
 m_k = \frac{1}{n} \sum_{j=1}^n x_j^k.
 $$ {#eq-sample-moment}
@@ -107,7 +107,7 @@ $$ {#eq-likelihood-multi-cond}
 ### EXAMPLE Normal Distribution
 Find maximum likelihood estimates for $\theta_1 = \mu$ and $\theta_2 = \sigma$ in the case of the normal distribution.
 
-**Solution.** From (1), Sec. 24.8, and (@eq-likelihood-discrete) we obtain the likelihood function
+**Solution.** From (1), @sec-normal-distribution, and (@eq-likelihood-discrete) we obtain the likelihood function
 $$
 l = \left( \frac{1}{\sqrt{2\pi}} \right)^n \left( \frac{1}{\sigma} \right)^n e^{-h} \quad \text{where} \quad h = \frac{1}{2\sigma^2} \sum_{j=1}^n (x_j - \mu)^2.
 $$
@@ -138,14 +138,14 @@ Replacing $\mu$ by $\hat{\mu}$ and solving for $\sigma^2$, we obtain the estimat
 $$
 \tilde{s}^2 = \frac{1}{n} \sum_{j=1}^n (x_j - \bar{x})^2
 $$
-which we shall use in Sec. 25.7. Note that this differs from (@eq-sample-variance). We cannot discuss criteria for the goodness of estimates but want to mention that for small $n$, formula (@eq-sample-variance) is preferable. $\blacksquare$
+which we shall use in @sec-goodness-of-fit. Note that this differs from (@eq-sample-variance). We cannot discuss criteria for the goodness of estimates but want to mention that for small $n$, formula (@eq-sample-variance) is preferable. $\blacksquare$
 
 ## PROBLEM SET 25.2 {.unnumbered}
 
 1. **Normal distribution.** Apply the maximum likelihood method to the normal distribution with $\mu = 0$.
 2. Find the maximum likelihood estimate for the parameter $\mu$ of a normal distribution with known variance $\sigma^2 = \sigma_0^2 = 16$.
 3. **Poisson distribution.** Derive the maximum likelihood estimator for $\mu$. Apply it to the sample $(10, 25, 26, 17, 10, 4)$, giving numbers of minutes with 0–10, 11–20, 21–30, 31–40, 41–50, more than 50 fliers per minute, respectively, checking in at some airport check-in.
-4. **Uniform distribution.** Show that, in the case of the parameters $a$ and $b$ of the uniform distribution (see Sec. 24.6), the maximum likelihood estimate cannot be obtained by equating the first derivative to zero. How can we obtain maximum likelihood estimates in this case, more or less by using common sense?
+4. **Uniform distribution.** Show that, in the case of the parameters $a$ and $b$ of the uniform distribution (see @sec-mean-variance), the maximum likelihood estimate cannot be obtained by equating the first derivative to zero. How can we obtain maximum likelihood estimates in this case, more or less by using common sense?
 5. **Binomial distribution.** Derive a maximum likelihood estimate for $p$.
 6. Extend Prob. 5 as follows. Suppose that $m$ times $n$ trials were made and in the first $n$ trials $A$ happened $k_1$ times, in the second $n$ trials $A$ happened $k_2$ times, $\dots$, in the $m$-th $n$ trials $A$ happened $k_m$ times. Find a maximum likelihood estimate of $p$ based on this information.
 7. Suppose that in Prob. 6 we made 3 times 4 trials and $A$ happened 2, 3, 2 times, respectively. Estimate $p$.
@@ -154,7 +154,7 @@ which we shall use in Sec. 25.7. Note that this differs from (@eq-sample-varianc
 10. In rolling a die, suppose that we get the first "Six" in the 7th trial and in doing it again we get it in the 6th trial. Estimate the probability $p$ of getting a "Six" in rolling that die once.
 11. Find the maximum likelihood estimate of $\theta$ in the density $f(x) = \theta e^{-\theta x}$ if $x \ge 0$ and $f(x) = 0$ if $x < 0$.
 12. In Prob. 11, find the mean $\mu$, substitute it in $f(x)$, find the maximum likelihood estimate of $\mu$, and show that it is identical with the estimate for $\mu$ which can be obtained from that for $\theta$ in Prob. 11.
-13. Compute $\hat{\theta}$ in Prob. 11 from the sample 1.9, 0.4, 0.7, 0.6, 1.4. Graph the sample distribution function $\hat{F}(x)$ and the distribution function $F(x)$ of the random variable, with $\theta = \hat{\theta}$, on the same axes. Do they agree reasonably well? (We consider goodness of fit systematically in Sec. 25.7.)
+13. Compute $\hat{\theta}$ in Prob. 11 from the sample 1.9, 0.4, 0.7, 0.6, 1.4. Graph the sample distribution function $\hat{F}(x)$ and the distribution function $F(x)$ of the random variable, with $\theta = \hat{\theta}$, on the same axes. Do they agree reasonably well? (We consider goodness of fit systematically in @sec-goodness-of-fit.)
 14. Do the same task as in Prob. 13 if the given sample is 0.4, 0.7, 0.2, 1.1, 0.1.
 15. **CAS EXPERIMENT. Maximum Likelihood Estimates (MLEs).** Find experimentally how much MLEs can differ depending on the sample size. *Hint.* Generate many samples of the same size $n$, e.g., of the standardized normal distribution, and record $\bar{x}$ and $s^2$. Then increase $n$.
 
@@ -463,7 +463,7 @@ Hence, when applying Tables 25.1–25.3 to a nonnormal distribution, we must use
 17. The sample in Prob. 9.
 
 **GENERAL EXERCISES**
-18. If $X_1$ and $X_2$ are independent normal random variables with mean 14 and 8 and variance 2 and 5, respectively, what distribution does $3X_1 - X_2$ have? *Hint.* Use Team Project 14(g) in Sec. 24.8.
+18. If $X_1$ and $X_2$ are independent normal random variables with mean 14 and 8 and variance 2 and 5, respectively, what distribution does $3X_1 - X_2$ have? *Hint.* Use Team Project 14(g) in @sec-normal-distribution.
 19. A machine fills boxes weighing $Y\text{ lb}$ with $X\text{ lb}$ of salt, where $X$ and $Y$ are normal with mean $100\text{ lb}$ and $5\text{ lb}$ and standard deviation $1\text{ lb}$ and $0.5\text{ lb}$, respectively. What percent of filled boxes weighing between $104\text{ lb}$ and $106\text{ lb}$ are to be expected?
 20. If the weight $X$ of bags of cement is normally distributed with a mean of $40\text{ kg}$ and a standard deviation of $2\text{ kg}$, how many bags can a delivery truck carry so that the probability of the total load exceeding $2000\text{ kg}$ will be 5%?
 
@@ -971,8 +971,8 @@ $$ {#eq-aoq-def}
 8. What happens in Example 1 in the text if we increase the sample size to $n = 3$, leaving the other data as before? Compute $P(A; 0.1)$ and $P(A; 0.2)$ and compare with Example 1.
 9. Graph and compare sampling plans with $c = 1$ and increasing values of $n$, say, $n = 2, 3, 4$. (Use the binomial distribution.)
 10. Find the binomial approximation of the hypergeometric distribution in Example 1 in the text and compare the approximate and the accurate values.
-11. Samples of 3 fuses are drawn from lots and a lot is accepted if in the corresponding sample we find no more than 1 defective fuse. Criticize this sampling plan. In particular, find the probability of accepting a lot that is 50% defective. (Use the binomial distribution (7), Sec. 24.7.)
-12. If in a sampling plan for large lots of spark plugs, the sample size is 100 and we want the AQL to be 5% and the producer's risk 2%, what acceptance number $c$ should we choose? (Use the normal approximation of the binomial distribution in Sec. 24.8.)
+11. Samples of 3 fuses are drawn from lots and a lot is accepted if in the corresponding sample we find no more than 1 defective fuse. Criticize this sampling plan. In particular, find the probability of accepting a lot that is 50% defective. (Use the binomial distribution (7), @sec-discrete-distributions.)
+12. If in a sampling plan for large lots of spark plugs, the sample size is 100 and we want the AQL to be 5% and the producer's risk 2%, what acceptance number $c$ should we choose? (Use the normal approximation of the binomial distribution in @sec-normal-distribution.)
 13. What is the consumer's risk in Prob. 12 if we want the RQL to be 12%? Use $c = 9$ from the answer of Prob. 12.
 14. A lot of batteries for wrist watches is accepted if and only if a sample of 20 contains at most 1 defective. Graph the OC and AOQ curves. Find AOQL. [Use (3).]
 15. Graph the OC curve and the AOQ curve for the single sampling plan for large lots with $n = 5$ and $c = 0$, and find the AOQL.
@@ -1476,13 +1476,13 @@ Since $t = 2.12 > c = 1.86$, we reject the hypothesis and assert that there is a
 |---|---|---|---|---|---|
 | **$y$** | 40 | 65 | 120 | 150 | 190 |
 
-7. Ohm's law (Sec. 2.9). $x = \text{Voltage [V]}$, $y = \text{Current [A]}$. Also find the resistance $R$ [$\Omega$].
+7. Ohm's law (@sec-electric-circuits). $x = \text{Voltage [V]}$, $y = \text{Current [A]}$. Also find the resistance $R$ [$\Omega$].
 
 | $x$ | 40 | 40 | 80 | 80 | 110 | 110 |
 |---|---|---|---|---|---|---|
 | **$y$** | 5.1 | 4.8 | 9.0 | 10.3 | 13.0 | 12.7 |
 
-8. Hooke's law (Sec. 2.4). $x = \text{Force [lb]}$, $y = \text{Extension [in]}$ of a spring. Also find the spring modulus.
+8. Hooke's law (@sec-free-oscillations). $x = \text{Force [lb]}$, $y = \text{Extension [in]}$ of a spring. Also find the spring modulus.
 
 | $x$ | 2 | 4 | 6 | 8 |
 |---|---|---|---|---|
